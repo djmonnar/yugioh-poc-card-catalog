@@ -1,0 +1,69 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-e18aa4b2-fb8f-4821-8424-935d931f9a4b",
+  "main": [
+    {
+      "count": 1,
+      "identity_key": "8d5b535d71b00f61c4cbfeb223a626fae79cce1fca3a17214993fec6906bb872",
+      "source_id": 3563
+    },
+    {
+      "count": 2,
+      "identity_key": "a1295292dc954f30afa16be54946b5ab632d595e6171cea0276192c811d8ad2f",
+      "source_id": 3561
+    },
+    {
+      "count": 2,
+      "identity_key": "f0d5266c77560ad4647a8b8a0618cac95f0000d73ac7420cbc43b3e0435e0667",
+      "source_id": 3559
+    },
+    {
+      "count": 2,
+      "identity_key": "d24a2dadb18cb8508fdaf5280d3b9285ecff947cfd397e766ba102443c68c439",
+      "source_id": 3565
+    },
+    {
+      "count": 3,
+      "identity_key": "29d40217108289733a8960dc41cf3925482159255cacb1cbb04d83c679ef5b80",
+      "source_id": 3567
+    },
+    {
+      "count": 2,
+      "identity_key": "8f185916decf8075ec56667de6fd426803a483048cbeb3a5af6fdeecaa7114b6",
+      "source_id": 3566
+    },
+    {
+      "count": 1,
+      "identity_key": "e5859dec447867005d3430dc752ec058a9f99d08732f8b605b2d85e1f47cb7a2",
+      "source_id": 3240
+    },
+    {
+      "count": 2,
+      "identity_key": "f8c4630566ad1c4c027060eb1ef9557c73f1369aaf4e48d4479f55f7267a5c5f",
+      "source_id": 3562
+    },
+    {
+      "count": 1,
+      "identity_key": "c5ab34a932a374d6402179c1d3bdadc72f7139cba6e0413771cee4e40d7fba3e",
+      "source_id": 2783
+    },
+    {
+      "count": 1,
+      "identity_key": "ddce2ae645deaeb7105317cb692c356ca14dc0b691533ff4d7b8f8f56ca6d92b",
+      "source_id": 2789
+    },
+    {
+      "count": 2,
+      "identity_key": "d2f19876861b2a75b22966ae94b748a2694d4c99bb5c3d30e01dcf12ba4d73da",
+      "source_id": 3558
+    },
+    {
+      "count": 1,
+      "identity_key": "a6f8debb1b59e148bd8a3b28d63e167025c9933cf36cc77407aa883a57a6ac41",
+      "source_id": 3564
+    }
+  ],
+  "name": "거대전함",
+  "version": 1097
+}

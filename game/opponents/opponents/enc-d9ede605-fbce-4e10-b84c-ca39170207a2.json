@@ -1,0 +1,45 @@
+{
+  "artKey": "CharacterPresentation012/images/keith/start",
+  "banlistEnabled": false,
+  "deckName": "거대전함",
+  "extra": [],
+  "id": "enc-d9ede605-fbce-4e10-b84c-ca39170207a2",
+  "lpBonus": 0,
+  "main": [
+    3563,
+    3561,
+    3561,
+    3559,
+    3559,
+    3565,
+    3565,
+    3567,
+    3567,
+    3567,
+    3566,
+    3566,
+    3240,
+    3562,
+    3562,
+    2783,
+    2789,
+    3558,
+    3558,
+    3564
+  ],
+  "name": "밴디트키스",
+  "openingDrawBonus": 0,
+  "profileId": "keith",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "draw_once",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 2000,
+      "value": 1
+    }
+  ],
+  "templateId": "unified039:enc-d9ede605-fbce-4e10-b84c-ca39170207a2",
+  "usesNativeRules035": true
+}
