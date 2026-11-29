@@ -1,0 +1,45 @@
+{
+  "artKey": "CharacterPresentation012/images/ishizu/start",
+  "banlistEnabled": false,
+  "deckName": "스핑크스",
+  "extra": [],
+  "id": "enc-dab69d3e-0a6d-43de-9c17-7628ee2cdb14",
+  "lpBonus": 0,
+  "main": [
+    287,
+    287,
+    2089,
+    1888,
+    1888,
+    1888,
+    2805,
+    2805,
+    2791,
+    2791,
+    2090,
+    2090,
+    3469,
+    2796,
+    2796,
+    2798,
+    2798,
+    2798,
+    2797,
+    2797
+  ],
+  "name": "이시즈 이슈타르",
+  "openingDrawBonus": 0,
+  "profileId": "ishizu",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 2798,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-dab69d3e-0a6d-43de-9c17-7628ee2cdb14",
+  "usesNativeRules035": true
+}

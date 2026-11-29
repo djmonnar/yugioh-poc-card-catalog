@@ -1,0 +1,59 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-66079e09-ac93-41d8-b395-08c74a5d7f12",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "9da543a696490e35c2ab7d6266d71a058cbe4473a198f7ef64cb16eb05067026",
+      "source_id": 287
+    },
+    {
+      "count": 1,
+      "identity_key": "1a7b9a9cb2e196f128565435e7b0303dca167b67e71af570e0f0696ad5427876",
+      "source_id": 2089
+    },
+    {
+      "count": 3,
+      "identity_key": "62d49484afd4ee81dcd0521bcd53aaf0f39dad042b7bfe2f914362639620f07b",
+      "source_id": 1888
+    },
+    {
+      "count": 2,
+      "identity_key": "2714b01ee7af544683e04ac12ec7154e65b8db2b9842ad0ba19a8d12f62fc278",
+      "source_id": 2805
+    },
+    {
+      "count": 2,
+      "identity_key": "f3465ad184c76552439fa34a63656e51b78d579af92322b7132e78a0ddb0abb0",
+      "source_id": 2791
+    },
+    {
+      "count": 2,
+      "identity_key": "56929ca6f7ee1e0ae20e72a60d6e324f33c3d9ec8008f32d559a967cd1549db4",
+      "source_id": 2090
+    },
+    {
+      "count": 1,
+      "identity_key": "9c160243b3614c4f22ff6012a2d7622c673c6bde27341bf287a939c84193d432",
+      "source_id": 3469
+    },
+    {
+      "count": 2,
+      "identity_key": "8acea80540453e77f6fc965fd03375928e84cc36c373eb9d77659c27c712aa10",
+      "source_id": 2796
+    },
+    {
+      "count": 3,
+      "identity_key": "44bbb661fda4760f12fcbfd0644d53d65e5679b90fca00991e6988a30a1c1645",
+      "source_id": 2798
+    },
+    {
+      "count": 2,
+      "identity_key": "cc0928edd72880757ae1e8761251c65f4ee85fbb0d7c9dae2e505b25b2313418",
+      "source_id": 2797
+    }
+  ],
+  "name": "스핑크스",
+  "version": 1098
+}

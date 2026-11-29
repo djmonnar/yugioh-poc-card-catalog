@@ -49,11 +49,26 @@
             "kind": "start_hand"
           }
         ]
+      },
+      {
+        "name": "선셋비트",
+        "profile_id": "profile-966a37e6-4df6-4e55-93c7-3804b3ec50ac",
+        "skills": [
+          {
+            "card": {
+              "identity_key": "44bbb661fda4760f12fcbfd0644d53d65e5679b90fca00991e6988a30a1c1645",
+              "internal_id": 2798,
+              "name_ko": "선셋 비트",
+              "slot": 1830
+            },
+            "kind": "start_field"
+          }
+        ]
       }
     ],
     "skills": []
   },
   "profile_id": "ishizu",
-  "updated_at": "2026-11-17T23:54:10.056917+00:00",
-  "version": 5908
+  "updated_at": "2026-11-29T02:12:08.450666+00:00",
+  "version": 6420
 }
