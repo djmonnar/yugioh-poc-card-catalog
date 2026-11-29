@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards235/3585",
+  "attack": 2300,
+  "attribute": 1,
+  "categories": [
+    "지원-마그넷",
+    "지원-본딩",
+    "지원-암석족",
+    "지원-땅 속성",
+    "지원-묘지",
+    "발동-소환 시",
+    "효과-덱샐비지",
+    "효과-속성 변경",
+    "발동-묘지로 보내기",
+    "소환-추가 일반 소환"
+  ],
+  "code": 47247792,
+  "defense": 2800,
+  "description": "암석족 / 땅 속성 몬스터 × 2\n이 카드명의 ①③의 효과는 각각 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드를 융합 소환했을 경우에 발동할 수 있다. 덱에서 \"마그넷\" 일반 / 속공 / 필드 마법 카드 1장을 패에 넣는다.\n②: 이 카드가 몬스터 존에 존재하는 한, 필드의 앞면 표시 몬스터는 땅 속성이 된다.\n③: 덱에서 레벨 8 의 \"자석의 전사\" 몬스터 1장을 묘지로 보내고 발동할 수 있다. 레벨 4 이하의 \"마그넷 워리어\" 몬스터 1장의 일반 소환을 실행한다.",
+  "draw_enabled": true,
+  "identity_key": "14c529b4e425421808b36c9e949eb235f6678a308e5b03cf69174aaefd38f74f",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native235/cards/3585.jpg",
+  "level": 7,
+  "links": [],
+  "name": "초전도전기 플라즈마 매그넘",
+  "name_english": "Conduction Warrior Plasma Magnum",
+  "native_type": 97,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 256,
+  "rarity": "SR",
+  "search_aliases": [
+    "초전도전기 플라즈마 매그넘",
+    "Conduction Warrior Plasma Magnum"
+  ],
+  "source_id": 3585,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "융합 몬스터",
+  "web_slot": 2617
+}
