@@ -1,0 +1,53 @@
+{
+  "artKey": "Character093/images/yugi_muto/start",
+  "banlistEnabled": false,
+  "deckName": "마그넷 워리어",
+  "extra": [],
+  "id": "enc-d9890da9-2079-4b87-8d7d-f9d6e9387bf7",
+  "lpBonus": 0,
+  "main": [
+    737,
+    737,
+    737,
+    756,
+    756,
+    756,
+    800,
+    800,
+    800,
+    3581,
+    845,
+    845,
+    3573,
+    3573,
+    3568,
+    3568,
+    3570,
+    3570,
+    1001,
+    1001
+  ],
+  "name": "무토 유우기",
+  "openingDrawBonus": 0,
+  "profileId": "yugi_muto",
+  "skills": [
+    {
+      "aura": {
+        "atk": 200,
+        "attributes": 1,
+        "def": 200,
+        "levels": 0,
+        "races": 256,
+        "types": 0
+      },
+      "entries": [],
+      "kind": "stat_aura",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-d9890da9-2079-4b87-8d7d-f9d6e9387bf7",
+  "usesNativeRules035": true
+}

@@ -1,0 +1,54 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-6a581cc3-f128-41b2-9f44-019beb49e1b3",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "a02d3b8f145f289f4f576a8bc841829780a5ac76d5f20c22e2405d6b6cb3657c",
+      "source_id": 737
+    },
+    {
+      "count": 3,
+      "identity_key": "f7bc7a8d74195c935635ad688463c17b154bbd8c9f12b1534c719f58d5ead136",
+      "source_id": 756
+    },
+    {
+      "count": 3,
+      "identity_key": "8161d6ceb76744009e39c3fb2b93b2b7b4eeb3c3e91e9df8824f293971b65584",
+      "source_id": 800
+    },
+    {
+      "count": 1,
+      "identity_key": "5bc0a4b812c5d840ec3f4c5672c2b58c3ea096b91b3c59e45f40d6016ef02374",
+      "source_id": 3581
+    },
+    {
+      "count": 2,
+      "identity_key": "e674f3a31bbd2a78886f7d8a9441f3f681c12c09150b593ea30d9f1fe376576a",
+      "source_id": 845
+    },
+    {
+      "count": 2,
+      "identity_key": "7030c9a233a5668b3b6d5ea05949078b7754d5cf924c2974ea4f424af88b284b",
+      "source_id": 3573
+    },
+    {
+      "count": 2,
+      "identity_key": "924f29b457e78eb6becc3ade47201ab5dc13287f83f37beb29ec36ebfe8ff2af",
+      "source_id": 3568
+    },
+    {
+      "count": 2,
+      "identity_key": "4b536f22c80178752f53f2aa1e12cc56fe2847967bd8014c7993305a67aea7ff",
+      "source_id": 3570
+    },
+    {
+      "count": 2,
+      "identity_key": "97ec3d0a386c623b1626d1d27d3b5344ca1f4e5d7950107c7422740f07303f65",
+      "source_id": 1001
+    }
+  ],
+  "name": "마그넷 워리어",
+  "version": 1110
+}

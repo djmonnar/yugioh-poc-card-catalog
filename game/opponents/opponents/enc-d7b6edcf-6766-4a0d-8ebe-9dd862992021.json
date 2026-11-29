@@ -1,0 +1,47 @@
+{
+  "artKey": "Character203/misawa_start",
+  "banlistEnabled": false,
+  "deckName": "마그넷 워리어",
+  "extra": [
+    3585
+  ],
+  "id": "enc-d7b6edcf-6766-4a0d-8ebe-9dd862992021",
+  "lpBonus": 0,
+  "main": [
+    3581,
+    3573,
+    3573,
+    3568,
+    3568,
+    3570,
+    3570,
+    3570,
+    3580,
+    3578,
+    3578,
+    3579,
+    3579,
+    3577,
+    3577,
+    3575,
+    3575,
+    521,
+    3571,
+    3571
+  ],
+  "name": "미사와 다이치",
+  "openingDrawBonus": 0,
+  "profileId": "misawa",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "draw_once",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 2000,
+      "value": 1
+    }
+  ],
+  "templateId": "unified039:enc-d7b6edcf-6766-4a0d-8ebe-9dd862992021",
+  "usesNativeRules035": true
+}

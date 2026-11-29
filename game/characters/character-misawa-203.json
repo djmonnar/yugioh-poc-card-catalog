@@ -33,11 +33,22 @@
             "kind": "start_grave"
           }
         ]
+      },
+      {
+        "name": "마그넷",
+        "profile_id": "profile-0638337d-118f-4d40-9531-72b69755e815",
+        "skills": [
+          {
+            "kind": "draw_once",
+            "threshold": 2000,
+            "value": 1
+          }
+        ]
       }
     ],
     "skills": []
   },
   "profile_id": "misawa",
-  "updated_at": "2026-11-25T12:06:29.993671+00:00",
-  "version": 6325
+  "updated_at": "2026-11-29T10:59:00.824721+00:00",
+  "version": 6424
 }

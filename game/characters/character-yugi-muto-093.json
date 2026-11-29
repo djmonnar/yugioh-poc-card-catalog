@@ -49,11 +49,28 @@
             "kind": "start_field"
           }
         ]
+      },
+      {
+        "name": "마그넷",
+        "profile_id": "profile-cbb9eac6-5767-4e0b-aa9e-8812945db15a",
+        "skills": [
+          {
+            "aura": {
+              "atk": 200,
+              "attributes": 1,
+              "def": 200,
+              "levels": 0,
+              "races": 256,
+              "types": 0
+            },
+            "kind": "stat_aura"
+          }
+        ]
       }
     ],
     "skills": []
   },
   "profile_id": "yugi_muto",
-  "updated_at": "2026-11-19T08:18:01.536764+00:00",
-  "version": 5951
+  "updated_at": "2026-11-29T10:28:59.636577+00:00",
+  "version": 6423
 }
