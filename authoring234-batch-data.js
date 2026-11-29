@@ -1,0 +1,82 @@
+export const ADDITION_BATCHES234 = [
+  {
+    "key": "Cards234",
+    "label": "마그넷",
+    "themes": [
+      {
+        "key": "magnet234",
+        "label": "마그넷",
+        "members": [
+          [
+            3568,
+            "924f29b457e78eb6becc3ade47201ab5dc13287f83f37beb29ec36ebfe8ff2af"
+          ],
+          [
+            3569,
+            "d8a63c4d469ed06589118a0420104fde2f8b96e7a938b08eb03c0958dadb1db6"
+          ],
+          [
+            3570,
+            "4b536f22c80178752f53f2aa1e12cc56fe2847967bd8014c7993305a67aea7ff"
+          ],
+          [
+            3571,
+            "18cf09f9869edd2ca5056b6f6560bc6ff2ed747b98cc48ddb3b719dbeca02cb0"
+          ],
+          [
+            3572,
+            "6c3716ec8bc389fd14b011ffb54ecffaea93101f2e84776f94e00eb710c282f9"
+          ],
+          [
+            3573,
+            "7030c9a233a5668b3b6d5ea05949078b7754d5cf924c2974ea4f424af88b284b"
+          ],
+          [
+            3574,
+            "199a1d2bda6021dbbcd45d57b154894d8cae19be9882d423e173756c28784f92"
+          ],
+          [
+            3575,
+            "a50d7124443602c970b1cfe1f8335b5a991eece11aae46bee764342ab2615f29"
+          ],
+          [
+            3576,
+            "bd07b6de0ef98faea883c4e11f02b0709e411b77233fb80f6608342705977be8"
+          ],
+          [
+            3577,
+            "1515125b51a10a588a5600b89ec01e8bf46a4cd449a0972a5e19af32905a6709"
+          ],
+          [
+            3578,
+            "e3ee98adeff44d78a781af86c6c0d0aab7a04e73f16f133575b1f8dcbffd59a6"
+          ],
+          [
+            3579,
+            "4f6402e4504e8474a63658b50f6fa69fbdefc1cd2fc6922a6163f2e021f0c2fb"
+          ],
+          [
+            3580,
+            "36a2e1dea432d62afa094b3a2fe7251a0d7517663fc4de848931eb441a46028a"
+          ],
+          [
+            3581,
+            "5bc0a4b812c5d840ec3f4c5672c2b58c3ea096b91b3c59e45f40d6016ef02374"
+          ],
+          [
+            3582,
+            "9a9878d9196db23a1e3f0dab79f5db9a317e0f14f8a815346e055c34dcf1ddd8"
+          ],
+          [
+            3583,
+            "264200897f99ae611b83760bb30c73f676f70c4e96f916a32585c0450b607db7"
+          ],
+          [
+            3584,
+            "60bb8b77ff604b79fac84a4312edcb8e85034a3440feae0784bd6ad8be94129b"
+          ]
+        ]
+      }
+    ]
+  }
+];
