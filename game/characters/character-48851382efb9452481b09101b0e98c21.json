@@ -23,7 +23,11 @@
       {
         "name": "파라사이드",
         "profile_id": "profile-aec24fea-5ff1-48b9-b7ba-f64ee48b6992",
-        "skills": []
+        "skills": [
+          {
+            "kind": "parasite_deck"
+          }
+        ]
       },
       {
         "name": "인섹트lv3",
@@ -61,6 +65,6 @@
     "skills": []
   },
   "profile_id": "weevil",
-  "updated_at": "2026-11-17T02:27:15.979574+00:00",
-  "version": 5879
+  "updated_at": "2026-11-29T04:06:00.958404+00:00",
+  "version": 6421
 }

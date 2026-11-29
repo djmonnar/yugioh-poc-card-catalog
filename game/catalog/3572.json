@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards234/3572",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-마그넷",
+    "지원-기계족",
+    "지원-암석족",
+    "지원-묘지",
+    "지원-제외",
+    "소환-묘지",
+    "소환-제외"
+  ],
+  "code": 80352158,
+  "defense": 0,
+  "description": "①: 자신의 묘지 / 제외 상태의 기계족 / 암석족인 통상 소환할 수 없는 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "6c3716ec8bc389fd14b011ffb54ecffaea93101f2e84776f94e00eb710c282f9",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native234/cards/3572.jpg",
+  "level": 0,
+  "links": [],
+  "name": "마그넷 리버스",
+  "name_english": "Magnet Reverse",
+  "native_type": 65538,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "마그넷 리버스",
+    "Magnet Reverse"
+  ],
+  "source_id": 3572,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "속공 마법",
+  "web_slot": 2604
+}

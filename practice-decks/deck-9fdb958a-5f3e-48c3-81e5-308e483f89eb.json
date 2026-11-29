@@ -1,0 +1,49 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-9fdb958a-5f3e-48c3-81e5-308e483f89eb",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "6402595737ffd8ae9f049206bf0b2caa7d53bc997fe226d360786854188fba80",
+      "source_id": 701
+    },
+    {
+      "count": 3,
+      "identity_key": "4dfbd485246e953916ccb0e814b2a466e704439ca0a8cc448986519d764bd092",
+      "source_id": 3083
+    },
+    {
+      "count": 1,
+      "identity_key": "9fde2ed9eebb6af42d352dfc5a74b3a1e4dcf9b5645c0c9577eeb098f8be64d7",
+      "source_id": 676
+    },
+    {
+      "count": 1,
+      "identity_key": "54d691a3f3720a788ada51026c3b1576fa11284522ca95032d0d55f3dbe4eb73",
+      "source_id": 2770
+    },
+    {
+      "count": 3,
+      "identity_key": "58ea7b46c78d50900734d3452a39920e29f5f7fcedb381bc6e07c91df36d780b",
+      "source_id": 3476
+    },
+    {
+      "count": 3,
+      "identity_key": "70b32b6856c853ba29fb1ee58627a015366b1353cd424c3773f9d54f9508eb3c",
+      "source_id": 3475
+    },
+    {
+      "count": 3,
+      "identity_key": "c9473ebf7b4b79e7672af8b567d6585722b15522bdffd60ac8f0bcc26724b842",
+      "source_id": 420
+    },
+    {
+      "count": 3,
+      "identity_key": "774eb36def83c6382bb7224fd53728f9bfe030b683f8442bc89422375c83bcf5",
+      "source_id": 221
+    }
+  ],
+  "name": "전설의폭염사",
+  "version": 1105
+}

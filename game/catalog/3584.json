@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards234/3584",
+  "attack": 1700,
+  "attribute": 1,
+  "categories": [
+    "지원-마그넷",
+    "발동-소환 시",
+    "효과-덱샐비지",
+    "발동-릴리즈",
+    "소환-덱리크루터"
+  ],
+  "code": 42023223,
+  "defense": 1100,
+  "description": "\"엘렉트로 마그넷 워리어 α\"의 ①의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가 일반 소환 / 특수 소환에 성공했을 경우에 발동할 수 있다. 덱에서 레벨 8 의 \"자석의 전사\" 몬스터 1장을 패에 넣는다.\n②: 상대 턴에 이 카드를 릴리스하고 발동할 수 있다. 덱에서 레벨 4 의 \"마그넷 워리어\" 몬스터 1장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "60bb8b77ff604b79fac84a4312edcb8e85034a3440feae0784bd6ad8be94129b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native234/cards/3584.jpg",
+  "level": 3,
+  "links": [],
+  "name": "엘렉트로 마그넷 워리어 α",
+  "name_english": "Alpha The Electromagnet Warrior",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 256,
+  "rarity": "R",
+  "search_aliases": [
+    "엘렉트로 마그넷 워리어 α",
+    "Alpha The Electromagnet Warrior"
+  ],
+  "source_id": 3584,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2616
+}

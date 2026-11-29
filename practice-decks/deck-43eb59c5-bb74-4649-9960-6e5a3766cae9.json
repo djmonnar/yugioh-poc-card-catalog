@@ -1,0 +1,49 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-43eb59c5-bb74-4649-9960-6e5a3766cae9",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "edf31a2540f9b6b8976be4ec76c6e683e4bb51a1aa23953463c3687789f41f2c",
+      "source_id": 2990
+    },
+    {
+      "count": 3,
+      "identity_key": "71506a2e48dd6efe446b058c015386f03c1ab05b53b343aada040053485d3a9c",
+      "source_id": 2988
+    },
+    {
+      "count": 1,
+      "identity_key": "eb3713e4c520e2986c8063646f73e1b88b884bfd5e05acacac1b951b99042067",
+      "source_id": 2981
+    },
+    {
+      "count": 3,
+      "identity_key": "480f86c33d0b88c28cca84540b292fd883a2732bd03599f038969d95e4629f70",
+      "source_id": 2992
+    },
+    {
+      "count": 3,
+      "identity_key": "235f00f50759f599bc6610b0ded188b4784a1806ec03101c5b85a20e367cd03e",
+      "source_id": 2985
+    },
+    {
+      "count": 2,
+      "identity_key": "56566cf6038b66750d99032d77fe5925c303f118831c5e855ded5a28f979803b",
+      "source_id": 1352
+    },
+    {
+      "count": 3,
+      "identity_key": "a16462f1a6d6be3b2bc206c0437c13a6cc62435a331abb5b27ecabd61c5bdda2",
+      "source_id": 1859
+    },
+    {
+      "count": 2,
+      "identity_key": "19fcd7d87da663feff90a04c7bc1bbb4ff3b5780cc6aa33f58a0487adcd2942c",
+      "source_id": 2991
+    }
+  ],
+  "name": "기생충 파라노이드",
+  "version": 1102
+}

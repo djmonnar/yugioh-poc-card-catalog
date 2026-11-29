@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards234/3574",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-마그넷",
+    "지원-기계족",
+    "지원-저레벨",
+    "소환-패에서"
+  ],
+  "code": 94940436,
+  "defense": 0,
+  "description": "패에서 레벨 2 이하의 기계족 몬스터 1장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "199a1d2bda6021dbbcd45d57b154894d8cae19be9882d423e173756c28784f92",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native234/cards/3574.jpg",
+  "level": 0,
+  "links": [],
+  "name": "마그넷 서클 LV2",
+  "name_english": "Magnet Circle LV2",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "마그넷 서클 LV2",
+    "Magnet Circle LV2"
+  ],
+  "source_id": 3574,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2606
+}

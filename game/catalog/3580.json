@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards234/3580",
+  "attack": 1300,
+  "attribute": 1,
+  "categories": [
+    "지원-마그넷",
+    "지원-묘지",
+    "발동-소환 시",
+    "발동-묘지로 보내기",
+    "효과-카드명 변경",
+    "소환-묘지"
+  ],
+  "code": 52566270,
+  "defense": 1500,
+  "description": "이 카드명의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가 일반 소환 / 특수 소환에 성공했을 경우, 덱에서 \"마그넷 워리어 ε\" 이외의 레벨 4 이하의 \"마그넷 워리어\" 몬스터 1장을 묘지로 보내고 발동할 수 있다. 이 카드는 엔드 페이즈까지, 묘지로 보낸 몬스터와 같은 이름의 카드로 취급한다. 그 후, 같은 이름의 카드가 자신 필드에 존재하지 않는, \"마그넷 워리어\" 몬스터 또는 \"자석의 전사\" 몬스터 1장을 자신 묘지에서 고르고 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "36a2e1dea432d62afa094b3a2fe7251a0d7517663fc4de848931eb441a46028a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native234/cards/3580.jpg",
+  "level": 4,
+  "links": [],
+  "name": "마그넷 워리어 ε",
+  "name_english": "Epsilon The Magnet Warrior",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 256,
+  "rarity": "SR",
+  "search_aliases": [
+    "마그넷 워리어 ε",
+    "Epsilon The Magnet Warrior"
+  ],
+  "source_id": 3580,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2612
+}

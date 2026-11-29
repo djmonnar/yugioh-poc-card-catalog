@@ -1,0 +1,45 @@
+{
+  "artKey": "CharacterPresentation012/images/weevil/start",
+  "banlistEnabled": false,
+  "deckName": "기생충 파라노이드",
+  "extra": [],
+  "id": "enc-4ba0508d-9325-4361-b987-571a6cacd81d",
+  "lpBonus": 0,
+  "main": [
+    2990,
+    2990,
+    2990,
+    2988,
+    2988,
+    2988,
+    2981,
+    2992,
+    2992,
+    2992,
+    2985,
+    2985,
+    2985,
+    1352,
+    1352,
+    1859,
+    1859,
+    1859,
+    2991,
+    2991
+  ],
+  "name": "사마준",
+  "openingDrawBonus": 0,
+  "profileId": "weevil",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "parasite_deck",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-4ba0508d-9325-4361-b987-571a6cacd81d",
+  "usesNativeRules035": true
+}
