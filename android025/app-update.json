@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.157",
-  "versionCode": 176,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.157/YGOClassicExpedition-0.18.157-arm64.apk",
-  "sizeBytes": 1056209393,
-  "sha256": "b34680fc1474acd0c7fb9cdecff9ae0a017eb335c49b095999bb3dd3a77de265",
-  "releaseNotes": "상대 AI가 필드의 마지막 몬스터를 드로우 등에 써서 필드를 비우지 않도록 고쳤습니다."
+  "versionName": "0.18.158",
+  "versionCode": 177,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.158/YGOClassicExpedition-0.18.158-arm64.apk",
+  "sizeBytes": 1056242813,
+  "sha256": "99d7b539c243cbb13bdf56f154dff2d297df543eeb247f0aa3945a16d026e7b2",
+  "releaseNotes": "효과를 고를 때 어느 카드의 몇 번 효과인지, 지금 무엇을 고르는지 보여 주고, 바뀐 속성을 필드와 카드 정보에 표시합니다."
 }
