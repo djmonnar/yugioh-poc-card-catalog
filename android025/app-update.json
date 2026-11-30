@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.159",
-  "versionCode": 178,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.159/YGOClassicExpedition-0.18.159-arm64.apk",
-  "sizeBytes": 1056272953,
-  "sha256": "7ef7b3a9b84f016d3e9307eb3a685885130cf5d4cc4a3e7a4b40a96d58853a98",
-  "releaseNotes": "AI의 대상 고르기를 앱 업데이트 없이 조정할 수 있게 했고, 펭귄 솔저가 남는 칸에 자신도 패로 되돌립니다."
+  "versionName": "0.18.160",
+  "versionCode": 179,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.160/YGOClassicExpedition-0.18.160-arm64.apk",
+  "sizeBytes": 1056270997,
+  "sha256": "07720746bb7792993000065578f89e0aa36560a2a0926d5d2fa39cb236bf7b28",
+  "releaseNotes": "엑스트라 덱에서 특수 소환할 수 있는 몬스터를 알려 주고, 새크리파이스류는 흡수할 상대 몬스터가 있을 때만 소환합니다. AI 선택 반복과 막타 판단을 고쳤습니다."
 }
