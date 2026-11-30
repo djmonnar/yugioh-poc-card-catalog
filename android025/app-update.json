@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.158",
-  "versionCode": 177,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.158/YGOClassicExpedition-0.18.158-arm64.apk",
-  "sizeBytes": 1056242813,
-  "sha256": "99d7b539c243cbb13bdf56f154dff2d297df543eeb247f0aa3945a16d026e7b2",
-  "releaseNotes": "효과를 고를 때 어느 카드의 몇 번 효과인지, 지금 무엇을 고르는지 보여 주고, 바뀐 속성을 필드와 카드 정보에 표시합니다."
+  "versionName": "0.18.159",
+  "versionCode": 178,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.159/YGOClassicExpedition-0.18.159-arm64.apk",
+  "sizeBytes": 1056272953,
+  "sha256": "7ef7b3a9b84f016d3e9307eb3a685885130cf5d4cc4a3e7a4b40a96d58853a98",
+  "releaseNotes": "AI의 대상 고르기를 앱 업데이트 없이 조정할 수 있게 했고, 펭귄 솔저가 남는 칸에 자신도 패로 되돌립니다."
 }
