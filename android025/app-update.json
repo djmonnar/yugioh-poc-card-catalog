@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.161",
-  "versionCode": 180,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.161/YGOClassicExpedition-0.18.161-arm64.apk",
-  "sizeBytes": 1056274021,
-  "sha256": "3ebc02963833c4c0d9a4937feb0ccec9a73d0baf9daf728f33b4dad53648f94b",
-  "releaseNotes": "묘지에서 회수할 카드가 없으면 상대가 암흑의 가면 같은 리버스 몬스터를 아껴 둡니다."
+  "versionName": "0.18.162",
+  "versionCode": 181,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.162/YGOClassicExpedition-0.18.162-arm64.apk",
+  "sizeBytes": 1074308157,
+  "sha256": "a5f825099d498655a346202beae9424dd6877bea64ee4df2cb244d40018749a2",
+  "releaseNotes": "천공의 성역·대행자·천마신 등 새 카드 29장이 추가되었습니다."
 }
