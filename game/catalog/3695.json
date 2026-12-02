@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3695",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-언데드",
+    "지원-묘지",
+    "소환-묘지",
+    "발동-묘지에서",
+    "발동-제외"
+  ],
+  "code": 39033131,
+  "defense": 0,
+  "description": "이 카드명의 ①②의 효과는 1턴에 1번, 어느 쪽이든 1개밖에 사용할 수 없다.\n①: 자신 필드에 몬스터가 존재하지 않을 경우, 자신 묘지의 언데드족 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 특수 소환한다.\n②: 자신 필드에 몬스터가 존재하지 않을 경우, 묘지의 이 카드를 제외하고, 자신 묘지의 언데드족 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터를 효과를 무효로 하고 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "3d5ab5c70ce0385126096e57207cd999f648ddf26854285c84f3f514d4c01ec7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3695.jpg",
+  "level": 0,
+  "links": [],
+  "name": "원령이 머무는 사당",
+  "name_english": "Haunted Shrine",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "원령이 머무는 사당",
+    "Haunted Shrine"
+  ],
+  "source_id": 3695,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2727
+}

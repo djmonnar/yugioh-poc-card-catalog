@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3655",
+  "attack": 1000,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "지원-묘지",
+    "소환-패에서",
+    "소환제약",
+    "발동-릴리즈",
+    "소환-묘지"
+  ],
+  "code": 50088247,
+  "defense": 400,
+  "description": "①: 자신 필드에 \"빙결계\" 몬스터가 존재할 경우, 이 카드는 패에서 특수 소환할 수 있다. 이 방법으로 특수 소환하는 턴에, 자신은 레벨 5 이상의 몬스터를 특수 소환할 수 없다.\n②: 이 카드를 릴리스하고, \"빙결계의 전도사\" 이외의 자신 묘지의 \"빙결계\" 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터를 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "657285f2d33e6b48b5161e46ced9246917259d91c332ec6bbde463b889655c11",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3655.jpg",
+  "level": 2,
+  "links": [],
+  "name": "빙결계의 전도사",
+  "name_english": "Prior of the Ice Barrier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "R",
+  "search_aliases": [
+    "빙결계의 전도사",
+    "Prior of the Ice Barrier"
+  ],
+  "source_id": 3655,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2687
+}

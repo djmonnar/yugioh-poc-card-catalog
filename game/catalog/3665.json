@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3665",
+  "attack": 200,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "효과-공격 제한"
+  ],
+  "code": 82498947,
+  "defense": 1600,
+  "description": "①: 자신 필드에 다른 \"빙결계\" 몬스터가 존재하는 한, 이 카드의 수비력 이상의 공격력을 가지는 상대 몬스터는 공격 선언할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "6f4bcdd1f14614b56b8bb465290eb63e87444086211e27b3e45a53336fe64452",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3665.jpg",
+  "level": 3,
+  "links": [],
+  "name": "빙결계의 수호진",
+  "name_english": "Defender of the Ice Barrier",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "R",
+  "search_aliases": [
+    "빙결계의 수호진",
+    "Defender of the Ice Barrier"
+  ],
+  "source_id": 3665,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 효과 몬스터",
+  "web_slot": 2697
+}

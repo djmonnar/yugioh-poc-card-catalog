@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3638",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "효과-공격력 감소"
+  ],
+  "code": 12117532,
+  "defense": 0,
+  "description": "필드의 앞면 표시 몬스터 1장을 대상으로 하고 이 카드를 발동할 수 있다.\n①: 이 카드가 마법 & 함정 존에 존재하는 한, 대상 몬스터의 공격력은 자신 스탠바이 페이즈마다 500 내린다. 그 몬스터가 파괴되었을 때에 이 카드는 파괴된다.",
+  "draw_enabled": true,
+  "identity_key": "f15ce5b8e8453679cc34dce68553ceb6da03b2c44f617a8f87694719567b1d0d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3638.jpg",
+  "level": 0,
+  "links": [],
+  "name": "금가는 도끼",
+  "name_english": "Shattered Axe",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "금가는 도끼",
+    "Shattered Axe"
+  ],
+  "source_id": 3638,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2670
+}

@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3620",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-자괴",
+    "효과-파괴",
+    "파괴-몬스터",
+    "효과-데미지"
+  ],
+  "code": 21219755,
+  "defense": 0,
+  "description": "자신 필드 위의 앞면 표시 몬스터 1장을 파괴하여, 서로 1000 포인트 데미지를 받는다.",
+  "draw_enabled": true,
+  "identity_key": "87599ef13b9225051f7d891d7905f5a7b193d2e4f67b71672416b9beb4c363c1",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3620.jpg",
+  "level": 0,
+  "links": [],
+  "name": "파괴 반지",
+  "name_english": "Destruction Ring",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "파괴 반지",
+    "Destruction Ring"
+  ],
+  "source_id": 3620,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2652
+}

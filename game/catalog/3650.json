@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3650",
+  "attack": 1600,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "발동-소환 시",
+    "발동-반전 소환 시",
+    "효과-표시 형식 변경",
+    "보호-효과 파괴"
+  ],
+  "code": 41090784,
+  "defense": 2200,
+  "description": "①: 이 카드를 일반 소환 / 반전 소환했을 경우에 발동한다. 이 카드를 수비 표시로 한다.\n②: 이 카드가 몬스터 존에 존재하는 한, 자신 필드의 \"빙결계\" 몬스터는 마법 / 함정 카드의 효과로는 파괴되지 않는다.",
+  "draw_enabled": true,
+  "identity_key": "5a9c5bb89d7ffcd38ee89f08370c7fb586bb03cf8503855b7999b5d8d2c43b36",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3650.jpg",
+  "level": 6,
+  "links": [],
+  "name": "빙결계의 대승",
+  "name_english": "Dai-sojo of the Ice Barrier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "SR",
+  "search_aliases": [
+    "빙결계의 대승",
+    "Dai-sojo of the Ice Barrier"
+  ],
+  "source_id": 3650,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2682
+}

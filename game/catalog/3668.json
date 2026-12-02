@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3668",
+  "attack": 2300,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "소환-싱크로",
+    "발동-패 버리기",
+    "효과-바운스"
+  ],
+  "code": 50321796,
+  "defense": 1400,
+  "description": "튜너 ＋ 튜너 이외의 몬스터 1장 이상\n이 카드명의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 패를 임의의 매수 묘지로 버리고, 버린 수만큼 상대 필드의 카드를 대상으로 하여 발동할 수 있다. 그 카드를 패로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "8df9945db8fee8474d1105210a9c11a92ffcc74b92350a45be38edba6adfbabc",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3668.jpg",
+  "level": 6,
+  "links": [],
+  "name": "빙결계의 용 브류나크",
+  "name_english": "Brionac, Dragon of the Ice Barrier",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 262144,
+  "rarity": "UR",
+  "search_aliases": [
+    "빙결계의 용 브류나크",
+    "Brionac, Dragon of the Ice Barrier"
+  ],
+  "source_id": 3668,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 2700
+}

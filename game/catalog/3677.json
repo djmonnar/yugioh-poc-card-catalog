@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3677",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-공용",
+    "발동-메인 페이즈 1 개시 시",
+    "발동-제외",
+    "효과-드로우"
+  ],
+  "code": 49238328,
+  "defense": 0,
+  "description": "①: 자신 메인 페이즈 1 개시시에, 자신의 엑스트라 덱의 뒷면의 카드 3장이나 6장을 무작위로 뒷면으로 제외하고 발동할 수 있다. 제외한 카드 3장당 1장, 자신은 드로우한다. 이 카드의 발동 후, 턴 종료시까지 자신은 카드의 효과로 드로우할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "bda0c773daa35b091b3485ee7d2a776075ee6ddd5da7ef0a3878c5f8ae4151b8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3677.jpg",
+  "level": 0,
+  "links": [],
+  "name": "욕망과 졸부의 항아리",
+  "name_english": "Pot of Extravagance",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "UR",
+  "search_aliases": [
+    "욕망과 졸부의 항아리",
+    "Pot of Extravagance"
+  ],
+  "source_id": 3677,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2709
+}

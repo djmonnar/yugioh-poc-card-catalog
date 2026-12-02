@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3689",
+  "attack": 900,
+  "attribute": 1,
+  "categories": [
+    "지원-언데드",
+    "발동-묘지에서",
+    "발동-LP 지불",
+    "소환-묘지",
+    "지원-묘지"
+  ],
+  "code": 60681372,
+  "defense": 2000,
+  "description": "이 카드명의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 턴에 묘지로 보내져 있지 않은 이 카드가 묘지에 존재할 경우, 1000 LP를 지불하고, 자신 묘지의 다른 언데드족 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터와 이 카드를 특수 소환한다. 이 효과로 특수 소환한 몬스터의 효과는 무효화되고, 필드에서 벗어났을 경우에 제외된다.",
+  "draw_enabled": true,
+  "identity_key": "fb7d2dcc4bc2f19b6435e424e914f7612de13cc472ae05dba61312ea3c66162e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3689.jpg",
+  "level": 4,
+  "links": [],
+  "name": "요마 누리카베",
+  "name_english": "Nurikabe",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16,
+  "rarity": "R",
+  "search_aliases": [
+    "요마 누리카베",
+    "Nurikabe"
+  ],
+  "source_id": 3689,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2721
+}

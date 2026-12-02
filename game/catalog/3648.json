@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3648",
+  "attack": 2000,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "발동-소환 시",
+    "발동-어드밴스 소환 시",
+    "소환-토큰",
+    "소환-상대필드"
+  ],
+  "code": 66661678,
+  "defense": 2000,
+  "description": "①: 이 카드를 어드밴스 소환했을 경우에 발동한다. 상대 필드에 \"아이스 코핀 토큰\"(물족 / 물 / 레벨 1 / 공 1000 / 수 0) 1장을 공격 표시로 특수 소환한다. 이 토큰은 어드밴스 소환을 위해서는 릴리스할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "eeb8d485f25cc18caed02974578be388392d5de78cecda874e2d019c9bfc0703",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3648.jpg",
+  "level": 5,
+  "links": [],
+  "name": "빙결계의 로얄 나이트",
+  "name_english": "Royal Knight of the Ice Barrier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "R",
+  "search_aliases": [
+    "빙결계의 로얄 나이트",
+    "Royal Knight of the Ice Barrier"
+  ],
+  "source_id": 3648,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2680
+}

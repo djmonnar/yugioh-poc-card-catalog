@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3660",
+  "attack": 1500,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "보호-전투 파괴"
+  ],
+  "code": 20700531,
+  "defense": 1000,
+  "description": "①: 이 카드는 공격력 1900 이상의 몬스터와의 전투로는 파괴되지 않는다.",
+  "draw_enabled": true,
+  "identity_key": "c8853cf93510be4f9d9ac4181756b7d2f984045ff6ff6e682030293e5cc7d81e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3660.jpg",
+  "level": 4,
+  "links": [],
+  "name": "빙결계의 수험자",
+  "name_english": "Pilgrim of the Ice Barrier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "N",
+  "search_aliases": [
+    "빙결계의 수험자",
+    "Pilgrim of the Ice Barrier"
+  ],
+  "source_id": 3660,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2692
+}

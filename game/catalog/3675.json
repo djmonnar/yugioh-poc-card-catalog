@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3675",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-해룡족",
+    "지원-물 속성",
+    "발동-제외",
+    "효과-덱샐비지",
+    "지원-묘지"
+  ],
+  "code": 72060415,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 자신 묘지에서 물 속성 몬스터 1장을 제외하고 발동할 수 있다. 덱에서 레벨 4 이하의 해룡족 몬스터 1장을 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "a2e786adc126fa51e632df90a75c08a2c74f9106f1d1b21ad1191972375b9bc0",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3675.jpg",
+  "level": 0,
+  "links": [],
+  "name": "심해의 아리아",
+  "name_english": "Deep Sea Aria",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "심해의 아리아",
+    "Deep Sea Aria"
+  ],
+  "source_id": 3675,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2707
+}

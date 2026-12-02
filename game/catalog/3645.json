@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3645",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-빙결계",
+    "발동-패 공개",
+    "효과-파괴",
+    "파괴-몬스터",
+    "파괴-마법",
+    "파괴-함정",
+    "소환-패에서"
+  ],
+  "code": 64990807,
+  "defense": 0,
+  "description": "①: 카드명이 다른 패의 \"빙결계\" 몬스터 3장을 상대에게 보여주고, 상대 필드의 카드 1장을 대상으로 하여 발동할 수 있다. 그 상대의 카드를 파괴하고, 패에서 \"빙결계\" 몬스터 1장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "36a2ca41db0db8eecae91af900037b62ed979e8a4ff4da5707703d7f158fea25",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3645.jpg",
+  "level": 0,
+  "links": [],
+  "name": "빙결계의 삼방진",
+  "name_english": "Magic Triangle of the Ice Barrier",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "빙결계의 삼방진",
+    "Magic Triangle of the Ice Barrier"
+  ],
+  "source_id": 3645,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2677
+}

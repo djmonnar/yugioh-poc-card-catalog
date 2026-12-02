@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3626",
+  "attack": 300,
+  "attribute": 16,
+  "categories": [
+    "보호-전투 파괴",
+    "발동-전투 시",
+    "효과-데미지"
+  ],
+  "code": 31305911,
+  "defense": 500,
+  "description": "①: 이 카드는 전투로는 파괴되지 않는다.\n②: 뒷면 표시의 이 카드가 공격받은 데미지 계산 후에 발동한다. 이 카드를 공격한 몬스터의 컨트롤러는 1000 데미지를 받는다.",
+  "draw_enabled": true,
+  "identity_key": "fa019444fa92f29ea45956b24af55b0ee6fd94266e40e5fb94d6e08f8ef87a4a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3626.jpg",
+  "level": 3,
+  "links": [],
+  "name": "마슈마론",
+  "name_english": "Marshmallon",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "마슈마론",
+    "Marshmallon"
+  ],
+  "source_id": 3626,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2658
+}

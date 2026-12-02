@@ -1,0 +1,40 @@
+{
+  "alias": 85066822,
+  "art_key": "Cards248/3674",
+  "attack": 1400,
+  "attribute": 2,
+  "categories": [
+    "지원-본딩",
+    "지원-공룡족",
+    "지원-물 속성",
+    "지원-바람 속성",
+    "발동-제외",
+    "소환-덱리크루터",
+    "소환제약"
+  ],
+  "code": 82616239,
+  "defense": 1300,
+  "description": "이 카드명은 룰상 \"워터 드래곤\"으로 취급한다. 이 카드명의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 필드의 이 카드를 제외하고 발동할 수 있다. 덱에서 레벨 5 이하이고 물 / 바람 속성인 공룡족 몬스터 3장을 수비 표시로 특수 소환한다. 이 효과로 특수 소환한 몬스터의 효과는 무효화된다. 이 효과의 발동 후, 턴 종료시까지 자신은 공룡족 / 해룡족 몬스터밖에 엑스트라 덱에서 특수 소환할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "52967cb30cab0b32a14db4fc9b7ad77fc96115bc8cdf9345c1c564e049ff9786",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3674.jpg",
+  "level": 4,
+  "links": [],
+  "name": "라이트워터 드래곤",
+  "name_english": "Light Water Dragon",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 262144,
+  "rarity": "SR",
+  "search_aliases": [
+    "라이트워터 드래곤",
+    "Light Water Dragon"
+  ],
+  "source_id": 3674,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2706
+}

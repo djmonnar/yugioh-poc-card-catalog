@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3681",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "지원-함정",
+    "면역-함정",
+    "보호-전투 파괴",
+    "효과-공격력 상승",
+    "효과-수비력 상승",
+    "발동-파괴 시",
+    "효과-묘지에서 세트",
+    "지원-묘지"
+  ],
+  "code": 72566043,
+  "defense": 0,
+  "description": "\"리트머스 죽음의 의식\"에 의해 의식 소환.\n①: 이 카드는 몬스터 존에 존재하는 한, 함정 카드의 효과를 받지 않으며, 전투로는 파괴되지 않는다.\n②: 함정 카드가 필드에 앞면 표시로 존재할 경우, 이 카드의 공격력 / 수비력은 3000 올린다.\n③: 의식 소환한 이 카드가 상대에 의해 파괴되었을 경우, 자신 또는 상대 묘지의 함정 카드 1장을 대상으로 하고 발동할 수 있다. 그 카드를 자신의 마법 & 함정 존에 세트한다.",
+  "draw_enabled": true,
+  "identity_key": "9afde3d579431b72448a03024d1666e7df25d99b5bf6ae75d1d2e2504fd06221",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3681.jpg",
+  "level": 8,
+  "links": [],
+  "name": "리트머스 죽음의 검사",
+  "name_english": "Litmus Doom Swordsman",
+  "native_type": 161,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "UR",
+  "search_aliases": [
+    "리트머스 죽음의 검사",
+    "Litmus Doom Swordsman"
+  ],
+  "source_id": 3681,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "의식 몬스터",
+  "web_slot": 2713
+}

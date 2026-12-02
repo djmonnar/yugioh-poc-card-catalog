@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3637",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-마법사",
+    "발동-공격 선언 시",
+    "소환-덱리크루터"
+  ],
+  "code": 50755,
+  "defense": 0,
+  "description": "①: 자신 또는 상대의 마법사족 몬스터의 공격 선언시에 발동할 수 있다. 양쪽 플레이어는, 각각 자신의 덱에서 공격력 2000 이하의 마법사족 몬스터 1장을 공격 표시로 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "e52567deb6e3e3aba95223e0e351e5918c1ab367e073b1d6a7e079aa89c83cf3",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3637.jpg",
+  "level": 0,
+  "links": [],
+  "name": "매지션즈 서클",
+  "name_english": "Magician's Circle",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "매지션즈 서클",
+    "Magician's Circle"
+  ],
+  "source_id": 3637,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2669
+}

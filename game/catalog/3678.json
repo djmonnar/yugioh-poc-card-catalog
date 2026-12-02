@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3678",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-볼캐닉",
+    "지원-화염족",
+    "지원-제외",
+    "지원-묘지",
+    "발동-제외",
+    "효과-데미지",
+    "무효-몬스터효과",
+    "효과-덱으로 되돌리기"
+  ],
+  "code": 84138874,
+  "defense": 0,
+  "description": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다.\n①: 상대가 필드의 몬스터의 효과를 발동했을 때, 자신 묘지에서 화염족 몬스터 1장을 제외하고 발동할 수 있다. 상대에게 500 데미지를 준다. \"볼캐닉\" 몬스터를 제외하고 발동했을 경우, 추가로 그 발동한 효과를 무효로 할 수 있다.\n②: 상대 엔드 페이즈에, 자신의 묘지 / 제외 상태인 \"볼캐닉\" 몬스터를 2장까지 대상으로 하고 발동할 수 있다. 그 몬스터를 좋아하는 순서대로 덱 아래로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "491ff59aea56d7d092bf4fbc744c2a3287411b3179a25054040e0c3dea81e3d0",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3678.jpg",
+  "level": 0,
+  "links": [],
+  "name": "볼캐닉 인페르노",
+  "name_english": "Volcanic Inferno",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "볼캐닉 인페르노",
+    "Volcanic Inferno"
+  ],
+  "source_id": 3678,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2710
+}

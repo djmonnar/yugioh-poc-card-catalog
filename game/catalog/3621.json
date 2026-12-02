@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3621",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-장착",
+    "효과-공격력 상승"
+  ],
+  "code": 46910446,
+  "defense": 0,
+  "description": "필드 위에 앞면 표시로 존재하는 장착 몬스터와 같은 이름의 몬스터 1장당, 장착 몬스터의 공격력은 800 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "ac7e1504f4240279bd126997d726f0c622f05e4bd49565f8f7890d80cf513ef1",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3621.jpg",
+  "level": 0,
+  "links": [],
+  "name": "헬 얼라이언스",
+  "name_english": "Chthonian Alliance",
+  "native_type": 262146,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "헬 얼라이언스",
+    "Chthonian Alliance"
+  ],
+  "source_id": 3621,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "장착 마법",
+  "web_slot": 2653
+}

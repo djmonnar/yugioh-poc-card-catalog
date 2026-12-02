@@ -341,6 +341,15 @@
       }
     ]
   },
+  "unified039_47a1e1f77a6924d62dc3934330e5d9656e51576b": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [
+      "mystery_card"
+    ],
+    "skills": []
+  },
   "unified039_49a1211d1d9aeaa1ac0c6d01728e5eed58710995": {
     "gold": 0,
     "lp": 4000,
@@ -468,6 +477,27 @@
       }
     ]
   },
+  "unified039_5f024d7f00a29b9a88576567de8fc2f5f6bd2fa7": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [
+          {
+            "count": 1,
+            "sourceId": 219
+          }
+        ],
+        "kind": "start_grave",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
   "unified039_628ab5caa39c0051d1d1b64063fb406bf9cf4d34": {
     "gold": 0,
     "lp": 4000,
@@ -587,6 +617,15 @@
       }
     ]
   },
+  "unified039_8656ac69f55aa2649c7b9565e12fef5e7a3b0d38": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [
+      "level_seal2_193"
+    ],
+    "skills": []
+  },
   "unified039_8ada66f7929efbcfccd9fa84ca2e9a8fc40217bd": {
     "gold": 0,
     "lp": 5000,
@@ -634,6 +673,22 @@
       {
         "entries": [],
         "kind": "fusion_recover",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
+  "unified039_9b0dd1f0f43b362b796a0ee931d6ed0235863daa": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "highlander",
         "position": 0,
         "sourceId": -1,
         "threshold": 0,

@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3682",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "소환-패에서",
+    "발동-묘지에서",
+    "효과-덱으로 되돌리기",
+    "효과-드로우",
+    "지원-묘지"
+  ],
+  "code": 8955148,
+  "defense": 0,
+  "description": "\"리트머스 죽음의 검사\"의 의식 소환에 필요. 이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 자신의 패 / 필드에서, 레벨의 합계가 8 이상이 되도록 몬스터를 릴리스하고, 패에서 \"리트머스 죽음의 검사\"를 의식 소환한다.\n②: 이 카드가 묘지에 존재할 경우, 자신 묘지의 \"리트머스 죽음의 검사\" 1장을 대상으로 하고 발동할 수 있다. 묘지의 이 카드와 대상 몬스터의 합계 2장을 덱에 넣고 셔플한다. 그 후, 자신은 덱에서 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "2f400f2fff7b6a5ccc4151409fc7a45395960470f2f41ef2e0607af5951f5a62",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3682.jpg",
+  "level": 0,
+  "links": [],
+  "name": "리트머스 죽음의 의식",
+  "name_english": "Litmus Doom Ritual",
+  "native_type": 130,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "리트머스 죽음의 의식",
+    "Litmus Doom Ritual"
+  ],
+  "source_id": 3682,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "의식 마법",
+  "web_slot": 2714
+}

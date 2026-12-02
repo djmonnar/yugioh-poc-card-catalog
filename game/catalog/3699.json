@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3699",
+  "attack": 500,
+  "attribute": 4,
+  "categories": [
+    "소환-토큰"
+  ],
+  "code": 27198002,
+  "defense": 500,
+  "description": "「아홉 꼬리의 여우」의 효과로 특수 소환된다.",
+  "draw_enabled": false,
+  "identity_key": "df819bafa4e6aac3fdddfd8cfa0eee8f91646e53da8916c42df858824026ff80",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3699.jpg",
+  "level": 2,
+  "links": [],
+  "name": "여우 토큰",
+  "name_english": "Fox Token",
+  "native_type": 16401,
+  "normal_limit": 0,
+  "playable": false,
+  "race": 16,
+  "rarity": "N",
+  "search_aliases": [
+    "여우 토큰",
+    "Fox Token"
+  ],
+  "source_id": 3699,
+  "speed_limit": null,
+  "stock": false,
+  "token": true,
+  "type_name": "토큰",
+  "web_slot": 2731
+}

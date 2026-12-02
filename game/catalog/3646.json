@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3646",
+  "attack": 1600,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "발동-묘지로 보내기",
+    "효과-드로우"
+  ],
+  "code": 50032342,
+  "defense": 1600,
+  "description": "①: 1턴에 1번, 패에서 \"빙결계\" 몬스터 1장을 묘지로 보내고 발동할 수 있다. 자신은 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "dfa072bb3549dcfe5c1a031a7536890217fa3f4133595a4bc26191a817a5e534",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3646.jpg",
+  "level": 4,
+  "links": [],
+  "name": "빙결계의 군사",
+  "name_english": "Strategist of the Ice Barrier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "R",
+  "search_aliases": [
+    "빙결계의 군사",
+    "Strategist of the Ice Barrier"
+  ],
+  "source_id": 3646,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2678
+}

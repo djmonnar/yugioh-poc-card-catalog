@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3632",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "지원-카오스",
+    "지원-묘지",
+    "효과-제외",
+    "효과-묘지 카드 제외",
+    "효과-카드명 변경",
+    "효과-효과 복사"
+  ],
+  "code": 30312361,
+  "defense": 0,
+  "description": "①: 1턴에 1번, 자신 묘지의 효과 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 제외하고, 이 카드는 엔드 페이즈까지, 그 몬스터와 같은 이름의 카드로 취급하여, 동일한 원래의 공격력과 효과를 얻는다.\n②: 이 카드의 전투로 발생하는 상대에게로의 전투 데미지는 0 이 된다.",
+  "draw_enabled": true,
+  "identity_key": "db9201e46b2425f6d4855acdb165de4c4393cb48cbff1136d20e4e9c913ae14e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3632.jpg",
+  "level": 4,
+  "links": [],
+  "name": "팬텀 오브 카오스",
+  "name_english": "Phantom of Chaos",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "UR",
+  "search_aliases": [
+    "팬텀 오브 카오스",
+    "Phantom of Chaos"
+  ],
+  "source_id": 3632,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2664
+}

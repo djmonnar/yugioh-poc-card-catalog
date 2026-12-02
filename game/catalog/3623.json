@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3623",
+  "attack": 1200,
+  "attribute": 32,
+  "categories": [
+    "발동-전투 파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-데미지"
+  ],
+  "code": 50916353,
+  "defense": 1400,
+  "description": "이 카드가 상대 몬스터의 공격에 의해서 파괴되어 묘지로 보내졌을 때, 이 전투에 의해서 자신이 받은 전투 데미지를 상대 라이프에도 준다.",
+  "draw_enabled": true,
+  "identity_key": "88f8c2f69c7fd33c174380de66105213defa4063109e45fa50663ffd5ae1116e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3623.jpg",
+  "level": 4,
+  "links": [],
+  "name": "헬 솔저",
+  "name_english": "Chthonian Soldier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "N",
+  "search_aliases": [
+    "헬 솔저",
+    "Chthonian Soldier"
+  ],
+  "source_id": 3623,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2655
+}

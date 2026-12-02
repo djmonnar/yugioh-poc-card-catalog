@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3686",
+  "attack": 300,
+  "attribute": 4,
+  "categories": [
+    "발동-전투 파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "발동-엔드 페이즈 시",
+    "발동-묘지에서",
+    "소환-묘지",
+    "보호-릴리즈"
+  ],
+  "code": 88753985,
+  "defense": 200,
+  "description": "필드 위에 앞면 표시로 존재하는 이 카드가 전투에 의해서 파괴되어 묘지로 보내진 턴의 엔드 페이즈시, 이 카드를 묘지에서 특수 소환한다.\n이 카드는 필드 위에 앞면 표시로 존재하는 한, 어드밴스 소환을 위해서는 릴리스할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "695009cc331153f13bd42cfe7b52c8c7cb6d57b3d9452d120af58c060968d3ce",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3686.jpg",
+  "level": 2,
+  "links": [],
+  "name": "여우불",
+  "name_english": "Fox Fire",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 128,
+  "rarity": "N",
+  "search_aliases": [
+    "여우불",
+    "Fox Fire"
+  ],
+  "source_id": 3686,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2718
+}

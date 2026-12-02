@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3616",
+  "attack": 800,
+  "attribute": 32,
+  "categories": [
+    "발동-소환 시",
+    "발동-반전 소환 시",
+    "효과-바운스",
+    "발동-묘지에서",
+    "발동-제외",
+    "효과-발동봉쇄",
+    "지원-묘지"
+  ],
+  "code": 70124586,
+  "defense": 600,
+  "description": "①: 이 카드가 일반 소환 / 반전 소환 / 특수 소환에 성공했을 경우에 발동한다. 필드에 세트된 마법 / 함정 카드를 전부 주인의 패로 되돌린다.\n②: 묘지의 이 카드를 제외하고, 상대 필드에 세트된 마법 / 함정 카드 1장을 대상으로 하여 발동할 수 있다. 다음 턴의 종료시까지 그 카드는 발동할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "1123cee89f4a3b9e296182838098243abf4efba0ec28a53bb110a86075615920",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3616.jpg",
+  "level": 4,
+  "links": [],
+  "name": "홀딩 레그즈",
+  "name_english": "Holding Legs",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "R",
+  "search_aliases": [
+    "홀딩 레그즈",
+    "Holding Legs"
+  ],
+  "source_id": 3616,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2648
+}

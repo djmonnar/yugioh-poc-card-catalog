@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3663",
+  "attack": 400,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "지원-묘지",
+    "효과-공격력 감소",
+    "효과-수비력 감소",
+    "효과-덱에서 묘지로 보내기"
+  ],
+  "code": 70703416,
+  "defense": 200,
+  "description": "이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 자신 필드에 다른 \"빙결계\" 몬스터가 존재하는 한, 상대 필드의 몬스터의 공격력 / 수비력은 500 내린다.\n②: 자신 메인 페이즈에 발동할 수 있다. 덱에서 레벨 3 이하의 \"빙결계\" 몬스터 1장을 묘지로 보낸다. 이 카드의 레벨은 턴 종료시까지, 그 몬스터와 같아진다.",
+  "draw_enabled": true,
+  "identity_key": "a3cd1f96c96e34755410c61fc4cf7f8d9d897cbd90a7b0cbf1234340090c4172",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3663.jpg",
+  "level": 1,
+  "links": [],
+  "name": "빙결계의 상정",
+  "name_english": "Hexa Spirit of the Ice Barrier",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 262144,
+  "rarity": "SR",
+  "search_aliases": [
+    "빙결계의 상정",
+    "Hexa Spirit of the Ice Barrier"
+  ],
+  "source_id": 3663,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 효과 몬스터",
+  "web_slot": 2695
+}

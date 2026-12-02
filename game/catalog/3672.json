@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3672",
+  "attack": 1000,
+  "attribute": 2,
+  "categories": [
+    "소환-토큰"
+  ],
+  "code": 66661679,
+  "defense": 0,
+  "description": "「빙결계의 로얄 나이트」의 효과로 상대 필드에 특수 소환된다. 이 토큰은 어드밴스 소환을 위해서는 릴리스할 수 없다.",
+  "draw_enabled": false,
+  "identity_key": "c81e3b1059d61ec5d85251261551d97c08ad3351fc7d13d174fa50e7832b4c1b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3672.jpg",
+  "level": 1,
+  "links": [],
+  "name": "아이스 코핀 토큰",
+  "name_english": "Ice Coffin Token",
+  "native_type": 16401,
+  "normal_limit": 0,
+  "playable": false,
+  "race": 64,
+  "rarity": "N",
+  "search_aliases": [
+    "아이스 코핀 토큰",
+    "Ice Coffin Token"
+  ],
+  "source_id": 3672,
+  "speed_limit": null,
+  "stock": false,
+  "token": true,
+  "type_name": "토큰",
+  "web_slot": 2704
+}

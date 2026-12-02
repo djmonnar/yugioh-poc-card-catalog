@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3671",
+  "attack": 1000,
+  "attribute": 1,
+  "categories": [
+    "소환-토큰"
+  ],
+  "code": 48115278,
+  "defense": 1500,
+  "description": "「블록맨」의 효과로 특수 소환된다. 이 토큰은 공격 선언할 수 없다.",
+  "draw_enabled": false,
+  "identity_key": "e2808a700facd7a320ac1cb3b35ca2d0b863cc8536716d6b870c7fb4a19413f8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3671.jpg",
+  "level": 4,
+  "links": [],
+  "name": "블록 토큰",
+  "name_english": "Block Token",
+  "native_type": 16401,
+  "normal_limit": 0,
+  "playable": false,
+  "race": 256,
+  "rarity": "N",
+  "search_aliases": [
+    "블록 토큰",
+    "Block Token"
+  ],
+  "source_id": 3671,
+  "speed_limit": null,
+  "stock": false,
+  "token": true,
+  "type_name": "토큰",
+  "web_slot": 2703
+}

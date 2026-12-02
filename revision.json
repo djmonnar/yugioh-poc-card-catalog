@@ -1,6 +1,6 @@
 {
-  "authoring_revision": 1124,
-  "game_revision": 1124,
+  "authoring_revision": 1132,
+  "game_revision": 1132,
   "identity": {
     "base_catalog_sha256": "b73dd51c78aeab8c9beebf936b46e4cac16040e70df3a7980dec38c40db21e09",
     "catalog035_sha256": "b5f1e9749cec0c1497c5fdcbfb2dc9c64895dcd859f083ec0ec4014580f05308",
@@ -46,6 +46,8 @@
     "catalog226_sha256": "3d1aca3e2d230d02032d9df2d8f08b1b3911a50e79431c80bd6c392fa8a1a675",
     "catalog235_sha256": "8409b8f25686e3a1f6f1b1fdd28b77d33cf4044386bba78f91a2776afd14f6e1",
     "catalog243_sha256": "1023490ecaa5851c8def5d55adfbb5ee3998500ed26bcbfcee81821ebe6e2ce1",
+    "catalog246_sha256": "a3ce4aad1b5f1997db10f5182a5bed11a4ca9d64ed9cd428aac7c1d880b198be",
+    "catalog248_sha256": "06be874d05856de4634cd27d9a429e0e6de517f530579f52d8f5b74efaddeb4f",
     "native_manifest049_sha256": "843bc3bcebe36bcbfe7f5f6e2584222f5ab67bc5175c590b37d2963839134e7f",
     "native_manifest053_sha256": "205ef763b65335d553c1e5870e84f6237814b65b1481c96de06503684dd455aa",
     "native_manifest067_sha256": "5d671f09f3754cef65f05af7344745372404e8f28ed2e1e15cdafcc409c36d3f",
@@ -88,13 +90,15 @@
     "native_manifest226_sha256": "3dd6e6a1f58587d2e962575e4eb391af6e888383740a95026d5b6699883f0c7a",
     "native_manifest235_sha256": "0f11840de78e0f01067b81c77c62f17a94a17f27dc31a09e6f7c5b5ea43a2b01",
     "native_manifest243_sha256": "7a6dcc58a750c1dacb9ec7aae54c23d7d548549747e56995abb03a8397374b27",
+    "native_manifest246_sha256": "f0f99afeb5c6cbf36f371a931c74b4695a98e27d698d31f87727eb143ae268d6",
+    "native_manifest248_sha256": "f1104c0a3e129430473ee621f18b164edcf4aea93afb5c7a9c492923957bf02a",
     "native_manifest_sha256": "4674de031c9e3044c86b90fcd402d9533d9353347802f268863746bf3bd7e4d7"
   },
   "map_rules_revision": 858,
-  "metadata_revision": "1115",
-  "practice_decks_sha256": "427d354c95d364ece2df16485d92d8b190efcd4930b944d03d607e87995b2c69",
+  "metadata_revision": "1132",
+  "practice_decks_sha256": "c2a9952d74e2e3cfbfc721753c80193f7c6b02feefc64e19259af9861fa4667d",
   "project_id": "ygoclassic-expedition",
-  "project_revision": 1124,
-  "route": "poc_bootstrap243",
-  "source_fingerprint": "345ca48c633f00a75ad5d8d8dd848cfa00e71a198fabbde482ea59411013967d"
+  "project_revision": 1132,
+  "route": "poc_bootstrap248",
+  "source_fingerprint": "c78f24cefc91aa112430cd755548ccffa25a26a2bb0e0caef95e9b0174c11829"
 }

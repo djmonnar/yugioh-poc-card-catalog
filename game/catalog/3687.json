@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3687",
+  "attack": 1400,
+  "attribute": 1,
+  "categories": [
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "발동-소환 시",
+    "효과-파괴",
+    "파괴-몬스터"
+  ],
+  "code": 64806765,
+  "defense": 1200,
+  "description": "이 카드명의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가, 상대 효과로 파괴되어 묘지로 보내졌을 경우, 또는 묘지에서의 특수 소환에 성공했을 경우, 상대 필드의 공격 표시 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "fd4187141377b324d9a2076c339729be3f8f503d28aa30a6ea7eece33fe7159c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3687.jpg",
+  "level": 4,
+  "links": [],
+  "name": "파마의 까마귀 탱구",
+  "name_english": "Crow Tengu",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16,
+  "rarity": "R",
+  "search_aliases": [
+    "파마의 까마귀 탱구",
+    "Crow Tengu"
+  ],
+  "source_id": 3687,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2719
+}

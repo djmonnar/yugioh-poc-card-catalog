@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3630",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "소환-토큰",
+    "소환제약"
+  ],
+  "code": 60764581,
+  "defense": 0,
+  "description": "이 카드를 발동하는 턴에, 자신은 이 카드의 효과 이외로는 몬스터를 일반 소환 / 반전 소환 / 특수 소환할 수 없다.\n①: 자신 필드에 \"아기양 토큰\"(야수족 / 땅 / 레벨 1 / 공 0 / 수 0) 2장을 수비 표시로 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "31e6283512bc074db729b48c89aa1f787d7ec502ab6f54433407761f1512ddb7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3630.jpg",
+  "level": 0,
+  "links": [],
+  "name": "길잃은 아기양",
+  "name_english": "Stray Lambs",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "길잃은 아기양",
+    "Stray Lambs"
+  ],
+  "source_id": 3630,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2662
+}

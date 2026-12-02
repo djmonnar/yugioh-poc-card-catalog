@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3617",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "발동-전투 파괴 시",
+    "소환-묘지",
+    "지원-묘지"
+  ],
+  "code": 84136000,
+  "defense": 0,
+  "description": "자신 필드 위에 존재하는 몬스터가 전투에 의해서 파괴되어 묘지로 보내졌을 때 발동할 수 있다. 자신과 상대는 각각의 묘지에서 몬스터 1장을 선택하고, 수비 표시로 필드 위에 특수 소환한다. 이 효과로 특수 소환한 몬스터는 필드 위에 앞면 표시로 존재하는 한, 표시 형식을 변경할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "913ea7c69e925e25ef238d6bd917f607a38e7fa5c25937763a1dc0a387bd6eb1",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3617.jpg",
+  "level": 0,
+  "links": [],
+  "name": "부활의 무덤",
+  "name_english": "The Grave of Enkindling",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "부활의 무덤",
+    "The Grave of Enkindling"
+  ],
+  "source_id": 3617,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2649
+}

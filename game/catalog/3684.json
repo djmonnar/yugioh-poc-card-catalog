@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3684",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "효과-효과 복사",
+    "발동-패 버리기"
+  ],
+  "code": 24096228,
+  "defense": 0,
+  "description": "①: 패에서 마법 카드 1장을 버리고, 상대 묘지의 마법 카드 1장을 대상으로 하여 발동할 수 있다. 그 마법 카드를 자신의 적절한 존에 놓고, 사용한다.",
+  "draw_enabled": true,
+  "identity_key": "d8876bc7e746496d343f1e937a4485e55c9cf64fe88bbde6bf27e9ef90e95b2b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3684.jpg",
+  "level": 0,
+  "links": [],
+  "name": "이중마법",
+  "name_english": "Double Spell",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "이중마법",
+    "Double Spell"
+  ],
+  "source_id": 3684,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2716
+}

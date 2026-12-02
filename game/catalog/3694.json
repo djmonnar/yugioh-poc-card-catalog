@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3694",
+  "attack": 2800,
+  "attribute": 1,
+  "categories": [
+    "발동-소환 시",
+    "발동-묘지로 보내기",
+    "효과-바운스"
+  ],
+  "code": 68722455,
+  "defense": 2100,
+  "description": "이 카드가 소환에 성공했을 때, 자신의 패를 임의의 매수만큼 묘지로 보내는 것으로, 그 매수만큼만 필드 위의 카드를 주인의 패로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "10c4079943f5bd2dc40ff06575e383d7040a0de069bc664a2d3bc255c8aa2dd8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3694.jpg",
+  "level": 7,
+  "links": [],
+  "name": "붉은 도깨비",
+  "name_english": "Red Ogre",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16,
+  "rarity": "SR",
+  "search_aliases": [
+    "붉은 도깨비",
+    "Red Ogre"
+  ],
+  "source_id": 3694,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2726
+}

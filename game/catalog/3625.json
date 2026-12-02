@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3625",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-자괴",
+    "효과-파괴",
+    "파괴-몬스터",
+    "효과-데미지"
+  ],
+  "code": 69196160,
+  "defense": 0,
+  "description": "자신 필드 위에 존재하는 모든 몬스터를 파괴한다. 상대 라이프에 파괴한 몬스터의 수 × 300 포인트 데미지를 준다.",
+  "draw_enabled": true,
+  "identity_key": "6ba085b7f8e8fee5d333bddcfc1cc90b1da661a0d6d371759964887f2e696244",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3625.jpg",
+  "level": 0,
+  "links": [],
+  "name": "썬더 크래시",
+  "name_english": "Thunder Crash",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "썬더 크래시",
+    "Thunder Crash"
+  ],
+  "source_id": 3625,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2657
+}

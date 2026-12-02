@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3683",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "효과-소환 봉쇄",
+    "효과-자괴",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "발동-덱에서 묘지로 보내졌을 때"
+  ],
+  "code": 5851097,
+  "defense": 0,
+  "description": "①: 이 카드가 마법 & 함정 존에 존재하는 한, 서로 몬스터를 특수 소환할 수 없다.\n②: 덱 또는 필드에서 자신 묘지로 카드가 보내졌을 경우에 발동한다. 이 카드를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "43455160cb2905a46fe695004e666856d034b8166fe5350c5f6edafd17eec8aa",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3683.jpg",
+  "level": 0,
+  "links": [],
+  "name": "배너티 스페이스",
+  "name_english": "Vanity's Emptiness",
+  "native_type": 131076,
+  "normal_limit": 1,
+  "playable": true,
+  "race": 0,
+  "rarity": "UR",
+  "search_aliases": [
+    "배너티 스페이스",
+    "Vanity's Emptiness"
+  ],
+  "source_id": 3683,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2715
+}

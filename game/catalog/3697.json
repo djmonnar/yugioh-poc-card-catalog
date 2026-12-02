@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3697",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "소환-토큰",
+    "발동-전투 파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "발동-패에서 묘지로 보내졌을 때"
+  ],
+  "code": 98596596,
+  "defense": 0,
+  "description": "이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가 이미 마법 & 함정 존에 존재하는 상태에서, 자신 필드의 몬스터가 전투로 파괴되어 묘지로 보내졌을 경우에 발동한다. 자신 필드에 \"파이어볼 토큰\"(화염족 / 화염 / 레벨 1 / 공 100 / 수 100) 1장을 특수 소환한다.\n②: 이 카드가 이미 마법 & 함정 존에 존재하는 상태에서, 자신의 패 / 필드의 몬스터가 상대 효과로 묘지로 보내졌을 경우에 발동한다. 그 몬스터의 수까지 가능한 한, 자신 필드에 \"파이어볼 토큰\"을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "0bdf398ca3170583037bb89bcfd1ec902b5573b8f8af151930b2936dea326a04",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3697.jpg",
+  "level": 0,
+  "links": [],
+  "name": "영혼이 방황하는 묘지",
+  "name_english": "Graveyard of Wandering Souls",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "영혼이 방황하는 묘지",
+    "Graveyard of Wandering Souls"
+  ],
+  "source_id": 3697,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2729
+}

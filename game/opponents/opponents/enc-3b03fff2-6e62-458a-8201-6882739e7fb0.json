@@ -1,0 +1,47 @@
+{
+  "artKey": "Character093/images/yugi_muto/start",
+  "banlistEnabled": false,
+  "deckName": "사이버 하이랜더",
+  "extra": [
+    3612
+  ],
+  "id": "enc-3b03fff2-6e62-458a-8201-6882739e7fb0",
+  "lpBonus": 0,
+  "main": [
+    3588,
+    526,
+    3589,
+    602,
+    13,
+    3587,
+    3611,
+    1250,
+    3129,
+    3379,
+    2801,
+    3181,
+    1431,
+    2744,
+    1220,
+    2103,
+    1065,
+    3081,
+    2065,
+    2646
+  ],
+  "name": "무토 유우기",
+  "openingDrawBonus": 0,
+  "profileId": "yugi_muto",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "highlander",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-3b03fff2-6e62-458a-8201-6882739e7fb0",
+  "usesNativeRules035": true
+}

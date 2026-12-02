@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3659",
+  "attack": 1300,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "발동-소환 시"
+  ],
+  "code": 92065772,
+  "defense": 1800,
+  "description": "①: 이 카드를 일반 소환했을 경우, 사용하고 있지 않은 메인 몬스터 존을 1곳 지정하고 발동한다. 이 카드는 이하의 효과를 얻는다.\n●이 카드가 몬스터 존에 존재하는 한, 지정한 존은 사용할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "14a72e0b650564a571ce2784e106137f506cd0d7b17d8e3914f7821bd432370e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3659.jpg",
+  "level": 4,
+  "links": [],
+  "name": "빙결계에 사는 마취충",
+  "name_english": "Numbing Grub in the Ice Barrier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2048,
+  "rarity": "N",
+  "search_aliases": [
+    "빙결계에 사는 마취충",
+    "Numbing Grub in the Ice Barrier"
+  ],
+  "source_id": 3659,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2691
+}

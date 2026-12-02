@@ -1,0 +1,34 @@
+{
+  "alias": 60764582,
+  "art_key": "Cards246/3670",
+  "attack": 0,
+  "attribute": 1,
+  "categories": [
+    "소환-토큰"
+  ],
+  "code": 60764583,
+  "defense": 0,
+  "description": "「길잃은 아기양」의 효과로 특수 소환된다.",
+  "draw_enabled": false,
+  "identity_key": "e4fac9e75af4fe9253463a721e4205a81e67d56ac28da30342400977b9e80d05",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3670.jpg",
+  "level": 1,
+  "links": [],
+  "name": "아기양 토큰",
+  "name_english": "Lamb Token",
+  "native_type": 16401,
+  "normal_limit": 0,
+  "playable": false,
+  "race": 16384,
+  "rarity": "N",
+  "search_aliases": [
+    "아기양 토큰",
+    "Lamb Token"
+  ],
+  "source_id": 3670,
+  "speed_limit": null,
+  "stock": false,
+  "token": true,
+  "type_name": "토큰",
+  "web_slot": 2702
+}

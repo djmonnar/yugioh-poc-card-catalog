@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3662",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "효과-파괴",
+    "파괴-마법",
+    "파괴-함정",
+    "효과-데미지"
+  ],
+  "code": 73507661,
+  "defense": 0,
+  "description": "필드 위에 앞면 표시로 존재하는 마법/함정 카드를 전부 파괴하고, 서로 파괴한 카드의 매수 × 300 포인트 데미지를 받는다.",
+  "draw_enabled": true,
+  "identity_key": "f608bd079380ce95121a1e02cbd6c0fe45621948414255498a1030888b366c20",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3662.jpg",
+  "level": 0,
+  "links": [],
+  "name": "요정의 바람",
+  "name_english": "Fairy Wind",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "요정의 바람",
+    "Fairy Wind"
+  ],
+  "source_id": 3662,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2694
+}

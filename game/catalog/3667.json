@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3667",
+  "attack": 1300,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "효과-공격 제한"
+  ],
+  "code": 23950192,
+  "defense": 0,
+  "description": "①: 자신 필드에 다른 \"빙결계\" 몬스터가 존재하는 한, 레벨 4 이상의 몬스터는 공격 선언할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "66e70a9ee46feb4adf8aa54a1f891a574c18cd1487b26b044b3a4c98ad7859fa",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3667.jpg",
+  "level": 2,
+  "links": [],
+  "name": "빙결계의 기술자",
+  "name_english": "Cryomancer of the Ice Barrier",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "R",
+  "search_aliases": [
+    "빙결계의 기술자",
+    "Cryomancer of the Ice Barrier"
+  ],
+  "source_id": 3667,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 효과 몬스터",
+  "web_slot": 2699
+}

@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3685",
+  "attack": 3000,
+  "attribute": 16,
+  "categories": [
+    "지원-마그넷",
+    "지원-고레벨",
+    "소환제약",
+    "소환-릴리즈 코스트",
+    "소환-패에서",
+    "소환-묘지",
+    "발동-묘지로 보내기",
+    "효과-직접공격"
+  ],
+  "code": 45700805,
+  "defense": 2500,
+  "description": "이 카드명은 룰상 \"자석의 전사\" 카드로도 취급한다. 이 카드는 통상 소환할 수 없다. \"플라즈마 전사 에이톰\"은 1턴에 1번, 자신 필드의 레벨 7 이상의 몬스터 1장을 릴리스했을 경우에만 패 / 묘지에서 특수 소환할 수 있다.\n①: 1턴에 1번, \"플라즈마 전사 에이톰\"이 아닌, \"마그넷 워리어\" 몬스터나 \"자석의 전사\" 몬스터 1장을 덱에서 묘지로 보내고 발동할 수 있다. 이 턴에, 이 카드의 원래 공격력은 1500 이 되고, 직접 공격할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "44173f9e16cf75d9a96fde952a963b6fb1f1bd6abcf06b8c15cafdcb31322deb",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3685.jpg",
+  "level": 8,
+  "links": [],
+  "name": "플라즈마 전사 에이톰",
+  "name_english": "Plasma Warrior Eitom",
+  "native_type": 33554465,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4096,
+  "rarity": "UR",
+  "search_aliases": [
+    "플라즈마 전사 에이톰",
+    "Plasma Warrior Eitom"
+  ],
+  "source_id": 3685,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "특수 소환 몬스터",
+  "web_slot": 2717
+}

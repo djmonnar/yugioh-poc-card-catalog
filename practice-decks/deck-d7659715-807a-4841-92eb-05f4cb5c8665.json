@@ -19,7 +19,7 @@
       "source_id": 2620
     },
     {
-      "count": 3,
+      "count": 2,
       "identity_key": "f905477d9785c303ef4fda32de44c5d7160a2f8f711bcfd2973666838b40ea4b",
       "source_id": 260
     },
@@ -52,8 +52,13 @@
       "count": 1,
       "identity_key": "a6e3ecda0f116e76e5f6914c0e00b3719667cdbb29e513991a87dd28c6ab034c",
       "source_id": 673
+    },
+    {
+      "count": 1,
+      "identity_key": "c6cd4e33305466d50128ff189b985eec2149a869e5eef3da5ce22f47df5ea38a",
+      "source_id": 3627
     }
   ],
   "name": "라이컨 슬로프",
-  "version": 912
+  "version": 1126
 }

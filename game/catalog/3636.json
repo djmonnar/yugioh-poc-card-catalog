@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3636",
+  "attack": 1500,
+  "attribute": 16,
+  "categories": [
+    "지원-토이",
+    "지원-빛 속성",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "소환-묘지",
+    "발동-소환 시",
+    "효과-덱샐비지"
+  ],
+  "code": 65504487,
+  "defense": 1000,
+  "description": "이 카드명의 ②③의 효과는 각각 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드는 마법 카드로 취급하고 패에서 마법 & 함정 존에 세트할 수 있다.\n②: 마법 & 함정 존에 세트된 이 카드가 묘지로 보내졌을 경우에 발동할 수 있다. 이 카드를 특수 소환한다.\n③: 이 카드를 일반 소환 / 특수 소환했을 경우에 발동할 수 있다. 덱에서 \"토이 박스\" 1장을 패에 넣는다. 자신 필드에 \"토이 박스\"가 존재할 경우, 대신에 빛 속성 / 레벨 4 몬스터 1장을 패에 넣을 수도 있다.",
+  "draw_enabled": true,
+  "identity_key": "3e24663eb11b168be05b5bb377796402e0a9886b3aaa9e1901eff98aacd13ef7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3636.jpg",
+  "level": 4,
+  "links": [],
+  "name": "토이 솔저",
+  "name_english": "Toy Soldier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "R",
+  "search_aliases": [
+    "토이 솔저",
+    "Toy Soldier"
+  ],
+  "source_id": 3636,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2668
+}

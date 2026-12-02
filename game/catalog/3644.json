@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3644",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-빙결계",
+    "효과-덱샐비지"
+  ],
+  "code": 84206435,
+  "defense": 0,
+  "description": "①: 덱에서 \"빙결계\" 몬스터 1장을 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "8e51b058c6e4e0bb0ad67e00cd9f909dd56567341d6b2c6107fa1321b122024d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3644.jpg",
+  "level": 0,
+  "links": [],
+  "name": "빙결계의 문장",
+  "name_english": "Medallion of the Ice Barrier",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "빙결계의 문장",
+    "Medallion of the Ice Barrier"
+  ],
+  "source_id": 3644,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2676
+}

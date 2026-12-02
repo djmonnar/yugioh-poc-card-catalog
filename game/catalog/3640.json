@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3640",
+  "attack": 1000,
+  "attribute": 1,
+  "categories": [
+    "발동-릴리즈",
+    "소환-토큰"
+  ],
+  "code": 48115277,
+  "defense": 1500,
+  "description": "①: 이 카드를 릴리스하고 발동할 수 있다. 이 카드가 자신 필드에 앞면 표시로 존재한 자신 턴의 수와 같은 수만큼, 자신 필드에 \"블록 토큰\"(암석족 / 땅 / 레벨 4 / 공 1000 / 수 1500)을 수비 표시로 특수 소환한다. 이 토큰은 공격 선언할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "3263500e3494c8c56899f988291cb22c39ae83447d385074b325d717027f30df",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3640.jpg",
+  "level": 4,
+  "links": [],
+  "name": "블록맨",
+  "name_english": "Blockman",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 256,
+  "rarity": "R",
+  "search_aliases": [
+    "블록맨",
+    "Blockman"
+  ],
+  "source_id": 3640,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2672
+}

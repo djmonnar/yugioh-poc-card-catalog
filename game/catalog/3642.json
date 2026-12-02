@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3642",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-빙결계",
+    "효과-제외",
+    "효과-묘지 카드 제외"
+  ],
+  "code": 10691144,
+  "defense": 0,
+  "description": "①: 이 턴 중에, 상대가 발동한 몬스터의 효과로 카드가 제외될 때마다, 그 카드가 어디에서 제외되었는지에 따라 이하의 효과를 적용한다.\n●자신의 패: 상대의 패를 무작위로 2장까지 제외한다.\n●자신 필드: 상대 필드의 카드를 2장까지 제외한다.\n●자신 묘지: 상대 묘지의 카드를 2장까지 제외한다.",
+  "draw_enabled": true,
+  "identity_key": "d853deb97e57feb00db5d8b15b2d73b4fa6b2ab4ce0c6e4dc2bba64ebc58fbe6",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3642.jpg",
+  "level": 0,
+  "links": [],
+  "name": "빙결계의 거울",
+  "name_english": "Mirror of the Ice Barrier",
+  "native_type": 65538,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "빙결계의 거울",
+    "Mirror of the Ice Barrier"
+  ],
+  "source_id": 3642,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "속공 마법",
+  "web_slot": 2674
+}

@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3698",
+  "attack": 2900,
+  "attribute": 1,
+  "categories": [
+    "지원-언데드",
+    "소환제약",
+    "효과-공격력 상승",
+    "발동-메인 페이즈 1 개시 시",
+    "발동-묘지에서",
+    "발동-패 버리기",
+    "효과-묘지샐비지",
+    "지원-묘지"
+  ],
+  "code": 69133798,
+  "defense": 2500,
+  "description": "이 카드는 특수 소환할 수 없다. 이 카드는 언데드족 몬스터 1장을 릴리스하고 앞면 표시로 어드밴스 소환할 수 있다.\n①: 이 카드의 공격력은, 자신 필드의 다른 언데드족 몬스터의 수 × 200 올린다.\n②: 이 카드가 묘지에 존재하고, 자신 묘지에 \"다이다라봇치\" 이외의 언데드족 몬스터가 2장 이상 존재할 경우, 자신 메인 페이즈 1 개시시에, 패를 1장 버리고 발동할 수 있다. 이 카드를 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "aca7398873a3edc411740e479cc474e9deab3aaebf57e6ac874d7cea57efe88b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3698.jpg",
+  "level": 10,
+  "links": [],
+  "name": "다이다라봇치",
+  "name_english": "Daidara-Bocchi",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16,
+  "rarity": "UR",
+  "search_aliases": [
+    "다이다라봇치",
+    "Daidara-Bocchi"
+  ],
+  "source_id": 3698,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2730
+}

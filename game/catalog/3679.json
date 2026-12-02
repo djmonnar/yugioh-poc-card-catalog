@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3679",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-볼캐닉",
+    "지원-브레이즈 캐논",
+    "효과-묘지로 보내기",
+    "효과-드로우",
+    "효과-카드명 변경",
+    "발동-묘지에서",
+    "발동-제외",
+    "효과-덱에서 묘지로 보내기",
+    "지원-묘지"
+  ],
+  "code": 52198054,
+  "defense": 0,
+  "description": "이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드의 카드명은, 마법 & 함정 존에 존재하는 한 \"브레이즈 캐논－트라이든트\"로 취급한다.\n②: 자신 / 상대의 메인 페이즈에 발동할 수 있다. 패에서 \"볼캐닉\" 카드 1장을 묘지로 보내고, 자신은 1장 드로우한다.\n③: 자신 / 상대의 메인 페이즈에, 묘지의 이 카드를 제외하고 발동할 수 있다. 덱에서 \"볼캐닉\" 카드 1장을 묘지로 보낸다.",
+  "draw_enabled": true,
+  "identity_key": "8300bd07a6eeddcf6a1ab98aa4942e36ae3c59855ff69925331dc3ffd7c1d0f7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3679.jpg",
+  "level": 0,
+  "links": [],
+  "name": "브레이즈 캐논 매거진",
+  "name_english": "Blaze Accelerator Reload",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "브레이즈 캐논 매거진",
+    "Blaze Accelerator Reload"
+  ],
+  "source_id": 3679,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2711
+}

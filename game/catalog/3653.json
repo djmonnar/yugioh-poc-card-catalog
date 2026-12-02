@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3653",
+  "attack": 2800,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "소환-추가 일반 소환"
+  ],
+  "code": 9056100,
+  "defense": 1000,
+  "description": "①: 이 카드가 몬스터 존에 존재하는 한, 자신은 통상 소환 외에도 1번만, 자신 메인 페이즈에 \"빙결계\" 몬스터 1장을 일반 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "cd15468024ea4ac229790bbc1ed4383fcbc07afac1bc48d61059b8347ca357f9",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3653.jpg",
+  "level": 8,
+  "links": [],
+  "name": "빙결계의 호장 그루나드",
+  "name_english": "General Grunard of the Ice Barrier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "SR",
+  "search_aliases": [
+    "빙결계의 호장 그루나드",
+    "General Grunard of the Ice Barrier"
+  ],
+  "source_id": 3653,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2685
+}

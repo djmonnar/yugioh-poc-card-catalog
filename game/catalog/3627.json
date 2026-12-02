@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3627",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "지원-카오스",
+    "지원-묘지"
+  ],
+  "code": 1434352,
+  "defense": 0,
+  "description": "이 카드의 공격력은 자신의 묘지에 존재하는 몬스터 카드의 수 × 300 포인트의 수치가 된다.",
+  "draw_enabled": true,
+  "identity_key": "c6cd4e33305466d50128ff189b985eec2149a869e5eef3da5ce22f47df5ea38a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3627.jpg",
+  "level": 1,
+  "links": [],
+  "name": "카오스 네크로맨서",
+  "name_english": "Chaos Necromancer",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "SR",
+  "search_aliases": [
+    "카오스 네크로맨서",
+    "Chaos Necromancer"
+  ],
+  "source_id": 3627,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2659
+}

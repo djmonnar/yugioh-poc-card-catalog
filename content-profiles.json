@@ -165,6 +165,14 @@
     "card_set": "sky-agent243",
     "schema": 1
   },
+  "content_profile246": {
+    "card_set": "ice-toy246",
+    "schema": 1
+  },
+  "content_profile248": {
+    "card_set": "yokai-volcanic248",
+    "schema": 1
+  },
   "content_relics160": {
     "relic_set": "relics160",
     "schema": 1

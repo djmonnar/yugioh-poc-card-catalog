@@ -66,11 +66,20 @@
             "kind": "stat_aura"
           }
         ]
+      },
+      {
+        "name": "하이랜더",
+        "profile_id": "profile-e6036c34-65b4-4aa1-8a7e-61f90fcc58fe",
+        "skills": [
+          {
+            "kind": "highlander"
+          }
+        ]
       }
     ],
     "skills": []
   },
   "profile_id": "yugi_muto",
-  "updated_at": "2026-11-29T10:28:59.636577+00:00",
-  "version": 6423
+  "updated_at": "2026-12-02T14:00:30.082481+00:00",
+  "version": 6434
 }

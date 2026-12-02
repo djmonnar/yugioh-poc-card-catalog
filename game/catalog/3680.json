@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3680",
+  "attack": 1500,
+  "attribute": 1,
+  "categories": [
+    "발동-소환 시",
+    "효과-덱에서 묘지로 보내기",
+    "발동-전투 파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-드로우",
+    "지원-묘지"
+  ],
+  "code": 41386308,
+  "defense": 500,
+  "description": "①: 이 카드가 일반 소환에 성공했을 때에 발동할 수 있다. 덱에서 레벨 4 이하의 몬스터 1장을 묘지로 보낸다.\n②: 이 카드가 전투로 파괴되어 묘지로 보내졌을 때에 발동할 수 있다. 자신은 덱에서 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "ceec249e008dc33e4ae409ef72f61736ba1e764babe042879974330bcdb23375",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3680.jpg",
+  "level": 3,
+  "links": [],
+  "name": "매스매티션",
+  "name_english": "Mathematician",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "R",
+  "search_aliases": [
+    "매스매티션",
+    "Mathematician"
+  ],
+  "source_id": 3680,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2712
+}

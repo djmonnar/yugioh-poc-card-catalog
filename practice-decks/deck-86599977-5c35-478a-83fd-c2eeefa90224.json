@@ -1,0 +1,115 @@
+{
+  "banlist_enabled": true,
+  "extra": [
+    {
+      "count": 1,
+      "identity_key": "763e1a176d7edf17f4228dc8ab4caffd513cd4f472108c65457ba7052425e27d",
+      "source_id": 3612
+    }
+  ],
+  "id": "deck-86599977-5c35-478a-83fd-c2eeefa90224",
+  "main": [
+    {
+      "count": 1,
+      "identity_key": "6e94ddc60b09cfd7235961543a03b06f3471ff0fdc32b4b8d3f34ec605aa55af",
+      "source_id": 3588
+    },
+    {
+      "count": 1,
+      "identity_key": "94e3995c076c5e936fd52c6374160ce7e10d34975cc6ff5e9edf8159bf5b3ead",
+      "source_id": 526
+    },
+    {
+      "count": 1,
+      "identity_key": "7e92f7be8533dde2a4386f8e9df5a9cb26a60fb59a747b56953dcc812103532d",
+      "source_id": 3589
+    },
+    {
+      "count": 1,
+      "identity_key": "4ee7da1607ec6bac05c5cb186ca2a8b4bf5337490734f05276fe43575087f4c7",
+      "source_id": 602
+    },
+    {
+      "count": 1,
+      "identity_key": "d5aca276e7b69ac580d1a4b4e11863f0713b0832bc9009dca6092e485522aa4f",
+      "source_id": 13
+    },
+    {
+      "count": 1,
+      "identity_key": "38742a0bfa405fb94d24de486a27b3d63f3831a95efa12d063f36f4c70ce097c",
+      "source_id": 3587
+    },
+    {
+      "count": 1,
+      "identity_key": "0c9672fb64acc548d5afc0c2c5dad40e24748fac076dc3d76a36ab732f86b19e",
+      "source_id": 3611
+    },
+    {
+      "count": 1,
+      "identity_key": "4f1fd929af0b3e748e3333dade001152ebf6868f8f6974033b594d0358cd50d3",
+      "source_id": 1250
+    },
+    {
+      "count": 1,
+      "identity_key": "22ac1a2795369658cbf038564b1e4bf2355f09f6812c04f97c33dcbbf026e8b1",
+      "source_id": 3129
+    },
+    {
+      "count": 1,
+      "identity_key": "fa26b9c10856bc1960b6c1678597bc61afbe65f677721cea1e72426642595eb4",
+      "source_id": 3379
+    },
+    {
+      "count": 1,
+      "identity_key": "5b8b8386a775fb4db7e3974f5822753abcd53c357e2d30929c264f406ec95785",
+      "source_id": 2801
+    },
+    {
+      "count": 1,
+      "identity_key": "886230b73ddd0725b435611337eda58af4d63383d5f5fced3d6e3dc186eaa27e",
+      "source_id": 3181
+    },
+    {
+      "count": 1,
+      "identity_key": "ab3992dcdabd64bf7b2d045e7d9a3f44854f6fb42c4fb51e3033c66719abb4ae",
+      "source_id": 1431
+    },
+    {
+      "count": 1,
+      "identity_key": "b7ea1f8ec993f2b03ab8e95cac7c1791702647e0c6973cbd13b8c8047b88e331",
+      "source_id": 2744
+    },
+    {
+      "count": 1,
+      "identity_key": "8fdba67eb686ecfa60afc175239f19193acbe9da9b586db53f44c527a068e050",
+      "source_id": 1220
+    },
+    {
+      "count": 1,
+      "identity_key": "10ea3cb3e7ca9ce12f88d8bc1f0fa80dd3e4e59dd82b7fe2fbec0152013321c1",
+      "source_id": 2103
+    },
+    {
+      "count": 1,
+      "identity_key": "15cb6e10174623dc5f1da0c9a45d392ab96fb7ced1976febd3e05c99b4d4188f",
+      "source_id": 1065
+    },
+    {
+      "count": 1,
+      "identity_key": "4570e6104c2788164d1b9e770f5d190da491c434b949d671049c918f28d50892",
+      "source_id": 3081
+    },
+    {
+      "count": 1,
+      "identity_key": "ecdfd296882c318c3dc7c1010d715874f950a7590d9aead00715c60c6a1f7067",
+      "source_id": 2065
+    },
+    {
+      "count": 1,
+      "identity_key": "68d5b8e47f7a9d14fbffe5abb70d8df97cdd1b9f3b15618c708221353585a1d6",
+      "source_id": 2646
+    }
+  ],
+  "name": "사이버 하이랜더",
+  "version": 1128
+}

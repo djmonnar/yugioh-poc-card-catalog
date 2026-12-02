@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3651",
+  "attack": 2100,
+  "attribute": 2,
+  "categories": [
+    "지원-빙결계",
+    "무효-몬스터효과",
+    "효과-패 버리기"
+  ],
+  "code": 81275309,
+  "defense": 2300,
+  "description": "①: 이 카드가 몬스터 존에 존재하는 한, 상대가 필드에서 발동한 몬스터의 효과 처리시에, 상대는 패를 1장 버릴 수 있다. 버리지 않았을 경우, 그 효과는 무효화된다.",
+  "draw_enabled": true,
+  "identity_key": "cf5d056df195f3f8d9cf20e8eeb946ae27d43fde330504b874fb47e5db6ac3d7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3651.jpg",
+  "level": 6,
+  "links": [],
+  "name": "빙결계의 호장 라이호우",
+  "name_english": "General Raiho of the Ice Barrier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "SR",
+  "search_aliases": [
+    "빙결계의 호장 라이호우",
+    "General Raiho of the Ice Barrier"
+  ],
+  "source_id": 3651,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2683
+}

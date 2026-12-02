@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3631",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "소환제약",
+    "발동-LP 지불",
+    "효과-파괴",
+    "파괴-몬스터",
+    "파괴-마법",
+    "파괴-함정",
+    "효과-제외",
+    "효과-공격력 상승",
+    "발동-엔드 페이즈 시",
+    "효과-묘지로 보내기"
+  ],
+  "code": 64681432,
+  "defense": 0,
+  "description": "이 카드는 특수 소환할 수 없다.\n①: LP를 절반 지불하고 발동할 수 있다. 필드의 다른 카드를 전부 파괴하고 제외한다. 이 카드의 공격력은, 이 효과로 파괴한 카드의 수 × 300 올린다.\n②: 이 카드를 일반 소환 / 반전 소환한 턴의 엔드 페이즈에 발동한다. 이 카드를 묘지로 보낸다.",
+  "draw_enabled": true,
+  "identity_key": "5e335d3e170dd8e09a80e3835bc317815e47eb3d9de9013269ba29845ddfe894",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3631.jpg",
+  "level": 8,
+  "links": [],
+  "name": "파괴룡 간드라",
+  "name_english": "Gandora the Dragon of Destruction",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8192,
+  "rarity": "UR",
+  "search_aliases": [
+    "파괴룡 간드라",
+    "Gandora the Dragon of Destruction"
+  ],
+  "source_id": 3631,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2663
+}

@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards246/3661",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "효과-파괴",
+    "파괴-마법",
+    "효과-데미지"
+  ],
+  "code": 93260132,
+  "defense": 0,
+  "description": "①: 상대 필드의 앞면 표시의 마법 카드를 전부 파괴하고, 파괴한 수 × 500 데미지를 상대에게 준다.",
+  "draw_enabled": true,
+  "identity_key": "214722cd176a4bd3ad9f0fc5a3d47196d7c4b62d88e2ce9c920f3a497e46c080",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native246/cards/3661.jpg",
+  "level": 0,
+  "links": [],
+  "name": "마법 효과의 화살",
+  "name_english": "Spell Shattering Arrow",
+  "native_type": 65538,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "마법 효과의 화살",
+    "Spell Shattering Arrow"
+  ],
+  "source_id": 3661,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "속공 마법",
+  "web_slot": 2693
+}

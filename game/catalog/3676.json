@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3676",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-공용",
+    "발동-제외",
+    "효과-카드 확인",
+    "효과-덱샐비지"
+  ],
+  "code": 84211599,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없으며, 이 카드를 발동하는 턴에, 자신은 카드의 효과로 드로우할 수 없다.\n①: 엑스트라 덱에서 카드 3장이나 6장을 뒷면으로 제외하고 발동할 수 있다. 제외한 수만큼 자신의 덱 위에서 카드를 넘기고, 그 중에서 1장을 골라 패에 넣고, 남은 카드를 좋아하는 순서대로 덱 아래로 되돌린다. 이 카드의 발동 후, 턴 종료시까지 상대가 받는 모든 데미지는 절반이 된다.",
+  "draw_enabled": true,
+  "identity_key": "38095a4d53100a9a045162cff8e22a827b26e78eff46020e77a2843539d54b74",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3676.jpg",
+  "level": 0,
+  "links": [],
+  "name": "졸부와 겸허의 항아리",
+  "name_english": "Pot of Prosperity",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "UR",
+  "search_aliases": [
+    "졸부와 겸허의 항아리",
+    "Pot of Prosperity"
+  ],
+  "source_id": 3676,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2708
+}

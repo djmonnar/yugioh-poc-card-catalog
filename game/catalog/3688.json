@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3688",
+  "attack": 1200,
+  "attribute": 1,
+  "categories": [
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "발동-소환 시",
+    "효과-드로우"
+  ],
+  "code": 95990456,
+  "defense": 1000,
+  "description": "이 카드명의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가, 상대 효과로 파괴되어 묘지로 보내졌을 경우, 또는 묘지에서의 특수 소환에 성공했을 경우에 발동할 수 있다. 자신은 덱에서 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "927ea034a7a7f71c7cefc326e02c087fe66ecb30c42dcbbf78c0d99fc3ca3383",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3688.jpg",
+  "level": 4,
+  "links": [],
+  "name": "음마나귀",
+  "name_english": "Onmoraki",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16,
+  "rarity": "R",
+  "search_aliases": [
+    "음마나귀",
+    "Onmoraki"
+  ],
+  "source_id": 3688,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2720
+}

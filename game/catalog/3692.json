@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards248/3692",
+  "attack": -2,
+  "attribute": 1,
+  "categories": [
+    "지원-언데드",
+    "소환제약",
+    "소환-패에서",
+    "발동-소환 시",
+    "효과-덱으로 되돌리기",
+    "효과-공격력 상승"
+  ],
+  "code": 52512994,
+  "defense": 1000,
+  "description": "이 카드는 통상 소환할 수 없다. 자신 필드의 언데드족 몬스터가 2장 이상일 경우에만 특수 소환할 수 있다.\n①: 이 카드가 특수 소환에 성공했을 경우에 발동한다. 이 카드 이외의 필드의 몬스터를 전부 주인의 덱으로 되돌린다. 원래의 종족이 언데드족인 앞면 표시 몬스터가 덱으로 되돌아갔을 경우, 이 카드의 공격력은 그 몬스터의 수 × 1000 이 된다.",
+  "draw_enabled": true,
+  "identity_key": "4b1ac6244e5392526724120a6dd922b3d4f266bad21013b94b0c1d802d7aad8a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native248/cards/3692.jpg",
+  "level": 8,
+  "links": [],
+  "name": "화차",
+  "name_english": "Kasha",
+  "native_type": 33554465,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16,
+  "rarity": "SR",
+  "search_aliases": [
+    "화차",
+    "Kasha"
+  ],
+  "source_id": 3692,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "특수 소환 몬스터",
+  "web_slot": 2724
+}
