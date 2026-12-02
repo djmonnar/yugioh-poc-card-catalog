@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.165",
-  "versionCode": 184,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.165/YGOClassicExpedition-0.18.165-arm64.apk",
-  "sizeBytes": 1108195787,
-  "sha256": "1e498e2c2bdd543fdb38a0ba3b5b102bd13ffd5ff01c48be7108601eef100f8b",
-  "releaseNotes": "빙결계·토이·헬 카드 53장을 추가하고, 빙결계·토이 매지션·팬텀 오브 카오스를 AI가 쓸 수 있게 했습니다."
+  "versionName": "0.18.166",
+  "versionCode": 185,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.166/YGOClassicExpedition-0.18.166-arm64.apk",
+  "sizeBytes": 1124487691,
+  "sha256": "9ec3cb5aa8b065fd1ead65c745852c31940314acd0365448553f361d8dd12dc3",
+  "releaseNotes": "요괴·볼캐닉·리트머스·플라즈마 전사 에이톰 등 새 카드 25장을 추가하고 화차·원한의 혼 업화 AI를 넣었습니다."
 }
