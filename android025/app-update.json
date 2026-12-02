@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.164",
-  "versionCode": 183,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.164/YGOClassicExpedition-0.18.164-arm64.apk",
-  "sizeBytes": 1074311257,
-  "sha256": "921b3d1ecd2ee7590581168c4a3bfdbd91e1ed7b95ef806386a115fa1533836b",
-  "releaseNotes": "상대 AI가 융합 주술봉인 생물로 용마인 킹드라군을 내고, 시엔의 안개성·육무원의 공격력 변화를 전투와 표시 형식 판단에 넣습니다."
+  "versionName": "0.18.165",
+  "versionCode": 184,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.165/YGOClassicExpedition-0.18.165-arm64.apk",
+  "sizeBytes": 1108195787,
+  "sha256": "1e498e2c2bdd543fdb38a0ba3b5b102bd13ffd5ff01c48be7108601eef100f8b",
+  "releaseNotes": "빙결계·토이·헬 카드 53장을 추가하고, 빙결계·토이 매지션·팬텀 오브 카오스를 AI가 쓸 수 있게 했습니다."
 }
