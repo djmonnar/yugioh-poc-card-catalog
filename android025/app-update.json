@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.163",
-  "versionCode": 182,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.163/YGOClassicExpedition-0.18.163-arm64.apk",
-  "sizeBytes": 1074309657,
-  "sha256": "ae621bdd88469c62aa5276420663fa1f97fd0fa3398776a65d0877e3f7b0815b",
-  "releaseNotes": "상대 AI가 같은 장착 디버프를 같은 몬스터에 다시 붙이지 않고, 유물 선택지가 모두 같은 형식으로 보입니다."
+  "versionName": "0.18.164",
+  "versionCode": 183,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.164/YGOClassicExpedition-0.18.164-arm64.apk",
+  "sizeBytes": 1074311257,
+  "sha256": "921b3d1ecd2ee7590581168c4a3bfdbd91e1ed7b95ef806386a115fa1533836b",
+  "releaseNotes": "상대 AI가 융합 주술봉인 생물로 용마인 킹드라군을 내고, 시엔의 안개성·육무원의 공격력 변화를 전투와 표시 형식 판단에 넣습니다."
 }
