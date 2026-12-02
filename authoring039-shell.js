@@ -119,7 +119,10 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   async function saveDrafts060(scope={}){
     if(!drafts060)return;
     await panels.prepareSave068(scope);
-    const keys=draftScope068({scope,items:drafts060.summary().items,state:latestState068(),canonical:store.snapshot()}),atomic=keys.filter(row=>['deck','chapter_role'].includes(row.type)),other=keys.filter(row=>!['deck','chapter_role'].includes(row.type));
+    const keys=draftScope068({scope,items:drafts060.summary().items,state:latestState068(),canonical:store.snapshot()}),atomic=keys.filter(row=>['deck','chapter_role'].includes(row.type)),characters=atomic.length?keys.filter(row=>row.type==='character'):[],other=keys.filter(row=>!['deck','chapter_role'].includes(row.type)&&!characters.includes(row));
+    // A deck or placement may link a trait set added in a character draft; the
+    // server checks the link against saved characters, so characters go first.
+    if(characters.length){const first=await drafts060.saveAll({keys:characters});if(first?.ownerChanged||first?.discarded)return first;}
     if(atomic.length){const result=await drafts060.saveTogether068({keys:atomic});if(result.success!==true||!other.length)return result;}
     return drafts060.saveAll({keys:other});
   }

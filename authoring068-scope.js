@@ -14,5 +14,14 @@ export function draftScope068({scope={},items=[],state={},canonical={}}={}){
   // A newly created deck must precede every placement that refers to it, even
   // when the user pressed Save from the chapter editor instead of the deck.
   for(const item of items.filter(row=>wanted.has(key(row))&&row.type==='chapter_role'))for(const entry of item.content?.entries??[]){const dependency=items.find(row=>row.type==='deck'&&row.operation==='create'&&row.id===entry.deck_id);add(dependency);}
+  // A deck or placement may link a trait set that so far exists only in a
+  // character draft. The server checks links against saved characters, so that
+  // character joins the save (and the shell saves it first).
+  const linked=new Set();
+  for(const item of items.filter(row=>wanted.has(key(row))&&['deck','chapter_role'].includes(row.type))){
+    if(item.content?.shared_character_id)linked.add(item.content.shared_character_id);
+    for(const entry of item.content?.entries??[])if(entry?.encounter?.shared_character_id)linked.add(entry.encounter.shared_character_id);
+  }
+  for(const item of items)if(item.type==='character'&&linked.has(item.id))add(item);
   return items.filter(row=>wanted.has(key(row))).map(({type,id})=>({type,id}));
 }
