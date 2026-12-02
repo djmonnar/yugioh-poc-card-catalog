@@ -1,5 +1,5 @@
 {
-  "description": "전투마다 내 몬스터가 처음 뒷면에서 앞면으로 뒤집히면 LP 300을 회복해.",
+  "description": "듀얼마다 1번, 내 뒷면 표시 몬스터가 처음 앞면 표시가 되었을 때 LP를 300 회복한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 47,

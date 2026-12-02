@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3593",
+  "attack": 2400,
+  "attribute": 16,
+  "categories": [
+    "지원-천사족",
+    "지원-빛 속성",
+    "지원-악마족",
+    "지원-어둠 속성",
+    "지원-묘지",
+    "소환제약",
+    "소환-제외 코스트",
+    "소환-패에서",
+    "효과-제외",
+    "제약-공격 불가"
+  ],
+  "code": 11458071,
+  "defense": 1500,
+  "description": "이 카드는 일반 소환/세트할 수 없다. 자신 묘지의 빛 속성/천사족 몬스터 3장과 어둠 속성/악마족 몬스터 1장을 게임에서 제외했을 경우에만 특수 소환할 수 있다. 필드 위에 앞면 표시로 존재하는 몬스터 1장을 게임에서 제외할 수 있다. 이 효과를 발동할 경우, 이 턴에 이 카드는 공격할 수 없다. 이 효과는 1턴에 1번밖에 사용할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "7de3380bf6a7e0ca99eb205b241c00b497c08f063ae54bc449305c8388d7dd16",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3593.jpg",
+  "level": 8,
+  "links": [],
+  "name": "천마신 엔라이즈",
+  "name_english": "Sky Scourge Enrise",
+  "native_type": 33554465,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "UR",
+  "search_aliases": [
+    "천마신 엔라이즈",
+    "Sky Scourge Enrise"
+  ],
+  "source_id": 3593,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "특수 소환 몬스터",
+  "web_slot": 2625
+}

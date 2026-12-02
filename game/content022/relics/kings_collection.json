@@ -1,5 +1,5 @@
 {
-  "description": "실제 같은 이름으로 취급하는 카드가 메인 덱에 한 장씩만 있으면 시작 패가 1장 증가해.",
+  "description": "메인 덱의 모든 카드가 서로 다른 이름이면 첫 패가 1장 늘어난다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 43,

@@ -1,5 +1,5 @@
 {
-  "description": "전투마다 1번, 내 메인 페이즈에 패에서 고른 카드 1장을 효과로 버립니다.",
+  "description": "듀얼마다 1번, 내 메인 페이즈에 패의 카드 1장을 골라 효과로 버릴 수 있다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 0,

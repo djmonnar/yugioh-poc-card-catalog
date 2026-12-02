@@ -1,5 +1,5 @@
 {
-  "description": "획득 즉시 무작위 R 카드 2장을 원정 카드함에 받아.",
+  "description": "획득 시 무작위 R 카드 2장을 카드함에 얻는다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 12,

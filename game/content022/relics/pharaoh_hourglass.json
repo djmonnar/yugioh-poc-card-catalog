@@ -1,5 +1,5 @@
 {
-  "description": "치명적인 전투·효과 피해를 받으면 LP 1로 살아남아. 원정에서 1회 사용하면 소모돼. LP 비용에는 적용하지 않아.",
+  "description": "LP가 0이 되는 데미지를 받았을 때 LP 1로 남는다(LP 지불은 제외). 원정에서 1번 적용되면 사라진다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 56,

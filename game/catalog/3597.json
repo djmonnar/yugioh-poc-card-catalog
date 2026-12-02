@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3597",
+  "attack": 1700,
+  "attribute": 16,
+  "categories": [
+    "지원-천공",
+    "지원-카운터·무효",
+    "지원-함정",
+    "지원-묘지",
+    "발동-함정 발동 시",
+    "효과-공격력 상승",
+    "효과-묘지샐비지"
+  ],
+  "code": 53666449,
+  "defense": 400,
+  "description": "①: 이 카드가 몬스터 존에 존재하는 한, 자신 또는 상대가 카운터 함정 카드를 발동할 때마다, 이 카드의 공격력은 500 올리고, 필드에 \"천공의 성역\"이 존재할 경우, 추가로 그 발동한 카운터 함정 카드와 카드명이 다른 카운터 함정 카드 1장을 자신 묘지에서 골라 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "a9df18c754db146b8bdfceb293e10794903578c19b8117bc5f8f0305ab2a4aff",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3597.jpg",
+  "level": 4,
+  "links": [],
+  "name": "천공현자 미네르바",
+  "name_english": "Minerva, Scholar of the Sky",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "천공현자 미네르바",
+    "Minerva, Scholar of the Sky"
+  ],
+  "source_id": 3597,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2629
+}

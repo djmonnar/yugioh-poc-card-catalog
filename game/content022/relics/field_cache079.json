@@ -1,5 +1,5 @@
 {
-  "description": "획득 즉시 현재 획득 가능한 필드 마법 중 1장을 골라 카드함에 넣습니다.",
+  "description": "획득 시 필드 마법 1장을 골라 카드함에 얻는다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 7,

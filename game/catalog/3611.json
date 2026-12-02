@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3611",
+  "attack": 0,
+  "attribute": 16,
+  "categories": [
+    "지원-대행자",
+    "발동-스탠바이 페이즈 시",
+    "효과-드로우"
+  ],
+  "code": 38730226,
+  "defense": 1700,
+  "description": "①: 상대 턴 종료시에, 이 카드가 자신 몬스터 존에 앞면 표시로 존재하고, 자신의 패가 0장일 경우, 다음 자신 스탠바이 페이즈에 발동한다. 자신은 덱에서 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "0c9672fb64acc548d5afc0c2c5dad40e24748fac076dc3d76a36ab732f86b19e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3611.jpg",
+  "level": 4,
+  "links": [],
+  "name": "영화의 대행자 머큐리",
+  "name_english": "The Agent of Wisdom - Mercury",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "영화의 대행자 머큐리",
+    "The Agent of Wisdom - Mercury"
+  ],
+  "source_id": 3611,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2643
+}

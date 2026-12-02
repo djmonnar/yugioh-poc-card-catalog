@@ -1,5 +1,5 @@
 {
-  "description": "휴식 선택 후 카드 보상을 한 번 더 받아. 구역 확률과 SR·UR 천장을 적용한 후보 중 1장을 골라.",
+  "description": "휴식을 선택하면 카드 보상을 1번 더 받는다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 25,

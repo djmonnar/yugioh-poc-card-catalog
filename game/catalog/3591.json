@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3591",
+  "attack": 2200,
+  "attribute": 1,
+  "categories": [
+    "지원-천사족",
+    "지원-빛 속성",
+    "지원-악마족",
+    "지원-어둠 속성",
+    "지원-릴리즈",
+    "소환제약",
+    "무효-마법",
+    "무효-함정"
+  ],
+  "code": 74841885,
+  "defense": 1600,
+  "description": "이 카드는 특수 소환할 수 없다. 이 카드의 어드밴스 소환을 위해 릴리스한 몬스터의 종족과 속성에 따라, 이 카드는 이하의 효과를 얻는다.\n●천사족 / 빛 속성 : 이 카드가 필드 위에 앞면 표시로 존재하는 한, 필드 위의 마법 카드의 효과를 무효로 한다.\n●악마족 / 어둠 속성 : 이 카드가 필드 위에 앞면 표시로 존재하는 한, 필드 위의 함정 카드의 효과를 무효로 한다.",
+  "draw_enabled": true,
+  "identity_key": "9453c757bfefb02ad5dd4c7837c8242de11946e6976044d74b33bc86a4ca5a1d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3591.jpg",
+  "level": 6,
+  "links": [],
+  "name": "천마신 인비실",
+  "name_english": "Sky Scourge Invicil",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "SR",
+  "search_aliases": [
+    "천마신 인비실",
+    "Sky Scourge Invicil"
+  ],
+  "source_id": 3591,
+  "speed_limit": 1,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2623
+}

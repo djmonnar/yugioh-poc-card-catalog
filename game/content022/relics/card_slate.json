@@ -1,5 +1,5 @@
 {
-  "description": "전투 카드 보상 후보 +1. 기본 5장에서 6장으로 늘어나.",
+  "description": "전투 카드 보상의 후보가 1장 늘어난다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 2,

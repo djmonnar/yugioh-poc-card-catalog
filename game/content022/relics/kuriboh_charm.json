@@ -1,5 +1,5 @@
 {
-  "description": "매 듀얼 처음 받는 LP 피해를 한 번 막아. LP를 지불하는 비용에는 적용되지 않아.",
+  "description": "듀얼마다 처음 받는 데미지를 1번 0으로 한다(LP 지불은 제외).",
   "enabled": true,
   "fields": [],
   "iconIndex": 5,

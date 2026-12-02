@@ -1,5 +1,5 @@
 {
-  "description": "소모성 회복 유물의 회복량이 250 증가해. 최대 LP까지만 회복해.",
+  "description": "소모성 회복 유물로 회복하는 LP가 250 늘어난다(최대 LP까지).",
   "enabled": true,
   "fields": [],
   "iconIndex": 42,

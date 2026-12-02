@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3609",
+  "attack": 2200,
+  "attribute": 32,
+  "categories": [
+    "지원-대행자",
+    "지원-천공",
+    "지원-묘지",
+    "소환-패에서",
+    "효과-덱에서 묘지로 보내기"
+  ],
+  "code": 97750534,
+  "defense": 1200,
+  "description": "①: 필드에 \"천공의 성역\"이 존재할 경우, 이 카드는 패에서 특수 소환할 수 있다.\n②: 1턴에 1번, 자신 메인 페이즈에 발동할 수 있다. 덱에서 \"대행자\" 몬스터 1장을 묘지로 보낸다. 이 카드의 레벨은, 그 몬스터의 레벨과 같아진다.",
+  "draw_enabled": true,
+  "identity_key": "c9e1280ce593bc388c7716d5d024adce6d74dd999f0b31f2110b324ecf93a148",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3609.jpg",
+  "level": 5,
+  "links": [],
+  "name": "죽음의 대행자 우라누스",
+  "name_english": "The Agent of Entropy - Uranus",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "죽음의 대행자 우라누스",
+    "The Agent of Entropy - Uranus"
+  ],
+  "source_id": 3609,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 효과 몬스터",
+  "web_slot": 2641
+}

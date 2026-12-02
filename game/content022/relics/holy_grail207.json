@@ -1,5 +1,5 @@
 {
-  "description": "골드를 더 이상 얻을 수 없습니다. 전투의 첫 패는 1장 늘어납니다.",
+  "description": "골드를 얻을 수 없게 된다. 첫 패가 1장 늘어난다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 0,

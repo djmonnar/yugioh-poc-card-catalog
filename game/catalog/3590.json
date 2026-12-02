@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3590",
+  "attack": 1800,
+  "attribute": 8,
+  "categories": [
+    "효과-발동 제한",
+    "무효-마법"
+  ],
+  "code": 84636823,
+  "defense": 1600,
+  "description": "이 카드가 필드 위에 앞면 표시로 존재하는 한, 마법 카드는 발동할 수 없으며, 모든 필드 위 마법 카드의 효과는 무효가 된다.",
+  "draw_enabled": true,
+  "identity_key": "98b82bde4bd2dfaffa1f7eb77d293b81746766ddcfd3233a7bd06aa54a0ed472",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3590.jpg",
+  "level": 5,
+  "links": [],
+  "name": "매직 캔슬러",
+  "name_english": "Spell Canceller",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32,
+  "rarity": "SR",
+  "search_aliases": [
+    "매직 캔슬러",
+    "Spell Canceller"
+  ],
+  "source_id": 3590,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2622
+}

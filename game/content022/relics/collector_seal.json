@@ -1,5 +1,5 @@
 {
-  "description": "전투 카드 보상 후보 한 장을 같은 등급의 다른 카드로 교체해. 보상마다 1번, SR·UR 천장은 다시 계산하지 않아.",
+  "description": "전투 카드 보상마다 1번, 후보 1장을 같은 등급의 다른 카드로 바꿀 수 있다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 39,

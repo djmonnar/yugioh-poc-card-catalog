@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3601",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-천공",
+    "지원-천사족",
+    "지원-묘지",
+    "지원-제외",
+    "발동-LP 지불",
+    "효과-묘지샐비지",
+    "효과-제외샐비지"
+  ],
+  "code": 64927055,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 1000 LP를 지불하고, 자신 묘지의 천사족 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터를 패에 넣는다. 그 후, 필드 또는 묘지에 \"천공의 성역\"이 존재할 경우, 제외되어 있는 자신의 카드 중에서, \"천공의 성역\" 또는 그 카드명이 쓰여진 카드 1장을 고르고 패에 넣을 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "e28ca7391af87429baa24e25c67310224692b5743de0c255f92112312ba35565",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3601.jpg",
+  "level": 0,
+  "links": [],
+  "name": "천공의 노랫소리",
+  "name_english": "The Chorus in the Sky",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "천공의 노랫소리",
+    "The Chorus in the Sky"
+  ],
+  "source_id": 3601,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2633
+}

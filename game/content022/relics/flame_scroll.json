@@ -1,5 +1,5 @@
 {
-  "description": "듀얼 중 상대에게 효과 피해 500을 줘. 원정 전체에서 2번 사용해.",
+  "description": "원정 중 듀얼에서 2번 사용할 수 있다. 상대에게 500 데미지를 준다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 15,

@@ -1,5 +1,5 @@
 {
-  "description": "획득 즉시 최대 LP +500. 현재 LP는 그대로야.",
+  "description": "획득 시 최대 LP가 500 올라간다. 현재 LP는 변하지 않는다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 4,

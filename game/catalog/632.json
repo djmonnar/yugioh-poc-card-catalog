@@ -4,7 +4,8 @@
   "attack": 1600,
   "attribute": 16,
   "categories": [
-    "발동-LP 지불"
+    "발동-LP 지불",
+    "지원-대행자"
   ],
   "code": 64734921,
   "defense": 0,

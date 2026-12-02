@@ -1,7 +1,7 @@
 {
   "compatRelics": [
     {
-      "description": "이번 원정의 내 몬스터 공격력+100.",
+      "description": "내 몬스터의 공격력이 100 올라간다.",
       "enabled": true,
       "fields": [],
       "iconIndex": 0,
@@ -20,7 +20,7 @@
       "weight": 0
     },
     {
-      "description": "이번 원정의 내 몬스터 수비력+100.",
+      "description": "내 몬스터의 수비력이 100 올라간다.",
       "enabled": true,
       "fields": [],
       "iconIndex": 1,
@@ -39,7 +39,7 @@
       "weight": 0
     },
     {
-      "description": "매 전투의 첫 패를1장 더 받는다.",
+      "description": "듀얼마다 첫 패를 1장 더 받는다.",
       "enabled": true,
       "fields": [],
       "iconIndex": 3,
@@ -58,7 +58,7 @@
       "weight": 0
     },
     {
-      "description": "최대LP가500늘어난다.",
+      "description": "최대 LP가 500 올라간다.",
       "enabled": true,
       "fields": [],
       "iconIndex": 5,

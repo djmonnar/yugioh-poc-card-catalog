@@ -1,0 +1,45 @@
+{
+  "artKey": "Character178/judai_start",
+  "banlistEnabled": false,
+  "deckName": "라이트레이",
+  "extra": [],
+  "id": "enc-8cb2d037-4104-4974-8c26-304c58989e43",
+  "lpBonus": 0,
+  "main": [
+    3537,
+    2509,
+    110,
+    2654,
+    3245,
+    1549,
+    2085,
+    3541,
+    3538,
+    3534,
+    3542,
+    1129,
+    1029,
+    2604,
+    1112,
+    1408,
+    1944,
+    2603,
+    1948,
+    1421
+  ],
+  "name": "유키 쥬다이",
+  "openingDrawBonus": 0,
+  "profileId": "judai",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "highlander",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-8cb2d037-4104-4974-8c26-304c58989e43",
+  "usesNativeRules035": true
+}

@@ -1,5 +1,5 @@
 {
-  "description": "전투 시작 LP가 1000을 초과하면 LP 500을 비용으로 지불하고 시작 패를 1장 더 받아. 피해 방어로 비용을 막을 수 없어.",
+  "description": "듀얼 시작 시 LP가 1000보다 많으면 500 LP를 지불하고 첫 패를 1장 더 받는다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 55,

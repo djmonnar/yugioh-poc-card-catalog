@@ -1,5 +1,5 @@
 {
-  "description": "원정 상점 가격 15% 할인.",
+  "description": "상점 가격이 15% 내려간다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 3,

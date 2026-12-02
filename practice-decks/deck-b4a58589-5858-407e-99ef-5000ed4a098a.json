@@ -1,0 +1,59 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-b4a58589-5858-407e-99ef-5000ed4a098a",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "ce606854304a99f40254f25afb754d1326fff6d360c005175e780f8408dc48c6",
+      "source_id": 3074
+    },
+    {
+      "count": 2,
+      "identity_key": "178d9efc86fb76c575c9e09c896361f5997c6c490b3f1565dc6b9a18376cbc73",
+      "source_id": 514
+    },
+    {
+      "count": 1,
+      "identity_key": "ba818c9e3d3b01eb0d403818f490efcc245c3111bc485e64df0d0a5d7cbd748b",
+      "source_id": 3136
+    },
+    {
+      "count": 1,
+      "identity_key": "3b89bea291e4b395c94950818b9e39fd813a0d8e2f04145056d97e4816841d70",
+      "source_id": 1893
+    },
+    {
+      "count": 2,
+      "identity_key": "e5859dec447867005d3430dc752ec058a9f99d08732f8b605b2d85e1f47cb7a2",
+      "source_id": 3240
+    },
+    {
+      "count": 2,
+      "identity_key": "5461ff4599b8464874862e35b4cec5dff2721a7da66d49b25aba6ac5ed12842d",
+      "source_id": 2964
+    },
+    {
+      "count": 2,
+      "identity_key": "21e61f074467db6cef2ab853eb76a2da7bde4671b0561cebf98770b28e2d8065",
+      "source_id": 3045
+    },
+    {
+      "count": 1,
+      "identity_key": "f38b527b2ce6bda8083030df9cda09df153f824a6c384df50e2f6f50143a16d2",
+      "source_id": 2626
+    },
+    {
+      "count": 3,
+      "identity_key": "7d0f52bfaa0d8ad6eaee7e311b45406ede1ca883d2b0375cd8000f0efcc45d1b",
+      "source_id": 1344
+    },
+    {
+      "count": 3,
+      "identity_key": "328ed007c0b9de6fe1afa81d0ddbce78fc2691a3f2ddffe811ff61c588d510b7",
+      "source_id": 3377
+    }
+  ],
+  "name": "하데스",
+  "version": 1123
+}

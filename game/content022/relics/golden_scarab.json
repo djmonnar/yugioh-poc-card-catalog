@@ -1,5 +1,5 @@
 {
-  "description": "전투 승리 시 원정 금화 +20.",
+  "description": "전투에서 승리할 때마다 20 골드를 추가로 얻는다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 0,

@@ -1,5 +1,5 @@
 {
-  "description": "내 스탠바이 페이즈마다 LP 100 회복.",
+  "description": "내 스탠바이 페이즈마다 LP를 100 회복한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 11,

@@ -151,6 +151,22 @@
       }
     ]
   },
+  "unified039_210202631108a0023d2e9f116111f3d8135e2b7f": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "highlander",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
   "unified039_22e2f5ef0c7521e68f972eb80df068d117740bd0": {
     "gold": 0,
     "lp": 4500,

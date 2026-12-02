@@ -1,5 +1,5 @@
 {
-  "description": "원정 중 원하는 듀얼에서 나누어 사용할 수 있는 드로우 2회분.",
+  "description": "원정 중 듀얼에서 2번 사용할 수 있다. 사용할 때마다 카드를 1장 드로우한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 9,

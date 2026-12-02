@@ -1,5 +1,5 @@
 {
-  "description": "전투 승리 시 LP 500 회복.",
+  "description": "전투에서 승리하면 LP를 500 회복한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 1,

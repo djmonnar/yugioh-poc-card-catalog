@@ -1,5 +1,5 @@
 {
-  "description": "보유 중 상점에서 카드 3장 구매마다 금화 40을 돌려받아. 유물 구매와 품절 상품 재클릭은 제외해.",
+  "description": "상점에서 카드를 3장 살 때마다 40 골드를 돌려받는다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 40,

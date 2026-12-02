@@ -1,5 +1,5 @@
 {
-  "description": "한 전투에서 내 마법을 3번 발동하면 카드 1장을 드로우해. 전투당 한 번이야.",
+  "description": "듀얼마다 1번, 내가 마법 카드를 3번째로 발동했을 때 카드를 1장 드로우한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 49,

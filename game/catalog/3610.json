@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3610",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "지원-대행자",
+    "지원-묘지",
+    "지원-제외",
+    "발동-제외",
+    "소환-패에서",
+    "발동-LP 지불",
+    "소환-묘지",
+    "소환-제외"
+  ],
+  "code": 99054885,
+  "defense": 1600,
+  "description": "이 카드명의 ①②의 효과는 1턴에 1번, 어느 쪽이든 1개밖에 사용할 수 없다.\n①: 자신 묘지에서 \"창조의 대행자 비너스\" 1장을 제외하고 발동할 수 있다. 이 카드를 패에서 특수 소환한다.\n②: 500 의 배수의 LP를 지불하고, 지불한 LP 500 당 1장, 자신 묘지의 몬스터 및 제외되어 있는 자신 몬스터 중에서, \"신성한 구체\"를 대상으로 하여 발동할 수 있다. 그 몬스터를 특수 소환한다. 이 효과로 특수 소환한 몬스터는, 필드에서 벗어났을 경우에 주인의 덱 맨 아래로 되돌아간다.",
+  "draw_enabled": true,
+  "identity_key": "07d68cf8beaba72404960d1af28cb24a18d71cde963b450a5d3bd1db82838abe",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3610.jpg",
+  "level": 3,
+  "links": [],
+  "name": "파괴의 대행자 비너스",
+  "name_english": "The Agent of Destruction - Venus",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "파괴의 대행자 비너스",
+    "The Agent of Destruction - Venus"
+  ],
+  "source_id": 3610,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 효과 몬스터",
+  "web_slot": 2642
+}

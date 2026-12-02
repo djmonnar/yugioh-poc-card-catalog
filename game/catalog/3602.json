@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3602",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-천공",
+    "지원-대행자",
+    "지원-묘지",
+    "효과-덱샐비지",
+    "효과-마법·함정 배치",
+    "효과-회복",
+    "발동-묘지에서",
+    "보호-파괴 대체"
+  ],
+  "code": 26684111,
+  "defense": 0,
+  "description": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다.\n①: 덱에서, \"천공의 성역\" 1장을 발동하거나, \"천공의 성역\"의 카드명이 쓰여진 몬스터 1장을 패에 넣는다. 그 후, 필드 또는 묘지에 \"천공의 성역\"이 존재할 경우, 자신은 자신 필드의 \"히페리온\" 몬스터 및 \"대행자\" 몬스터의 수 × 500 LP 회복할 수 있다.\n②: \"천공의 성역\"의 카드명이 쓰여진 자신 몬스터가 전투로 파괴될 경우, 대신에 묘지의 이 카드를 제외할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "b75274046225ee06e20c111a470399a501f32a72facfbb04e7ea07d82dea20e7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3602.jpg",
+  "level": 0,
+  "links": [],
+  "name": "천공의 성수",
+  "name_english": "The Sacred Waters in the Sky",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "천공의 성수",
+    "The Sacred Waters in the Sky"
+  ],
+  "source_id": 3602,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2634
+}

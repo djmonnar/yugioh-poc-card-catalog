@@ -1,5 +1,5 @@
 {
-  "description": "승리 시 자기 묘지 몬스터 1장당 LP 50을 회복해. 최대 회복량은 300이야.",
+  "description": "전투에서 승리하면 내 묘지의 몬스터 1장당 LP를 50 회복한다(최대 300).",
   "enabled": true,
   "fields": [],
   "iconIndex": 45,

@@ -1,0 +1,45 @@
+{
+  "artKey": "DuelUi011/legacy/yugi_intro",
+  "banlistEnabled": false,
+  "deckName": "하데스",
+  "extra": [],
+  "id": "enc-4c2a4d41-1e34-497d-89b0-ed45a4542216",
+  "lpBonus": 0,
+  "main": [
+    3074,
+    3074,
+    3074,
+    514,
+    514,
+    3136,
+    1893,
+    3240,
+    3240,
+    2964,
+    2964,
+    3045,
+    3045,
+    2626,
+    1344,
+    1344,
+    1344,
+    3377,
+    3377,
+    3377
+  ],
+  "name": "어둠의 유희",
+  "openingDrawBonus": 0,
+  "profileId": "yugi",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 334,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-4c2a4d41-1e34-497d-89b0-ed45a4542216",
+  "usesNativeRules035": true
+}

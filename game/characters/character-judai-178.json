@@ -34,11 +34,30 @@
             "kind": "start_hand"
           }
         ]
+      },
+      {
+        "name": "하이랜더",
+        "profile_id": "profile-06f6589f-c07d-4bf0-ac02-137b92ff28d8",
+        "skills": [
+          {
+            "kind": "highlander"
+          }
+        ]
       }
     ],
-    "skills": []
+    "skills": [
+      {
+        "card": {
+          "identity_key": "1b35a77b57322b756f47b453317628046ce9d712cc2933185cd2fb61bf8e1c33",
+          "internal_id": 0,
+          "name_ko": "푸른 눈의 백룡",
+          "slot": 816
+        },
+        "kind": "start_hand"
+      }
+    ]
   },
   "profile_id": "judai",
-  "updated_at": "2026-11-23T11:04:09.235204+00:00",
-  "version": 6276
+  "updated_at": "2026-12-01T11:49:10.976545+00:00",
+  "version": 6427
 }

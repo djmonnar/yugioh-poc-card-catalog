@@ -1,5 +1,5 @@
 {
-  "description": "이번 전투에서 처음 내 묘지의 몬스터가 7장 이상이 되면 1장 드로우합니다.",
+  "description": "듀얼마다 1번, 내 묘지의 몬스터가 7장 이상이 되었을 때 카드를 1장 드로우한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 0,

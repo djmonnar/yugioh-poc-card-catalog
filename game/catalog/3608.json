@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3608",
+  "attack": 0,
+  "attribute": 16,
+  "categories": [
+    "지원-대행자",
+    "지원-천공",
+    "면역-마법",
+    "효과-공격력 상승",
+    "효과-수비력 상승"
+  ],
+  "code": 91123920,
+  "defense": 0,
+  "description": "①: 필드의 이 카드는 마법 카드의 효과를 받지 않는다.\n②: 자신 필드에 \"천공의 성역\"이 존재하고, 자신의 LP가 상대보다 많을 경우, 그 차의 수치만큼 이 카드의 공격력 / 수비력을 올린다.",
+  "draw_enabled": true,
+  "identity_key": "af5c113ab52980d6b900fa4b398b865c8201fcac02a9422963091e1560d96a81",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3608.jpg",
+  "level": 3,
+  "links": [],
+  "name": "힘의 대행자 마르스",
+  "name_english": "The Agent of Force - Mars",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "힘의 대행자 마르스",
+    "The Agent of Force - Mars"
+  ],
+  "source_id": 3608,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2640
+}

@@ -1,0 +1,69 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-95f8f37a-dffc-4d31-88a2-d365da22a524",
+  "main": [
+    {
+      "count": 1,
+      "identity_key": "020256c99e325b2e8273ac97e4fee25d537a3ddf4fba99415956ae57b1945714",
+      "source_id": 3594
+    },
+    {
+      "count": 1,
+      "identity_key": "fc604ca236bc23bf0efa2d18aac59494d7d49520083e67b6fd177562576d7edc",
+      "source_id": 3592
+    },
+    {
+      "count": 1,
+      "identity_key": "7de3380bf6a7e0ca99eb205b241c00b497c08f063ae54bc449305c8388d7dd16",
+      "source_id": 3593
+    },
+    {
+      "count": 1,
+      "identity_key": "9453c757bfefb02ad5dd4c7837c8242de11946e6976044d74b33bc86a4ca5a1d",
+      "source_id": 3591
+    },
+    {
+      "count": 3,
+      "identity_key": "16c4b283dc56a51fc5ea3b9def1591e93bebe375442d0232258f477121138c75",
+      "source_id": 1117
+    },
+    {
+      "count": 1,
+      "identity_key": "41148609d6513d683e3379523262f4e11e4144e2732c838b88901b49b28941bd",
+      "source_id": 2085
+    },
+    {
+      "count": 1,
+      "identity_key": "7162cc7fd2c004837beabf292c05659b65f4db064b047810e5d56b2c42b8070a",
+      "source_id": 1827
+    },
+    {
+      "count": 3,
+      "identity_key": "168db3f16deb0abb90230f26dccf91acb79927e7aad83d7638dec640883db3f6",
+      "source_id": 2846
+    },
+    {
+      "count": 2,
+      "identity_key": "09d389743ab0ea36d9cf83c7f69ed00e9900b0c2ac64dcdfca7bc8971b71f91b",
+      "source_id": 3078
+    },
+    {
+      "count": 2,
+      "identity_key": "e00e65550ed8efe73d07487e9495a07fa78a58c47c8fa5c1ef7d041fdfdfd6e8",
+      "source_id": 3386
+    },
+    {
+      "count": 2,
+      "identity_key": "a409aedc875eb50f9374b5ec6756fef5a043810729e47fc4f725a0c1e9f616dd",
+      "source_id": 2968
+    },
+    {
+      "count": 2,
+      "identity_key": "3cf7258e475690af0252ce22bc9c8d7071a0bf25f55eac73c6a7a5aad9433ec9",
+      "source_id": 3137
+    }
+  ],
+  "name": "천마신",
+  "version": 1120
+}

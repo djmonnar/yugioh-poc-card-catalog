@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3587",
+  "attack": 2800,
+  "attribute": 1,
+  "categories": [
+    "효과-발동 제한"
+  ],
+  "code": 22512237,
+  "defense": 1500,
+  "description": "자신의 패가 0장인 한, 상대는 마법 카드를 발동할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "38742a0bfa405fb94d24de486a27b3d63f3831a95efa12d063f36f4c70ce097c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3587.jpg",
+  "level": 7,
+  "links": [],
+  "name": "메커니컬 하운드",
+  "name_english": "Mechanical Hound",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32,
+  "rarity": "R",
+  "search_aliases": [
+    "메커니컬 하운드",
+    "Mechanical Hound"
+  ],
+  "source_id": 3587,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2619
+}

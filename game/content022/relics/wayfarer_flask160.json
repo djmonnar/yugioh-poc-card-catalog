@@ -1,5 +1,5 @@
 {
-  "description": "이벤트·상점 칸에 도착할 때마다 LP 200 회복.",
+  "description": "이벤트·상점 칸에 도착할 때마다 LP를 200 회복한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 42,

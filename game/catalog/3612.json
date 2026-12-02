@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3612",
+  "attack": 3000,
+  "attribute": 32,
+  "categories": [
+    "지원-어둠 속성",
+    "지원-카운터·무효",
+    "발동-마법·함정 발동 시",
+    "무효-마법",
+    "무효-함정",
+    "효과-파괴",
+    "파괴-마법",
+    "파괴-함정"
+  ],
+  "code": 81020646,
+  "defense": 3000,
+  "description": "어둠 속성 튜너 ＋ 튜너 이외의 몬스터 1장 이상\n①: 자신의 패가 0장일 경우, 1턴에 1번, 상대가 마법 / 함정 카드를 발동했을 때에 발동할 수 있다. 그 발동을 무효로 하고 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "763e1a176d7edf17f4228dc8ab4caffd513cd4f472108c65457ba7052425e27d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3612.jpg",
+  "level": 8,
+  "links": [],
+  "name": "연옥룡 오우거 드라군",
+  "name_english": "Void Ogre Dragon",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8192,
+  "rarity": "UR",
+  "search_aliases": [
+    "연옥룡 오우거 드라군",
+    "Void Ogre Dragon"
+  ],
+  "source_id": 3612,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 2644
+}

@@ -1,5 +1,5 @@
 {
-  "description": "상대의 남은 LP보다 큰 피해를 주면 초과한 만큼 LP를 회복해. 최대 LP는 넘지 않아.",
+  "description": "상대의 남은 LP보다 큰 데미지를 주었을 때, 넘친 수치만큼 LP를 회복한다(최대 LP까지).",
   "enabled": true,
   "fields": [],
   "iconIndex": 35,

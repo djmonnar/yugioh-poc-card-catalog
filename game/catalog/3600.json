@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3600",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-천공",
+    "지원-빛 속성",
+    "지원-묘지",
+    "발동-패 버리기",
+    "효과-묘지로 보내기",
+    "효과-카드 확인"
+  ],
+  "code": 44595286,
+  "defense": 0,
+  "description": "①: 필드에 \"천공의 성역\"이 존재할 경우에 패에서 빛 속성 몬스터 1장을 묘지로 버리고 발동할 수 있다. 이하의 효과에서 1개를 고르고 적용한다.\n●상대의 패를 확인하고, 그 중에서 카드 1장을 골라 묘지로 보낸다.\n●상대 필드의 카드 1장을 고르고 묘지로 보낸다.",
+  "draw_enabled": true,
+  "identity_key": "a39e2dd9515a83d9135e704c02675c2954156bc79d6cba13dfacf0a1185ace25",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3600.jpg",
+  "level": 0,
+  "links": [],
+  "name": "심판의 빛",
+  "name_english": "Light of Judgment",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "심판의 빛",
+    "Light of Judgment"
+  ],
+  "source_id": 3600,
+  "speed_limit": 1,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2632
+}

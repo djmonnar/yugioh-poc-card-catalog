@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3599",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-천공",
+    "지원-천사족",
+    "지원-묘지",
+    "효과-덱에서 세트",
+    "효과-카드명 변경",
+    "발동-제외",
+    "무효-몬스터효과"
+  ],
+  "code": 90312154,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없으며, 이 카드명의 ③의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드의 발동시의 효과 처리로서, 덱에서 \"천공의 성역\" 또는 그 카드명이 쓰여진 마법 / 함정 카드 1장을 고르고 자신 필드에 세트한다.\n②: 이 카드의 카드명은, 필드 / 묘지에 존재하는 한 \"천공의 성역\"으로 취급한다.\n③: 자신 묘지에서 천사족 몬스터 1장을 제외하고, 상대 필드의 효과 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터의 효과를 턴 종료시까지 무효로 한다.",
+  "draw_enabled": true,
+  "identity_key": "f4580308aac5cf25f13c5f797d8184241fa7694bd5f00fca1134da79b91f671c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3599.jpg",
+  "level": 0,
+  "links": [],
+  "name": "잃어버린 성역",
+  "name_english": "Fallen Sanctuary",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "잃어버린 성역",
+    "Fallen Sanctuary"
+  ],
+  "source_id": 3599,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2631
+}

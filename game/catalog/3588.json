@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3588",
+  "attack": 1000,
+  "attribute": 32,
+  "categories": [
+    "지원-데몬",
+    "효과-드로우",
+    "발동-엔드 페이즈 시",
+    "효과-자괴"
+  ],
+  "code": 59907935,
+  "defense": 2000,
+  "description": "자신의 드로우 페이즈 시작 시에 자신의 패가 0장인 경우, 일반 드로우 외에도 1장 더 드로우한다. 자신의 엔드 페이즈시에 자신의 패가 1장 이상 존재하고 있을 경우, 이 카드를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "6e94ddc60b09cfd7235961543a03b06f3471ff0fdc32b4b8d3f34ec605aa55af",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3588.jpg",
+  "level": 4,
+  "links": [],
+  "name": "사이버 데몬",
+  "name_english": "Cyber Archfiend",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "R",
+  "search_aliases": [
+    "사이버 데몬",
+    "Cyber Archfiend"
+  ],
+  "source_id": 3588,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2620
+}

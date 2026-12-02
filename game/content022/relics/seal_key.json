@@ -1,5 +1,5 @@
 {
-  "description": "각 장에서 처음 치르는 이벤트의 LP 대가를 한 번 면제해. 금화와 최대 LP 대가는 그대로야.",
+  "description": "각 장에서 처음 치르는 이벤트의 LP 대가를 1번 내지 않는다(골드·최대 LP 대가는 제외).",
   "enabled": true,
   "fields": [],
   "iconIndex": 41,

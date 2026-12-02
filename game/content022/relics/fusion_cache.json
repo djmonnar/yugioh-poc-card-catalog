@@ -1,5 +1,5 @@
 {
-  "description": "융합 마법 1장, 무작위 정식 융합 몬스터 1장과 그 소재 한 세트를 받아.",
+  "description": "획득 시 융합 마법 1장, 무작위 융합 몬스터 1장과 그 융합 소재 한 세트를 얻는다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 13,

@@ -1,0 +1,109 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-be54d809-522a-46eb-b9e2-b0b8e4eaba88",
+  "main": [
+    {
+      "count": 1,
+      "identity_key": "1bbd6de175b9326effc4fe12d7497bf5e7444910465f53c1a1d8111c4a2f3dd6",
+      "source_id": 3537
+    },
+    {
+      "count": 1,
+      "identity_key": "0bd582669ccd6d8233938e571419ec5ff8eba745a82bb245a46a8944cddb50db",
+      "source_id": 2509
+    },
+    {
+      "count": 1,
+      "identity_key": "5c395eb78b442792c493c15fb36ce7bf2661f9ae50af83571e9563b79515bf03",
+      "source_id": 110
+    },
+    {
+      "count": 1,
+      "identity_key": "227e146740dfa0e03d458238d47c25ae019ed47bfc50c891a97e949c40d6acdf",
+      "source_id": 2654
+    },
+    {
+      "count": 1,
+      "identity_key": "ee24bdac99376dff3bf92d0cc3437d33c0c8e33cd033617cdd12787126612391",
+      "source_id": 3245
+    },
+    {
+      "count": 1,
+      "identity_key": "b0be83a7363c5bfc386cace84ec5c7d3b98630568b5c1187184fb4fab5e66d40",
+      "source_id": 1549
+    },
+    {
+      "count": 1,
+      "identity_key": "41148609d6513d683e3379523262f4e11e4144e2732c838b88901b49b28941bd",
+      "source_id": 2085
+    },
+    {
+      "count": 1,
+      "identity_key": "74796f95b8a7420187ef19c694407d531dd12f3453e17a5b4449655988aa3e8e",
+      "source_id": 3541
+    },
+    {
+      "count": 1,
+      "identity_key": "57884493bab4845e660072bb539ab4e3d46113177b2d68f9e73bc61a4c072fa4",
+      "source_id": 3538
+    },
+    {
+      "count": 1,
+      "identity_key": "ef021cacfc340194de4a938e8c50823a88269c47da97e6841600fe52411caf18",
+      "source_id": 3534
+    },
+    {
+      "count": 1,
+      "identity_key": "5cce9e881a8ed157815da0817c9de5cae14e24455bf7b985e28ea46096319b89",
+      "source_id": 3542
+    },
+    {
+      "count": 1,
+      "identity_key": "51b5740d10ab23899643b847205bb7969dc3badfabee63b633b5f7128610b832",
+      "source_id": 1129
+    },
+    {
+      "count": 1,
+      "identity_key": "4f17e332940a371c7b3b2e845f0f7d687e3481e51e6449a42f0ea8117d6b2d9a",
+      "source_id": 1029
+    },
+    {
+      "count": 1,
+      "identity_key": "856db37937bc4e8435ddf669e4de0d752b9bc9afcb5c54772cf95e28c47da525",
+      "source_id": 2604
+    },
+    {
+      "count": 1,
+      "identity_key": "86a8cab516758502258f73e58a02a6cbef2925d4c9f0ff6725668c673ccff36d",
+      "source_id": 1112
+    },
+    {
+      "count": 1,
+      "identity_key": "e069f870ae0491006d2e458a8994d372eac2bb43daae3015631f062788eb606c",
+      "source_id": 1408
+    },
+    {
+      "count": 1,
+      "identity_key": "3a1aba1642ddca25ba3c4076c14113cf56d13756cd1f1940974230767b6848ae",
+      "source_id": 1944
+    },
+    {
+      "count": 1,
+      "identity_key": "3f68a1964d51d24d255a75dce5a5f92fc8a787f7b9a6b5975b0558a2e3892a48",
+      "source_id": 2603
+    },
+    {
+      "count": 1,
+      "identity_key": "90c257c09a13be5c08dde46feb5430c8094a96ccb3e70d8540d72d4661d99a67",
+      "source_id": 1948
+    },
+    {
+      "count": 1,
+      "identity_key": "e8b1e5a18ee5d57788dde4dd4363e75df17d7414b296aeb6b718a00b4769d963",
+      "source_id": 1421
+    }
+  ],
+  "name": "라이트레이",
+  "version": 1118
+}

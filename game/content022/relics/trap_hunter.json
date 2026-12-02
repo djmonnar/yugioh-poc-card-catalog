@@ -1,5 +1,5 @@
 {
-  "description": "전투마다 처음 내 함정의 효과가 정상 처리되면 카드 1장을 드로우해.",
+  "description": "듀얼마다 1번, 내 함정 카드의 효과가 처음 처리되었을 때 카드를 1장 드로우한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 48,

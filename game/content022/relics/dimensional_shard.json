@@ -1,5 +1,5 @@
 {
-  "description": "전투마다 내 카드가 처음 제외되면 카드 1장을 드로우해.",
+  "description": "듀얼마다 1번, 내 카드가 처음 제외되었을 때 카드를 1장 드로우한다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 52,

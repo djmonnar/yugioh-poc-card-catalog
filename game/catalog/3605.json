@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3605",
+  "attack": 2300,
+  "attribute": 32,
+  "categories": [
+    "지원-대행자",
+    "지원-천공",
+    "지원-묘지",
+    "발동-제외",
+    "효과-뒷면표시",
+    "발동-묘지에서",
+    "효과-덱샐비지",
+    "효과-묘지샐비지"
+  ],
+  "code": 37706769,
+  "defense": 0,
+  "description": "튜너 ＋ 튜너 이외의 몬스터 1장 이상\n이 카드명은 룰상 \"대행자\" 카드로도 취급한다. 이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 1턴에 1번, 자신 묘지에서 몬스터 1장을 제외하고, 필드의 효과 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터를 뒷면 수비 표시로 한다. 필드 또는 묘지에 \"천공의 성역\"이 존재할 경우, 이 효과는 상대 턴에도 발동할 수 있다.\n②: 묘지의 이 카드를 제외하고 발동할 수 있다. 자신 덱 / 묘지에서 \"천공의 성역\" 1장을 고르고 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "477f7d8133c6dab41e95566296a4247cab74d61266b39673d58867eaf356c14e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3605.jpg",
+  "level": 5,
+  "links": [],
+  "name": "저승의 집행자 플루토",
+  "name_english": "The Executor of the Underworld - Pluto",
+  "native_type": 12321,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "SR",
+  "search_aliases": [
+    "저승의 집행자 플루토",
+    "The Executor of the Underworld - Pluto"
+  ],
+  "source_id": 3605,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 튜너 몬스터",
+  "web_slot": 2637
+}

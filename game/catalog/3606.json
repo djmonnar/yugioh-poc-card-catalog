@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards243/3606",
+  "attack": 2400,
+  "attribute": 16,
+  "categories": [
+    "지원-대행자",
+    "지원-천공",
+    "발동-릴리즈",
+    "효과-데미지",
+    "효과-배틀 페이즈 제한"
+  ],
+  "code": 91345518,
+  "defense": 0,
+  "description": "①: 이 카드를 릴리스하고 발동할 수 있다. 자신의 LP가 상대보다 많을 경우, 그 차의 수치만큼의 데미지를 상대에게 준다. 이 효과는 자신 필드에 \"천공의 성역\"이 존재할 경우에 발동과 처리를 할 수 있다. 이 효과를 발동하는 턴에, 자신은 배틀 페이즈를 실행할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "a3a85dae20323f5254d2d0c8de24be5e6fedd54f57624bae6ceb727b5e7d8916",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native243/cards/3606.jpg",
+  "level": 6,
+  "links": [],
+  "name": "심판의 대행자 새턴",
+  "name_english": "The Agent of Judgment - Saturn",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "SR",
+  "search_aliases": [
+    "심판의 대행자 새턴",
+    "The Agent of Judgment - Saturn"
+  ],
+  "source_id": 3606,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2638
+}

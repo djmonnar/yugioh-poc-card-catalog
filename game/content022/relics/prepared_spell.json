@@ -1,5 +1,5 @@
 {
-  "description": "선택한 메인 덱 마법 카드 1장이 처음 받는 4장 안에 들어와.",
+  "description": "메인 덱의 마법 카드 1장을 지정한다. 듀얼을 시작할 때 그 카드가 첫 패에 들어온다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 20,

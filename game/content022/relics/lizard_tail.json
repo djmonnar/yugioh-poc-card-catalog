@@ -1,5 +1,5 @@
 {
-  "description": "듀얼 중 사용하면 무승부로 끝내고 전투 직전 위치와 LP로 돌아가. 다 쓴 뒤 다시 얻으면 새 횟수를 받아.",
+  "description": "듀얼 중에 사용할 수 있다. 듀얼을 무승부로 끝내고, 전투 직전의 위치와 LP로 돌아간다.",
   "enabled": true,
   "fields": [],
   "iconIndex": 28,
