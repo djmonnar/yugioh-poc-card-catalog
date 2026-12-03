@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.167",
-  "versionCode": 186,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.167/YGOClassicExpedition-0.18.167-arm64.apk",
-  "sizeBytes": 1143214609,
-  "sha256": "86f4a4b17104aa9afa4b448ef0724e1e4bfc12b647bce25f034edf35256a33f9",
-  "releaseNotes": "리빙 데드·조이·헤르모스 카드 27장과 AI 판단을 추가했습니다. 카이바 고자부로의 프로필, 컷씬, 대사를 새로 꾸몄습니다."
+  "versionName": "0.18.168",
+  "versionCode": 187,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.168/YGOClassicExpedition-0.18.168-arm64.apk",
+  "sizeBytes": 1171699021,
+  "sha256": "e9d7669f4e213e781fcfe1e0799617e82fccaf51ac9f9e5b04f352073ecc2c0c",
+  "releaseNotes": "프로페서 코브라와 짐 크로커다일 쿡의 연출, 마력·베놈 카운터 카드 41장과 의식 카드 연결, 카운터 특성을 추가했습니다."
 }
