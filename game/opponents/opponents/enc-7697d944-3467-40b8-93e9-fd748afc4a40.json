@@ -1,0 +1,48 @@
+{
+  "artKey": "DuelUi011/legacy/joey_intro",
+  "banlistEnabled": false,
+  "deckName": "시간의 흑마술사",
+  "extra": [
+    3726,
+    3726
+  ],
+  "id": "enc-7697d944-3467-40b8-93e9-fd748afc4a40",
+  "lpBonus": 0,
+  "main": [
+    15,
+    15,
+    3717,
+    3717,
+    3717,
+    3727,
+    3711,
+    3716,
+    3716,
+    3713,
+    3710,
+    3714,
+    3714,
+    3709,
+    3709,
+    3708,
+    3708,
+    3715,
+    3715,
+    3725
+  ],
+  "name": "조이",
+  "openingDrawBonus": 0,
+  "profileId": "joey",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_hand",
+      "position": 0,
+      "sourceId": 15,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-7697d944-3467-40b8-93e9-fd748afc4a40",
+  "usesNativeRules035": true
+}

@@ -4,7 +4,8 @@
   "attack": 600,
   "attribute": 4,
   "categories": [
-    "소환-패에서"
+    "소환-패에서",
+    "지원-전개"
   ],
   "code": 21414674,
   "defense": 2000,

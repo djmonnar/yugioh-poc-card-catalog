@@ -1,0 +1,13 @@
+{
+  "art_key": "Character253/professor_cobra_cutin",
+  "id": "character-professor-cobra-253",
+  "profile": {
+    "name": "프로페서 코브라",
+    "portrait": "assets/actors/native253/professor_cobra/cutin.png",
+    "skill_profiles": [],
+    "skills": []
+  },
+  "profile_id": "professor_cobra",
+  "updated_at": "2026-12-03T19:02:40.619529+00:00",
+  "version": 1146
+}

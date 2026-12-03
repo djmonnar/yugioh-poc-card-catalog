@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3729",
+  "attack": 800,
+  "attribute": 16,
+  "categories": [
+    "마력카운터",
+    "발동-소환 시",
+    "효과-카운터",
+    "발동-카운터 제거",
+    "효과-공격력 상승"
+  ],
+  "code": 62154416,
+  "defense": 400,
+  "description": "이 카드가 일반 소환에 성공했을 때, 이 카드에 마력 카운터를 1개 놓는다(최대 1개까지). 이 카드에 얹혀 있는 마력 카운터를 1개 제거하는 것으로, 자신 필드 위에 앞면 표시로 존재하는 몬스터 1장의 공격력을 엔드 페이즈시까지 500 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "11ea047664ea003580c7f151b1760456c0e25e532da016ae4e18e43647b2c101",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3729.jpg",
+  "level": 2,
+  "links": [],
+  "name": "매지컬 피시어리스트",
+  "name_english": "Frequency Magician",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "N",
+  "search_aliases": [
+    "매지컬 피시어리스트",
+    "Frequency Magician"
+  ],
+  "source_id": 3729,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 효과 몬스터",
+  "web_slot": 2761
+}

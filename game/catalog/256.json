@@ -4,7 +4,8 @@
   "attack": 500,
   "attribute": 1,
   "categories": [
-    "효과-수비력 상승"
+    "효과-수비력 상승",
+    "지원-전개"
   ],
   "code": 68120130,
   "defense": 1800,

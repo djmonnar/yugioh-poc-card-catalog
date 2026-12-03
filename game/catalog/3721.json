@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards252/3721",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-헤르모스",
+    "지원-전사족",
+    "지원-드래곤족",
+    "지원-마법사",
+    "지원-장착",
+    "지원-전개",
+    "소환-엑스트라 덱에서",
+    "효과-묘지로 보내기",
+    "효과-카드 확인"
+  ],
+  "code": 46232525,
+  "defense": 0,
+  "description": "이 카드의 카드명은 룰 상 \"전설의 용 헤르모스\"로도 취급한다. \"헤르모스의 발톱\"은 1턴에 1장밖에 발동할 수 없다.\n①: \"헤르모스의 발톱\"의 효과로만 특수 소환할 수 있는 융합 몬스터 카드에 쓰여 있는 종족의 몬스터 1장을 자신의 패 / 필드에서 묘지로 보낸다(그 카드가 필드에 세트되어 있을 경우, 넘겨서 확인한다). 그 후, 그 융합 몬스터 1장을 엑스트라 덱에서 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "10d9a5d1d15f24d9023426e4b5958728689405901e007fe9bc7a4dafb0d042e8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native252/cards/3721.jpg",
+  "level": 0,
+  "links": [],
+  "name": "헤르모스의 발톱",
+  "name_english": "The Claw of Hermos",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "헤르모스의 발톱",
+    "The Claw of Hermos"
+  ],
+  "source_id": 3721,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2753
+}

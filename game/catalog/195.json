@@ -4,7 +4,8 @@
   "attack": 3000,
   "attribute": 16,
   "categories": [
-    "발동-파괴 시"
+    "발동-파괴 시",
+    "지원-전개"
   ],
   "code": 15013468,
   "defense": 2500,

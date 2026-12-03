@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3747",
+  "attack": 1600,
+  "attribute": 32,
+  "categories": [
+    "마력카운터",
+    "발동-소환 시",
+    "효과-카운터",
+    "효과-공격력 상승",
+    "발동-카운터 제거",
+    "효과-파괴",
+    "파괴-마법",
+    "파괴-함정"
+  ],
+  "code": 22923081,
+  "defense": 1000,
+  "description": "\"흑마도전사 브레이커\"의 ④의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가 일반 소환에 성공했을 경우에 발동한다. 이 카드에 마력 카운터를 2개 놓는다.\n②: 이 카드가 펜듈럼 소환에 성공했을 경우에 발동한다. 이 카드에 마력 카운터를 3개 놓는다.\n③: 이 카드의 공격력은, 이 카드의 마력 카운터의 수 × 400 올린다.\n④: 이 카드의 마력 카운터를 1개 제거하고, 필드의 마법 / 함정 카드 1장을 대상으로 하여 발동할 수 있다. 그 카드를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "2ca4d2004b278638fbaeeed904db2449d354f785bf5d7ed5c9125129c4e56a7d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3747.jpg",
+  "level": 6,
+  "links": [],
+  "name": "흑마도전사 브레이커",
+  "name_english": "Breaker the Dark Magical Warrior",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "SR",
+  "search_aliases": [
+    "흑마도전사 브레이커",
+    "Breaker the Dark Magical Warrior"
+  ],
+  "source_id": 3747,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2779
+}

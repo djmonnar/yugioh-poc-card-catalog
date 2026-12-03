@@ -1,0 +1,45 @@
+{
+  "artKey": "DuelUi011/legacy/joey_intro",
+  "banlistEnabled": false,
+  "deckName": "리트머스 죽음의검사",
+  "extra": [],
+  "id": "enc-524875d1-3c9f-45cc-871d-0cf88b34152c",
+  "lpBonus": 0,
+  "main": [
+    3681,
+    3681,
+    3681,
+    3682,
+    3682,
+    3682,
+    2847,
+    2847,
+    2847,
+    3240,
+    2057,
+    2814,
+    521,
+    3629,
+    3629,
+    3049,
+    3049,
+    3049,
+    3057,
+    3057
+  ],
+  "name": "조이",
+  "openingDrawBonus": 0,
+  "profileId": "joey",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 2659,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-524875d1-3c9f-45cc-871d-0cf88b34152c",
+  "usesNativeRules035": true
+}

@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3735",
+  "attack": 2400,
+  "attribute": 16,
+  "categories": [
+    "마력카운터",
+    "발동-스탠바이 페이즈 시",
+    "효과-자괴",
+    "제약-공격 불가"
+  ],
+  "code": 7180418,
+  "defense": 1400,
+  "description": "이 카드는 일반 소환/반전 소환/특수 소환한 턴에는 공격할 수 없다. 자신과 상대의 스텐바이 페이즈마다, 자신 필드 위의 마력 카운터를 1개 제거한다. 제거하지 않을 경우는 이 카드를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "9f8418637a1a9754c53721df4f3bc4f996a54e42dc4ee7bdfb94bd4a8c0c7f68",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3735.jpg",
+  "level": 4,
+  "links": [],
+  "name": "마도 아머 에그제",
+  "name_english": "Armor Exe",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 256,
+  "rarity": "N",
+  "search_aliases": [
+    "마도 아머 에그제",
+    "Armor Exe"
+  ],
+  "source_id": 3735,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2767
+}

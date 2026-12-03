@@ -1,0 +1,13 @@
+{
+  "art_key": "Character253/jim_crocodile_cook_cutin",
+  "id": "character-jim-crocodile-cook-253",
+  "profile": {
+    "name": "짐 크로커다일 쿡",
+    "portrait": "assets/actors/native253/jim_crocodile_cook/cutin.png",
+    "skill_profiles": [],
+    "skills": []
+  },
+  "profile_id": "jim_crocodile_cook",
+  "updated_at": "2026-12-03T19:02:40.619529+00:00",
+  "version": 1146
+}

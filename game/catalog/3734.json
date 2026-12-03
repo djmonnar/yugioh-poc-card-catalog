@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3734",
+  "attack": 2000,
+  "attribute": 16,
+  "categories": [
+    "마력카운터",
+    "효과-카운터 제거",
+    "효과-바운스"
+  ],
+  "code": 76137614,
+  "defense": 2300,
+  "description": "①: 1턴에 1번, 필드의 앞면 표시의 마법 카드 1장을 대상으로 하고 발동할 수 있다. 필드의 마력 카운터를 1개 제거하고, 대상의 앞면 표시의 카드를 주인의 패로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "2442dc3b6c18e00fb22389dd31cd9a2a1eab513c3bc899ace08156c4ddb32992",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3734.jpg",
+  "level": 5,
+  "links": [],
+  "name": "성스러운 해주사",
+  "name_english": "Disenchanter",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "N",
+  "search_aliases": [
+    "성스러운 해주사",
+    "Disenchanter"
+  ],
+  "source_id": 3734,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2766
+}

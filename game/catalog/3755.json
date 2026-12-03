@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3755",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-베놈",
+    "발동-패 공개",
+    "발동-마법 발동 시",
+    "무효-마법",
+    "효과-파괴"
+  ],
+  "code": 80678380,
+  "defense": 0,
+  "description": "패의 \"베놈\"이라는 이름이 붙은 몬스터 카드 1장을 상대에게 보여주고 발동한다. 상대 마법 카드의 발동과 효과를 무효로 하고, 그것을 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "47585766a3f2c6530af19e3126e12abd51dc8ae438f7a79362447198dff8d034",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3755.jpg",
+  "level": 0,
+  "links": [],
+  "name": "사신의 칙명",
+  "name_english": "Snake Deity's Command",
+  "native_type": 1048580,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "사신의 칙명",
+    "Snake Deity's Command"
+  ],
+  "source_id": 3755,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "카운터 함정",
+  "web_slot": 2787
+}

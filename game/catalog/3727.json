@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards252/3727",
+  "attack": 1800,
+  "attribute": 8,
+  "categories": [
+    "지원-묘지",
+    "효과-레벨 상승",
+    "효과-공격력 상승",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "발동-패에서 묘지로 보내졌을 때",
+    "발동-덱에서 묘지로 보내졌을 때",
+    "발동-제외에서 묘지로 보내졌을 때",
+    "보호-전투 파괴",
+    "보호-효과 파괴"
+  ],
+  "code": 90788081,
+  "defense": 1000,
+  "description": "이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 1턴에 1번, 자신 메인 페이즈에 발동할 수 있다. 턴 종료시까지, 자신 필드의 카드의 수만큼 이 카드의 레벨을 올리고, 올린 수 × 100 만큼 이 카드의 공격력을 올린다.\n②: 이 카드가 묘지로 보내졌을 경우, 엑스트라 덱에서 특수 소환된 자신 필드의 앞면 표시 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터는 필드에 앞면 표시로 존재하는 한 1번만, 전투 / 효과로는 파괴되지 않는다.",
+  "draw_enabled": true,
+  "identity_key": "6592675dd00ac845414d0f3aad2780d887db5c790cdaf02f382643a8d3d1da29",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native252/cards/3727.jpg",
+  "level": 4,
+  "links": [],
+  "name": "백년룡",
+  "name_english": "Hundred Dragon",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8192,
+  "rarity": "R",
+  "search_aliases": [
+    "백년룡",
+    "Hundred Dragon"
+  ],
+  "source_id": 3727,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2759
+}

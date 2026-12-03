@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3762",
+  "attack": 1600,
+  "attribute": 1,
+  "categories": [
+    "베놈 카운터",
+    "지원-베놈",
+    "효과-카운터",
+    "제약-공격 불가"
+  ],
+  "code": 9284723,
+  "defense": 1200,
+  "description": "1턴에 1번만, 상대 필드 위 몬스터 1장에 베놈 카운터를 2개 놓을 수 있다. 이 효과를 사용한 턴에 이 몬스터는 공격 선언을 할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "afbc83ce0e5babc52f16705ba3d8cd03ddfa4f49f2d8fdec5f7491ae807ec042",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3762.jpg",
+  "level": 5,
+  "links": [],
+  "name": "베놈 보아",
+  "name_english": "Venom Boa",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "베놈 보아",
+    "Venom Boa"
+  ],
+  "source_id": 3762,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2794
+}

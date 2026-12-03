@@ -4,7 +4,8 @@
   "attack": 1400,
   "attribute": 2,
   "categories": [
-    "소환-덱리크루터"
+    "소환-덱리크루터",
+    "지원-전개"
   ],
   "code": 71829750,
   "defense": 2000,

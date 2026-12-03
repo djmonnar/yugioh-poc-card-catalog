@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards252/3725",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-융합",
+    "지원-마법사",
+    "지원-묘지",
+    "지원-제외",
+    "효과-제외"
+  ],
+  "code": 11827244,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 자신의 필드 / 묘지의 몬스터를 융합 소재로서 제외하고, 마법사족 융합 몬스터 1장을 융합 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "727e930b10457d685b1d65398a886b0c5f7a9041ee045074294df48b7e5c6ecb",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native252/cards/3725.jpg",
+  "level": 0,
+  "links": [],
+  "name": "매지컬라이즈 퓨전",
+  "name_english": "Magicalized Fusion",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "매지컬라이즈 퓨전",
+    "Magicalized Fusion"
+  ],
+  "source_id": 3725,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2757
+}

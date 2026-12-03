@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3749",
+  "attack": 1800,
+  "attribute": 2,
+  "categories": [
+    "지원-물족",
+    "지원-릴리즈",
+    "효과-추가공격",
+    "전투-공격 코스트로 릴리즈"
+  ],
+  "code": 37869028,
+  "defense": 400,
+  "description": "이 카드는 1번의 배틀 페이즈 중에 3회 공격할 수 있다. 이 카드는 자신 필드 위에 존재하는 물족 몬스터 1장을 릴리스 해야 공격 선언을 할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "827b5ee073ee93cb2b1a4fe8f1010fffab71826f9fa9e6b58ae4970385e9797c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3749.jpg",
+  "level": 4,
+  "links": [],
+  "name": "트리플 바이퍼",
+  "name_english": "Hydra Viper",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "트리플 바이퍼",
+    "Hydra Viper"
+  ],
+  "source_id": 3749,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2781
+}

@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3744",
+  "attack": 400,
+  "attribute": 16,
+  "categories": [
+    "마력카운터",
+    "지원-마법사",
+    "지원-싱크로",
+    "발동-싱크로 소환 시",
+    "효과-카운터",
+    "효과-공격력 상승",
+    "발동-카운터 제거",
+    "효과-파괴"
+  ],
+  "code": 31924889,
+  "defense": 1800,
+  "description": "튜너 ＋ 튜너 이외의 마법사족 몬스터 1장 이상\n이 카드가 싱크로 소환에 성공했을 때, 이 카드에 마력 카운터를 2개 놓는다. 이 카드에 얹혀 있는 마력 카운터 1개당, 이 카드의 공격력은 1000 포인트 올린다. 또한, 자신 필드 위에 존재하는 마력 카운터를 1개 제거하는 것으로, 상대 필드 위에 존재하는 카드 1장을 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "1c347d6e22e4be6352127e4c9f2e83971b3e00c961913111894d6440add36211",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3744.jpg",
+  "level": 7,
+  "links": [],
+  "name": "아캐나이트 매지션",
+  "name_english": "Arcanite Magician",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "UR",
+  "search_aliases": [
+    "아캐나이트 매지션",
+    "Arcanite Magician"
+  ],
+  "source_id": 3744,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 2776
+}

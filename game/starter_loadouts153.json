@@ -740,6 +740,15 @@
       }
     ]
   },
+  "unified039_bcfdb0ab1c2fe4d81ba22ace30457c38c9503711": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [
+      "trap_hunter"
+    ],
+    "skills": []
+  },
   "unified039_bf15355e7203723330adedc116893aba059fcf65": {
     "gold": 0,
     "lp": 4000,
@@ -777,6 +786,15 @@
     "lp": 4500,
     "openingDrawBonus": 0,
     "relicIds": [],
+    "skills": []
+  },
+  "unified039_c18b898bc34330345e0e76bc7f24dcc0974861be": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [
+      "fusion_echo"
+    ],
     "skills": []
   },
   "unified039_c422a6019723faf761416c199101bfd8afa02afe": {

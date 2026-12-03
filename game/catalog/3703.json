@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards252/3703",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-리빙 데드가 부르는 소리",
+    "지원-언데드",
+    "지원-고레벨",
+    "효과-덱샐비지",
+    "효과-공격력 상승",
+    "효과-드로우"
+  ],
+  "code": 16734927,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 이하의 효과에서 1개를 선택하고 발동할 수 있다.\n●자신 필드에 몬스터가 존재하지 않을 경우에 발동할 수 있다. 덱에서 언데드족 / 레벨 6 몬스터 1장이나 \"살아있는 시체가 부르는 소리\" 1장을 패에 넣는다.\n●자신 필드의 모든 언데드족 몬스터의 공격력은 400 올린다. 그 후, 자신 필드의 \"리빙 데드가 부르는 소리\"의 수만큼 자신은 드로우할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "ae0082fdaf91000b1e25defc493a09d4eaf268a0ccb3370d9bcf8130aef17bbb",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native252/cards/3703.jpg",
+  "level": 0,
+  "links": [],
+  "name": "영혼 플라즈마",
+  "name_english": "Ectoplasmic Fortification",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "영혼 플라즈마",
+    "Ectoplasmic Fortification"
+  ],
+  "source_id": 3703,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2735
+}

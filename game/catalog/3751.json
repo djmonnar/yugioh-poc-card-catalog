@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3751",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-파충류",
+    "지원-전개",
+    "발동-전투 데미지를 받았을 때",
+    "소환-덱리크루터"
+  ],
+  "code": 44584775,
+  "defense": 0,
+  "description": "파충류족 몬스터의 전투에 의해서 데미지를 받았을 때, 그 데미지 수치 이하의 공격력을 가진 파충류족 몬스터 1장을 덱에서 특수 소환할 수 있다. 이 효과는 1턴에 1번밖에 사용할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "2d90b12fb671555c579a6130decbb7e9520c29870fca55393a8a1a89d8ebd9cf",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3751.jpg",
+  "level": 0,
+  "links": [],
+  "name": "데미지=파충류",
+  "name_english": "Damage = Reptile",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "데미지=파충류",
+    "Damage = Reptile"
+  ],
+  "source_id": 3751,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2783
+}

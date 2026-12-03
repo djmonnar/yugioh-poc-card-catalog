@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3745",
+  "attack": 2200,
+  "attribute": 32,
+  "categories": [
+    "마력카운터",
+    "지원-마법사",
+    "지원-묘지",
+    "지원-싱크로",
+    "발동-싱크로 소환 시",
+    "효과-카운터",
+    "발동-묘지로 보내기",
+    "발동-카운터 제거",
+    "효과-데미지"
+  ],
+  "code": 63101919,
+  "defense": 1400,
+  "description": "튜너 ＋ 튜너 이외의 마법사족 몬스터 1장 이상\n이 카드가 싱크로 소환에 성공했을 때, 이 카드에 마력 카운터를 1개 놓는다. 1턴에 1번, 자신의 패를 임의의 매수만큼 묘지로 보내는 것으로, 그 매수만큼만 마력 카운터를 자신 필드 위에 앞면 표시로 존재하는 몬스터에 놓는다. 또한, 필드 위에 존재하는 마력 카운터를 전부 제거하는 것으로, 그 개수 × 500 포인트 데미지를 상대 라이프에 준다.",
+  "draw_enabled": true,
+  "identity_key": "2bfa982633fbe40fd033c33759e4371eeeff01f07aef2bd48fbfd8c93f760030",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3745.jpg",
+  "level": 6,
+  "links": [],
+  "name": "매직 템피스터",
+  "name_english": "Tempest Magician",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "UR",
+  "search_aliases": [
+    "매직 템피스터",
+    "Tempest Magician"
+  ],
+  "source_id": 3745,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 2777
+}

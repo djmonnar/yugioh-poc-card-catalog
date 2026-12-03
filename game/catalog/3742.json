@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3742",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "마력카운터",
+    "지원-마법사",
+    "지원-마도서",
+    "지원-묘지",
+    "발동-마법 발동 시",
+    "효과-카운터",
+    "효과-공격력 상승",
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "효과-덱샐비지"
+  ],
+  "code": 56321639,
+  "defense": 0,
+  "description": "이 카드가 필드 위에 존재하는 한, 자신 또는 상대가 \"마도서\"라는 이름이 붙은 마법 카드를 발동할 때마다, 이 카드에 마력 카운터를 1개 놓는다. 자신 필드 위의 마법사족 몬스터의 공격력은, 이 카드에 얹혀 있는 마력 카운터의 수 × 100 포인트 올린다. 또한, 마력 카운터가 얹혀 있는 이 카드가 파괴되어 묘지로 보내졌을 때, 이 카드에 얹혀 있는 마력 카운터의 수 이하의 레벨을 가지는 마법사족 몬스터 1장을 덱에서 패에 넣을 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "95a6d48520b699e6a40020b73a8ce2aa076aa830e5ab59538cde4ed10fba3275",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3742.jpg",
+  "level": 0,
+  "links": [],
+  "name": "마도서랑 에뜨와르",
+  "name_english": "Spellbook Star Hall",
+  "native_type": 131074,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "마도서랑 에뜨와르",
+    "Spellbook Star Hall"
+  ],
+  "source_id": 3742,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 마법",
+  "web_slot": 2774
+}

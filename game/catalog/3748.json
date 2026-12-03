@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3748",
+  "attack": 2000,
+  "attribute": 32,
+  "categories": [
+    "마력카운터",
+    "발동-마법 발동 시",
+    "효과-카운터",
+    "효과-공격력 상승",
+    "발동-카운터 제거",
+    "효과-파괴",
+    "파괴-몬스터"
+  ],
+  "code": 8034697,
+  "defense": 1000,
+  "description": "자신 또는 상대가 마법을 발동할 때마다, 이 카드에 마력 카운터를 1개 얹는다. 이 카드에 얹혀 있는 마력 카운터 1개당, 이 카드의 공격력은 200 포인트 올린다. 또한, 마력 카운터를 2개 제거하는 것으로, 필드 위의 몬스터 1장을 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "4c8f9fcb4bbd2a57e7d3a8d6ad450caac0277a53c2a0ddd61e52cf7405398c7a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3748.jpg",
+  "level": 5,
+  "links": [],
+  "name": "마법의 꼭두각시 인형",
+  "name_english": "Magical Marionette",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "R",
+  "search_aliases": [
+    "마법의 꼭두각시 인형",
+    "Magical Marionette"
+  ],
+  "source_id": 3748,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2780
+}

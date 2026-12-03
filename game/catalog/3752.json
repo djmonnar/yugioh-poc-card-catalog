@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3752",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-베놈",
+    "지원-파충류",
+    "지원-독사신 베노미너거",
+    "지원-전개",
+    "발동-파괴 시",
+    "소환-패에서",
+    "소환-덱리크루터"
+  ],
+  "code": 16067089,
+  "defense": 0,
+  "description": "자신 필드 위에 앞면 표시로 존재하는 \"독사왕 베노미논\"이 파괴되었을 때 발동할 수 있다. 자신의 패 또는 덱에서 \"독사신 베노미너거\" 1장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "5aaa28d7004db5928dd9eca89c735efb2daea2ebd0bd1b3f5a80fd69b7b4fe62",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3752.jpg",
+  "level": 0,
+  "links": [],
+  "name": "사신강림",
+  "name_english": "Rise of the Snake Deity",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "사신강림",
+    "Rise of the Snake Deity"
+  ],
+  "source_id": 3752,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2784
+}

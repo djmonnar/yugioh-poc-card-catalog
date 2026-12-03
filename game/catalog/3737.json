@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3737",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "마력카운터",
+    "지원-엔디미온",
+    "지원-묘지",
+    "효과-덱샐비지",
+    "효과-묘지샐비지",
+    "효과-카운터 제거",
+    "무효-몬스터효과",
+    "무효-마법",
+    "무효-함정",
+    "효과-파괴"
+  ],
+  "code": 39123673,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: \"마력도달\"이 아닌, 효과 텍스트에 \"마력 카운터\"라고 쓰여진 카드 1장을 자신의 덱 / 묘지에서 패에 넣는다. 자신 필드에 레벨 7 이상의 \"엔디미온\" 몬스터 카드가 존재할 경우, 추가로 이하의 효과를 적용할 수 있다.\n●자신 필드의 마력 카운터를 임의의 수만큼 제거하고, 그 수만큼 상대 필드의 앞면 표시 카드의 효과를 무효로 하여 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "30d36fc8ad95011b31415929b18df00b97555b0369d8e8a56cc3fba4382520af",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3737.jpg",
+  "level": 0,
+  "links": [],
+  "name": "마력도달",
+  "name_english": "Spell Power Attainment",
+  "native_type": 65538,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "UR",
+  "search_aliases": [
+    "마력도달",
+    "Spell Power Attainment"
+  ],
+  "source_id": 3737,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "속공 마법",
+  "web_slot": 2769
+}

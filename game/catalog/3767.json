@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3767",
+  "attack": 2200,
+  "attribute": 2,
+  "categories": [
+    "지원-파충류",
+    "지원-묘지",
+    "지원-릴리즈",
+    "지원-전개",
+    "발동-어드밴스 소환 시",
+    "발동-엔드 페이즈 시",
+    "소환-묘지"
+  ],
+  "code": 39984786,
+  "defense": 1000,
+  "description": "파충류족 몬스터를 릴리스하고 이 카드의 어드밴스 소환에 성공했을 경우, 이 카드의 어드밴스 소환을 위해 릴리스한 몬스터 1장을 그 턴의 엔드 페이즈시에 묘지에서 자신 필드 위로 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "9a0f5c6d5804390c850f39d1a8daf0af20a235d4a2098961f235b9d9042c0dd8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3767.jpg",
+  "level": 5,
+  "links": [],
+  "name": "스파운 앨리게이터",
+  "name_english": "Spawn Alligator",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "스파운 앨리게이터",
+    "Spawn Alligator"
+  ],
+  "source_id": 3767,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2799
+}

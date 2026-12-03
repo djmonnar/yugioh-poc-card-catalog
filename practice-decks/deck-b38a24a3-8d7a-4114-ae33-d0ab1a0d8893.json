@@ -1,0 +1,59 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-b38a24a3-8d7a-4114-ae33-d0ab1a0d8893",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "9afde3d579431b72448a03024d1666e7df25d99b5bf6ae75d1d2e2504fd06221",
+      "source_id": 3681
+    },
+    {
+      "count": 3,
+      "identity_key": "2f400f2fff7b6a5ccc4151409fc7a45395960470f2f41ef2e0607af5951f5a62",
+      "source_id": 3682
+    },
+    {
+      "count": 3,
+      "identity_key": "14ed19ca22d444a2c0c191e14c53b736907be0e6610c18cc5665837175ce974b",
+      "source_id": 2847
+    },
+    {
+      "count": 1,
+      "identity_key": "e5859dec447867005d3430dc752ec058a9f99d08732f8b605b2d85e1f47cb7a2",
+      "source_id": 3240
+    },
+    {
+      "count": 1,
+      "identity_key": "d812c6451b66762bfc80bf11983503ac26fa383d8dcf77be37cf003c5efdda39",
+      "source_id": 2057
+    },
+    {
+      "count": 1,
+      "identity_key": "54451fe2c21b7acff3f454a1b032396dbb52d0572ab416ff78798ea3749633d0",
+      "source_id": 2814
+    },
+    {
+      "count": 1,
+      "identity_key": "6a708381c382bf7ebf77b64431d364cdf3e5399fa9a05c60f544c38d5853895b",
+      "source_id": 521
+    },
+    {
+      "count": 2,
+      "identity_key": "f5688bab7a82f9eafbabf0fd4f58ab0bd9c243c432ef8ee21579be3365d2e4b5",
+      "source_id": 3629
+    },
+    {
+      "count": 3,
+      "identity_key": "5362ef3bd85c7a82c41abe8c48ed945087cf8bd682665d2c9e875c50baf55c4d",
+      "source_id": 3049
+    },
+    {
+      "count": 2,
+      "identity_key": "146aaaf2744fc0516cd3cd09631e0ff296d50f129ae43d505ed4882eeb3da2d3",
+      "source_id": 3057
+    }
+  ],
+  "name": "리트머스 죽음의검사",
+  "version": 1144
+}

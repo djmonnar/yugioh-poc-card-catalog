@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards252/3713",
+  "attack": 2400,
+  "attribute": 32,
+  "categories": [
+    "지원-인조인간",
+    "지원-시간의 흑마술사",
+    "발동-소환 시",
+    "효과-카드명 변경",
+    "효과-카드 확인",
+    "효과-파괴",
+    "파괴-함정",
+    "효과-공격력 상승",
+    "효과-발동봉쇄"
+  ],
+  "code": 40275470,
+  "defense": 1500,
+  "description": "이 카드명의 ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드의 카드명은, 필드 / 묘지에 존재하는 한 \"인조인간 －사이코 쇼커－\"로 취급한다.\n②: 이 카드를 일반 소환 / 특수 소환했을 경우에 발동할 수 있다. 상대 필드의 함정 카드를 전부 파괴한다(뒷면 표시 카드는 넘겨서 확인한다). 그 후, 이 카드의 공격력은 파괴한 수 × 300 올린다.\n③: 이 카드가 아닌, \"시간의 흑마술사\"의 카드명이 쓰여진 몬스터가 자신의 필드나 묘지에 존재하는 한, 상대는 함정 카드의 효과를 발동할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "869ab97f75c2c49a6f06e96bfb6c153edf7e12f4bb57f504b439850f0b5bd0a7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native252/cards/3713.jpg",
+  "level": 7,
+  "links": [],
+  "name": "인조인간 －사이코 에너지 쇼커－",
+  "name_english": "Jinzo - Energy Shocker",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32,
+  "rarity": "SR",
+  "search_aliases": [
+    "인조인간 －사이코 에너지 쇼커－",
+    "Jinzo - Energy Shocker"
+  ],
+  "source_id": 3713,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2745
+}

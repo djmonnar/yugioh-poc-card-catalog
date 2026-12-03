@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3768",
+  "attack": 1900,
+  "attribute": 2,
+  "categories": [
+    "지원-파충류",
+    "지원-전투",
+    "효과-관통"
+  ],
+  "code": 4611269,
+  "defense": 200,
+  "description": "자신 필드 위에 이 카드 이외의 파충류족 몬스터가 존재할 경우, 자신 필드 위에 존재하는 파충류족 몬스터가 수비 표시 몬스터를 공격했을 때, 그 수비력을 공격력이 넘었으면, 그 수치만큼 상대 라이프에 전투 데미지를 준다.",
+  "draw_enabled": true,
+  "identity_key": "ae050f8fc84696459b2cf8c993c435c69197c6c31a3a5e4f63ee26f378faf3c6",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3768.jpg",
+  "level": 4,
+  "links": [],
+  "name": "라이오 앨리게이터",
+  "name_english": "Lion Alligator",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "라이오 앨리게이터",
+    "Lion Alligator"
+  ],
+  "source_id": 3768,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2800
+}

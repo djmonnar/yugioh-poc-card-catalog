@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3731",
+  "attack": 1800,
+  "attribute": 32,
+  "categories": [
+    "마력카운터",
+    "지원-묘지",
+    "지원-속공 마법",
+    "지원-튜너",
+    "발동-마법 발동 시",
+    "효과-카운터",
+    "효과-레벨 상승",
+    "발동-카운터 제거",
+    "효과-묘지에서 세트"
+  ],
+  "code": 43930492,
+  "defense": 1300,
+  "description": "이 카드명의 ③의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가 몬스터 존에 존재하는 한, 자신 또는 상대가 마법 카드를 발동할 때마다, 이 카드에 마력 카운터를 1개 놓는다.\n②: 이 카드의 레벨은, 이 카드의 마력 카운터의 수만큼 올라간다.\n③: 이 카드의 마력 카운터를 3개 제거하고, 자신 묘지의 속공 마법 카드 1장을 대상으로 하여 발동할 수 있다. 그 카드를 자신의 마법 & 함정 존에 세트한다.",
+  "draw_enabled": true,
+  "identity_key": "24ff7aa41a22b1c6b65adea24029b9ce4de9dfb67ff119d33d40d13a686acb85",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3731.jpg",
+  "level": 4,
+  "links": [],
+  "name": "매직앱소버",
+  "name_english": "Magical Something",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "R",
+  "search_aliases": [
+    "매직앱소버",
+    "Magical Something"
+  ],
+  "source_id": 3731,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2763
+}

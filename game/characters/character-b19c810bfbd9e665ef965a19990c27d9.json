@@ -49,11 +49,26 @@
             "kind": "start_field"
           }
         ]
+      },
+      {
+        "name": "시간의 마술사",
+        "profile_id": "profile-9776d35b-f161-4ba8-9eaa-a2eb5d633525",
+        "skills": [
+          {
+            "card": {
+              "identity_key": "418484ead41f5acba84c6cd8d84354378d53e56df9fb2d4d8da1d13f63526587",
+              "internal_id": 15,
+              "name_ko": "시간의 마술사",
+              "slot": 630
+            },
+            "kind": "start_hand"
+          }
+        ]
       }
     ],
     "skills": []
   },
   "profile_id": "joey",
-  "updated_at": "2026-11-23T06:45:51.824112+00:00",
-  "version": 6256
+  "updated_at": "2026-12-03T14:10:39.977892+00:00",
+  "version": 6453
 }

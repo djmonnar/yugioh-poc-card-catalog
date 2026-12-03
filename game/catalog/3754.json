@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3754",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-베놈",
+    "베놈 카운터",
+    "발동-공격 선언 시",
+    "무효-공격",
+    "효과-배틀 페이즈 종료",
+    "효과-카운터"
+  ],
+  "code": 77972406,
+  "defense": 0,
+  "description": "자신 필드 위에 앞면 표시로 존재하는 \"베놈\"이라는 이름이 붙은 몬스터가 공격 선언을 받았을 때 발동할 수 있다. 상대 몬스터 1장의 공격을 무효로 하고, 배틀 페이즈를 종료한다. 그 후, 공격 몬스터에 베놈 카운터를 1개 놓는다.",
+  "draw_enabled": true,
+  "identity_key": "7fee55e04af07cba928614fa8be2a23dea0997740fac597aeb2246f70063d2ca",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3754.jpg",
+  "level": 0,
+  "links": [],
+  "name": "반격의 독니",
+  "name_english": "Ambush Fangs",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "반격의 독니",
+    "Ambush Fangs"
+  ],
+  "source_id": 3754,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2786
+}

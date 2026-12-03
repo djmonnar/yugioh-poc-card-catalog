@@ -173,6 +173,14 @@
     "card_set": "yokai-volcanic248",
     "schema": 1
   },
+  "content_profile252": {
+    "card_set": "undead-joey252",
+    "schema": 1
+  },
+  "content_profile253": {
+    "card_set": "spell-venom253",
+    "schema": 1
+  },
   "content_relics160": {
     "relic_set": "relics160",
     "schema": 1

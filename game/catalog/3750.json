@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3750",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-패 버리기",
+    "지원-묘지",
+    "지원-전개",
+    "발동-전투 데미지를 받았을 때",
+    "발동-패 버리기",
+    "소환-덱리크루터"
+  ],
+  "code": 28378427,
+  "defense": 0,
+  "description": "자신이 전투 데미지를 받았을 때, 패를 1장 버리고 발동할 수 있다. 받은 그 데미지 수치 이하의 공격력을 가진 몬스터 1장을 덱에서 앞면 공격 표시로 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "f73b142f83afa3d02451ea752efe3232997c0597129248c5efc8b594f2d490b0",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3750.jpg",
+  "level": 0,
+  "links": [],
+  "name": "데미지 콘덴서",
+  "name_english": "Damage Condenser",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "데미지 콘덴서",
+    "Damage Condenser"
+  ],
+  "source_id": 3750,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2782
+}

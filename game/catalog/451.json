@@ -3,7 +3,9 @@
   "art_key": "Cards/451",
   "attack": 100,
   "attribute": 1,
-  "categories": [],
+  "categories": [
+    "지원-베놈"
+  ],
   "code": 22499463,
   "defense": 2000,
   "description": "이 거대한 코브라의 모든\n부분은 단단한 비늘로 덮여\n있습니다.",

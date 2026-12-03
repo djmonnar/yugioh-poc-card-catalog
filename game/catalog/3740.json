@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards253/3740",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "마력카운터",
+    "지원-마법사",
+    "지원-묘지",
+    "발동-파괴 시",
+    "효과-카운터",
+    "발동-묘지로 보내기",
+    "효과-드로우"
+  ],
+  "code": 17896384,
+  "defense": 0,
+  "description": "①: 필드의 앞면 표시의 마법사족 몬스터가 파괴될 때마다 이 카드에 마력 카운터를 1개 놓는다(최대 4개까지).\n②: 마력 카운터가 놓여 있는 이 카드와 자신 필드의 앞면 표시 마법사족 몬스터 1장을 묘지로 보내고 발동할 수 있다. 이 카드에 놓여 있던 마력 카운터의 수만큼, 자신은 덱에서 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "20d4d6997c55610d3a77e63e7058afa851e550184fa54c8f36df9308ab6e604c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native253/cards/3740.jpg",
+  "level": 0,
+  "links": [],
+  "name": "마법족의 결계",
+  "name_english": "Arcane Barrier",
+  "native_type": 131074,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "마법족의 결계",
+    "Arcane Barrier"
+  ],
+  "source_id": 3740,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 마법",
+  "web_slot": 2772
+}

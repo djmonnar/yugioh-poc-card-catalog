@@ -3,7 +3,9 @@
   "art_key": "Cards/1350",
   "attack": 2200,
   "attribute": 32,
-  "categories": [],
+  "categories": [
+    "지원-전개"
+  ],
   "code": 66362965,
   "defense": 1200,
   "description": "자신의 필드 위 몬스터가 상대의 필드 위 몬스터보다 2장 이상 적을 경우, 이 카드는 패에서 특수 소환할 수 있다.",

@@ -1,0 +1,75 @@
+{
+  "banlist_enabled": true,
+  "extra": [
+    {
+      "count": 2,
+      "identity_key": "c65f09df6ba6464a389a3284b0c8a11ceb7639bc60eb83f0c64a4897685ef1e2",
+      "source_id": 3726
+    }
+  ],
+  "id": "deck-a523ea83-7d3e-4564-bac6-2f67e179632c",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "418484ead41f5acba84c6cd8d84354378d53e56df9fb2d4d8da1d13f63526587",
+      "source_id": 15
+    },
+    {
+      "count": 3,
+      "identity_key": "32c56f409d05daf380c11126b3a5c32f426023b32a9aeb1a4cdbbb606d8c4e9b",
+      "source_id": 3717
+    },
+    {
+      "count": 1,
+      "identity_key": "6592675dd00ac845414d0f3aad2780d887db5c790cdaf02f382643a8d3d1da29",
+      "source_id": 3727
+    },
+    {
+      "count": 1,
+      "identity_key": "28a20e04888d38172f9a2c098f2390e90ca146aee81eb70f4fbc898e412465ce",
+      "source_id": 3711
+    },
+    {
+      "count": 2,
+      "identity_key": "4afcec25c8e79eb3045513682b8c194555e0e5ed64bcddfe69fe263f4ab6549a",
+      "source_id": 3716
+    },
+    {
+      "count": 1,
+      "identity_key": "869ab97f75c2c49a6f06e96bfb6c153edf7e12f4bb57f504b439850f0b5bd0a7",
+      "source_id": 3713
+    },
+    {
+      "count": 1,
+      "identity_key": "b0f8ca822c3a0b419c230ae81094230e317defd2d37bca9544e815cd70ad3c2b",
+      "source_id": 3710
+    },
+    {
+      "count": 2,
+      "identity_key": "fd887a9b4e522cae5c9ba570ca9a7ed29ab72daa860a5e960dfc63c8968625d0",
+      "source_id": 3714
+    },
+    {
+      "count": 2,
+      "identity_key": "0bb2738b8c0f97bae245aa4de94804da47187e3f5b721bc9f96639f8f092e673",
+      "source_id": 3709
+    },
+    {
+      "count": 2,
+      "identity_key": "f6edb98a229f06e2cf0aaf29232c554cd87ced2689dfde021e3e8215a00375b9",
+      "source_id": 3708
+    },
+    {
+      "count": 2,
+      "identity_key": "d312ef7c6ff6154a99b1c6dbbf4c45e127b2d31c0e5ae815400284f508c24584",
+      "source_id": 3715
+    },
+    {
+      "count": 1,
+      "identity_key": "727e930b10457d685b1d65398a886b0c5f7a9041ee045074294df48b7e5c6ecb",
+      "source_id": 3725
+    }
+  ],
+  "name": "시간의 흑마술사",
+  "version": 1139
+}

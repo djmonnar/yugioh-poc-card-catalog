@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards252/3709",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-시간의 흑마술사",
+    "지원-묘지",
+    "지원-전개",
+    "발동-묘지에서",
+    "발동-제외",
+    "효과-덱에서 묘지로 보내기",
+    "소환-묘지",
+    "효과-묘지에서 세트"
+  ],
+  "code": 65118318,
+  "defense": 0,
+  "description": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다.\n①: \"어리석은 도굴꾼\"이 아닌, \"시간의 흑마술사\"의 카드명이 쓰여진 카드 1장을 덱에서 묘지로 보낸다. 그 후, 자신이나 상대의 묘지의 몬스터 1장을 자신 필드에 특수 소환할 수 있다.\n②: 묘지의 이 카드를 제외하고 발동할 수 있다. 이하의 어느 카드 1장을 자신 필드에 세트한다.\n●\"어리석은 도굴꾼\"이 아닌, \"시간의 흑마술사\"의 카드명이 쓰여진 자신 묘지의 마법 / 함정 카드\n●상대 묘지의 마법 / 함정 카드",
+  "draw_enabled": true,
+  "identity_key": "0bb2738b8c0f97bae245aa4de94804da47187e3f5b721bc9f96639f8f092e673",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native252/cards/3709.jpg",
+  "level": 0,
+  "links": [],
+  "name": "어리석은 도굴꾼",
+  "name_english": "Foolish Graverobber",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "어리석은 도굴꾼",
+    "Foolish Graverobber"
+  ],
+  "source_id": 3709,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2741
+}

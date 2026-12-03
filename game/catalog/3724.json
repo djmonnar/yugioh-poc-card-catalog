@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards252/3724",
+  "attack": 1000,
+  "attribute": 32,
+  "categories": [
+    "지원-묘지",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "발동-패에서 묘지로 보내졌을 때",
+    "발동-덱에서 묘지로 보내졌을 때",
+    "발동-제외에서 묘지로 보내졌을 때",
+    "효과-덱으로 되돌리기"
+  ],
+  "code": 52823314,
+  "defense": 1000,
+  "description": "이 카드가 묘지로 보내졌을 때, \"마계발 현세행 버스\" 이외의 자신 또는 상대 묘지의 몬스터 1장을 선택하고, 주인의 덱으로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "a437c677d16b851a85ba1eca0273e6b481ddbbef5fb4b5d51e4bdf4f9c7c161a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native252/cards/3724.jpg",
+  "level": 3,
+  "links": [],
+  "name": "마계발 현세행 버스",
+  "name_english": "Tour Bus From the Underworld",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "R",
+  "search_aliases": [
+    "마계발 현세행 버스",
+    "Tour Bus From the Underworld"
+  ],
+  "source_id": 3724,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2756
+}
