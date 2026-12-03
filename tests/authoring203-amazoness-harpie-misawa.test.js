@@ -121,7 +121,7 @@ test('a newer card pack in the database does not stop the 203 studio',()=>{
 });
 
 test('related cards retain Bonding and Amazoness links in a newer catalog',()=>{
-  assert(['catalog203.json','catalog207.json'].includes(CARD_RELATIONS_META198.catalog));
+  assert(Number(/^catalog(\d+)\.json$/.exec(CARD_RELATIONS_META198.catalog)?.[1])>=203,'related cards are built on catalog 203 or a newer pack');
   assert.equal(CARD_RELATIONS198[3342]?.c,45898858);
   for(const id of [176,3341,3340])assert((CARD_RELATIONS198[3342]?.n??[]).includes(id),'Bonding - H2O names '+id);
   assert((CARD_RELATIONS198[176]?.b??[]).includes(3342),'Oxygeddon points back to Bonding - H2O');

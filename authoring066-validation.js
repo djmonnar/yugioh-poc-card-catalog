@@ -1,7 +1,8 @@
 import {traitCardMatches089,sharedTraitRefMatches089} from './authoring089-traits.js?v=20261106-089';
 import {auraValid199} from './authoring199-traits.js';
-import {destructionRewardValid211,traitKindOffered211} from './authoring211-traits.js';
-import {cardMetadata252} from './authoring252-catalog.js?v=20261203-undead-joey252';
+import {destructionRewardValid211} from './authoring211-traits.js';
+import {counterTypeValid253,traitKindOffered253} from './authoring253-counter-traits.js';
+import {cardMetadata253} from './authoring253-catalog.js?v=20261204-spell-venom253';
 // Local preflight explains known server contracts. The server remains authoritative.
 const own=(value,key)=>Object.prototype.hasOwnProperty.call(value??{},key);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
@@ -45,7 +46,7 @@ export function validateAuthoringChange066(snapshot,type,id,fields,{operation='p
   const cards=Array.isArray(raw)?raw:[],source=card=>card.source_id??card.sourceId??card.internal_id,slot=card=>card.web_slot??card.slot,extra=card=>Boolean((card.native_type??card.type??0)&(0x40|0x2000|0x800000|0x4000000)),playable=card=>card&&card.playable!==false&&!card.token&&!card.special;
   const bySource=new Map(cards.map(card=>[source(card),card])),bySlot=new Map(cards.map(card=>[slot(card),card]));
   if(type==='card_limit'||type==='card_setting'){
-    const card=bySource.get(Number(id)),metadata=cardMetadata252(source(card??{}),card?.identity_key),maximum=metadata?.maximumNormalLimit;
+    const card=bySource.get(Number(id)),metadata=cardMetadata253(source(card??{}),card?.identity_key),maximum=metadata?.maximumNormalLimit;
     if(maximum===0){
       if(type==='card_limit')check(!own(fields,'normal_limit')&&!own(fields,'speed_limit'),Object.keys(fields),'효과로 생성되는 토큰에는 덱 제한을 설정할 수 없습니다.');
       else check(fields.stock!==true&&fields.draw_enabled!==true,['stock','draw_enabled'],'효과로 생성되는 토큰은 판매하거나 보상으로 지급할 수 없습니다.');
@@ -73,7 +74,7 @@ export function validateAuthoringChange066(snapshot,type,id,fields,{operation='p
     }
   }
   const validateSkills=(rows,shared,keys,starter=false)=>{
-    const maximum=shared?10:8,kinds=(capabilities.trait_form?.kinds??[]).filter(kind=>traitKindOffered211(kind,shared,starter));
+    const maximum=shared?10:8,kinds=(capabilities.trait_form?.kinds??[]).filter(kind=>traitKindOffered253(kind,shared,starter));
     check(Array.isArray(rows)&&rows.length<=maximum,keys,`특성은 ${maximum}개까지 설정할 수 있습니다.`);
     check(new Set(rows.map(row=>row.kind)).size===rows.length,keys,'같은 종류의 특성은 한 번만 설정할 수 있습니다.');
     for(const row of rows){
@@ -81,6 +82,7 @@ export function validateAuthoringChange066(snapshot,type,id,fields,{operation='p
       check(Boolean(kind),keys,'현재 지원하지 않는 특성이 있습니다. 해당 특성을 제거한 뒤 다시 선택해 주세요.');
       for(const [key,spec] of Object.entries(kind.fields??{})){
         if(spec.type==='integer')check(Number.isSafeInteger(row[key])&&row[key]>=spec.min&&row[key]<=spec.max,keys,`${kind.label}의 수치는 ${spec.min}~${spec.max} 범위여야 합니다.`);
+        if(spec.type==='counter-id')check(counterTypeValid253(row[key]),keys,'사용할 카운터 종류를 다시 선택해 주세요.');
         if(spec.type==='enum')check((shared?['attack','defense','set']:spec.values).includes(row.position),keys,`${kind.label}의 표시 형식을 다시 선택해 주세요.`);
         if(spec.type==='source-card'&&cards.length){
           const ref=shared?row.card:null,card=bySource.get(shared?ref?.internal_id:row.sourceId);

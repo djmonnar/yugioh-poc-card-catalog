@@ -14,6 +14,7 @@ test('generated relations are source_id keyed lists of known cards with a passco
   assert.equal(CARD_RELATIONS_META198.cards,entries.length);
   assert.match(CARD_RELATIONS_META198.catalogSha256,/^[0-9a-f]{64}$/);
   assert.match(CARD_RELATIONS_META198.scriptsSha256,/^[0-9a-f]{64}$/);
+  assert.match(CARD_RELATIONS_META198.ritualSupplySha256,/^[0-9a-f]{64}$/);
   assert.ok(entries.length>600,'relations cover the catalog');
   for(const [id,entry] of entries){
     assert.ok(Number.isSafeInteger(id)&&id>=0,`${id}`);
@@ -45,7 +46,7 @@ test('relations agree with the catalog passcodes and printed text of known cards
   for(const [id,entry] of entries){const card=bySource.get(id);if(card)assert.equal(card.code,entry.c,`${id} passcode`);}
   const named=(id,key)=>(CARD_RELATIONS198[id][key]??[]).map(english);
   assert.deepEqual(named(14,'f'),['Flame Manipulator','Masaki the Legendary Swordsman']);
-  assert.deepEqual(named(363,'rs'),['Black Luster Ritual']);
+  assert.deepEqual(CARD_RELATIONS198[363].rs,[669,2731]);
   assert.deepEqual(named(669,'rm'),['Black Luster Soldier']);
   assert.deepEqual(named(625,'n'),["Queen's Knight","Jack's Knight"]);
   assert.deepEqual(named(759,'n'),['Dark Magician','Magician of Black Chaos']);
@@ -69,7 +70,7 @@ test('dialog relations keep group order, hide empty groups, skip changed passcod
   assert.deepEqual(cardRelations198({...cards[0],code:77},cards,relations),[],'a different card at the same source_id shows nothing');
   assert.deepEqual(cardRelations198(card(8,18),cards,relations),[]);
   assert.deepEqual(cardRelations198({source_id:null},cards,relations),[]);
-  assert.deepEqual(RELATION_GROUPS198.map(group=>group.label),['융합 소재','의식 몬스터','의식 마법','텍스트가 지칭하는 카드','직접 연결한 카드','이 카드를 지칭하는 카드']);
+  assert.deepEqual(RELATION_GROUPS198.map(group=>group.label),['융합 소재','의식 몬스터','의식 소환 마법','텍스트가 지칭하는 카드','직접 연결한 카드','이 카드를 지칭하는 카드']);
 });
 
 test('manual studio links show in both directions after the text relations and ignore stale identities',()=>{
@@ -123,10 +124,25 @@ test('ritual monsters and ritual spells link to each other',()=>{
   const state=fixture041(),cards=normalizeCatalog039(state),ui=mount(state);
   open(ui,cards,363);
   assert.deepEqual(groupKeys(ui.dialog()),['rs']);assert.deepEqual(linkIds(ui.dialog(),'rs'),[669]);
-  assert.ok(ui.dialog().textContent.includes('의식 마법 · 1장'));
+  assert.ok(ui.dialog().textContent.includes('의식 소환 마법 · 1장'));
   open(ui,cards,669);
   assert.deepEqual(groupKeys(ui.dialog()),['rm']);assert.deepEqual(linkIds(ui.dialog(),'rm'),[363]);
   assert.equal(ui.dialog().querySelectorAll('.au-card-back198').length,0,'opening from the catalog starts a fresh trail');
+});
+
+test('reviewed Ritual Summon links honor exact names, attribute and race restrictions',()=>{
+  assert.deepEqual(CARD_RELATIONS198[2731].rm,[363,721]);
+  assert.ok(CARD_RELATIONS198[2731].n.includes(34),'Dark Magician may be material');
+  assert.ok(!CARD_RELATIONS198[2731].rm.includes(34),'Dark Magician is never the summoned monster');
+  assert.deepEqual(CARD_RELATIONS198[3007].rm,[3006]);
+  assert.deepEqual(CARD_RELATIONS198[3408].rm,[3409,3410,3411,3412]);
+  assert.deepEqual(CARD_RELATIONS198[3531].rm,[364,3521]);
+  assert.ok(CARD_RELATIONS198[2729].rm.includes(3127),'Contract supports the DARK Archfiend');
+  assert.ok(!CARD_RELATIONS198[2730].rm.includes(3127),'Blessing cannot summon a DARK monster');
+  assert.deepEqual(CARD_RELATIONS198[3682].rm,[3681]);
+  const cards=[card(3408,73055622),card(3411,60823690),card(3006,72426662)];
+  const spellGroup=cardRelations198(cards[1],cards).find(group=>group.key==='rs');
+  assert.deepEqual(spellGroup.cards.map(row=>row.source_id),[3408]);
 });
 
 test('modified clicks keep the browser default so the related card can open in a new tab',()=>{

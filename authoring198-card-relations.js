@@ -6,7 +6,7 @@ import {CARD_RELATIONS198} from './authoring198-card-relations-data.js';
 export const RELATION_GROUPS198=Object.freeze([
   Object.freeze({key:'f',label:'융합 소재'}),
   Object.freeze({key:'rm',label:'의식 몬스터'}),
-  Object.freeze({key:'rs',label:'의식 마법'}),
+  Object.freeze({key:'rs',label:'의식 소환 마법'}),
   Object.freeze({key:'n',label:'텍스트가 지칭하는 카드'}),
   Object.freeze({key:'m',label:'직접 연결한 카드'}),
   Object.freeze({key:'b',label:'이 카드를 지칭하는 카드',page:12})

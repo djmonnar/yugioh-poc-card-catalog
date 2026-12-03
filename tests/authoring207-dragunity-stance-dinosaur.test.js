@@ -87,6 +87,6 @@ test('preview exposes Kenzan and the ten relic names, descriptions and editable 
     assert.equal(seed.rows.find(row=>row.entity_type==='relic'&&row.entity_id===relic.id).content.description,relic.description);
     assert.deepEqual(seed.capabilities.form.relics.find(form=>form.id===relic.id).bounds,relic.bounds);
   }
-  assert.equal(CARD_RELATIONS_META198.catalog,'catalog207.json');
+  assert(Number(/^catalog(\d+)\.json$/.exec(CARD_RELATIONS_META198.catalog)?.[1])>=207,'related cards are built on catalog 207 or a newer pack');
   assert.deepEqual(CARD_RELATIONS198[3359]?.n,[3157]);
 });
