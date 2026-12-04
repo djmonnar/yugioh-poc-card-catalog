@@ -284,11 +284,20 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   function encounterTraits203(value){return encounterTraitText203(value,{characters:characterProfiles(latestState068()),...traitOptions203()});}
   // (203) Every trait is one folded row "이름 · 값" (closed unless opened before or just added); its editor opens under it.
   function traitOpenKey203(key,kind){return `trait-open203:${currentState.user?.id??''}:${key}:${kind}`;}
+  function rememberFold(disclosure){
+    filters.set(disclosure.dataset.foldKey,disclosure.open);
+  }
+  function bindFoldState(disclosure,key,defaultOpen=false){
+    disclosure.setAttribute('data-fold-key',key);
+    disclosure.open=filters.get(key)??defaultOpen;
+    disclosure.addEventListener('toggle',event=>{
+      if(event.target===disclosure&&disclosure.isConnected)rememberFold(disclosure);
+    });
+  }
   function traitFold203(box,row,key,options){
     const fold=el('details',null,'au-trait-row203'),head=el('summary',null,'au-trait-head203'),openKey=traitOpenKey203(key,row.kind),values=traitValues203(row,options);
     head.append(el('strong',traitLabel203(row,options.definitions)));if(values.length)head.append(el('span',values.join(' · '),'au-trait-values203'));
-    fold.open=filters.get(openKey)===true;
-    fold.addEventListener('toggle',event=>{if(event.target!==fold)return;if(fold.open)filters.set(openKey,true);else filters.delete(openKey);});
+    bindFoldState(fold,openKey);
     fold.append(head,box);return fold;
   }
   // (184) A 위저보드 trait needs Dark Necrofear in the main deck to reveal letters. A note, not an error.
@@ -382,7 +391,11 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     }
     const maximum=shared?10:8,available=definitions.filter(kind=>!rows.some(row=>row.kind===kind.kind));
     if(rows.length<maximum&&available.length){
-      const select=el('select');select.disabled=!currentState.canEdit;select.setAttribute('aria-label','추가할 특성');for(const kind of available){const option=el('option',kind.label);option.value=kind.kind;select.append(option);}
+      const select=el('select'),choiceKey=`trait-choice:${currentState.user?.id??''}:${key}`;
+      select.disabled=!currentState.canEdit;select.setAttribute('aria-label','추가할 특성');select.dataset.editKey=choiceKey;editing041.bind(select);
+      for(const kind of available){const option=el('option',kind.label);option.value=kind.kind;select.append(option);}
+      const chosen=filters.get(choiceKey);
+      if(available.some(kind=>kind.kind===chosen))select.value=chosen;
       const add=button('특성 추가',()=>{
         const definition=definitions.find(kind=>kind.kind===select.value),latest=liveRows();
         if(!definition||latest.some(row=>row.kind===definition.kind))throw Error('이미 추가된 특성입니다. 현재 목록에서 수정해 주세요.');
@@ -407,14 +420,15 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       });add.disabled=!currentState.canEdit;
       // (184) The help of the kind about to be added, so its meaning is visible before adding it.
       const addHelp=el('p','','au-hint au-trait-help184');const showAddHelp=()=>{const chosen=definitions.find(kind=>kind.kind===select.value);addHelp.textContent=COUNTER_TRAIT_HELP253[select.value]??(chosen?traitHelp184(chosen):'');addHelp.hidden=!addHelp.textContent;};
-      select.addEventListener('change',showAddHelp);showAddHelp();host.append(select,add,addHelp);
+      select.addEventListener('change',()=>{filters.set(choiceKey,select.value);showAddHelp();});
+      showAddHelp();host.append(select,add,addHelp);
     }
   }
   function foldForm(host,label,key,renderContent,className){
     const disclosure=el('details',null,className);
     const stateKey=`form-open:${currentState.user?.id??''}:${key}`;
     disclosure.append(el('summary',label));
-    disclosure.open=filters.get(stateKey)===true;
+    bindFoldState(disclosure,stateKey);
     let content=null;
     const showContent=()=>{
       if(content)return;
@@ -424,9 +438,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     };
     if(disclosure.open)showContent();
     disclosure.addEventListener('toggle',event=>{
-      if(event.target!==disclosure||!disclosure.isConnected)return;
-      if(disclosure.open){filters.set(stateKey,true);showContent();}
-      else filters.delete(stateKey);
+      if(event.target===disclosure&&disclosure.isConnected&&disclosure.open)showContent();
     });
     host.append(disclosure);
   }
@@ -911,8 +923,8 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     const profiles=[...new Map(characters.filter(c=>c.profile_id).map(c=>[c.profile_id,c])).values()];if(profiles.length)props.append(field('연출 캐릭터',value.profile_id,{enum:profiles.map(c=>c.profile_id),enumNames:profiles.map(c=>c.profile.name),type:'string'},id=>{const c=profiles.find(c=>c.profile_id===id);return patch(deck,{profile_id:id,art_key:c.art_key,name:c.profile.name});},`${deck.entity_id}.profile`));
     const deckFields=formSchema039(currentState,deck).properties;props.append(field('카드 제한 적용',value.banlist_enabled,{type:'boolean'},v=>patch(deck,{banlist_enabled:v}),`${deck.entity_id}.banlist`),field('덱의 추가 LP',value.lp_bonus??0,deckFields.lp_bonus??{type:'integer',minimum:0,maximum:8000,zeroOrMinimum:100},lp_bonus=>patch(deck,{lp_bonus}),`${deck.entity_id}.lp`),field('시작 패 추가 장수',value.opening_draw_bonus??0,deckFields.opening_draw_bonus??{type:'integer',minimum:0,maximum:3},opening_draw_bonus=>patch(deck,{opening_draw_bonus}),`${deck.entity_id}.opening`));if(currentState.bootstrap?.capabilities?.entities?.deck?.fields?.shared_character_id){const sharedIds=['',...characters.map(c=>c.id)],sharedNames=['연결하지 않음',...characters.map(c=>c.profile.name)];props.append(field('공용 특성 연결',value.use_shared_skills?value.shared_character_id??'':'',{type:'string',enum:sharedIds,enumNames:sharedNames},id=>patch(deck,{shared_character_id:id||null,shared_skill_profile_id:null,use_shared_skills:Boolean(id)}),`${deck.entity_id}.shared_character`));const shared=characters.find(c=>c.id===value.shared_character_id),profiles=shared?.profile.skill_profiles??[];if(value.use_shared_skills&&profiles.length)props.append(field('공용 특성 묶음',value.shared_skill_profile_id??'',{type:'string',enum:['',...profiles.map(p=>p.profile_id)],enumNames:['기본 특성',...profiles.map(p=>p.name)]},id=>patch(deck,{shared_skill_profile_id:id||null}),`${deck.entity_id}.shared_profile`));props.append(el('small','공용 특성은 연결한 덱에 적용됩니다. 아래의 덱 전투 특성도 유지됩니다.','au-hint'));}
     }
-    const settings=el('details',null,'au-deck-settings');settings.open=filters.get(`deck-settings:${deck.entity_id}`)??!(value.main??[]).length;settings.ontoggle=()=>filters.set(`deck-settings:${deck.entity_id}`,settings.open);settings.append(el('summary',composition?'덱 설정 · 이름·카드 제한':'덱 설정 · 이름·상대·전투 특성'),props);host.append(settings,status(deck));
-    if(!composition){sharedTraitsPreview051(settings,value,characters);const traits=el('details',null,'au-trait-editor');traits.append(el('summary',`이 덱의 전투 특성 · ${(value.skills??[]).length}개`));skillFields(traits,value.skills??[],skills=>patch(deck,{skills}),`${deck.entity_id}.skills`,false,()=>entities039(currentState).find(row=>row.entity_type==='deck'&&row.entity_id===deck.entity_id)?.content.skills??[]);ouijaWarning184(traits,value.skills,value.main);settings.append(traits);}
+    const settings=el('details',null,'au-deck-settings');bindFoldState(settings,`deck-settings:${deck.entity_id}`,!(value.main??[]).length);settings.append(el('summary',composition?'덱 설정 · 이름·카드 제한':'덱 설정 · 이름·상대·전투 특성'),props);host.append(settings,status(deck));
+    if(!composition){sharedTraitsPreview051(settings,value,characters);const traits=el('details',null,'au-trait-editor');bindFoldState(traits,`deck-traits:${deck.entity_id}`);traits.append(el('summary',`이 덱의 전투 특성 · ${(value.skills??[]).length}개`));skillFields(traits,value.skills??[],skills=>patch(deck,{skills}),`${deck.entity_id}.skills`,false,()=>entities039(currentState).find(row=>row.entity_type==='deck'&&row.entity_id===deck.entity_id)?.content.skills??[]);ouijaWarning184(traits,value.skills,value.main);settings.append(traits);}
     if(composition)renderDeckSetup068({host,getState:latestState068,entities:entities039,getCharacters:()=>characterProfiles(latestState068()),traitText:encounterTraits203,deckId:deck.entity_id,onBulkAssign:(id,options)=>openEnemyRoutes071(id,{...options,fromDeck101:true}),el,button,field,patch,stageMany:onStageMany071,renderEncounter:encounterForm068,onNavigate,onSaveDrafts:onSaveDrafts060,manualSaveControl:manualSaveControl060,filters,registerSave068:setup=>{localDeckSetup068=setup;onPrepareDeckSetup068(setup);},rerender:({force=false}={})=>render('decks',currentRoot,latestState068(),{force})});
     host.append(el('p','카드에 금지·제한·준제한과 스피드 제한을 표시합니다. 스피드 제한은 같은 숫자의 카드 전체를 합산합니다.','au-hint au-limit-guide'));
     const split=el('div',null,'au-deck-workspace'),owned=el('section',null,'au-deck-owned'),catalog=el('section',null,'au-deck-catalog'),tabs=el('div',null,'au-deck-tabs');tabs.setAttribute('aria-label','덱 카드 보기');const activeView=filters.get(`deck-view:${deck.entity_id}`)??'cards';split.dataset.mobileView=activeView;for(const [mode,label] of [['deck',`내 덱 · ${(value.main??[]).reduce((n,r)=>n+r.count,0)}장`],['cards','카드 찾기']]){const tab=button(label,()=>{filters.set(`deck-view:${deck.entity_id}`,mode);split.dataset.mobileView=mode;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));});tab.dataset.mode=mode;tab.setAttribute('aria-pressed',String(mode===activeView));tabs.append(tab);}host.append(tabs);
@@ -978,7 +990,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     if(prominentLp)props.append(field('상대 추가 LP',value.lp_bonus??0,{type:'integer',minimum:0,maximum:8000,zeroOrMinimum:100},lp_bonus=>change({lp_bonus}),`${key}.lp`));
     host.append(props);if(traits.choices.length===1)host.append(el('p','이 캐릭터에는 등록된 공용 특성이 없습니다. 필요하면 세부 설정에서 직접 추가할 수 있습니다.','au-hint'));
     sharedTraitsPreview051(host,value,characters);
-    const advanced=el('details',null,'au-encounter-advanced068');advanced.open=filters.get(`${key}.advanced068`)??false;advanced.ontoggle=()=>filters.set(`${key}.advanced068`,advanced.open);advanced.append(el('summary',`세부 설정 · 이름·LP·직접 특성 ${(value.skills??[]).length}개`));
+    const advanced=el('details',null,'au-encounter-advanced068');bindFoldState(advanced,`${key}.advanced068`);advanced.append(el('summary',`세부 설정 · 이름·LP·직접 특성 ${(value.skills??[]).length}개`));
     const extra=el('div',null,'au-form-grid');extra.append(field('상대 이름',value.name,{type:'string',maxLength:100},name=>change({name}),`${key}.name`),field('상대 덱 표시 이름',value.deck_name??deck.content.deck_name,{type:'string',maxLength:100},deck_name=>change({deck_name}),`${key}.deck_name`),...(prominentLp?[]:[field('상대 추가 LP',value.lp_bonus??0,{type:'integer',minimum:0,maximum:8000,zeroOrMinimum:100,description:'0이면 연결된 공용 특성의 LP를 사용합니다.'},lp_bonus=>change({lp_bonus}),`${key}.lp`)]),field('시작 패 추가 장수',value.opening_draw_bonus??0,{type:'integer',minimum:0,maximum:3},opening_draw_bonus=>change({opening_draw_bonus}),`${key}.opening`),field('상대 카드 제한 적용',value.banlist_enabled,{type:'boolean'},banlist_enabled=>change({banlist_enabled}),`${key}.banlist`));advanced.append(extra);
     skillFields(advanced,value.skills??[],skills=>change({skills}),`${key}.skills`,false,()=>getEntry()?.encounter?.skills??[]);ouijaWarning184(advanced,value.skills,deck?.content?.main);advanced.append(el('p','직접 설정한 특성은 공용 특성과 함께 적용됩니다. 같은 종류가 겹치면 직접 설정한 값을 사용합니다.','au-hint'));host.append(advanced);
   }
@@ -1044,10 +1056,27 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     const displayCandidates=()=>{
       const rows=deckOptions041(decks,{query:query.value,exclude:entries.map(row=>row.deck_id),cards:currentCards,characters}),selectedKeys=new Set(groupExactDecks041(summaries.filter(row=>entries.some(entry=>entry.deck_id===row.id))).map(group=>group.key)),allGroups=groupExactDecks041(rows),groups=showCopies.checked?allGroups:allGroups.filter(group=>!selectedKeys.has(group.key)),hidden=allGroups.filter(group=>selectedKeys.has(group.key)).reduce((sum,group)=>sum+group.rows.length,0),pages=Math.max(1,Math.ceil(groups.length/12));let page=Math.min(filters.get('chapter-page')??1,pages);filters.set('chapter-page',page);results.replaceChildren();pager.replaceChildren();copyHint.textContent=`${groups.length}개 구성${!showCopies.checked&&hidden?` · 이미 편성된 덱과 같은 구성 ${hidden}개 숨김`:''}. 같은 구성의 복사본은 묶어서 표시합니다.`;
       if(!groups.length)results.append(el('p',query.value?'일치하는 새로운 구성이 없습니다.':'추가할 새로운 덱 구성이 없습니다. 같은 구성도 보기에서 복사본을 확인할 수 있습니다.','au-empty'));
-      for(const group of groups.slice((page-1)*12,page*12)){let summary=group.representative;
+      for(const group of groups.slice((page-1)*12,page*12)){
+        const choiceKey=`chapter-candidate:${currentState.user?.id??''}:${entity.entity_id}:${group.representative.id}`;
+        let summary=group.rows.find(item=>item.id===filters.get(choiceKey))??group.representative;
         const row=el('article',null,'au-assignment-row'),info=el('div',null,'au-assignment-info'),actions=el('div',null,'au-assignment-actions'),readiness=deckReadiness041(summary.entity,currentCards,{requireLimits:false});row.dataset.deckId=summary.id;info.append(el('strong',summary.displayTitle),el('small',summary.detail,'au-hint'));if(!readiness.ready)info.append(el('small',readiness.message,'au-readiness'));
         const add=button('후보에 추가',()=>changeEntries(current=>{const liveDeck=entities039(currentState).find(entity=>entity.entity_type==='deck'&&entity.entity_id===summary.id);if(!liveDeck||!deckReadiness041(liveDeck,currentCards,{requireLimits:false}).ready)throw Error('덱 구성을 완성한 뒤 추가해 주세요.');if(current.some(r=>r.deck_id===summary.id))return current;if(current.length>=100)throw Error('한 구역에는 후보 덱을 100개까지 넣을 수 있습니다.');return [...current,{deck_id:summary.id,weight:1}];}),'au-primary');add.disabled=!currentState.canEdit||!readiness.ready||entries.length>=100;
-        const edit=button('덱 편집',()=>{selected.set('decks',summary.id);onNavigate('decks',summary.id);});if(group.rows.length>1){const duplicate=el('details',null,'au-identical-decks'),choose=el('select');duplicate.append(el('summary',`같은 구성 ${group.rows.length}개 · 덱 선택`));choose.setAttribute('aria-label','동일 구성 덱 선택');for(const item of group.rows){const option=el('option',item.detail);option.value=item.id;choose.append(option);}choose.value=summary.id;choose.onchange=()=>{summary=group.rows.find(item=>item.id===choose.value)??group.representative;row.dataset.deckId=summary.id;info.querySelector('small').textContent=summary.detail;add.disabled=!currentState.canEdit||!deckReadiness041(summary.entity,currentCards,{requireLimits:false}).ready||entries.length>=100;};duplicate.append(choose);info.append(duplicate);}actions.append(add,edit);row.append(info,actions);results.append(row);
+        const edit=button('덱 편집',()=>{selected.set('decks',summary.id);onNavigate('decks',summary.id);});
+        if(group.rows.length>1){
+          const duplicate=el('details',null,'au-identical-decks'),choose=el('select');
+          bindFoldState(duplicate,`${choiceKey}.open`);
+          duplicate.append(el('summary',`같은 구성 ${group.rows.length}개 · 덱 선택`));
+          choose.setAttribute('aria-label','동일 구성 덱 선택');choose.dataset.editKey=choiceKey;editing041.bind(choose);
+          for(const item of group.rows){const option=el('option',item.detail);option.value=item.id;choose.append(option);}
+          choose.value=summary.id;
+          choose.onchange=()=>{
+            summary=group.rows.find(item=>item.id===choose.value)??group.representative;
+            filters.set(choiceKey,summary.id);row.dataset.deckId=summary.id;info.querySelector('small').textContent=summary.detail;
+            add.disabled=!currentState.canEdit||!deckReadiness041(summary.entity,currentCards,{requireLimits:false}).ready||entries.length>=100;
+          };
+          duplicate.append(choose);info.append(duplicate);
+        }
+        actions.append(add,edit);row.append(info,actions);results.append(row);
       }
       if(pages>1){for(const [label,next] of [['이전',page-1],['다음',page+1]]){const b=button(label,()=>{filters.set('chapter-page',next);displayCandidates();});b.disabled=next<1||next>pages;pager.append(b);}pager.insertBefore(el('span',`${page} / ${pages} · ${groups.length}개 구성`),pager.lastChild);}
     };query.oninput=()=>{filters.set('chapter-query',query.value);filters.set('chapter-page',1);displayCandidates();};query.addEventListener('compositionend',displayCandidates);showCopies.onchange=()=>{filters.set('chapter-show-copies',showCopies.checked);filters.set('chapter-page',1);displayCandidates();};displayCandidates();
@@ -1122,8 +1151,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       // its summary names every trait with its values, and each trait below is one folded row.
       const traits=el('details',null,'au-starter-traits203'),traitsKey=`${prefix}.traits-open203`,traitsHead=el('summary',null,'au-trait-section203'),lines=traitLines203(config.traits,traitOptions203());
       traitsHead.append(el('strong',`시작 특성 · ${config.traits.length}개`));if(lines.length)traitsHead.append(el('span',lines.join(' · '),'au-trait-values203'));
-      traits.open=filters.get(traitsKey)===true;
-      traits.addEventListener('toggle',event=>{if(event.target!==traits)return;if(traits.open)filters.set(traitsKey,true);else filters.delete(traitsKey);});
+      bindFoldState(traits,traitsKey);
       traits.append(traitsHead,el('p','이 시작 덱으로 연 원정의 듀얼마다 적용됩니다.','au-hint'));
       skillFields(traits,config.traits,rows=>{filters.set(traitsKey,true);return save({traits:rows});},`${prefix}.traits`,true,()=>read().traits??[],kind=>kind!=='lp_bonus',true);
       content.append(traits);
@@ -1164,8 +1192,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     for(const entry of entries){
       const summary=summaries.get(entry.deck_id),row=el('details',null,'au-starter-row au-starter-fold203'),head=el('summary',null,'au-starter-head203'),info=el('div',null,'au-starter-summary'),actions=el('div',null,'au-starter-actions'),rename=el('details',null,'au-starter-edit');
       const names=el('div'),renameKey=`starter.rename:${entry.starter_id}`,openKey=`starter-open203:${currentState.user?.id??''}:${entry.starter_id}`;
-      row.open=filters.get(openKey)===true;
-      row.addEventListener('toggle',event=>{if(event.target!==row)return;if(row.open)filters.set(openKey,true);else filters.delete(openKey);});
+      bindFoldState(row,openKey);
       const startLoadout={lp:4000,gold:0,traits:[],relic_ids:[],...entry.start_loadout},facts=[];
       if(summary)facts.push(`메인 ${summary.readiness.mainCount}장 · EX ${summary.readiness.extraCount}장`);
       if(loadoutCapability)facts.push(`${startLoadout.lp.toLocaleString('ko-KR')} LP · ${startLoadout.gold.toLocaleString('ko-KR')} G`);
@@ -1177,8 +1204,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       row.append(head);
       if(summary)names.append(el('small',`관리용 제목 · ${summary.title}`,'au-hint'));
       info.append(names);
-      rename.open=filters.get(renameKey)===true;
-      rename.ontoggle=()=>filters.set(renameKey,rename.open);
+      bindFoldState(rename,renameKey);
       rename.append(el('summary','이름 편집'),field('게임 표시 이름',entry.name,{type:'string',minLength:1,maxLength:80},name=>{
         const live=latest();return patch(live,{entries:(live.content.entries??[]).map(r=>r.starter_id===entry.starter_id?{...r,name}:r)});
       },`starter.${entry.starter_id}.name`));
@@ -1203,7 +1229,10 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     if(section==='characters'){const picture=el('img');picture.className='au-character-picture';if(value.portrait)picture.src=portraitUrl081(value.portrait);else picture.hidden=true;picture.alt=value.name??'';box.prepend(picture);if(onUpload){const input=el('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';input.setAttribute('aria-label','캐릭터 이미지 업로드');input.disabled=!currentState.canEdit;input.onchange=async()=>{const file=input.files?.[0];if(!file)return;input.disabled=true;try{const portrait=await onUpload(file);await patch(entity,{portrait});}catch(e){onError(e);}finally{input.value='';input.disabled=!currentState.canEdit;}};box.append(input);}}if(!Object.keys(schema.properties).length)box.append(el('p','편집 항목의 범위를 확인하는 중입니다.','au-hint'));host.append(box);
     if(section==='packs'){const remove=button('카드팩 삭제',()=>patch(entity,{},'delete'));remove.disabled=!currentState.canEdit;host.append(remove);}if(section==='shop')host.append(button('판매 카드 관리',()=>onNavigate('cards')),button('판매 유물 관리',()=>onNavigate('relics')));
   }
-  function render(section,root,state,{force=false}={}){if(deckDeletionDialog153?.open&&(section!=='decks'||!state.canEdit||state.user?.id!==currentState?.user?.id))deckDeletionDialog153.close();const previousRoot=currentRoot,previousSection=currentState?.section,previousEditability=currentState?.canEdit,previousOwner=currentState?.user?.id;currentRoot=root;currentState={...state,section};currentCards=normalizeCatalog039(state);refreshManualControls060();if(editing041.defer(()=>render(section,root,currentState,{force:true}),{force:force||previousRoot!==root||previousSection!==section||previousEditability!==state.canEdit||previousOwner!==state.user?.id})){if(!editing041.isSelecting())refreshCatalog041?.();return false;}const scrollPositions056=previousRoot===root&&previousSection===section&&previousEditability===state.canEdit&&previousOwner===state.user?.id?scrollSnapshot056(root):[];const openCardId=dialog?.open?Number(dialog.dataset.source):null,active=doc.activeElement,editKey=active?.dataset?.editKey,range=editKey&&typeof active.selectionStart==='number'?[active.selectionStart,active.selectionEnd]:null;refreshCatalog041=null;localDeckSetup068=null;onPrepareDeckSetup068(null);root.replaceChildren();const host=el('div',null,'au-view');root.append(host);if(section==='cards'){title(host,'카드 도감','카드 정보를 확인하고 등급·판매·보상·카테고리를 편집하세요.');cardsPanel(host);}else if(section==='decks')deckPanel(host);else if(section==='chapters')chaptersPanel(host);else if(section==='starters')startersPanel(host);else if(section==='recovery'){title(host,'이전 자료','예전 기기에 남은 편집본은 복구 보관소에 보존됩니다. 자동으로 게임 설정을 바꾸지 않습니다.');for(const item of state.recoveries??entities039(state).filter(e=>e.entity_type==='recovery_archive').map(e=>({id:e.entity_id,name:e.content.source_key?.includes('starter')?'이전 시작 덱':e.content.source_key?.includes('character')?'이전 캐릭터 자료':e.content.source_key?.includes('review')?'이전 카드 검토':e.content.source_key?.includes('content')?'이전 원정 콘텐츠':'이전 덱·편집본',status:`DB 복구 보관소 · ${Math.ceil((e.content.bytes??0)/1024)}KB`,download:onRecoveryRead?()=>onRecoveryRead(e.entity_id):null}))){const row=el('section',null,'au-panel');row.append(el('h2',item.name??'이전 편집본'),el('p',item.status??'보관됨'));if(item.download)row.append(button('원문 내려받기',item.download));host.append(row);}}else if(section==='history')renderHistoryPanel170({host,doc,el,button,source:history170,db:state.canEdit?historyDb171:null,onShowCards:sha=>{const state=filters.get('cards'),next={flags170:['recent'],recent170:sha,page:1};recentCards170.delete(sha);if(state)Object.assign(state,next);else pendingCatalog170={...next};return onNavigate('cards');}});else genericPanel(host,section);if(openCardId!==null){const card=currentCards.find(c=>c.source_id===openCardId);if(card)openCard(card);}if(editKey){const target=[...root.querySelectorAll('[data-edit-key]'),...(dialog?.open?dialog.querySelectorAll('[data-edit-key]'):[])].find(n=>n.dataset.editKey===editKey);if(target){target.focus({preventScroll:true});if(range&&target.setSelectionRange&&target.type!=='number')try{target.setSelectionRange(...range);}catch{}}}restoreScroll056(scrollPositions056);editing041.refreshSignal();return true;}
+  function render(section,root,state,{force=false}={}){if(deckDeletionDialog153?.open&&(section!=='decks'||!state.canEdit||state.user?.id!==currentState?.user?.id))deckDeletionDialog153.close();const previousRoot=currentRoot,previousSection=currentState?.section,previousEditability=currentState?.canEdit,previousOwner=currentState?.user?.id;currentRoot=root;currentState={...state,section};currentCards=normalizeCatalog039(state);refreshManualControls060();if(editing041.defer(()=>render(section,root,currentState,{force:true}),{force:force||previousRoot!==root||previousSection!==section||previousEditability!==state.canEdit||previousOwner!==state.user?.id})){if(!editing041.isSelecting())refreshCatalog041?.();return false;}const samePanel=previousRoot===root&&previousSection===section&&previousEditability===state.canEdit&&previousOwner===state.user?.id;
+    // A details element changes before its asynchronous toggle event arrives.
+    if(samePanel)for(const disclosure of root.querySelectorAll('[data-fold-key]'))rememberFold(disclosure);
+    const scrollPositions056=samePanel?scrollSnapshot056(root):[];const openCardId=dialog?.open?Number(dialog.dataset.source):null,active=doc.activeElement,editKey=active?.dataset?.editKey,range=editKey&&typeof active.selectionStart==='number'?[active.selectionStart,active.selectionEnd]:null;refreshCatalog041=null;localDeckSetup068=null;onPrepareDeckSetup068(null);root.replaceChildren();const host=el('div',null,'au-view');root.append(host);if(section==='cards'){title(host,'카드 도감','카드 정보를 확인하고 등급·판매·보상·카테고리를 편집하세요.');cardsPanel(host);}else if(section==='decks')deckPanel(host);else if(section==='chapters')chaptersPanel(host);else if(section==='starters')startersPanel(host);else if(section==='recovery'){title(host,'이전 자료','예전 기기에 남은 편집본은 복구 보관소에 보존됩니다. 자동으로 게임 설정을 바꾸지 않습니다.');for(const item of state.recoveries??entities039(state).filter(e=>e.entity_type==='recovery_archive').map(e=>({id:e.entity_id,name:e.content.source_key?.includes('starter')?'이전 시작 덱':e.content.source_key?.includes('character')?'이전 캐릭터 자료':e.content.source_key?.includes('review')?'이전 카드 검토':e.content.source_key?.includes('content')?'이전 원정 콘텐츠':'이전 덱·편집본',status:`DB 복구 보관소 · ${Math.ceil((e.content.bytes??0)/1024)}KB`,download:onRecoveryRead?()=>onRecoveryRead(e.entity_id):null}))){const row=el('section',null,'au-panel');row.append(el('h2',item.name??'이전 편집본'),el('p',item.status??'보관됨'));if(item.download)row.append(button('원문 내려받기',item.download));host.append(row);}}else if(section==='history')renderHistoryPanel170({host,doc,el,button,source:history170,db:state.canEdit?historyDb171:null,onShowCards:sha=>{const state=filters.get('cards'),next={flags170:['recent'],recent170:sha,page:1};recentCards170.delete(sha);if(state)Object.assign(state,next);else pendingCatalog170={...next};return onNavigate('cards');}});else genericPanel(host,section);if(openCardId!==null){const card=currentCards.find(c=>c.source_id===openCardId);if(card)openCard(card);}if(editKey){const target=[...root.querySelectorAll('[data-edit-key]'),...(dialog?.open?dialog.querySelectorAll('[data-edit-key]'):[])].find(n=>n.dataset.editKey===editKey);if(target){target.focus({preventScroll:true});if(range&&target.setSelectionRange&&target.type!=='number')try{target.setSelectionRange(...range);}catch{}}}restoreScroll056(scrollPositions056);editing041.refreshSignal();return true;}
   return {render,openCard,prepareSave068(scope={}){if(localDeckSetup068&&(scope.deckSetup068===localDeckSetup068.deckId||scope.routes071!=null&&scope.routes071===localDeckSetup068.scope071||scope.id==null&&!scope.keys&&!scope.types))return localDeckSetup068.prepare?.();},cancelLocalSetup068(){return localDeckSetup068?.cancel?.();},selectDeck(id){selected.set('decks',id);let label=null;for(const node of currentRoot?.querySelectorAll('.au-deck-option170')??[]){const on=node.getAttribute('data-deck-id')===id;node.classList.toggle('active',on);node.setAttribute('aria-current',String(on));if(on)label=node.textContent;}const current=currentRoot?.querySelector('.au-deck-current170');if(current&&label)current.textContent=`편집 중 · ${label}`;},restoreCatalog170(partial={}){const state=filters.get('cards');if(state)Object.assign(state,catalogDefaults170(),partial);else pendingCatalog170={...partial};},selectEntity065(section,id,entryId){selected.set(section,id);if(section==='chapters'&&entryId){filters.set(`chapter-selected066:${id}`,entryId);filters.set(`chapter-mode066:${id}`,'editor');}},revealFields065(type,id,fields=[]){
     const prefix=entityKey039(type,id),roots=type.startsWith('card_')&&dialog?.open?[dialog]:[currentRoot],labels=fields.map(key=>names[key]??authoringFieldNames066[key]??key),controls=roots.flatMap(root=>[...root.querySelectorAll('[data-edit-key]')]);
     let target=controls.find(node=>fields.some(key=>node.dataset.editKey===`${prefix}.${key}`||node.dataset.editKey.startsWith(`${prefix}.${key}.`)));

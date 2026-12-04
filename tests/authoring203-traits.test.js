@@ -124,3 +124,63 @@ test('203 character shared traits offer both kinds and write {kind}',async t=>{
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
   assert.deepEqual(ui.errors,[]);
 });
+
+test('an unapplied trait choice survives a same-character refresh and stays separate for each group',async t=>{
+  const state=withTraits203(fixture041());
+  character(state,[],[{profile_id:'p203',name:'묶음',skills:[]}]);
+  const ui=mounted(t,state,'characters',CHAR);
+  const [common,profile]=addSelects(ui.root);
+  common.value='lp_barrier';common.fire('change');
+  profile.value='highlander';profile.fire('change');
+
+  ui.panels.render('characters',ui.root,state);
+  const [refreshedCommon,refreshedProfile]=addSelects(ui.root);
+  assert.notEqual(refreshedCommon,common);
+  assert.equal(refreshedCommon.value,'lp_barrier');
+  assert.equal(refreshedProfile.value,'highlander');
+  addButtonFor(refreshedProfile).click();await tick();
+  assert.deepEqual(ui.writes.at(-1)[2].skill_profiles,[{profile_id:'p203',name:'묶음',skills:[{kind:'highlander'}]}]);
+});
+
+test('a remount before native toggle delivery preserves an open section and its trait rows',t=>{
+  const state=withTraits203(fixture041());character(state,[{kind:'lp_barrier'}]);
+  const ui=mounted(t,state,'characters',CHAR);
+  const section=()=>ui.root.querySelector('.au-character-traits');
+  const trait=()=>section().querySelector('.au-trait-row203');
+  trait().open=true;
+  ui.panels.render('characters',ui.root,state);
+  assert.equal(trait().open,true);
+
+  section().open=false;
+  ui.panels.render('characters',ui.root,state);
+  assert.equal(section().open,false);
+
+  section().open=true;
+  ui.panels.render('characters',ui.root,state);
+  assert.equal(section().open,true);
+  assert.equal(trait().open,true);
+});
+
+for(const section of ['starters','decks']){
+  test(`rebuilding a ${section} trait pane keeps it open and preserves its unapplied choice`,t=>{
+    const state=withTraits203(fixture041());
+    state.bootstrap.capabilities.starter_loadout={lp_max:1000000,gold_max:1000000,relics_max:70};
+    const target=state.entities.find(row=>row.entity_type===(section==='starters'?'starter_list':'deck'));
+    const ui=mounted(t,state,section,target.entity_id);
+    const selectors=section==='starters'
+      ? ['.au-starter-fold203','.au-starter-loadout','.au-starter-traits203']
+      : ['.au-deck-settings','.au-trait-editor'];
+    for(const selector of selectors){
+      const disclosure=ui.root.querySelector(selector);
+      if(selector==='.au-starter-loadout')open(disclosure);
+      else disclosure.open=true;
+    }
+    const pane=()=>ui.root.querySelector(selectors.at(-1));
+    const select=field041(pane(),'추가할 특성');
+    select.value='highlander';select.fire('change');
+
+    ui.panels.render(section,ui.root,state);
+    for(const selector of selectors)assert.equal(ui.root.querySelector(selector).open,true,selector);
+    assert.equal(field041(pane(),'추가할 특성').value,'highlander',section);
+  });
+}

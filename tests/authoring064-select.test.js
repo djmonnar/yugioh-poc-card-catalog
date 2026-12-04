@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {AuthoringStore039,PROJECT039,IDENTITY039} from '../authoring039-store.js';
 import {mountAuthoringShell039} from '../authoring039-shell.js';
+import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {Document041,fixture041,field041,button041,deckOptions170,activeDeck170} from './authoring041-test-dom.js';
 
 // The existing DOM boundary models ordinary browser events and node identity.
@@ -10,6 +11,33 @@ import {Document041,fixture041,field041,button041,deckOptions170,activeDeck170} 
 const copy=structuredClone,hash=value=>createHash('sha256').update(value).digest('hex');
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const settle=async()=>{await new Promise(resolve=>setImmediate(resolve));await pause(10);};
+
+test('a chapter candidate chosen from identical decks survives a panel refresh',t=>{
+  const state=fixture041(),deck=state.entities.find(row=>row.entity_id==='fixture-deck-020');
+  const alternateId='fixture-deck-mobile-copy';
+  state.entities.push({...copy(deck),entity_id:alternateId});
+  const document=new Document041(),root=document.createElement('main'),writes=[];
+  document.body.append(root);
+  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args)});
+  t.after(()=>panels.destroy());
+  panels.render('chapters',root,state);
+  const search=field041(root,'후보 덱 검색');
+  search.value=deck.content.deck_name;
+  search.fire('input');
+  const disclosure=()=>root.querySelector('.au-identical-decks');
+  disclosure().open=true;
+  const select=()=>field041(disclosure(),'동일 구성 덱 선택');
+  assert.notEqual(select().value,alternateId);
+  select().value=alternateId;
+  select().fire('change');
+
+  panels.render('chapters',root,state);
+  assert.equal(select().value,alternateId);
+  assert.equal(disclosure().open,true);
+  button041(disclosure().closest('article'),'후보에 추가').click();
+  assert.equal(writes.at(-1)[2].entries.at(-1).deck_id,alternateId);
+});
+
 class DraftStorage064{
   values=new Map();
   getItem(key){return this.values.get(key)??null;}

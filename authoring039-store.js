@@ -1,9 +1,11 @@
 // One database snapshot and one serial, idempotent authoring queue.
-// Local storage holds only unfinished writes/recovery receipts, never a second catalog.
+// Keep unfinished writes and recovery receipts separate from the read cache.
 import {parseMapRules052,parseMapPatch052} from './authoring052-map.js?v=20261030-052';
 import {rejectionReason065,validationInfo065} from './authoring065-errors.js?v=20261101-065';
 import {completeEventText066,validateAuthoringChange066} from './authoring066-validation.js?v=20261101-066';
 import {gameIdentityAccepts253} from './authoring253-identity.js?v=20261204-spell-venom253';
+import {createAuthoringCache256,readAuthoringCache256} from './authoring256-cache.js';
+import {decodeAuthoringParts256,encodeAuthoringParts256,knownAuthoringParts256,mergeAuthoringParts256,sha256256 as digest} from './authoring256-sync.js';
 import {batchChanges068,batchFields068,batchWriteState068,restoreBatch068,enqueueBatch068,drainBatch068,getRejectedBatch068 as readRejectedBatch068,releaseRejectedBatch068 as releaseBatch068,resolveBatchConflict068} from './authoring068-batch.js?v=20261102-068';
 export const PROJECT039 = 'ygoclassic-expedition';
 export const IDENTITY039 = Object.freeze({base_catalog_sha256:'b73dd51c78aeab8c9beebf936b46e4cac16040e70df3a7980dec38c40db21e09',catalog035_sha256:'b5f1e9749cec0c1497c5fdcbfb2dc9c64895dcd859f083ec0ec4014580f05308',native_manifest_sha256:'4674de031c9e3044c86b90fcd402d9533d9353347802f268863746bf3bd7e4d7'});
@@ -94,10 +96,6 @@ function categoryGroupOrderRows056(envelope){
   validEntity(envelope.entity);need(envelope.entity.entity_type==='category_group_order','카테고리 묶음 순서 항목을 확인할 수 없습니다.');
   return [envelope.entity];
 }
-async function digest(text,crypto) {
-  const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
-  return [...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');
-}
 export async function normalizeBootstrap039(raw,crypto=globalThis.crypto) {
   need(object(raw) && raw.schema === 1 && raw.kind === 'unified039-bootstrap' && raw.project_id === PROJECT039 && integer(raw.project_revision) && typeof raw.unchanged === 'boolean','통합 DB 응답을 확인할 수 없어.');
   need(object(raw.permissions) && typeof raw.permissions.can_edit === 'boolean','DB 편집 권한 응답이 올바르지 않아.');
@@ -141,17 +139,18 @@ export class AuthoringStore039 {
   // (203) Supabase 전송량: the conditional check runs every 60 s while the tab is shown and someone uses it, every
   // 5 minutes after 10 minutes without a tap or key, never while hidden; showing the tab again checks at once only
   // when the last check is at least half a period old. Unchanged answers carry no entities or game payload.
-  constructor({client,storage=globalThis.localStorage,crypto=globalThis.crypto,debounceMs=400,idleRefreshMs=400,pollMs=60000,idlePollMs=300000,idleAfterMs=600000,redirectUrl=globalThis.location?.href,events=globalThis,visibility=globalThis.document}={}) {
+  constructor({client,storage=globalThis.localStorage,crypto=globalThis.crypto,debounceMs=400,idleRefreshMs=400,pollMs=60000,idlePollMs=300000,idleAfterMs=600000,redirectUrl=globalThis.location?.href,events=globalThis,visibility=globalThis.document,cacheScope=null,snapshotCache=cacheScope?createAuthoringCache256():null}={}) {
     need(client?.rpc && client?.auth,'DB 연결이 필요해.');
     Object.assign(this,{client,storage,crypto,debounceMs,idleRefreshMs,pollMs,idlePollMs,idleAfterMs,redirectUrl,events,visibility});
     this.listeners=new Map(); this.queue=[]; this.user=null; this.bootstrap=null; this.phase='loading'; this.error=null; this.pendingRevision=null; this.fetchedRevision=null; this.generation=0; this.busy=false; this.stopped=false; this.failures=0; this.refreshTask=null; this.retryRequestId=null; this.retryNotBefore=0; this.conflictInfo=null;
     this.checkedAt083=null;this.savedAt083=null;this.readError083=null;this.activeAt203=Date.now();
+    this.cacheScope256=cacheScope;this.snapshotCache256=snapshotCache;
     this.online=()=>this.retry();
     this.visible170=()=>{if(this.hidden170())return;this.activeAt203=Date.now();if(this.due203(this.pollMs/2))this.pollOnce170();};
     this.activity203=()=>{const now=Date.now(),wasIdle=this.idle203(now);this.activeAt203=now;if(wasIdle&&this.due203(this.pollMs))this.pollOnce170();};
   }
   subscribe(fn,{readOnlyGame=false}={}) { this.listeners.set(fn,readOnlyGame); fn(this.snapshot({readOnlyGame})); return ()=>this.listeners.delete(fn); }
-  canEdit083(){return !!this.user&&this.bootstrap?.permissions?.can_edit===true;}
+  canEdit083(){return !!this.user&&!this.cacheEditRevoked256&&this.bootstrap?.permissions?.can_edit===true;}
   viewBootstrap039() {
     if(!this.bootstrap){this.viewGame039=null;return null;}
     const {game,gameEnvelope,gamePayload,game_payload,catalog,...editable}=this.bootstrap;
@@ -163,8 +162,8 @@ export class AuthoringStore039 {
   }
   snapshot({readOnlyGame=false}={}) {
     if(this.refreshTask?.generation===this.generation)this.refreshTask.checkingExposed083=true;
-    const entities=clone(this.bootstrap?.authoring?.entities ?? []);
-    for (const item of this.queue) for (const q of batchChanges068(item)) {
+    const entities=clone(this.cacheEditRevoked256?[]:this.bootstrap?.authoring?.entities??[]);
+    for (const item of this.cacheEditRevoked256?[]:this.queue) for (const q of batchChanges068(item)) {
       const i=entities.findIndex(e=>key(e.entity_type,e.entity_id)===key(q.type,q.id));
       if(q.operation==='delete') { if(i>=0) entities.splice(i,1); continue; }
       const next={...(i<0?{entity_type:q.type,entity_id:q.id,version:0,state:'draft',issues:[]}:entities[i]),content:{...(entities[i]?.content??{}),...clone(q.fields)},pending:true};
@@ -174,7 +173,7 @@ export class AuthoringStore039 {
     const head=this.queue[0],primary=head?batchChanges068(head)[0]:null,batchState=batchWriteState068(head),writeFields=batchFields068(head),writeState=head?{entityType:primary.type,entityId:primary.id,operation:primary.operation,fields:writeFields,phase:this.phase,rejected:head.rejected===true,uncertain:this.phase==='error'&&Boolean(head.body),...batchState,...(head.rejected?{validation:{...validationInfo065(head.rejectionReason,writeFields),...batchState}}:{}),...(this.phase==='conflict'&&this.conflictInfo?{conflict:clone(this.conflictInfo)}:{})}:null;
     // Rendering and validation share a detached immutable game projection. The
     // regular snapshot stays fully detached for consumers that edit a copy.
-    const bootstrap=readOnlyGame?this.viewBootstrap039():clone(this.bootstrap);
+    const bootstrap=this.cacheEditRevoked256?null:readOnlyGame?this.viewBootstrap039():clone(this.bootstrap);
     return {bootstrap,entities,gamePayload:bootstrap?.gamePayload??null,phase:this.phase,status,error:this.error,writeState,user:this.user?{id:this.user.id,email:this.user.email}:null,canEdit:this.canEdit083(),pending:this.queue.length,
       sync083:{checking:!!this.refreshTask&&this.refreshTask.generation===this.generation,checkedAt:this.checkedAt083,savedAt:this.savedAt083,readError:this.readError083}};
   }
@@ -229,8 +228,23 @@ export class AuthoringStore039 {
   async acceptSession(session) {
     const id=session?.user?.id??null;
     if(this.started&&id===(this.user?.id??null)) return;
+    const priorCacheKey=this.cacheKey256;
+    this.cacheKey256=id&&this.cacheScope256&&this.snapshotCache256?JSON.stringify([this.cacheScope256,PROJECT039,id]):null;
+    this.syncSnapshot256=null;this.syncUnavailable256=false;this.cacheEditRevoked256=false;
     this.started=true; this.persist(); this.generation++; const generation=this.generation; clearTimeout(this.idleTimer); this.busy=false; this.pendingRevision=null; this.retryRequestId=null; this.retryNotBefore=0; this.conflictInfo=null; this.checkedAt083=null;this.savedAt083=null;this.readError083=null;this.user=session?.user??null; this.queue=[]; this.bootstrap=null; this.fetchedRevision=null; this.phase='loading'; this.error=null; this.emit();
-    try { await this.refresh(true); if(generation!==this.generation)return; if(this.canEdit083()) { this.restore(); await this.archiveLegacy(); if(generation===this.generation&&this.queue.length) this.schedule(0); } }
+    if(priorCacheKey&&priorCacheKey!==this.cacheKey256)void this.clearCachedRead256(priorCacheKey);
+    try {
+      if(this.cacheKey256){
+        const key=this.cacheKey256,stored=await readAuthoringCache256(this.snapshotCache256,key);
+        const cached=await decodeAuthoringParts256(key,stored,this.crypto);
+        if(generation!==this.generation||this.stopped)return;
+        this.syncSnapshot256=cached;
+        if(stored&&!cached)void this.clearCachedRead256(key);
+      }
+      await this.refresh(!this.syncSnapshot256);
+      if(generation!==this.generation)return;
+      if(this.canEdit083()) { this.restore(); await this.archiveLegacy(); if(generation===this.generation&&this.queue.length) this.schedule(0); }
+    }
     catch(e) { if(generation===this.generation){this.setError(e);throw e;} }
   }
   async refresh(force=false) {
@@ -261,17 +275,95 @@ export class AuthoringStore039 {
     return task.promise;
   }
   async refreshOnce(force,generation) {
-    const result=await this.client.rpc('poc_bootstrap039',{p_view:'authoring',p_known_revision:force?null:this.fetchedRevision});
-    if(generation!==this.generation)return;
-    if(result.error) throw result.error;
-    const next=await normalizeBootstrap039(result.data,this.crypto); if(generation!==this.generation) return;
+    let next,parts,forceLegacy=force;
+    if(this.cacheKey256&&!this.syncUnavailable256){
+      try{({next,parts}=await this.readParts256(force,generation));}
+      catch(error){
+        if(generation!==this.generation)return;
+        if(!error?.syncTransport256){
+          this.syncSnapshot256=null;this.syncUnavailable256=true;forceLegacy=true;
+          void this.clearCachedRead256(this.cacheKey256);
+        }
+      }
+    }
+    if(generation!==this.generation||this.stopped)return;
+    if(!next){
+      const result=await this.client.rpc('poc_bootstrap039',{p_view:'authoring',p_known_revision:forceLegacy||this.cacheEditRevoked256?null:this.fetchedRevision});
+      if(generation!==this.generation)return;
+      if(result.error)throw result.error;
+      next=await normalizeBootstrap039(result.data,this.crypto);
+      if(generation!==this.generation)return;
+      if(this.cacheKey256&&next.unchanged&&!equal(this.bootstrap?.permissions,next.permissions)){
+        this.revokeCachedEdit256(next.permissions);
+        const fresh=await this.client.rpc('poc_bootstrap039',{p_view:'authoring',p_known_revision:null});
+        if(generation!==this.generation)return;
+        if(fresh.error)throw fresh.error;
+        next=await normalizeBootstrap039(fresh.data,this.crypto);
+      }
+    }
+    if(generation!==this.generation||this.stopped)return;
     let changed=!next.unchanged||this.readError083!==null;
-    if(!next.unchanged) { if(this.bootstrap&&next.project_revision<this.bootstrap.project_revision){const error=Error('이전 DB 개정이 도착했어. 다시 확인할게.');error.code='authoring039_stale_read';throw error;} this.bootstrap=next; this.fetchedRevision=next.project_revision; }
+    if(!next.unchanged) {
+      if(this.bootstrap&&next.project_revision<this.bootstrap.project_revision){const error=Error('이전 DB 개정이 도착했어. 다시 확인할게.');error.code='authoring039_stale_read';throw error;}
+      if(!parts&&this.cacheKey256)this.revokeCachedEdit256(next.permissions);
+      this.bootstrap=next;this.fetchedRevision=next.project_revision;this.cacheEditRevoked256=false;
+    }
     else { need(this.bootstrap,'DB가 첫 응답을 생략했어. 다시 연결해줘.');changed||=!equal(this.bootstrap.permissions,next.permissions);this.bootstrap.permissions=clone(next.permissions);if(next.mapRules052){need(!this.bootstrap.mapRules052||next.mapRules052.revision>=this.bootstrap.mapRules052.revision,'이전 맵 분포가 도착했습니다. 다시 불러와 주세요.');changed||=!equal(this.bootstrap.mapRules052,next.mapRules052);this.bootstrap.mapRules052=clone(next.mapRules052);this.bootstrap.map_rules052=clone(next.map_rules052);} }
+    if(parts){this.syncSnapshot256=parts;void this.cacheRead256(parts,generation,this.cacheKey256);}
     if(this.pendingRevision!==null&&this.fetchedRevision>=this.pendingRevision) this.pendingRevision=null;
     if(!this.queue.length) { changed||=this.phase!=='ready'||this.error!==null;this.phase='ready'; this.error=null; }
     this.checkedAt083=Date.now();this.readError083=null;return changed;
   }
+  async readParts256(force,generation){
+    const base=this.syncSnapshot256,revision=base?.revision??null;
+    const read=async manifest=>{
+      let result;
+      try{result=await this.client.rpc('poc_authoring_sync256',{p_known_revision:revision,p_known_parts:manifest});}
+      catch(error){throw Object.assign(Error(error.message,{cause:error}),{syncTransport256:true});}
+      if(result.error){
+        const {code,message}=result.error;
+        if(['42501','42883','PGRST202'].includes(code)||message?.includes('unified039_invalid_authoring_cache'))throw result.error;
+        throw Object.assign(Error(message),{code,syncTransport256:true});
+      }
+      return result.data;
+    };
+    if(base&&!force){
+      const probe=await read(null);
+      if(generation!==this.generation)return {};
+      if(probe?.kind==='unified039-bootstrap'){
+        const live=await normalizeBootstrap039(probe,this.crypto);
+        if(generation!==this.generation)return {};
+        need(live.unchanged&&live.project_revision===revision,'개정 확인 응답이 올바르지 않습니다.');
+        if(live.permissions.can_edit===base.raw.permissions.can_edit){
+          if(this.bootstrap)return {next:live};
+          const raw={...base.raw,permissions:live.permissions};
+          if(live.map_rules052)raw.map_rules052=live.map_rules052;
+          return {next:await normalizeBootstrap039(raw,this.crypto)};
+        }
+      }else{
+        need(probe?.schema===1&&probe.kind==='unified039-authoring-probe256'&&integer(probe.project_revision)&&
+          typeof probe.permissions?.can_edit==='boolean','개정 확인 응답이 올바르지 않습니다.');
+      }
+      this.revokeCachedEdit256(probe.permissions);
+    }
+    const delta=await read(knownAuthoringParts256(base));
+    if(generation!==this.generation)return {};
+    this.revokeCachedEdit256(delta?.permissions);
+    const parts=await mergeAuthoringParts256(delta,base,this.crypto);
+    return {next:await normalizeBootstrap039(parts.raw,this.crypto),parts};
+  }
+  revokeCachedEdit256(permissions){
+    if(permissions?.can_edit!==false||this.cacheEditRevoked256||(!this.bootstrap?.permissions.can_edit&&!this.syncSnapshot256?.raw.permissions.can_edit))return;
+    this.syncSnapshot256=null;void this.clearCachedRead256(this.cacheKey256);
+    if(this.bootstrap?.permissions.can_edit){this.cacheEditRevoked256=true;this.emit();}
+  }
+  async cacheRead256(parts,generation,key){
+    try{
+      const record=await encodeAuthoringParts256(key,parts,this.crypto);
+      await this.snapshotCache256.write(key,record,()=>generation===this.generation&&key===this.cacheKey256&&parts===this.syncSnapshot256);
+    }catch{/* The live DB read succeeded even if this device cannot store it. */}
+  }
+  async clearCachedRead256(key){try{await this.snapshotCache256.clear(key);}catch{/* The cache can be unavailable. */}}
   patch(type,id,fields,{operation='patch'}={}) {
     need(this.canEdit083(),'편집자로 로그인해줘.'); const snapshot=this.snapshot({readOnlyGame:true});need(KINDS.has(type)&&typeof id==='string'&&id.length>0&&id.length<=200&&object(fields)&&['create','patch','delete'].includes(operation),'저장할 항목을 확인해줘.'); safe(fields);
     if(type==='event'&&operation!=='delete')fields=completeEventText066(snapshot.entities.find(row=>row.entity_type===type&&row.entity_id===id)?.content,fields);
