@@ -31,7 +31,7 @@ export function restoreBatch068(store,item,c){
   c.need(!item.rejected||!item.body&&!item.requestId,'outbox rejected batch');
 }
 export function enqueueBatch068(store,input,c){
-  const snapshot=store.snapshot();c.need(snapshot.canEdit,'편집자로 로그인해 주세요.');
+  c.need(store.canEdit083(),'편집자로 로그인해 주세요.');
   c.need(!store.stopped&&!store.busy&&!store.queue.length&&!store.error&&!['error','conflict','invalid','loading'].includes(store.phase),'기존 저장 요청을 확인한 뒤 덱과 편성을 함께 저장해 주세요.');
   c.need(Array.isArray(input),'함께 저장할 항목을 확인해 주세요.');
   const changes=ordered(input.map(value=>{
@@ -45,7 +45,7 @@ export function enqueueBatch068(store,input,c){
     return {type,id,operation,fields:c.clone(fields),baseVersion:row?.version??0,baseContent:c.clone(row?.content??{})};
   }));
   checkChanges(changes,c);
-  const preview=c.clone(snapshot);
+  const preview=store.snapshot({readOnlyGame:true});
   for(const change of changes){
     c.validateAuthoringChange066(preview,change.type,change.id,change.fields,{operation:change.operation});
     const index=preview.entities.findIndex(row=>row.entity_type===change.type&&row.entity_id===change.id),row=index<0?{entity_type:change.type,entity_id:change.id,version:0,content:{}}:preview.entities[index];
@@ -69,7 +69,7 @@ function advanceWaiting(store,committed,rows,entities,c){
   }
 }
 export async function drainBatch068(store,c){
-  if(store.busy||!store.queue[0]?.batch068||!store.snapshot().canEdit||['conflict','invalid'].includes(store.phase)||store.stopped)return;
+  if(store.busy||!store.queue[0]?.batch068||!store.canEdit083()||['conflict','invalid'].includes(store.phase)||store.stopped)return;
   const item=store.queue[0],generation=store.generation,owns=()=>generation===store.generation&&item.owner068===store.user?.id&&!store.stopped;
   store.busy=true;store.emit();
   try{

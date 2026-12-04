@@ -137,8 +137,9 @@ export class AuthoringDrafts060 {
     finally{this.staging071=false;}
     this._persist();this._emit();return {staged:true,keys:changes.map(({type,id})=>({type,id}))};
   }
-  overlay(state=this.state){
-    if(!state)return state;const bank=this._bank();if(!bank||state.user?.id!==this.owner||!state.canEdit)return {...state};const entities=(state.entities??state.bootstrap?.authoring?.entities??[]).map(row=>clone(row));
+  overlay(state=this.state,{shareUntouched=false}={}){
+    if(!state)return state;const bank=this._bank();if(!bank||state.user?.id!==this.owner||!state.canEdit)return {...state};
+    const rows=state.entities??state.bootstrap?.authoring?.entities??[],entities=shareUntouched?[...rows]:rows.map(row=>clone(row));
     for(const record of bank.records.values()){
       if(!this.allowedKinds.has(record.type))continue;const key=this.key(record.type,record.id),index=entities.findIndex(row=>this.key(row.entity_type,row.entity_id)===key),canonical=bank.latest.get(key),base=index>=0?entities[index]:canonical??{entity_type:record.type,entity_id:record.id,version:record.baseVersion,state:'draft',issues:[],content:clone(record.baseContent)};
       const row={...base,content:{...clone(base.content),...clone(record.submitted?.fields??{}),...clone(record.fields)},localDraft060:true,manualPending060:Boolean(record.submitted)};if(index>=0)entities[index]=row;else entities.push(row);

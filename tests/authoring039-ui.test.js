@@ -10,6 +10,16 @@ const web=new URL('../',import.meta.url),{seed,catalog,characters,fields,traitFo
 function fixture(){return {canEdit:true,phase:'ready',pending:0,bootstrap:{catalog:{cards:structuredClone(catalog)},characters:structuredClone(characters),capabilities:{entities:structuredClone(fields),form:seed.form,trait_form:traitForm},game:seed.payload},entities:structuredClone(seed.entities).map(e=>({...e,version:1,state:'saved',issues:[]}))};}
 function mainCard(cards){return cards.find(c=>c.source_id===0);}
 
+test('read-only card projection survives status and deck edits but updates with card overrides',()=>{
+  const state=fixture(),raw=Object.freeze(state.bootstrap.catalog.cards),first=normalizeCatalog039(state);
+  const deckEdit={...state,phase:'saving',entities:[...state.entities,{entity_type:'deck',entity_id:'draft',content:{name:'수정 덱'}}]};
+  assert.equal(normalizeCatalog039(deckEdit),first);
+  const cardEdit={...deckEdit,entities:[...deckEdit.entities,{entity_type:'card_display',entity_id:'0',content:{source_id:0,name:'수정 카드'}}]};
+  const updated=normalizeCatalog039(cardEdit);
+  assert.notEqual(updated,first);assert.equal(mainCard(updated).name_ko,'수정 카드');assert.notEqual(mainCard(first).name_ko,'수정 카드');
+  assert.notEqual(normalizeCatalog039({...cardEdit,bootstrap:{...cardEdit.bootstrap,catalog:{cards:Object.freeze([...raw])}}}),updated);
+});
+
 class Node039{
   constructor(tag,doc){this.tagName=tag.toUpperCase();this.ownerDocument=doc;this.children=[];this.dataset={};this.attributes={};this.listeners={};this._text='';this._value=null;this.className='';this.hidden=false;this.disabled=false;this.open=false;this.style={};if(tag==='textarea')Object.defineProperty(this,'type',{get:()=> 'textarea'});}
   set textContent(v){this._text=String(v??'');this.children=[];}get textContent(){return this._text+this.children.map(c=>c.textContent??'').join('');}

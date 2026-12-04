@@ -24,6 +24,13 @@ const HASH = /^[a-f0-9]{64}$/;
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const KINDS = new Set(['card_display','card_setting','card_annotation','card_limit','category','category_group','category_group_order','character','deck','chapter_role','starter_list','relic','event','shop_rules','map_rules','meta_pack','meta_score','recovery_archive']);
 const clone = value => structuredClone(value);
+function freezeView039(value) {
+  if(value!==null&&typeof value==='object'&&!Object.isFrozen(value)){
+    Object.freeze(value);
+    for(const child of Object.values(value))freezeView039(child);
+  }
+  return value;
+}
 const equal = (a,b) => {
   if(a===b)return true;
   if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((value,i)=>equal(value,b[i]));
@@ -137,15 +144,24 @@ export class AuthoringStore039 {
   constructor({client,storage=globalThis.localStorage,crypto=globalThis.crypto,debounceMs=400,idleRefreshMs=400,pollMs=60000,idlePollMs=300000,idleAfterMs=600000,redirectUrl=globalThis.location?.href,events=globalThis,visibility=globalThis.document}={}) {
     need(client?.rpc && client?.auth,'DB 연결이 필요해.');
     Object.assign(this,{client,storage,crypto,debounceMs,idleRefreshMs,pollMs,idlePollMs,idleAfterMs,redirectUrl,events,visibility});
-    this.listeners=new Set(); this.queue=[]; this.user=null; this.bootstrap=null; this.phase='loading'; this.error=null; this.pendingRevision=null; this.fetchedRevision=null; this.generation=0; this.busy=false; this.stopped=false; this.failures=0; this.refreshTask=null; this.retryRequestId=null; this.retryNotBefore=0; this.conflictInfo=null;
+    this.listeners=new Map(); this.queue=[]; this.user=null; this.bootstrap=null; this.phase='loading'; this.error=null; this.pendingRevision=null; this.fetchedRevision=null; this.generation=0; this.busy=false; this.stopped=false; this.failures=0; this.refreshTask=null; this.retryRequestId=null; this.retryNotBefore=0; this.conflictInfo=null;
     this.checkedAt083=null;this.savedAt083=null;this.readError083=null;this.activeAt203=Date.now();
     this.online=()=>this.retry();
     this.visible170=()=>{if(this.hidden170())return;this.activeAt203=Date.now();if(this.due203(this.pollMs/2))this.pollOnce170();};
     this.activity203=()=>{const now=Date.now(),wasIdle=this.idle203(now);this.activeAt203=now;if(wasIdle&&this.due203(this.pollMs))this.pollOnce170();};
   }
-  subscribe(fn) { this.listeners.add(fn); fn(this.snapshot()); return ()=>this.listeners.delete(fn); }
+  subscribe(fn,{readOnlyGame=false}={}) { this.listeners.set(fn,readOnlyGame); fn(this.snapshot({readOnlyGame})); return ()=>this.listeners.delete(fn); }
   canEdit083(){return !!this.user&&this.bootstrap?.permissions?.can_edit===true;}
-  snapshot() {
+  viewBootstrap039() {
+    if(!this.bootstrap){this.viewGame039=null;return null;}
+    const {game,gameEnvelope,gamePayload,game_payload,catalog,...editable}=this.bootstrap;
+    const readOnly={game,gameEnvelope,gamePayload,game_payload,catalog};
+    const stored=this.viewGame039;
+    if(!stored||Object.keys(readOnly).some(key=>readOnly[key]!==stored.source[key]))
+      this.viewGame039={source:readOnly,copy:freezeView039(clone(readOnly))};
+    return {...clone(editable),...this.viewGame039.copy};
+  }
+  snapshot({readOnlyGame=false}={}) {
     if(this.refreshTask?.generation===this.generation)this.refreshTask.checkingExposed083=true;
     const entities=clone(this.bootstrap?.authoring?.entities ?? []);
     for (const item of this.queue) for (const q of batchChanges068(item)) {
@@ -156,13 +172,16 @@ export class AuthoringStore039 {
     }
     const status=this.phase==='conflict'?'현재 DB와 저장 대기분을 확인해 주세요.':this.phase==='invalid'?'수정할 값을 확인해줘.':this.phase==='error'?'저장을 다시 시도할게.':this.busy?'저장 중…':this.queue.length?'변경 사항 저장 대기 중…':this.phase==='loading'?'제작 데이터 불러오는 중…':'자동 저장됨';
     const head=this.queue[0],primary=head?batchChanges068(head)[0]:null,batchState=batchWriteState068(head),writeFields=batchFields068(head),writeState=head?{entityType:primary.type,entityId:primary.id,operation:primary.operation,fields:writeFields,phase:this.phase,rejected:head.rejected===true,uncertain:this.phase==='error'&&Boolean(head.body),...batchState,...(head.rejected?{validation:{...validationInfo065(head.rejectionReason,writeFields),...batchState}}:{}),...(this.phase==='conflict'&&this.conflictInfo?{conflict:clone(this.conflictInfo)}:{})}:null;
-    // One copy of the game payload per snapshot: bootstrap.game already shares
-    // these objects with bootstrap.gamePayload, and readers only read them.
-    const bootstrap=clone(this.bootstrap);
+    // Rendering and validation share a detached immutable game projection. The
+    // regular snapshot stays fully detached for consumers that edit a copy.
+    const bootstrap=readOnlyGame?this.viewBootstrap039():clone(this.bootstrap);
     return {bootstrap,entities,gamePayload:bootstrap?.gamePayload??null,phase:this.phase,status,error:this.error,writeState,user:this.user?{id:this.user.id,email:this.user.email}:null,canEdit:this.canEdit083(),pending:this.queue.length,
       sync083:{checking:!!this.refreshTask&&this.refreshTask.generation===this.generation,checkedAt:this.checkedAt083,savedAt:this.savedAt083,readError:this.readError083}};
   }
-  emit() { const snap=this.snapshot(); for(const fn of this.listeners) fn(snap); }
+  emit() {
+    let snapshot,view;
+    for(const [fn,readOnlyGame] of this.listeners)fn(readOnlyGame?(view??=this.snapshot({readOnlyGame:true})):(snapshot??=this.snapshot()));
+  }
   getRow(type,id) { return this.bootstrap?.authoring?.entities?.find(e=>e.entity_type===type&&e.entity_id===id); }
   outboxKey() { return this.user?`poc-authoring039-outbox:${this.user.id}`:null; }
   persist() {
@@ -254,7 +273,7 @@ export class AuthoringStore039 {
     this.checkedAt083=Date.now();this.readError083=null;return changed;
   }
   patch(type,id,fields,{operation='patch'}={}) {
-    const snapshot=this.snapshot();need(snapshot.canEdit,'편집자로 로그인해줘.'); need(KINDS.has(type)&&typeof id==='string'&&id.length>0&&id.length<=200&&object(fields)&&['create','patch','delete'].includes(operation),'저장할 항목을 확인해줘.'); safe(fields);
+    need(this.canEdit083(),'편집자로 로그인해줘.'); const snapshot=this.snapshot({readOnlyGame:true});need(KINDS.has(type)&&typeof id==='string'&&id.length>0&&id.length<=200&&object(fields)&&['create','patch','delete'].includes(operation),'저장할 항목을 확인해줘.'); safe(fields);
     if(type==='event'&&operation!=='delete')fields=completeEventText066(snapshot.entities.find(row=>row.entity_type===type&&row.entity_id===id)?.content,fields);
     validateAuthoringChange066(snapshot,type,id,fields,{operation});
     if(type==='map_rules'){need(id==='main'&&operation==='patch','맵 분포는 기존 항목에서 변경해 주세요.');parseMapPatch052(fields);}

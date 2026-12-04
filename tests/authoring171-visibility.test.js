@@ -87,3 +87,16 @@ test('snapshots share one payload copy and never expose the store state',async t
  const second=store.snapshot();
  assert.equal(second.gamePayload.catalog.length,1);assert.equal(store.bootstrap.gamePayload.catalog.length,1);assert.equal(second.bootstrap.authoring.entities.length,1);
 });
+
+test('render snapshots reuse a detached read-only game while editable rows stay isolated',async t=>{
+ const {store}=await setup(t);
+ const first=store.snapshot({readOnlyGame:true}),second=store.snapshot({readOnlyGame:true});
+ assert.equal(first.gamePayload,first.bootstrap.gamePayload);
+ assert.equal(first.gamePayload.catalog,first.bootstrap.game.catalog);
+ assert.equal(first.gamePayload,second.gamePayload);
+ assert.notEqual(first.gamePayload,store.bootstrap.gamePayload);
+ assert.throws(()=>first.gamePayload.catalog.push({source_id:8}),TypeError);
+ first.entities[0].content.name='렌더 초안';first.bootstrap.authoring.entities[0].content.name='렌더 충돌';
+ assert.notEqual(second.entities[0].content.name,'렌더 초안');
+ assert.notEqual(store.getRow('deck','deck').content.name,'렌더 충돌');
+});
