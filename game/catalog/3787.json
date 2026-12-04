@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3787",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-령술",
+    "지원-바람 속성",
+    "지원-릴리즈",
+    "발동-릴리즈",
+    "효과-덱으로 되돌리기"
+  ],
+  "code": 79333300,
+  "defense": 0,
+  "description": "①: 자신 필드의 바람 속성 몬스터 1장을 릴리스하고, 상대 필드의 카드 1장을 대상으로 하여 발동할 수 있다. 그 상대의 카드를 주인의 덱 맨 아래로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "1518074e1d68f471de2af9c6bdb10e4e3fdfc1d7fa3fe4117f36dfc060938f21",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3787.jpg",
+  "level": 0,
+  "links": [],
+  "name": "풍령술－「아」",
+  "name_english": "Spiritual Wind Art - Miyabi",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "풍령술－「아」",
+    "Spiritual Wind Art - Miyabi"
+  ],
+  "source_id": 3787,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2819
+}

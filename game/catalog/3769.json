@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3769",
+  "attack": 1200,
+  "attribute": 32,
+  "categories": [
+    "지원-묘지",
+    "지원-전개",
+    "지원-레벨·소환",
+    "발동-전투 파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "소환-패에서",
+    "소환-상대필드"
+  ],
+  "code": 89731911,
+  "defense": 1400,
+  "description": "①: 이 카드가 전투로 파괴되어 묘지로 보내졌을 경우에 발동한다. 양쪽 플레이어는, 패에서 레벨 4 몬스터 1장을 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "1876044b042ffcc155dba797a799d909b521a26d072067c2b753eee9af5f051d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3769.jpg",
+  "level": 3,
+  "links": [],
+  "name": "패밀리어 나이트",
+  "name_english": "Familiar Knight",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "R",
+  "search_aliases": [
+    "패밀리어 나이트",
+    "Familiar Knight"
+  ],
+  "source_id": 3769,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2801
+}

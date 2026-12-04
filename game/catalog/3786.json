@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3786",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-령술",
+    "지원-어둠 속성",
+    "지원-릴리즈",
+    "발동-릴리즈",
+    "효과-드로우"
+  ],
+  "code": 38167722,
+  "defense": 0,
+  "description": "자신 필드 위에 존재하는 어둠 속성 몬스터 1장을 제물로 바치고 발동한다. 상대는 패에서 마법 카드 1장을 보여주는 것으로 이 효과를 무효로 할 수 있다. 보여주지 않았을 경우, 자신은 덱에서 카드를 2장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "3ac0e2d252823dbaae57f4d7e3f1adb4fea08fd0ba46fad0946e89d11df2da43",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3786.jpg",
+  "level": 0,
+  "links": [],
+  "name": "암령술－\"욕망\"",
+  "name_english": "Dark Spirit Art - Greed",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "암령술－\"욕망\"",
+    "Dark Spirit Art - Greed"
+  ],
+  "source_id": 3786,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2818
+}

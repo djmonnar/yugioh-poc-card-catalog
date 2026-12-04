@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3781",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-전투",
+    "지원-표시 형식 변경",
+    "효과-표시 형식 변경"
+  ],
+  "code": 60306104,
+  "defense": 0,
+  "description": "필드 위에 존재하는 공격 표시 몬스터를 전부 수비 표시로 한다.",
+  "draw_enabled": true,
+  "identity_key": "77d7153576c229f2f628110b51a2ba6549d24dc0ea75ef7a8394ffd297d78e97",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3781.jpg",
+  "level": 0,
+  "links": [],
+  "name": "진입금지! No Entry!!",
+  "name_english": "No Entry!!",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "진입금지! No Entry!!",
+    "No Entry!!"
+  ],
+  "source_id": 3781,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2813
+}

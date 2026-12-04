@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3782",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-로이드",
+    "지원-기계족",
+    "발동-공격 선언 시",
+    "효과-드로우"
+  ],
+  "code": 97705809,
+  "defense": 0,
+  "description": "자신 필드 위에 \"로이드\"라는 이름이 붙은 기계족 몬스터만 존재할 경우, 상대 몬스터의 공격 선언시에 발동할 수 있다. 자신의 덱에서 카드를 2장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "bb1d0ab5a89e7b183f784856fd6ff48c513a016976426904b85276dbb8cd147a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3782.jpg",
+  "level": 0,
+  "links": [],
+  "name": "슈퍼 차지",
+  "name_english": "Supercharge",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "슈퍼 차지",
+    "Supercharge"
+  ],
+  "source_id": 3782,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2814
+}

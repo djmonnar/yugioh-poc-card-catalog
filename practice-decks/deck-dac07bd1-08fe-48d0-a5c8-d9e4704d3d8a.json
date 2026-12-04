@@ -14,7 +14,7 @@
       "source_id": 3763
     },
     {
-      "count": 3,
+      "count": 2,
       "identity_key": "afbc83ce0e5babc52f16705ba3d8cd03ddfa4f49f2d8fdec5f7491ae807ec042",
       "source_id": 3762
     },
@@ -57,8 +57,13 @@
       "count": 1,
       "identity_key": "0c33e035671289d791fe07757f92d3305011586a2a23343d3add93415e82a087",
       "source_id": 2829
+    },
+    {
+      "count": 1,
+      "identity_key": "d593bd8889fc0abc2e1ff48b0160eee98142a9fb3d0149c2930341c330e1129c",
+      "source_id": 3765
     }
   ],
   "name": "베놈",
-  "version": 1147
+  "version": 1150
 }

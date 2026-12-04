@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3775",
+  "attack": 3000,
+  "attribute": 1,
+  "categories": [
+    "지원-바바리안",
+    "지원-전사족",
+    "지원-릴리즈",
+    "발동-릴리즈",
+    "효과-추가공격"
+  ],
+  "code": 39389320,
+  "defense": 1100,
+  "description": "①: 1턴에 1번, 이 카드 이외의 자신 필드의 전사족 몬스터를 임의의 수만큼 릴리스하고 발동할 수 있다. 이 턴에, 이 카드는 일반 공격 외에도, 이 효과를 발동하기 위해 릴리스한 몬스터의 수까지 1번의 배틀 페이즈 중에 공격할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "5d8c0bfdb5debca7259781f0ea2c417655bdd7e2e6cccfd1747992a6c08938bc",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3775.jpg",
+  "level": 8,
+  "links": [],
+  "name": "바바리안 킹",
+  "name_english": "Battleguard King",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "SR",
+  "search_aliases": [
+    "바바리안 킹",
+    "Battleguard King"
+  ],
+  "source_id": 3775,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2807
+}

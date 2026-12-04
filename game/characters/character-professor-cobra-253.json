@@ -4,10 +4,22 @@
   "profile": {
     "name": "프로페서 코브라",
     "portrait": "assets/actors/native253/professor_cobra/cutin.png",
-    "skill_profiles": [],
+    "skill_profiles": [
+      {
+        "name": "베놈",
+        "profile_id": "profile-08fc73e9-4c8a-485d-b62d-15b033eb72d6",
+        "skills": [
+          {
+            "kind": "counter_gain253",
+            "threshold": 2,
+            "value": 4105
+          }
+        ]
+      }
+    ],
     "skills": []
   },
   "profile_id": "professor_cobra",
-  "updated_at": "2026-12-03T19:02:40.619529+00:00",
-  "version": 1146
+  "updated_at": "2026-12-04T06:16:04.805988+00:00",
+  "version": 6537
 }

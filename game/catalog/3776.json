@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3776",
+  "attack": 1800,
+  "attribute": 1,
+  "categories": [
+    "지원-바바리안",
+    "효과-공격력 상승"
+  ],
+  "code": 40453765,
+  "defense": 1500,
+  "description": "①: 자신 필드의 \"바바리안 1호\" 1장당, 이 카드의 공격력은 500 올린다.",
+  "draw_enabled": true,
+  "identity_key": "f6a3cf6b77e6f45c750a5b43e8954565a8264981b8f0265b37974ecbd7dae8a4",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3776.jpg",
+  "level": 5,
+  "links": [],
+  "name": "바바리안 2호",
+  "name_english": "Swamp Battleguard",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "N",
+  "search_aliases": [
+    "바바리안 2호",
+    "Swamp Battleguard"
+  ],
+  "source_id": 3776,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2808
+}

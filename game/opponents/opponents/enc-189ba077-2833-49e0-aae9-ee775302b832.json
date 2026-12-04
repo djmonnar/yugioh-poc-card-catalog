@@ -1,0 +1,45 @@
+{
+  "artKey": "Character253/professor_cobra_cutin",
+  "banlistEnabled": false,
+  "deckName": "베놈",
+  "extra": [],
+  "id": "enc-189ba077-2833-49e0-aae9-ee775302b832",
+  "lpBonus": 0,
+  "main": [
+    3764,
+    3764,
+    3764,
+    3763,
+    3763,
+    3763,
+    3762,
+    3762,
+    3761,
+    3761,
+    3761,
+    3760,
+    3758,
+    3754,
+    3755,
+    3755,
+    2821,
+    3757,
+    2829,
+    3765
+  ],
+  "name": "프로페서 코브라",
+  "openingDrawBonus": 0,
+  "profileId": "professor_cobra",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "counter_gain253",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 2,
+      "value": 4105
+    }
+  ],
+  "templateId": "unified039:enc-189ba077-2833-49e0-aae9-ee775302b832",
+  "usesNativeRules035": true
+}

@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3789",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-령술",
+    "지원-물 속성",
+    "지원-릴리즈",
+    "발동-릴리즈",
+    "효과-카드 확인",
+    "효과-묘지로 보내기"
+  ],
+  "code": 6540606,
+  "defense": 0,
+  "description": "①: 자신 필드의 물 속성 몬스터 1장을 릴리스하고 발동할 수 있다. 상대의 패를 확인하고, 그 중에서 카드 1장을 골라 묘지로 보낸다.",
+  "draw_enabled": true,
+  "identity_key": "93c1e8cc4fdd86ba324c4a6ae5b2929d553a65292911169a55f88d93d547dbbd",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3789.jpg",
+  "level": 0,
+  "links": [],
+  "name": "수령술－「규」",
+  "name_english": "Spiritual Water Art - Aoi",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "수령술－「규」",
+    "Spiritual Water Art - Aoi"
+  ],
+  "source_id": 3789,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2821
+}

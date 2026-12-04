@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3780",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-전투",
+    "효과-공격력·수비력 교환"
+  ],
+  "code": 79161790,
+  "defense": 0,
+  "description": "필드 위에 앞면 표시로 존재하는 모든 효과 몬스터의 공격력/수비력을 맞바꾼다.",
+  "draw_enabled": true,
+  "identity_key": "3e369a0f619ea1709674e51b49aa70d2b880a1cdebe89382e5327f4351566ace",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3780.jpg",
+  "level": 0,
+  "links": [],
+  "name": "반전 세계",
+  "name_english": "Inverse Universe",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "반전 세계",
+    "Inverse Universe"
+  ],
+  "source_id": 3780,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2812
+}

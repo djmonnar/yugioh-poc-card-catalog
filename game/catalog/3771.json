@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3771",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-바바리안",
+    "지원-전사족",
+    "지원-묘지",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "소환-패에서",
+    "소환-묘지",
+    "무효-몬스터효과",
+    "제약-공격 불가"
+  ],
+  "code": 55416843,
+  "defense": 0,
+  "description": "①: 자신의 패 / 묘지에서 전사족 / 레벨 5 몬스터를 2장까지 고르고 특수 소환한다. 이 효과로 특수 소환한 몬스터의 효과는 무효화되고, 이 턴에 그 몬스터는 공격할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "a37eabd63a6b5f235da0ac1b8bc7511b52c40421680b7ef841967969641492a7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3771.jpg",
+  "level": 0,
+  "links": [],
+  "name": "야만족의 광연 LV5",
+  "name_english": "Feast of the Wild LV5",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "야만족의 광연 LV5",
+    "Feast of the Wild LV5"
+  ],
+  "source_id": 3771,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2803
+}

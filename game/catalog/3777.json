@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3777",
+  "attack": 1550,
+  "attribute": 1,
+  "categories": [
+    "지원-바바리안",
+    "효과-공격력 상승"
+  ],
+  "code": 20394040,
+  "defense": 1800,
+  "description": "①: 자신 필드의 \"바바리안 2호\" 1장당, 이 카드의 공격력은 500 올린다.",
+  "draw_enabled": true,
+  "identity_key": "30faf5670d32012273b31e10912f43d93576794b69d2ab24797e3a8a9f372be8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3777.jpg",
+  "level": 5,
+  "links": [],
+  "name": "바바리안 1호",
+  "name_english": "Lava Battleguard",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "N",
+  "search_aliases": [
+    "바바리안 1호",
+    "Lava Battleguard"
+  ],
+  "source_id": 3777,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2809
+}

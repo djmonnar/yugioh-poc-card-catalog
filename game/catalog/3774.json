@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3774",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-바바리안",
+    "지원-전사족",
+    "지원-땅 속성",
+    "지원-바운스",
+    "지원-패 버리기",
+    "지원-표시 형식 변경",
+    "발동-패로 돌아갔을 때",
+    "효과-덱샐비지",
+    "효과-패 버리기",
+    "효과-표시 형식 변경"
+  ],
+  "code": 74213995,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 이 카드의 발동시의 효과 처리로서, 덱에서 전사족 / 땅 속성 / 레벨 5 몬스터 1장을 패에 넣을 수 있다. 그 경우, 추가로 자신의 패를 1장 고르고 버린다.\n②: 1턴에 1번, 필드의 몬스터가 패로 되돌아갔을 경우, 이하의 효과에서 1개를 선택하고 발동할 수 있다(데미지 스텝에도 발동 가능).\n●덱에서 \"바바리안 레이지\"나 \"바바리안 하울링\" 1장을 패에 넣는다.\n●필드의 앞면 표시 몬스터 1장을 뒷면 수비 표시로 한다.",
+  "draw_enabled": true,
+  "identity_key": "3bd257a8025213a184d28cc63f8a125590a80cb5aae1134be6b5ae4317e27c1f",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3774.jpg",
+  "level": 0,
+  "links": [],
+  "name": "바바리안 에코즈",
+  "name_english": "Battleguard Echoes",
+  "native_type": 131074,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "바바리안 에코즈",
+    "Battleguard Echoes"
+  ],
+  "source_id": 3774,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 마법",
+  "web_slot": 2806
+}

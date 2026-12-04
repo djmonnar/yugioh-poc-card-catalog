@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards257/3788",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-령술",
+    "지원-땅 속성",
+    "지원-릴리즈",
+    "지원-저레벨",
+    "지원-묘지",
+    "지원-전개",
+    "발동-릴리즈",
+    "소환-묘지"
+  ],
+  "code": 70156997,
+  "defense": 0,
+  "description": "①: 자신 필드의 땅 속성 몬스터 1장을 릴리스하고, 그 몬스터 이외의 자신 묘지의 레벨 4 이하의 땅 속성 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 땅 속성 몬스터를 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "d3ad75c69c3dabeaa879e769bdb9eb5ad6e8c86a1b52a47a71e9176a02780fe0",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native257/cards/3788.jpg",
+  "level": 0,
+  "links": [],
+  "name": "지령술－「철」",
+  "name_english": "Spiritual Earth Art - Kurogane",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "지령술－「철」",
+    "Spiritual Earth Art - Kurogane"
+  ],
+  "source_id": 3788,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2820
+}
