@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.168",
-  "versionCode": 187,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.168/YGOClassicExpedition-0.18.168-arm64.apk",
-  "sizeBytes": 1171699021,
-  "sha256": "e9d7669f4e213e781fcfe1e0799617e82fccaf51ac9f9e5b04f352073ecc2c0c",
-  "releaseNotes": "프로페서 코브라와 짐 크로커다일 쿡의 연출, 마력·베놈 카운터 카드 41장과 의식 카드 연결, 카운터 특성을 추가했습니다."
+  "versionName": "0.18.169",
+  "versionCode": 188,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.169/YGOClassicExpedition-0.18.169-arm64.apk",
+  "sizeBytes": 1171753305,
+  "sha256": "aed735cce385d09132987b75b5d4b1364b0b7f6b8e9ffb18bd87d308b7b04bc1",
+  "releaseNotes": "카운터 축적에서 대상 카드를 직접 선택하거나 건너뛸 수 있습니다. 최근 카드 분류를 보강했습니다."
 }
