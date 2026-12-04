@@ -1,0 +1,64 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-dac07bd1-08fe-48d0-a5c8-d9e4704d3d8a",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "6557b34e0a2205af6f8d69913e7029928f91b51ad0a8b0f5af09fda682baea14",
+      "source_id": 3764
+    },
+    {
+      "count": 3,
+      "identity_key": "cf3485356aff77d37cb4721a63503a103b4655417c214cfea31da48c63c44707",
+      "source_id": 3763
+    },
+    {
+      "count": 3,
+      "identity_key": "afbc83ce0e5babc52f16705ba3d8cd03ddfa4f49f2d8fdec5f7491ae807ec042",
+      "source_id": 3762
+    },
+    {
+      "count": 3,
+      "identity_key": "4e84e8bbcf0f92ff4b4e688532bd8f619263d9f4406166b700c6ff37cf8471a4",
+      "source_id": 3761
+    },
+    {
+      "count": 1,
+      "identity_key": "ce7e851937a0315cea5c5e9e6b47325063c313563a4557073905e655253fe6c4",
+      "source_id": 3760
+    },
+    {
+      "count": 1,
+      "identity_key": "7ebeaf80dfab6f0c4628ed7711ed41aef0a7e3cc2a3bceb4cdcf80c11b01ca8d",
+      "source_id": 3758
+    },
+    {
+      "count": 1,
+      "identity_key": "7fee55e04af07cba928614fa8be2a23dea0997740fac597aeb2246f70063d2ca",
+      "source_id": 3754
+    },
+    {
+      "count": 2,
+      "identity_key": "47585766a3f2c6530af19e3126e12abd51dc8ae438f7a79362447198dff8d034",
+      "source_id": 3755
+    },
+    {
+      "count": 1,
+      "identity_key": "2af5a14a90f28ad1ff630b733e346855fc27e574a9305366c66394bc118215a3",
+      "source_id": 2821
+    },
+    {
+      "count": 1,
+      "identity_key": "e771b7eac0bf13cd2695ad138fb7349df3be8f5aaa0e2faef12f335ffb14cdef",
+      "source_id": 3757
+    },
+    {
+      "count": 1,
+      "identity_key": "0c33e035671289d791fe07757f92d3305011586a2a23343d3add93415e82a087",
+      "source_id": 2829
+    }
+  ],
+  "name": "베놈",
+  "version": 1147
+}
