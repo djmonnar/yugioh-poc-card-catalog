@@ -7,6 +7,7 @@ import {TRAIT_KINDS196} from '../authoring196-traits.js';
 import {TRAIT_KINDS197,CHARACTER_KINDS197} from '../authoring197-traits.js';
 import {TRAIT_KINDS199} from '../authoring199-traits.js';
 import {TRAIT_KINDS203} from '../authoring203-traits.js';
+import {COUNTER_GAIN253,COUNTER_DOUBLE253,COUNTER_TRAIT_LABELS253} from '../authoring253-counter-traits.js';
 
 const json=async file=>JSON.parse(await readFile(file,'utf8'));
 const copy=structuredClone;
@@ -23,6 +24,10 @@ export async function previewSeed170(root){
   // and the starter loadout capability (153), so the starter and character screens look like the live studio.
   for(const kind of [...TRAIT_KINDS196,...TRAIT_KINDS197,...TRAIT_KINDS199,...TRAIT_KINDS203])if(!capabilities.trait_form.kinds.some(row=>row.kind===kind.kind))capabilities.trait_form.kinds.push(copy(kind));
   for(const kind of capabilities.trait_form.kinds)if(CHARACTER_KINDS197.includes(kind.kind))kind.shared=true;
+  for(const [kind,fields] of [
+    [COUNTER_GAIN253,{value:{type:'counter-id'},threshold:{type:'integer',min:1,max:12}}],
+    [COUNTER_DOUBLE253,{value:{type:'counter-id'}}],
+  ])capabilities.trait_form.kinds.push({kind,fields,label:COUNTER_TRAIT_LABELS253[kind],compiled:true,shared:true,starter:true});
   capabilities.starter_loadout={lp_max:1000000,gold_max:1000000,relics_max:70};
   const schema=await json(path.join(root,'tests/fixtures/authoring-schema039.json'));
   const relics207=await json(path.join(data,'relics207.json'));

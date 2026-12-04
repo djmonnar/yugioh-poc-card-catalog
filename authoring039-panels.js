@@ -23,7 +23,7 @@ import {traitCardMatches089} from './authoring089-traits.js?v=20261106-089';
 import {traitHelp184,ouijaWithoutNecrofear184} from './authoring184-traits.js';
 import {AURA_GROUPS199,AURA_DEFAULT199,auraOptions199,auraSummary199} from './authoring199-traits.js';
 import {DESTRUCTION_DEFAULT211,DESTRUCTION_OPTIONS211,destructionAmount211,destructionRewardValues211} from './authoring211-traits.js';
-import {COUNTER_GAIN253,COUNTER_TYPES253,counterTraitValues253,traitKindOffered253} from './authoring253-counter-traits.js';
+import {COUNTER_GAIN253,COUNTER_TYPES253,COUNTER_TRAIT_HELP253,counterTraitValues253,counterTypeValid253,traitKindOffered253} from './authoring253-counter-traits.js';
 import {traitFieldLabel196,traitDefault196} from './authoring196-traits.js';
 import {traitLabel203,traitValues203,traitLines203,encounterTraitText203} from './authoring203-trait-summary.js';
 import {CARD_SORTS091,filterValues091,cardQueryTokens091,cardFiltersMatch091,sortCards091} from './authoring091-search.js?v=20261106-091';
@@ -304,11 +304,19 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     };
     for(const [index,row] of rows.entries()){
       const definition=definitions.find(k=>k.kind===row.kind),box=el('fieldset',null,'au-form-group');box.append(el('legend',definition?.label??'기존 특성'));
-      const help=definition?traitHelp184(definition):'';if(help)box.append(el('p',help,'au-hint au-trait-help184'));
-      box.append(button('특성 제거',()=>onRows(liveRows().filter(item=>item.kind!==row.kind))));
+      const counterHelp=COUNTER_TRAIT_HELP253[row.kind],help=counterHelp??(definition?traitHelp184(definition):'');
+      if(help)box.append(el('p',help,'au-hint au-trait-help184'));
+      const remove=button('특성 제거',()=>onRows(liveRows().filter(item=>item.kind!==row.kind)));
+      if(!counterHelp)box.append(remove);
       for(const [keyName,spec] of Object.entries(definition?.fields??{})){
-        if(spec.type==='integer')box.append(field(row.kind===COUNTER_GAIN253&&keyName==='threshold'?'내 스탠바이 페이즈 간격':traitFieldLabel196(row.kind,keyName),row[keyName],{type:'integer',minimum:spec.min,maximum:spec.max},value=>replace(row.kind,live=>({...live,[keyName]:value})),`${key}.${index}.${keyName}`));
-        if(spec.type==='counter-id')box.append(field('카운터 종류',row[keyName],{type:'integer',enum:Object.keys(COUNTER_TYPES253).map(Number),enumNames:Object.values(COUNTER_TYPES253)},value=>replace(row.kind,live=>({...live,[keyName]:value})),`${key}.${index}.${keyName}`));
+        if(spec.type==='integer')box.append(field(row.kind===COUNTER_GAIN253&&keyName==='threshold'?'축적 주기 (내 턴)':traitFieldLabel196(row.kind,keyName),row[keyName],{type:'integer',minimum:spec.min,maximum:spec.max},value=>replace(row.kind,live=>({...live,[keyName]:value})),`${key}.${index}.${keyName}`));
+        if(spec.type==='counter-id'){
+          const ids=Object.keys(COUNTER_TYPES253).map(Number),names=Object.values(COUNTER_TYPES253);
+          const selected=counterTypeValid253(row[keyName])?row[keyName]:'';
+          if(selected===''){ids.unshift('');names.unshift('카운터 종류 선택');}
+          box.append(field('카운터 종류',selected,{type:'integer',enum:ids,enumNames:names,readOnlyValues:['']},
+            value=>replace(row.kind,live=>({...live,[keyName]:value})),`${key}.${index}.${keyName}`));
+        }
         if(spec.type==='enum'){
           const values=shared?['attack','defense','set']:spec.values;
           box.append(field('표시 형식',row.position,{enum:values,enumNames:spec.labels,type:'string'},position=>replace(row.kind,live=>({...live,position})),`${key}.${index}.position`));
@@ -363,6 +371,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
           chooseCard(box,null,card=>replace(row.kind,live=>live.entries.some(item=>entryId(item)===card.source_id)?live:{...live,entries:[...live.entries,shared?{card:cardRef(card),count:1}:{sourceId:card.source_id,count:1}]}),`${key}.${index}.grave.add`,card=>{const latest=liveRows().find(item=>item.kind===row.kind);return latest&&(latest.entries??[]).reduce((n,r)=>n+r.count,0)<12&&mainCard(card)&&!latest.entries.some(item=>entryId(item)===card.source_id);});
         }
       }
+      if(counterHelp)box.append(remove);
       host.append(traitFold203(box,row,key,summaryOptions));
     }
     const maximum=shared?10:8,available=definitions.filter(kind=>!rows.some(row=>row.kind===kind.kind));
@@ -391,7 +400,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
         return onRows([...latest,next]);
       });add.disabled=!currentState.canEdit;
       // (184) The help of the kind about to be added, so its meaning is visible before adding it.
-      const addHelp=el('p','','au-hint au-trait-help184');const showAddHelp=()=>{const chosen=definitions.find(kind=>kind.kind===select.value);addHelp.textContent=chosen?traitHelp184(chosen):'';addHelp.hidden=!addHelp.textContent;};
+      const addHelp=el('p','','au-hint au-trait-help184');const showAddHelp=()=>{const chosen=definitions.find(kind=>kind.kind===select.value);addHelp.textContent=COUNTER_TRAIT_HELP253[select.value]??(chosen?traitHelp184(chosen):'');addHelp.hidden=!addHelp.textContent;};
       select.addEventListener('change',showAddHelp);showAddHelp();host.append(select,add,addHelp);
     }
   }
