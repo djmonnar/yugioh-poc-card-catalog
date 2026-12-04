@@ -30,7 +30,8 @@ test('counter selection retains the numeric ID and shows the standby interval in
   select.value='4105';select.fire('change');await settle();
   const turns=field041(render(),'축적 주기 (내 턴)');turns.value='3';turns.fire('input');await settle();
   assert.deepEqual(entity.content.skills,[{kind:COUNTER_GAIN253,value:4105,threshold:3},{kind:COUNTER_DOUBLE253,value:1}]);
-  assert(render().textContent.includes('베놈 카운터 · 내 3턴마다 자동 축적'));
+  assert(render().textContent.includes('베놈 카운터 · 내 3턴마다 축적 선택'));
+  assert(render().textContent.includes('카드 1장을 골라 카운터를 놓거나 건너뛸 수 있습니다.'));
   assert.deepEqual(errors,[]);
   assert(!counterTypeValid253(17));
   assert.throws(()=>validateAuthoringChange066(state,'character',id,{skills:[{kind:COUNTER_GAIN253,value:4105,threshold:13}]}));
