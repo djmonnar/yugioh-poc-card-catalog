@@ -23,7 +23,8 @@ import {traitCardMatches089} from './authoring089-traits.js?v=20261106-089';
 import {traitHelp184,ouijaWithoutNecrofear184} from './authoring184-traits.js';
 import {AURA_GROUPS199,AURA_DEFAULT199,auraOptions199,auraSummary199} from './authoring199-traits.js';
 import {DESTRUCTION_DEFAULT211,DESTRUCTION_OPTIONS211,destructionAmount211,destructionRewardValues211} from './authoring211-traits.js';
-import {COUNTER_GAIN253,COUNTER_TYPES253,COUNTER_TRAIT_HELP253,counterTraitValues253,counterTypeValid253,traitKindOffered253} from './authoring253-counter-traits.js';
+import {COUNTER_GAIN253,COUNTER_TYPES253,COUNTER_TRAIT_HELP253,counterTraitValues253,counterTypeValid253} from './authoring253-counter-traits.js';
+import {GRAVE_RECOVER259,GRAVE_RECOVER_TYPES259,graveRecoverValues259,traitKindOffered259} from './authoring259-grave-recover.js';
 import {traitFieldLabel196,traitDefault196} from './authoring196-traits.js';
 import {traitLabel203,traitValues203,traitLines203,encounterTraitText203} from './authoring203-trait-summary.js';
 import {CARD_SORTS091,filterValues091,cardQueryTokens091,cardFiltersMatch091,sortCards091} from './authoring091-search.js?v=20261106-091';
@@ -245,9 +246,9 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       for(const row of skills){
         const definition=definitions.find(k=>k.kind===row.kind),item=el('li'),details=[];
         item.append(el('strong',definition?.label??'기존 특성'));
-        const counterValues=counterTraitValues253(row);
-        if(counterValues)details.push(...counterValues);
-        for(const [key,spec] of Object.entries(counterValues?{}:definition?.fields??{})){
+        const customValues=counterTraitValues253(row)??graveRecoverValues259(row);
+        if(customValues)details.push(...customValues);
+        for(const [key,spec] of Object.entries(customValues?{}:definition?.fields??{})){
           if(spec.type==='integer'&&Number.isFinite(row[key]))details.push(key==='threshold'?`LP ${row[key].toLocaleString('ko-KR')} 이하`:row.kind==='lp_bonus'||row.kind==='heal_once'?`${row[key].toLocaleString('ko-KR')} LP`:row.kind==='union_power'?`공격력·수비력 +${row[key].toLocaleString('ko-KR')}`:`${row[key]}장`);
           if(spec.type==='source-card')details.push(cardName(row.card));
           if(spec.type==='stat-aura')details.push(auraSummary199(row.aura,spec));
@@ -305,7 +306,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   function skillFields(host,rows,onRows,key,shared=false,getRows=()=>rows,allowed=()=>true,starter=false){
     // (197) Character shared traits take the kinds the database marks shared (from 197 also the 184 kinds, union_power and the recover kinds);
     // Starter decks take the supported starter kinds. Decks and encounters take every compiled kind.
-    const form=currentState.bootstrap?.capabilities?.trait_form,definitions=(form?.kinds??[]).filter(k=>traitKindOffered253(k,shared,starter)&&allowed(k.kind));
+    const form=currentState.bootstrap?.capabilities?.trait_form,definitions=(form?.kinds??[]).filter(k=>traitKindOffered259(k,shared,starter)&&allowed(k.kind));
     if(!definitions.length){host.append(el('p',`설정된 특성 ${rows.length}개 · 특성 편집 자료를 확인하는 중입니다.`,'au-hint'));return;}
     const mainCard=c=>traitCardMatches089(c),cardRef=c=>({slot:c.slot,internal_id:c.source_id,identity_key:c.identity_key,name_ko:c.name_ko});
     const liveRows=()=>getRows()??[],summaryOptions=traitOptions203();
@@ -324,7 +325,11 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       const remove=button('특성 제거',()=>onRows(liveRows().filter(item=>item.kind!==row.kind)));
       if(!counterHelp)box.append(remove);
       for(const [keyName,spec] of Object.entries(definition?.fields??{})){
-        if(spec.type==='integer')box.append(field(row.kind===COUNTER_GAIN253&&keyName==='threshold'?'축적 주기 (내 턴)':traitFieldLabel196(row.kind,keyName),row[keyName],{type:'integer',minimum:spec.min,maximum:spec.max},value=>replace(row.kind,live=>({...live,[keyName]:value})),`${key}.${index}.${keyName}`));
+        if(spec.type==='integer'){
+          const intervalLabel=keyName==='threshold'&&({[COUNTER_GAIN253]:'축적 주기 (내 턴)',[GRAVE_RECOVER259.kind]:'회수 주기 (내 턴)'})[row.kind];
+          box.append(field(intervalLabel||traitFieldLabel196(row.kind,keyName),row[keyName],{type:'integer',minimum:spec.min,maximum:spec.max},value=>replace(row.kind,live=>({...live,[keyName]:value})),`${key}.${index}.${keyName}`));
+        }
+        if(spec.type==='grave-card-type')box.append(field('회수할 카드 종류',row[keyName],{type:'string',enum:Object.keys(GRAVE_RECOVER_TYPES259),enumNames:Object.values(GRAVE_RECOVER_TYPES259)},value=>replace(row.kind,live=>({...live,[keyName]:value})),`${key}.${index}.${keyName}`));
         if(spec.type==='counter-id'){
           const ids=Object.keys(COUNTER_TYPES253).map(Number),names=Object.values(COUNTER_TYPES253);
           const selected=counterTypeValid253(row[keyName])?row[keyName]:'';
@@ -403,8 +408,9 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
         const source=Object.values(definition.fields).find(spec=>spec.type==='source-card'),first=currentCards.find(card=>traitCardMatches089(card,source?.filter));
         let next=shared?{kind:definition.kind}:{kind:definition.kind,...clone(form.compiled.defaults)};
         for(const [fieldKey,spec] of Object.entries(definition.fields)){
-          if(spec.type==='integer')next[fieldKey]=traitDefault196(definition.kind,fieldKey,spec);
+          if(spec.type==='integer')next[fieldKey]=definition.kind===GRAVE_RECOVER259.kind&&fieldKey==='threshold'?2:traitDefault196(definition.kind,fieldKey,spec);
           if(spec.type==='counter-id')next[fieldKey]=1;
+          if(spec.type==='grave-card-type')next[fieldKey]='all';
           if(spec.type==='enum')next.position=shared?'attack':spec.values[0];
           if(spec.type==='stat-aura')next.aura={...AURA_DEFAULT199};
           if(spec.type==='destruction-reward')next.destructionReward={...DESTRUCTION_DEFAULT211};

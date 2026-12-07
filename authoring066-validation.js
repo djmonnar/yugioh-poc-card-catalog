@@ -1,7 +1,8 @@
 import {traitCardMatches089,sharedTraitRefMatches089} from './authoring089-traits.js?v=20261106-089';
 import {auraValid199} from './authoring199-traits.js';
 import {destructionRewardValid211} from './authoring211-traits.js';
-import {counterTypeValid253,traitKindOffered253} from './authoring253-counter-traits.js';
+import {counterTypeValid253} from './authoring253-counter-traits.js';
+import {GRAVE_RECOVER_TYPES259,traitKindOffered259} from './authoring259-grave-recover.js';
 import {cardMetadata258} from './authoring258-catalog.js?v=20261207-archfiend-pharaoh258';
 // Local preflight explains known server contracts. The server remains authoritative.
 const own=(value,key)=>Object.prototype.hasOwnProperty.call(value??{},key);
@@ -74,7 +75,7 @@ export function validateAuthoringChange066(snapshot,type,id,fields,{operation='p
     }
   }
   const validateSkills=(rows,shared,keys,starter=false)=>{
-    const maximum=shared?10:8,kinds=(capabilities.trait_form?.kinds??[]).filter(kind=>traitKindOffered253(kind,shared,starter));
+    const maximum=shared?10:8,kinds=(capabilities.trait_form?.kinds??[]).filter(kind=>traitKindOffered259(kind,shared,starter));
     check(Array.isArray(rows)&&rows.length<=maximum,keys,`특성은 ${maximum}개까지 설정할 수 있습니다.`);
     check(new Set(rows.map(row=>row.kind)).size===rows.length,keys,'같은 종류의 특성은 한 번만 설정할 수 있습니다.');
     for(const row of rows){
@@ -83,6 +84,7 @@ export function validateAuthoringChange066(snapshot,type,id,fields,{operation='p
       for(const [key,spec] of Object.entries(kind.fields??{})){
         if(spec.type==='integer')check(Number.isSafeInteger(row[key])&&row[key]>=spec.min&&row[key]<=spec.max,keys,`${kind.label}의 수치는 ${spec.min}~${spec.max} 범위여야 합니다.`);
         if(spec.type==='counter-id')check(counterTypeValid253(row[key]),keys,'사용할 카운터 종류를 다시 선택해 주세요.');
+        if(spec.type==='grave-card-type')check(typeof row[key]==='string'&&Object.hasOwn(GRAVE_RECOVER_TYPES259,row[key]),keys,'회수할 카드 종류를 다시 선택해 주세요.');
         if(spec.type==='enum')check((shared?['attack','defense','set']:spec.values).includes(row.position),keys,`${kind.label}의 표시 형식을 다시 선택해 주세요.`);
         if(spec.type==='source-card'&&cards.length){
           const ref=shared?row.card:null,card=bySource.get(shared?ref?.internal_id:row.sourceId);
