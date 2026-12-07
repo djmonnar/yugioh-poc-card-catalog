@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.170",
-  "versionCode": 189,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.170/YGOClassicExpedition-0.18.170-arm64.apk",
-  "sizeBytes": 1184434879,
-  "sha256": "5c12efdb7fd7d2130b5cd6491e3b80092fc736bee81e1851efea7e4db59ddbfb",
-  "releaseNotes": "바바리안·령술과 카이트로이드 등 카드 22종을 추가했습니다. AI가 카운터 배증의 이득을 판단합니다."
+  "versionName": "0.18.171",
+  "versionCode": 190,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.171/YGOClassicExpedition-0.18.171-arm64.apk",
+  "sizeBytes": 1200846861,
+  "sha256": "b2d7c501c4d905426881fb8d6ac8b04d3c3891fa904909e98b2403b10f0f9695",
+  "releaseNotes": "데몬·파라오 카드 26장과 오스틴 오브라이언·에드 피닉스를 추가했습니다. 바바리안 전개와 카이트로이드의 직접 공격 대응을 개선했습니다."
 }
