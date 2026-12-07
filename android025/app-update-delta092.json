@@ -3,64 +3,64 @@
   "format": "YGODLT92",
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.171",
-  "versionCode": 190,
-  "sha256": "b2d7c501c4d905426881fb8d6ac8b04d3c3891fa904909e98b2403b10f0f9695",
-  "sizeBytes": 1200846861,
+  "versionName": "0.18.172",
+  "versionCode": 191,
+  "sha256": "74f62bfc4d30aa7dec1f0db8ab556f8cfe05a1a981598296d652980b97b521a1",
+  "sizeBytes": 1204872919,
   "patches": [
+    {
+      "baseVersionName": "0.18.171",
+      "baseVersionCode": 190,
+      "baseSizeBytes": 1200846861,
+      "baseSha256": "b2d7c501c4d905426881fb8d6ac8b04d3c3891fa904909e98b2403b10f0f9695",
+      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.172/YGOClassicExpedition-0.18.171-to-0.18.172-arm64.delta092.gz",
+      "patchSizeBytes": 28139566,
+      "patchSha256": "0a58d7e2c2c2e7fcda958af2f5627d7a140c88c00152e313d65c0541aa3d8bbd"
+    },
     {
       "baseVersionName": "0.18.170",
       "baseVersionCode": 189,
       "baseSizeBytes": 1184434879,
       "baseSha256": "5c12efdb7fd7d2130b5cd6491e3b80092fc736bee81e1851efea7e4db59ddbfb",
-      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.171/YGOClassicExpedition-0.18.170-to-0.18.171-arm64.delta092.gz",
-      "patchSizeBytes": 40435404,
-      "patchSha256": "1a42ccf7965f3f4077033621577dbf9b563577f7d020792cad15b06cb5a20d49"
+      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.172/YGOClassicExpedition-0.18.170-to-0.18.172-arm64.delta092.gz",
+      "patchSizeBytes": 44451711,
+      "patchSha256": "889319d44ce0d40613f37b962afb86199d5a72e63283c0c87cfbf202162677f7"
     },
     {
       "baseVersionName": "0.18.169",
       "baseVersionCode": 188,
       "baseSizeBytes": 1171753305,
       "baseSha256": "aed735cce385d09132987b75b5d4b1364b0b7f6b8e9ffb18bd87d308b7b04bc1",
-      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.171/YGOClassicExpedition-0.18.169-to-0.18.171-arm64.delta092.gz",
-      "patchSizeBytes": 52992760,
-      "patchSha256": "338cef452f46d6212bc14f8cb6fc59ae4eb0cdfa59ebd750f774a1698ba548ca"
+      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.172/YGOClassicExpedition-0.18.169-to-0.18.172-arm64.delta092.gz",
+      "patchSizeBytes": 57007814,
+      "patchSha256": "7389937ea42d7e2aa8a79e6eec8127960cda5daae0f512bac8cc408bdddf5797"
     },
     {
       "baseVersionName": "0.18.168",
       "baseVersionCode": 187,
       "baseSizeBytes": 1171699021,
       "baseSha256": "e9d7669f4e213e781fcfe1e0799617e82fccaf51ac9f9e5b04f352073ecc2c0c",
-      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.171/YGOClassicExpedition-0.18.168-to-0.18.171-arm64.delta092.gz",
-      "patchSizeBytes": 52992718,
-      "patchSha256": "70a24ff5e01083e425211372957131cc8c241e0f9c6978137b177533ab671f63"
+      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.172/YGOClassicExpedition-0.18.168-to-0.18.172-arm64.delta092.gz",
+      "patchSizeBytes": 57007786,
+      "patchSha256": "ca5459329ecbcb6c1e1d37a5e6310aa8a36007d3cc3307bbce02a2e81a8b057d"
     },
     {
       "baseVersionName": "0.18.167",
       "baseVersionCode": 186,
       "baseSizeBytes": 1143214609,
       "baseSha256": "86f4a4b17104aa9afa4b448ef0724e1e4bfc12b647bce25f034edf35256a33f9",
-      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.171/YGOClassicExpedition-0.18.167-to-0.18.171-arm64.delta092.gz",
-      "patchSizeBytes": 81255922,
-      "patchSha256": "30e6e1fd0abad3732a22a7019c507b1ec6645ceaeb836ab9cf8d5a894268976b"
+      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.172/YGOClassicExpedition-0.18.167-to-0.18.172-arm64.delta092.gz",
+      "patchSizeBytes": 85270057,
+      "patchSha256": "bff558f003bd00c2b00324398bc989dbbfc2b7f44cec66f6b9d4444f5fd84ea0"
     },
     {
       "baseVersionName": "0.18.166",
       "baseVersionCode": 185,
       "baseSizeBytes": 1124487691,
       "baseSha256": "9ec3cb5aa8b065fd1ead65c745852c31940314acd0365448553f361d8dd12dc3",
-      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.171/YGOClassicExpedition-0.18.166-to-0.18.171-arm64.delta092.gz",
-      "patchSizeBytes": 99873621,
-      "patchSha256": "34051b2b946249919028d0bd5a19a252833b41851f8cf7442f5cdf1f9e51fee4"
-    },
-    {
-      "baseVersionName": "0.18.165",
-      "baseVersionCode": 184,
-      "baseSizeBytes": 1108195787,
-      "baseSha256": "1e498e2c2bdd543fdb38a0ba3b5b102bd13ffd5ff01c48be7108601eef100f8b",
-      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.171/YGOClassicExpedition-0.18.165-to-0.18.171-arm64.delta092.gz",
-      "patchSizeBytes": 116045294,
-      "patchSha256": "132fbc90f56ae4ff609b246ba35de10d26b1bec764fa6b77588fddf56b3076ae"
+      "patchUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.172/YGOClassicExpedition-0.18.166-to-0.18.172-arm64.delta092.gz",
+      "patchSizeBytes": 103888207,
+      "patchSha256": "3751dcac4dead1112cfaa69f786c84ac06d636193cb4f8a3481ff61022e6b148"
     }
   ]
 }
