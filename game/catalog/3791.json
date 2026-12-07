@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3791",
+  "attack": 2100,
+  "attribute": 32,
+  "categories": [
+    "지원-데몬",
+    "지원-팬더모니엄",
+    "지원-묘지",
+    "발동-패 버리기",
+    "발동-패에서",
+    "효과-덱샐비지",
+    "효과-자괴"
+  ],
+  "code": 48675364,
+  "defense": 800,
+  "description": "이 카드를 패에서 묘지에 버리고 발동할 수 있다. 덱에서 \"팬더모니엄－악마의 소굴－\" 1장을 패에 넣는다. 또한, 필드 위에 \"팬더모니엄－악마의 소굴－\"이 존재하지 않을 경우, 이 카드를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "805a52f36d9198507cd05693c1ec7b03f1729fee2377f11ec3c5830f6b1d7cb6",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3791.jpg",
+  "level": 4,
+  "links": [],
+  "name": "제너럴 데몬",
+  "name_english": "Archfiend General",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "R",
+  "search_aliases": [
+    "제너럴 데몬",
+    "Archfiend General"
+  ],
+  "source_id": 3791,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2823
+}

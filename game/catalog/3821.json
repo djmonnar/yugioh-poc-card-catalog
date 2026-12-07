@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3821",
+  "attack": 1300,
+  "attribute": 8,
+  "categories": [
+    "지원-해피",
+    "지원-묘지",
+    "지원-전개",
+    "소환-패에서",
+    "발동-패에서",
+    "발동-소환 시",
+    "발동-엔드 페이즈 시",
+    "효과-묘지샐비지",
+    "효과-카드명 변경"
+  ],
+  "code": 66386380,
+  "defense": 1400,
+  "description": "이 카드명의 ②③의 효과는 각각 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드의 카드명은, 필드 / 묘지에 존재하는 한 \"해피 레이디\"로 취급한다.\n②: 자신 필드에 레벨 5 이상의 \"해피\" 몬스터가 존재할 경우에 발동할 수 있다. 이 카드를 패에서 특수 소환한다.\n③: 이 카드가 일반 소환 / 특수 소환에 성공했을 경우에 발동할 수 있다. 이 턴의 엔드 페이즈에, 자신 묘지에서 \"해피 레이디 세자매\"의 카드명이 쓰여진 마법 / 함정 카드 1장을 골라 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "158bd2554aa791b92eff1b47dc2cbd63b92ba747175b00c49b0cf93ad0bbbfff",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3821.jpg",
+  "level": 4,
+  "links": [],
+  "name": "해피 오라클",
+  "name_english": "Harpie Oracle",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "SR",
+  "search_aliases": [
+    "해피 오라클",
+    "Harpie Oracle"
+  ],
+  "source_id": 3821,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2853
+}

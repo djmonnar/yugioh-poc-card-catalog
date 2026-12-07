@@ -1,4 +1,5 @@
 {
+  "content_grave_recover259": true,
   "content_profile073": {
     "relic_set": "sight073",
     "schema": 1
@@ -183,6 +184,14 @@
   },
   "content_profile257": {
     "card_set": "barbarian-spirit257",
+    "schema": 1
+  },
+  "content_profile258": {
+    "card_set": "archfiend-pharaoh258",
+    "schema": 1
+  },
+  "content_profile261": {
+    "card_set": "necrofear-harpie-kuriboh261",
     "schema": 1
   },
   "content_relics160": {

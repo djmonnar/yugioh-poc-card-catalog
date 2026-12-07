@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3831",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-토큰",
+    "효과-자괴",
+    "효과-파괴"
+  ],
+  "code": 52971673,
+  "defense": 0,
+  "description": "자신 필드 위에 존재하는 토큰을 전부 파괴한다. 이 효과로 파괴한 토큰의 수만큼, 필드 위에 존재하는 카드를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "ac38359b44e10d31347e2c4acd1dda0d0cc5bd0df33d487ef1ccac89a64c09d3",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3831.jpg",
+  "level": 0,
+  "links": [],
+  "name": "토큰 부활제",
+  "name_english": "Token Sundae",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "토큰 부활제",
+    "Token Sundae"
+  ],
+  "source_id": 3831,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2863
+}

@@ -1,0 +1,13 @@
+{
+  "art_key": "Character258/edo_phoenix_cutin",
+  "id": "character-edo-phoenix-258",
+  "profile": {
+    "name": "에드 피닉스",
+    "portrait": "assets/actors/native258/edo_phoenix/cutin.png",
+    "skill_profiles": [],
+    "skills": []
+  },
+  "profile_id": "edo_phoenix",
+  "updated_at": "2026-12-07T04:56:02.080166+00:00",
+  "version": 1152
+}

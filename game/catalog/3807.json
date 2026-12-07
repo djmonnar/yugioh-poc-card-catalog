@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3807",
+  "attack": 2900,
+  "attribute": 4,
+  "categories": [
+    "소환-릴리즈 코스트",
+    "발동-엔드 페이즈 시",
+    "효과-데미지",
+    "효과-관통"
+  ],
+  "code": 61231400,
+  "defense": 1800,
+  "description": "이 카드는 몬스터 1장을 릴리스하고 일반 소환할 수 있다. 이 방법으로 소환하고 있는 경우, 자신은 엔드 페이즈마다 1000 포인트 데미지를 받는다. 이 카드가 수비 표시 몬스터를 공격했을 때, 그 수비력을 공격력이 넘었으면, 그 수치만큼 상대 라이프에 전투 데미지를 준다.",
+  "draw_enabled": true,
+  "identity_key": "247344effd6a29572fa96c6736fc1953b4d7b250b9924f40c21e0dedee24b624",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3807.jpg",
+  "level": 8,
+  "links": [],
+  "name": "프레임기어－자룡",
+  "name_english": "Pyrotech Mech - Shiryu",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 128,
+  "rarity": "SR",
+  "search_aliases": [
+    "프레임기어－자룡",
+    "Pyrotech Mech - Shiryu"
+  ],
+  "source_id": 3807,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2839
+}

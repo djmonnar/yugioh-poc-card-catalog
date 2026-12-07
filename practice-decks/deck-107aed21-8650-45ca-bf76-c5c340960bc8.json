@@ -1,0 +1,54 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-107aed21-8650-45ca-bf76-c5c340960bc8",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "eeb8d485f25cc18caed02974578be388392d5de78cecda874e2d019c9bfc0703",
+      "source_id": 3648
+    },
+    {
+      "count": 2,
+      "identity_key": "b2e3ad6da73d02520358467d55e5531f1cdb8d13d1ca7928ee5f1576354612ab",
+      "source_id": 3238
+    },
+    {
+      "count": 1,
+      "identity_key": "8eb7b0b13cdaed21967f28dfb5ad23c6708fd6cbcc0315189c250126baf10b02",
+      "source_id": 1898
+    },
+    {
+      "count": 3,
+      "identity_key": "7558ec74781803edab6353a676f8a997705bae39bb28fada3bfaf6983fe1a0b0",
+      "source_id": 1419
+    },
+    {
+      "count": 3,
+      "identity_key": "d167151555353052b8ffb1a32ad17cacc2913121ca58b9fcf4673f898259963c",
+      "source_id": 3477
+    },
+    {
+      "count": 1,
+      "identity_key": "23cab518645fa063e5c4bbba72711631b6bb8aef38270a91f5aef59f34964920",
+      "source_id": 1047
+    },
+    {
+      "count": 3,
+      "identity_key": "9abf0302f3e0802869d1a01fef0480e38279990f5a233193d609f8a147e6bd1b",
+      "source_id": 3044
+    },
+    {
+      "count": 2,
+      "identity_key": "e4f184c4fd898c9c92b387022dfea1366ea0a99d167d2f34bc4c89c3725c8935",
+      "source_id": 348
+    },
+    {
+      "count": 3,
+      "identity_key": "3a250d64f9ed5f6430dd4ca3fd330ebb2be59862272cfb2027d7d671354b0986",
+      "source_id": 1835
+    }
+  ],
+  "name": "공격봉쇄",
+  "version": 1156
+}

@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3830",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-크리보",
+    "지원-토큰",
+    "효과-자괴",
+    "효과-파괴"
+  ],
+  "code": 89086566,
+  "defense": 0,
+  "description": "①: 자신 필드의 \"크리보\" 및 \"크리보 토큰\"을 전부 파괴한다. 그 후, 파괴한 수까지 상대 필드의 카드를 고르고 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "ed1f59bdc053494b7014766c7c8c8584b2219592eb6421db3a05dd8fa6f2735b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3830.jpg",
+  "level": 0,
+  "links": [],
+  "name": "기뢰화",
+  "name_english": "Detonate",
+  "native_type": 65538,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "기뢰화",
+    "Detonate"
+  ],
+  "source_id": 3830,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "속공 마법",
+  "web_slot": 2862
+}

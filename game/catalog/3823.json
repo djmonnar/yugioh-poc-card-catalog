@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3823",
+  "attack": 1000,
+  "attribute": 32,
+  "categories": [
+    "지원-묘지",
+    "발동-엔드 페이즈 시",
+    "발동-릴리즈",
+    "효과-덱 위 공개",
+    "효과-묘지로 보내기",
+    "효과-덱에서 묘지로 보내기"
+  ],
+  "code": 16404809,
+  "defense": 700,
+  "description": "①: 이 카드가 일반 소환에 성공한 턴의 엔드 페이즈에 이 카드를 릴리스하고 발동할 수 있다. 자신의 덱 위에서 카드를 5장 넘긴다. 그 중에서 마법 / 함정 카드 1장을 고르고 패에 넣을 수 있다. 남은 카드는 전부 묘지로 보낸다.",
+  "draw_enabled": true,
+  "identity_key": "183720796be035ffdf8aa31c4b7ae580033955ca215f9d7c196b6f62fa9b3a7c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3823.jpg",
+  "level": 3,
+  "links": [],
+  "name": "크리밴디트",
+  "name_english": "Kuribandit",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "SR",
+  "search_aliases": [
+    "크리밴디트",
+    "Kuribandit"
+  ],
+  "source_id": 3823,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2855
+}

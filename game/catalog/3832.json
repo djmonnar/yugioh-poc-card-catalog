@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3832",
+  "attack": 300,
+  "attribute": 16,
+  "categories": [
+    "발동-데미지 계산 시",
+    "보호-데미지",
+    "효과-회복",
+    "효과-바운스"
+  ],
+  "code": 47432275,
+  "defense": 200,
+  "description": "①: 이 카드가 공격 대상이 되어, 자신이 전투 데미지를 받는 데미지 계산시에 발동할 수 있다. 그 전투에 의해 발생하는 자신에게로의 전투 데미지를 0 으로 하고, 그 데미지 계산 후에 이하의 효과를 적용한다.\n●공격 몬스터의 공격력만큼만 상대의 LP를 회복한다.\n●이 카드를 패로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "30c4ac230e68821b80b8aaa8d25f81d29de3cc722619f3007d4ae62f03bd3dfe",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3832.jpg",
+  "level": 1,
+  "links": [],
+  "name": "크리본",
+  "name_english": "Kuribon",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "크리본",
+    "Kuribon"
+  ],
+  "source_id": 3832,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2864
+}

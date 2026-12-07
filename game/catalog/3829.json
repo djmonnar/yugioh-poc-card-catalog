@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3829",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-크리보",
+    "지원-묘지",
+    "지원-고레벨",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "발동-릴리즈",
+    "소환-패에서",
+    "소환-덱리크루터",
+    "소환-묘지",
+    "제약-릴리즈 불가"
+  ],
+  "code": 6309986,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 자신 필드의 몬스터가 레벨 5 몬스터 1장뿐일 경우, 그 몬스터를 릴리스하고 발동할 수 있다. 자신의 패 / 덱 / 묘지에서 \"크리바\" \"크리비\" \"크리부\" \"크리베\" \"크리보\"를 1장씩 고르고 특수 소환한다. 이 효과로 특수 소환한 몬스터는 어드밴스 소환을 위해서는 릴리스할 수 없다.\n\n[원정 안내] 이 효과는 몬스터 5장을 동시에 특수 소환한다. 몬스터 존이 3칸인 원정에서는 덱에 넣을 수 없다.",
+  "draw_enabled": false,
+  "identity_key": "6c5019ef9ab22cfbf065880ce275758bccca97524b92a6836dd791a42e948fae",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3829.jpg",
+  "level": 0,
+  "links": [],
+  "name": "트윈클 파이브스타",
+  "name_english": "Five Star Twilight",
+  "native_type": 2,
+  "normal_limit": 0,
+  "playable": false,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "트윈클 파이브스타",
+    "Five Star Twilight"
+  ],
+  "source_id": 3829,
+  "speed_limit": null,
+  "stock": false,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2861
+}

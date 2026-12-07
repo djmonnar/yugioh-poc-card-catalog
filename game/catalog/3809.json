@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3809",
+  "attack": 2600,
+  "attribute": 4,
+  "categories": [
+    "지원-화염 속성",
+    "지원-전개",
+    "소환-패에서",
+    "발동-소환 시",
+    "효과-파괴"
+  ],
+  "code": 59834564,
+  "defense": 2200,
+  "description": "①: 자신 필드에 화염 속성 몬스터가 존재할 경우, 이 카드는 패에서 특수 소환할 수 있다.\n②: 이 카드를 특수 소환했을 경우, 자신 필드의 화염 속성 몬스터 2장을 대상으로 하고 발동한다. 그 자신의 화염 속성 몬스터를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "28e2a30a78549baa6512e7736e4506559480b57c545be3efd7fa2520b4e54087",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3809.jpg",
+  "level": 8,
+  "links": [],
+  "name": "하작의 마신",
+  "name_english": "Bonfire Colossus",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32768,
+  "rarity": "SR",
+  "search_aliases": [
+    "하작의 마신",
+    "Bonfire Colossus"
+  ],
+  "source_id": 3809,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2841
+}

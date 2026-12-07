@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3828",
+  "attack": 1500,
+  "attribute": 32,
+  "categories": [
+    "지원-크리보",
+    "지원-묘지",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "소환-패에서",
+    "소환-묘지",
+    "발동-패에서",
+    "효과-바운스",
+    "효과-공격력 상승",
+    "효과-수비력 상승"
+  ],
+  "code": 70914287,
+  "defense": 1000,
+  "description": "이 카드명의 ①③의 효과는 1턴에 1번, 어느 쪽이든 1개밖에 사용할 수 없다.\n①: 자신 묘지의 몬스터의 수가 상대 묘지의 몬스터보다 많을 경우에 발동할 수 있다. 이 카드를 패에서 특수 소환한다.\n②: 이 카드의 공격력 / 수비력은, 자신의 필드 / 묘지의 \"크리보\" 몬스터의 수 × 300 올린다.\n③: 자신의 메인 페이즈 및 배틀 페이즈에 발동할 수 있다. 이 카드를 주인의 패로 되돌리고, 자신의 패 / 묘지에서 \"크리바\" \"크리비\" \"크리부\" \"크리베\" \"크리보\"를 1장씩 골라 공격 표시로 특수 소환한다.\n\n[원정 안내] ③의 몬스터 5장 동시 특수 소환은 몬스터 존이 3칸인 원정에서는 발동할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "efa2074928f9aed680ddbe4ee56af70de24e84c813fc7884ba118c265221fc3a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3828.jpg",
+  "level": 5,
+  "links": [],
+  "name": "크리바빌론",
+  "name_english": "Kuribabylon",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "UR",
+  "search_aliases": [
+    "크리바빌론",
+    "Kuribabylon"
+  ],
+  "source_id": 3828,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2860
+}

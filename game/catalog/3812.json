@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3812",
+  "attack": 1700,
+  "attribute": 1,
+  "categories": [
+    "지원-묘지",
+    "지원-전개",
+    "발동-전투 파괴 시",
+    "소환-묘지"
+  ],
+  "code": 13386503,
+  "defense": 1600,
+  "description": "이 카드가 전투에 의해서 파괴하여 묘지로 보낸 상대 몬스터 1장을 자신 필드 위에 앞면 수비 표시로 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "4cbab92cbfb90679f99897bda519e884ce1b0faa3947db73047bc7d944a8b497",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3812.jpg",
+  "level": 5,
+  "links": [],
+  "name": "자칼의 영기사",
+  "name_english": "Ghost Knight of Jackal",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32768,
+  "rarity": "SR",
+  "search_aliases": [
+    "자칼의 영기사",
+    "Ghost Knight of Jackal"
+  ],
+  "source_id": 3812,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2844
+}

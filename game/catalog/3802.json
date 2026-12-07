@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3802",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-스피릿 오브 파라오"
+  ],
+  "code": 4081094,
+  "defense": 0,
+  "description": "이 카드는 \"제일의 관\"의 효과로밖에 필드에 낼 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "c84a77a73fe31f4d8aee7deec93df1f8fe9c0ddb97d60f3c9e8b7e3ffa2f6d7b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3802.jpg",
+  "level": 0,
+  "links": [],
+  "name": "제이의 관",
+  "name_english": "The Second Sarcophagus",
+  "native_type": 131074,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "제이의 관",
+    "The Second Sarcophagus"
+  ],
+  "source_id": 3802,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 마법",
+  "web_slot": 2834
+}

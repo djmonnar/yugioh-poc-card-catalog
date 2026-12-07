@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3799",
+  "attack": 2500,
+  "attribute": 32,
+  "categories": [
+    "무효-몬스터효과",
+    "무효-마법",
+    "무효-함정"
+  ],
+  "code": 65403020,
+  "defense": 0,
+  "description": "이 카드가 필드 위에 앞면 표시로 존재하는 한, 묘지의 카드를 대상으로 하거나, 묘지에서 효과가 발동하는 마법/함정/몬스터의 효과는 전부 무효가 된다.",
+  "draw_enabled": true,
+  "identity_key": "998170c1cbcb78ca1fd2b0659cf6b7d3947ce2217b97bf13f58ac6390793893d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3799.jpg",
+  "level": 6,
+  "links": [],
+  "name": "엔드 오브 아누비스",
+  "name_english": "The End of Anubis",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "SR",
+  "search_aliases": [
+    "엔드 오브 아누비스",
+    "The End of Anubis"
+  ],
+  "source_id": 3799,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2831
+}

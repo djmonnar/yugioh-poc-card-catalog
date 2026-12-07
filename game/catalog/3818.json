@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3818",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "지원-악마족",
+    "지원-묘지",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "소환-묘지",
+    "발동-어드밴스 소환 시",
+    "발동-LP 지불",
+    "제약-공격 불가"
+  ],
+  "code": 41442341,
+  "defense": 0,
+  "description": "①: 이 카드가 어드밴스 소환에 성공했을 때, 2000 LP를 지불하고, 자신 묘지의 악마족 몬스터 2장을 대상으로 하여 발동할 수 있다. 그 악마족 몬스터를 특수 소환한다. 이 효과로 특수 소환한 몬스터는 이 턴에 공격할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "1e52862ce6c82c97603b36cc918bc4edc751a45ae6e4a01e42ffecb2725e22a2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3818.jpg",
+  "level": 6,
+  "links": [],
+  "name": "악령을 조종하는 퍼핏마스터",
+  "name_english": "Puppet Master",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "SR",
+  "search_aliases": [
+    "악령을 조종하는 퍼핏마스터",
+    "Puppet Master"
+  ],
+  "source_id": 3818,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2850
+}

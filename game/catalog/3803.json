@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3803",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-스피릿 오브 파라오"
+  ],
+  "code": 78697395,
+  "defense": 0,
+  "description": "이 카드는 \"제일의 관\"의 효과로밖에 필드에 낼 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "48469fbe69bc2a08019b13173dfce52798a8061ae17a2f82331e032d53755549",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3803.jpg",
+  "level": 0,
+  "links": [],
+  "name": "제삼의 관",
+  "name_english": "The Third Sarcophagus",
+  "native_type": 131074,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "제삼의 관",
+    "The Third Sarcophagus"
+  ],
+  "source_id": 3803,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 마법",
+  "web_slot": 2835
+}

@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3800",
+  "attack": 2500,
+  "attribute": 16,
+  "categories": [
+    "지원-스피릿 오브 파라오",
+    "지원-언데드",
+    "지원-일반몬스터",
+    "지원-묘지",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "발동-소환 시",
+    "소환-묘지",
+    "소환제약"
+  ],
+  "code": 25343280,
+  "defense": 2000,
+  "description": "이 카드는 일반 소환/세트할 수 없다. \"제일의 관\"의 효과로만 특수 소환할 수 있다. 이 카드가 특수 소환에 성공했을 때, 자신의 묘지에서 레벨 2 이하의 언데드족 일반 몬스터를 4장까지 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "71978d9afc74999b4ca43d3d7befb60075a533e9b1d8ed9ea4247d439b2e39fe",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3800.jpg",
+  "level": 6,
+  "links": [],
+  "name": "스피릿 오브 파라오",
+  "name_english": "Spirit of the Pharaoh",
+  "native_type": 33554465,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16,
+  "rarity": "SR",
+  "search_aliases": [
+    "스피릿 오브 파라오",
+    "Spirit of the Pharaoh"
+  ],
+  "source_id": 3800,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "특수 소환 몬스터",
+  "web_slot": 2832
+}

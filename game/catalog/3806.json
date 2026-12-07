@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3806",
+  "attack": 1000,
+  "attribute": 4,
+  "categories": [
+    "지원-화염족",
+    "지원-묘지",
+    "지원-전개",
+    "발동-파괴 시",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "소환-패에서"
+  ],
+  "code": 78243409,
+  "defense": 1200,
+  "description": "이 카드가 파괴되어 필드 위에서 묘지로 보내졌을 때, 패에서 화염족 몬스터 1장을 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "e38af564309f1ef46a844e67a4d8c7e12c84d82c40ef73c069c0d44413c41ec7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3806.jpg",
+  "level": 4,
+  "links": [],
+  "name": "분화구에 숨은 자",
+  "name_english": "The Thing in the Crater",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 128,
+  "rarity": "R",
+  "search_aliases": [
+    "분화구에 숨은 자",
+    "The Thing in the Crater"
+  ],
+  "source_id": 3806,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2838
+}

@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3801",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-스피릿 오브 파라오",
+    "지원-전개",
+    "소환-패에서",
+    "소환-덱리크루터",
+    "발동-엔드 페이즈 시",
+    "발동-필드를 벗어났을 때",
+    "효과-마법·함정 배치",
+    "효과-묘지로 보내기"
+  ],
+  "code": 31076103,
+  "defense": 0,
+  "description": "상대 턴의 엔드 페이즈마다 \"제이의 관\" \"제삼의 관\"의 순으로 카드 1장을 패 또는 덱에서 자신 필드 위에 앞면 표시로 낸다. 1장이라도 필드 위에서 벗어나면, 이 카드들은 전부 묘지로 보내진다. 모든 카드가 자신 필드 위에 모였을 때, 이 카드들을 전부 묘지로 보내고, 패 또는 덱에서 \"스피릿 오브 파라오\" 1장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "e647910cd451b512316efccca39f557e30c269445af1e4827212424ba41cce30",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3801.jpg",
+  "level": 0,
+  "links": [],
+  "name": "제일의 관",
+  "name_english": "The First Sarcophagus",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "제일의 관",
+    "The First Sarcophagus"
+  ],
+  "source_id": 3801,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2833
+}

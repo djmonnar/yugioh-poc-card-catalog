@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3813",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-장착",
+    "효과-장착",
+    "발동-데미지 계산 시",
+    "효과-공격력 설정",
+    "효과-수비력 설정",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "발동-LP 지불",
+    "효과-덱으로 되돌리기"
+  ],
+  "code": 19508728,
+  "defense": 0,
+  "description": "①: 이 카드의 장착 몬스터가 상대 몬스터와 전투를 실행하는 데미지 계산시에 발동한다. 장착 몬스터의 공격력 / 수비력은 데미지 계산시에만, 전투를 실행하는 상대 몬스터의 공격력과 수비력 중, 높은 쪽의 수치 ＋ 100 이 된다.\n②: 앞면 표시의 이 카드가 필드에서 묘지로 보내졌을 경우, 500 LP를 지불하고 발동한다. 이 카드를 덱의 맨 위 또는 맨 아래로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "0813836ee542c188e5dff3f84f01bdde70e438bc3ed8b7cd07290dd34f9eedbf",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3813.jpg",
+  "level": 0,
+  "links": [],
+  "name": "월경의 방패",
+  "name_english": "Moon Mirror Shield",
+  "native_type": 262146,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "월경의 방패",
+    "Moon Mirror Shield"
+  ],
+  "source_id": 3813,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "장착 마법",
+  "web_slot": 2845
+}

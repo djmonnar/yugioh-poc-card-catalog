@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards261/3825",
+  "attack": 300,
+  "attribute": 32,
+  "categories": [
+    "지원-크리보",
+    "발동-패에서",
+    "발동-공격 선언 시",
+    "발동-패 버리기",
+    "효과-덱샐비지",
+    "효과-공격력 감소"
+  ],
+  "code": 7021574,
+  "defense": 200,
+  "description": "이 카드명은 룰상 \"크리보\" 카드로도 취급한다.\n①: 상대 몬스터의 공격 선언시에 이 카드를 패에서 버리고 발동할 수 있다. 덱에서 \"크리부\" 이외의 \"크리보\" 몬스터 1장을 패에 넣는다.\n②: 1턴에 1번, 패에서 함정 카드 1장을 버리고, 상대 필드의 앞면 표시 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터의 공격력은 턴 종료시까지 1500 내린다. 이 효과는 상대 턴에도 발동할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "501425e40300caa076dc1ac1c1d2c3c295bfa9c76928fa80546aae8540adea31",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native261/cards/3825.jpg",
+  "level": 1,
+  "links": [],
+  "name": "크리부",
+  "name_english": "Kuriboo",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "SR",
+  "search_aliases": [
+    "크리부",
+    "Kuriboo"
+  ],
+  "source_id": 3825,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2857
+}

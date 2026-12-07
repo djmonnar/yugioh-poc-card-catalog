@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3796",
+  "attack": 2800,
+  "attribute": 32,
+  "categories": [
+    "지원-제라의 전사",
+    "지원-팬더모니엄",
+    "지원-전개",
+    "소환-패에서",
+    "소환-릴리즈 코스트",
+    "발동-소환 시",
+    "효과-패 버리기",
+    "소환제약"
+  ],
+  "code": 6133894,
+  "defense": 2300,
+  "description": "이 카드는 일반 소환/세트할 수 없다. 이 카드는 \"팬더모니엄－악마의 소굴－\"이 필드 위에 존재하여, 자신 필드 위에 앞면 표시로 존재하는 \"제라의 전사\" 1장을 제물로 바친 경우에만 특수 소환할 수 있다. 이 카드가 특수 소환에 성공한 경우, 상대는 무작위로 패를 3장 버린다. 이 효과는 자신 필드 위에 \"팬더모니엄－악마의 소굴－\"이 존재하지 않으면 적용할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "8699fb67201eceffd7f3e74ddd1129c3ce31f123394c5309fee6b160b7119629",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3796.jpg",
+  "level": 8,
+  "links": [],
+  "name": "데블 마제라",
+  "name_english": "Mazera DeVille",
+  "native_type": 33554465,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "SR",
+  "search_aliases": [
+    "데블 마제라",
+    "Mazera DeVille"
+  ],
+  "source_id": 3796,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "특수 소환 몬스터",
+  "web_slot": 2828
+}

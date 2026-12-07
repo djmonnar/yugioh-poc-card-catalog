@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards258/3808",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-염왕",
+    "지원-화염 속성",
+    "지원-묘지",
+    "지원-전개",
+    "효과-파괴",
+    "소환-묘지"
+  ],
+  "code": 59388357,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 자신 필드의 화염 속성 몬스터 1장과 자신 묘지의 화염 속성 몬스터 1장을 대상으로 하고 발동할 수 있다. 대상의 자신 필드의 몬스터를 파괴하고, 대상 묘지의 몬스터를 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "fec92c5b5593310d2f5368d6c5234b9c24eb680f0df55ccd1c8cc87b862c8318",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native258/cards/3808.jpg",
+  "level": 0,
+  "links": [],
+  "name": "염왕 염환",
+  "name_english": "Circle of the Fire Kings",
+  "native_type": 65538,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "염왕 염환",
+    "Circle of the Fire Kings"
+  ],
+  "source_id": 3808,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "속공 마법",
+  "web_slot": 2840
+}

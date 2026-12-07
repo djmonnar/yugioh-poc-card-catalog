@@ -1,0 +1,45 @@
+{
+  "artKey": "CharacterPresentation012/images/marik/start",
+  "banlistEnabled": false,
+  "deckName": "공격봉쇄",
+  "extra": [],
+  "id": "enc-2c4e6b86-e5c3-4f33-9888-f6b1c9aa4a77",
+  "lpBonus": 0,
+  "main": [
+    3648,
+    3648,
+    3238,
+    3238,
+    1898,
+    1419,
+    1419,
+    1419,
+    3477,
+    3477,
+    3477,
+    1047,
+    3044,
+    3044,
+    3044,
+    348,
+    348,
+    1835,
+    1835,
+    1835
+  ],
+  "name": "어둠의 마리크",
+  "openingDrawBonus": 0,
+  "profileId": "marik",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_hand",
+      "position": 0,
+      "sourceId": 1898,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-2c4e6b86-e5c3-4f33-9888-f6b1c9aa4a77",
+  "usesNativeRules035": true
+}
