@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3849",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-레프티레스",
+    "지원-파충류",
+    "지원-장착",
+    "효과-장착",
+    "효과-종족 변경",
+    "효과-공격력 상승",
+    "효과-공격력 감소",
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때"
+  ],
+  "code": 91580102,
+  "defense": 0,
+  "description": "장착 몬스터는 파충류족이 되고, 공격력은 800 포인트 올린다. 또한, 이 카드가 파괴되어 묘지로 보내졌을 때, 상대 필드 위에 앞면 표시로 존재하는 몬스터 1장을 선택한다. 그 몬스터의 공격력은 800 포인트 내린다.",
+  "draw_enabled": true,
+  "identity_key": "3a8e65daf4b373b02563d20cfe8a60048d735774f34a97e7b952a78195e139e5",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3849.jpg",
+  "level": 0,
+  "links": [],
+  "name": "레프티레스 앙가",
+  "name_english": "Reptilianne Rage",
+  "native_type": 262146,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "레프티레스 앙가",
+    "Reptilianne Rage"
+  ],
+  "source_id": 3849,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "장착 마법",
+  "web_slot": 2881
+}

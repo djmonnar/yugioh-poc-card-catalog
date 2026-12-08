@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3859",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-파충류",
+    "지원-공룡족",
+    "지원-묘지",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "발동-릴리즈",
+    "소환-패에서",
+    "소환-묘지"
+  ],
+  "code": 37421075,
+  "defense": 0,
+  "description": "자신 필드 위의 레벨 4 이상의 공룡족 몬스터 1장을 릴리스하고 발동한다. 자신의 패 / 묘지에서 레벨 3 이하의 파충류족 몬스터 2장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "644ace02b5f81b22c0d6c0abc820715ed7fadcb6cafca835369d62e2f0757dca",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3859.jpg",
+  "level": 0,
+  "links": [],
+  "name": "강제 퇴화",
+  "name_english": "Degen-Force",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "강제 퇴화",
+    "Degen-Force"
+  ],
+  "source_id": 3859,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2891
+}

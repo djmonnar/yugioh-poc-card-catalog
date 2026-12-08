@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3844",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "보호-전투 파괴",
+    "발동-전투 시",
+    "발동-엔드 페이즈 시",
+    "효과-공격력 설정",
+    "효과-표시 형식 변경"
+  ],
+  "code": 79491903,
+  "defense": 0,
+  "description": "①: 이 카드는 전투로는 파괴되지 않는다.\n②: 이 카드가 몬스터와 전투를 실행한 배틀 페이즈 종료시에 발동한다. 그 몬스터의 공격력을 0 으로 한다.\n③: 이 카드가 수비 표시로 존재할 경우, 자신 엔드 페이즈에 발동한다. 앞면 수비 표시의 이 카드를 앞면 공격 표시로 한다.",
+  "draw_enabled": true,
+  "identity_key": "756edbb8423cf81548cff2f4a57d15a8ce775050558df52b4cc23e61079fd904",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3844.jpg",
+  "level": 1,
+  "links": [],
+  "name": "레프티레스 나쟈",
+  "name_english": "Reptilianne Naga",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "레프티레스 나쟈",
+    "Reptilianne Naga"
+  ],
+  "source_id": 3844,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2876
+}

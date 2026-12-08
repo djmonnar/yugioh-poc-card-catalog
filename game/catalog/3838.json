@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3838",
+  "attack": 200,
+  "attribute": 32,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "지원-파충류",
+    "지원-묘지",
+    "지원-전개",
+    "발동-패에서",
+    "발동-묘지에서",
+    "발동-묘지로 보내기",
+    "효과-공격력 설정",
+    "소환-묘지"
+  ],
+  "code": 42090294,
+  "defense": 0,
+  "description": "이 카드명의 ①②의 효과는 1턴에 1번, 어느 쪽이든 1개밖에 사용할 수 없다.\n①: 자신 묘지에 파충류족 몬스터가 존재할 경우, 자신 / 상대의 메인 페이즈에, 이 카드를 패에서 묘지로 보내고, 상대 필드의 앞면 표시 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터의 공격력을 0 으로 한다.\n②: 상대 필드에 공격력 0 의 몬스터가 존재할 경우에 발동할 수 있다. 이 카드를 묘지에서 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "b7062645e1fa9ee4139f72b5f3844e0596570109a063f2853c2cc30f3c4c28f9",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3838.jpg",
+  "level": 2,
+  "links": [],
+  "name": "레프티레스 냐미니",
+  "name_english": "Reptilianne Nyami",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "SR",
+  "search_aliases": [
+    "레프티레스 냐미니",
+    "Reptilianne Nyami"
+  ],
+  "source_id": 3838,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2870
+}

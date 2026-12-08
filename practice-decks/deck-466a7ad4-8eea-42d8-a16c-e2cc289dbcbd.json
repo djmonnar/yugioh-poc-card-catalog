@@ -1,0 +1,59 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-466a7ad4-8eea-42d8-a16c-e2cc289dbcbd",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "be0adb198d9a365323dd4249712b1b345a693a7a68336ea2f79eadf81d0c60b2",
+      "source_id": 3797
+    },
+    {
+      "count": 2,
+      "identity_key": "b81ade9072c67c200f791300d52f035b939f0092a4691de7200156fa2fa05a24",
+      "source_id": 1978
+    },
+    {
+      "count": 2,
+      "identity_key": "45eab39ec65aeec9dcac963d5792275e6a7dea9fd4bec26704f8a109e1a17d94",
+      "source_id": 1997
+    },
+    {
+      "count": 2,
+      "identity_key": "720ab9c818e89433bb37e7a6a95332ff562f5897d705ca3a547a9735d7f39ac5",
+      "source_id": 575
+    },
+    {
+      "count": 2,
+      "identity_key": "5df27c538bd5fa946ed49b8b1ae13c2264c718d7bf49db7a44e2b46b704fc6cf",
+      "source_id": 3264
+    },
+    {
+      "count": 3,
+      "identity_key": "949912aa2bae61aa966a2de76bc06c86b2ff6064b9e88a8365c6d1f25172558d",
+      "source_id": 399
+    },
+    {
+      "count": 2,
+      "identity_key": "3d5ab5c70ce0385126096e57207cd999f648ddf26854285c84f3f514d4c01ec7",
+      "source_id": 3695
+    },
+    {
+      "count": 1,
+      "identity_key": "6a708381c382bf7ebf77b64431d364cdf3e5399fa9a05c60f544c38d5853895b",
+      "source_id": 521
+    },
+    {
+      "count": 1,
+      "identity_key": "ab46d64d448b0c8211557fb6747062799954baea63eef898b4ac4973481de4fd",
+      "source_id": 1977
+    },
+    {
+      "count": 2,
+      "identity_key": "1fb1d0436c0264d0b1932c1a3ad9b4d51d08c9bc7923e77f63ff136d100685e0",
+      "source_id": 1979
+    }
+  ],
+  "name": "알구울 마제라",
+  "version": 1177
+}

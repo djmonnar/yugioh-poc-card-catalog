@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3846",
+  "attack": 1400,
+  "attribute": 32,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "지원-파충류",
+    "지원-어둠 속성",
+    "지원-싱크로",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "발동-패에서",
+    "소환-패에서"
+  ],
+  "code": 89594399,
+  "defense": 1000,
+  "description": "이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 자신 필드에 파충류족 / 어둠 속성 몬스터가 존재할 경우에 발동할 수 있다. 이 카드를 패에서 특수 소환한다. 상대 필드에 공격력 0 의 몬스터가 존재할 경우, 추가로 그 수까지 패에서 \"레프티레스\" 몬스터를 특수 소환할 수 있다.\n②: 자신 필드의 이 카드를 파충류족 싱크로 몬스터의 싱크로 소재로 할 경우, 이 카드를 튜너 이외의 몬스터로 취급할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "fe5907719eafa9720c232ccf095dbc423fa5fb98385ab31794a3190b5ea92f15",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3846.jpg",
+  "level": 4,
+  "links": [],
+  "name": "레프티레스 코아틀",
+  "name_english": "Reptilianne Coatl",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "SR",
+  "search_aliases": [
+    "레프티레스 코아틀",
+    "Reptilianne Coatl"
+  ],
+  "source_id": 3846,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 몬스터",
+  "web_slot": 2878
+}

@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3860",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-파충류",
+    "지원-장착",
+    "효과-장착",
+    "보호-전투 파괴",
+    "효과-공격력 상승",
+    "발동-전투 시"
+  ],
+  "code": 95784434,
+  "defense": 0,
+  "description": "파충류족 몬스터에만 장착 가능. 장착 몬스터는 1턴에 1번만, 전투로는 파괴되지 않는다. 이 효과를 적용한 데미지 스텝 종료시, 장착 몬스터의 공격력은 300 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "5ac4d19b967b4e981110f9a5f364e733d234c05470c5a341a31549237a228bc2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3860.jpg",
+  "level": 0,
+  "links": [],
+  "name": "몰팅 이스케이프",
+  "name_english": "Molting Escape",
+  "native_type": 262146,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "몰팅 이스케이프",
+    "Molting Escape"
+  ],
+  "source_id": 3860,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "장착 마법",
+  "web_slot": 2892
+}

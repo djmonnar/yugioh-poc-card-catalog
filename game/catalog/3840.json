@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3840",
+  "attack": 0,
+  "attribute": 2,
+  "categories": [
+    "지원-레프티레스",
+    "지원-묘지",
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-덱샐비지"
+  ],
+  "code": 43002864,
+  "defense": 2000,
+  "description": "자신 필드 위에 존재하는 이 카드가 파괴되어 묘지로 보내졌을 때, 자신의 덱에서 \"레프티레스\"라는 이름이 붙은 몬스터 1장을 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "02b31d06fde3c643b54f326ca4773cdd3dce7a325169ac6b7541405e83b21b82",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3840.jpg",
+  "level": 4,
+  "links": [],
+  "name": "레프티레스 가드너",
+  "name_english": "Reptilianne Gardna",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "레프티레스 가드너",
+    "Reptilianne Gardna"
+  ],
+  "source_id": 3840,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2872
+}

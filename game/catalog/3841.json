@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3841",
+  "attack": 1400,
+  "attribute": 32,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "발동-전투 시",
+    "발동-데미지 계산 후",
+    "효과-공격력 설정",
+    "제약-표시 형식 변경 불가"
+  ],
+  "code": 43426903,
+  "defense": 1400,
+  "description": "이 카드가 공격을 실행한 데미지 계산 후, 이 카드와 전투를 실행한 몬스터는 공격력이 0 이 되고, 표시 형식을 변경할 수 없게 된다.",
+  "draw_enabled": true,
+  "identity_key": "b39c66d4d5d52f7023727500743d1cf27b0e4910bf695bfefef086f6098a355b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3841.jpg",
+  "level": 3,
+  "links": [],
+  "name": "레프티레스 고르곤",
+  "name_english": "Reptilianne Gorgon",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "레프티레스 고르곤",
+    "Reptilianne Gorgon"
+  ],
+  "source_id": 3841,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2873
+}

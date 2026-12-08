@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3847",
+  "attack": 2200,
+  "attribute": 32,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "지원-묘지",
+    "발동-묘지로 보내기",
+    "효과-공격력 설정",
+    "제약-표시 형식 변경 불가"
+  ],
+  "code": 89810518,
+  "defense": 800,
+  "description": "패를 1장 묘지로 보내고, 상대 필드 위에 앞면 표시로 존재하는 몬스터 1장을 선택하고 발동한다. 선택한 몬스터는 공격력이 0 이 되고, 표시 형식을 변경할 수 없게 된다.",
+  "draw_enabled": true,
+  "identity_key": "068e04e0ab649749566b7db239a57986ec48399097672f6e983a710dce6f6700",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3847.jpg",
+  "level": 6,
+  "links": [],
+  "name": "레프티레스 메두사",
+  "name_english": "Reptilianne Medusa",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "레프티레스 메두사",
+    "Reptilianne Medusa"
+  ],
+  "source_id": 3847,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2879
+}

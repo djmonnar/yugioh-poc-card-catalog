@@ -1,0 +1,17 @@
+{
+  "description": "LP를 회복할 때 최대 LP를 초과하여 회복할 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 10,
+  "iconKey": "Relics/atlas160",
+  "id": "vital_overflow263",
+  "kind": "vital_overflow263",
+  "name": "생명의 잔",
+  "params": {},
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

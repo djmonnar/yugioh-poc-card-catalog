@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3848",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "지원-표시 형식 변경",
+    "효과-표시 형식 변경",
+    "효과-공격력 설정"
+  ],
+  "code": 90576781,
+  "defense": 0,
+  "description": "자신 필드 위에 \"레프티레스\"라는 이름이 붙은 몬스터가 앞면 표시로 존재할 경우만 발동할 수 있다. 상대 필드 위에 수비 표시로 존재하는 몬스터 1장을 앞면 공격 표시로 변경하고, 그 몬스터의 공격력을 0으로 한다.",
+  "draw_enabled": true,
+  "identity_key": "4f9b6b30ae75672f15a1c3598bbe1f982e8a38832d3fa3810c09dc1318cb12f9",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3848.jpg",
+  "level": 0,
+  "links": [],
+  "name": "레프티레스 포이즌",
+  "name_english": "Reptilianne Poison",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "레프티레스 포이즌",
+    "Reptilianne Poison"
+  ],
+  "source_id": 3848,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2880
+}

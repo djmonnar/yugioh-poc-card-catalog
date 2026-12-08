@@ -4,10 +4,28 @@
   "profile": {
     "name": "짐 크로커다일 쿡",
     "portrait": "assets/actors/native253/jim_crocodile_cook/cutin.png",
-    "skill_profiles": [],
+    "skill_profiles": [
+      {
+        "name": "엘리게이터",
+        "profile_id": "profile-c3ca43dd-f0f0-4188-b0bc-9a02fd019538",
+        "skills": [
+          {
+            "aura": {
+              "atk": 100,
+              "attributes": 0,
+              "def": 0,
+              "levels": 0,
+              "races": 524288,
+              "types": 0
+            },
+            "kind": "stat_aura"
+          }
+        ]
+      }
+    ],
     "skills": []
   },
   "profile_id": "jim_crocodile_cook",
-  "updated_at": "2026-12-03T19:02:40.619529+00:00",
-  "version": 1146
+  "updated_at": "2026-12-08T07:35:10.844658+00:00",
+  "version": 6573
 }

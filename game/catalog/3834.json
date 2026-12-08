@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3834",
+  "attack": 2600,
+  "attribute": 32,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "지원-전개",
+    "소환-패에서",
+    "발동-릴리즈",
+    "효과-파괴",
+    "소환제약"
+  ],
+  "code": 16886617,
+  "defense": 0,
+  "description": "이 카드는 통상 소환할 수 없다. 자신 / 상대 필드의 공격력 0 의 몬스터 2장을 릴리스했을 경우에만 특수 소환할 수 있다.\n①: \"레프티레스 바스키\"는 필드에 1장밖에 앞면 표시로 존재할 수 없다.\n②: 1턴에 1번, 상대 필드의 앞면 표시 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 상대의 앞면 표시 몬스터를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "a51fa77b89a583bd8785bae1b8d8a751a70c2f20bcfb6b8a05654c0adbea9fda",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3834.jpg",
+  "level": 8,
+  "links": [],
+  "name": "레프티레스 바스키",
+  "name_english": "Reptilianne Vaskii",
+  "native_type": 33554465,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "UR",
+  "search_aliases": [
+    "레프티레스 바스키",
+    "Reptilianne Vaskii"
+  ],
+  "source_id": 3834,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "특수 소환 몬스터",
+  "web_slot": 2866
+}

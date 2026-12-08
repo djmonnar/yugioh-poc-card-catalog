@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3865",
+  "attack": 200,
+  "attribute": 2,
+  "categories": [
+    "지원-욕망의 단지",
+    "효과-드로우",
+    "발동-마법·함정 발동 시"
+  ],
+  "code": 96287685,
+  "defense": 2100,
+  "description": "이 카드가 필드 위에 앞면 표시로 존재하는 한, \"욕망의 단지\"가 발동할 때마다 자신의 덱에서 카드를 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "a4723cf08789bb419884117432257a20d344ab3982154c631ac1df5d052c2f76",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3865.jpg",
+  "level": 4,
+  "links": [],
+  "name": "단지 거북",
+  "name_english": "Jar Turtle",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "N",
+  "search_aliases": [
+    "단지 거북",
+    "Jar Turtle"
+  ],
+  "source_id": 3865,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2897
+}

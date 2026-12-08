@@ -1,0 +1,54 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-549036be-b990-4088-b3c8-b61f8304625d",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "ae050f8fc84696459b2cf8c993c435c69197c6c31a3a5e4f63ee26f378faf3c6",
+      "source_id": 3768
+    },
+    {
+      "count": 2,
+      "identity_key": "9a0f5c6d5804390c850f39d1a8daf0af20a235d4a2098961f235b9d9042c0dd8",
+      "source_id": 3767
+    },
+    {
+      "count": 2,
+      "identity_key": "0adaa2c5adf5fb7df1a9f43d969884200090430bdcbfa7200356c253887e5472",
+      "source_id": 3766
+    },
+    {
+      "count": 2,
+      "identity_key": "d593bd8889fc0abc2e1ff48b0160eee98142a9fb3d0149c2930341c330e1129c",
+      "source_id": 3765
+    },
+    {
+      "count": 2,
+      "identity_key": "2af5a14a90f28ad1ff630b733e346855fc27e574a9305366c66394bc118215a3",
+      "source_id": 2821
+    },
+    {
+      "count": 2,
+      "identity_key": "57413c451932213de1cb40ad7ffca6c881f599782edcedc682d04f56af0ab85e",
+      "source_id": 3756
+    },
+    {
+      "count": 2,
+      "identity_key": "0c33e035671289d791fe07757f92d3305011586a2a23343d3add93415e82a087",
+      "source_id": 2829
+    },
+    {
+      "count": 2,
+      "identity_key": "74045356d1f15e4043e0fae173764bcb3b21066e94c729a9fa9c84efaa67d08c",
+      "source_id": 2823
+    },
+    {
+      "count": 3,
+      "identity_key": "e84d94a4fae01c996a8987182984fb3ffa213f361b0ab853eb512074b855dd20",
+      "source_id": 2013
+    }
+  ],
+  "name": "엘리게이터",
+  "version": 1180
+}

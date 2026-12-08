@@ -1,0 +1,17 @@
+{
+  "description": "최대 LP가 증가할 때마다, 증가한 수치만큼 LP를 추가로 회복한다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 1,
+  "iconKey": "Relics/atlas160",
+  "id": "growth_ankh263",
+  "kind": "growth_ankh263",
+  "name": "생장의 앙크",
+  "params": {},
+  "price": 150,
+  "rarity": "R",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

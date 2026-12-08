@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3852",
+  "attack": 500,
+  "attribute": 1,
+  "categories": [
+    "효과-카운터",
+    "효과-데미지",
+    "발동-스탠바이 페이즈 시",
+    "발동-파괴 시"
+  ],
+  "code": 39892082,
+  "defense": 1900,
+  "description": "자신의 스텐바이 페이즈마다 이 카드에 카운터를 1개 얹는다. 이 카드를 파괴한 카드의 컨트롤러에게 카운터의 수 × 400 포인트 데미지를 준다.",
+  "draw_enabled": true,
+  "identity_key": "360ec1eb385e5e1bfd67f813f5c37815740c2baba79b1cd8ad6c2bdfb94dc9e2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3852.jpg",
+  "level": 4,
+  "links": [],
+  "name": "벌룬 리저드",
+  "name_english": "Balloon Lizard",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "N",
+  "search_aliases": [
+    "벌룬 리저드",
+    "Balloon Lizard"
+  ],
+  "source_id": 3852,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2884
+}

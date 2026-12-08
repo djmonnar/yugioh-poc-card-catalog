@@ -1,0 +1,53 @@
+{
+  "artKey": "Character253/jim_crocodile_cook_cutin",
+  "banlistEnabled": false,
+  "deckName": "엘리게이터",
+  "extra": [],
+  "id": "enc-ca3ff2b0-dc60-4690-8769-1fa205315423",
+  "lpBonus": 0,
+  "main": [
+    3768,
+    3768,
+    3768,
+    3767,
+    3767,
+    3766,
+    3766,
+    3765,
+    3765,
+    2821,
+    2821,
+    3756,
+    3756,
+    2829,
+    2829,
+    2823,
+    2823,
+    2013,
+    2013,
+    2013
+  ],
+  "name": "짐 크로커다일 쿡",
+  "openingDrawBonus": 0,
+  "profileId": "jim_crocodile_cook",
+  "skills": [
+    {
+      "aura": {
+        "atk": 100,
+        "attributes": 0,
+        "def": 0,
+        "levels": 0,
+        "races": 524288,
+        "types": 0
+      },
+      "entries": [],
+      "kind": "stat_aura",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-ca3ff2b0-dc60-4690-8769-1fa205315423",
+  "usesNativeRules035": true
+}

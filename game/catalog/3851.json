@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3851",
+  "attack": 1300,
+  "attribute": 32,
+  "categories": [
+    "지원-파충류",
+    "지원-묘지",
+    "지원-전개",
+    "소환-패에서",
+    "발동-소환 시",
+    "효과-덱에서 묘지로 보내기",
+    "지원-표시 형식 변경",
+    "효과-표시 형식 변경"
+  ],
+  "code": 86469231,
+  "defense": 1000,
+  "description": "이 카드명의, ①의 방법에 의한 특수 소환은 1턴에 1번밖에 할 수 없으며, ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 자신 필드에 파충류족 몬스터가 존재할 경우, 이 카드는 패에서 특수 소환할 수 있다.\n②: 이 카드가 일반 소환 / 특수 소환에 성공했을 경우, 상대 필드의 몬스터 1장을 대상으로 하고 발동할 수 있다. 덱에서 파충류족 몬스터 1장을 묘지로 보내고, 대상 몬스터의 표시 형식을 변경한다.",
+  "draw_enabled": true,
+  "identity_key": "3e5442bf4a5d942d04ce127d9c14bd2ca8973f635cdd0fc1ceab9765aed9f039",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3851.jpg",
+  "level": 3,
+  "links": [],
+  "name": "블랙맘바",
+  "name_english": "Black Mamba",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "SR",
+  "search_aliases": [
+    "블랙맘바",
+    "Black Mamba"
+  ],
+  "source_id": 3851,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2883
+}

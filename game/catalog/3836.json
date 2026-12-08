@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3836",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "지원-묘지",
+    "지원-토큰",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "발동-제외",
+    "소환-토큰"
+  ],
+  "code": 21179143,
+  "defense": 0,
+  "description": "자신의 묘지에 존재하는 \"레프티레스\"라는 이름이 붙은 몬스터 1장을 게임에서 제외하고 발동한다. 자신 필드 위에 \"레프티레스 토큰\"(파충류족/땅 속성/레벨 1/공격력 0/수비력 0) 2장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "8deb845b4d44d160561316ac6d6d76ce130d09b9ef64963a40341736b8f5d53d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3836.jpg",
+  "level": 0,
+  "links": [],
+  "name": "레프티레스 스폰",
+  "name_english": "Reptilianne Spawn",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "레프티레스 스폰",
+    "Reptilianne Spawn"
+  ],
+  "source_id": 3836,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2868
+}

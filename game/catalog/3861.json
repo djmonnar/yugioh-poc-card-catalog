@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3861",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-파충류",
+    "지원-표시 형식 변경",
+    "효과-표시 형식 변경",
+    "발동-전투 시"
+  ],
+  "code": 68786330,
+  "defense": 0,
+  "description": "자신 필드 위에 존재하는 파충류족 몬스터가 수비 표시 몬스터를 공격했을 경우, 그 몬스터를 데미지 스텝 종료시에 앞면 공격 표시로 한다.",
+  "draw_enabled": true,
+  "identity_key": "af59d1985edc324fb8db78030a70c586be52d386d4e1541a02943855e5ff30ca",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3861.jpg",
+  "level": 0,
+  "links": [],
+  "name": "어택 페로몬",
+  "name_english": "Attack Pheromones",
+  "native_type": 131074,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "어택 페로몬",
+    "Attack Pheromones"
+  ],
+  "source_id": 3861,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 마법",
+  "web_slot": 2893
+}

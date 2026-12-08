@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3864",
+  "attack": 1100,
+  "attribute": 2,
+  "categories": [
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "소환-패에서",
+    "발동-소환 시",
+    "발동-반전 소환 시"
+  ],
+  "code": 3493978,
+  "defense": 1200,
+  "description": "이 카드가 일반 소환/반전 소환에 성공했을 때, 자신의 패에서 \"돈 터틀\"을 임의의 매수만큼 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "3982ed9416d1c473d2d528e7eb8a3fe92152aa381d38db5127bc0f063048a362",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3864.jpg",
+  "level": 3,
+  "links": [],
+  "name": "돈 터틀",
+  "name_english": "Don Turtle",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "N",
+  "search_aliases": [
+    "돈 터틀",
+    "Don Turtle"
+  ],
+  "source_id": 3864,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2896
+}

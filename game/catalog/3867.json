@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3867",
+  "attack": 1400,
+  "attribute": 2,
+  "categories": [
+    "지원-파충류",
+    "보호-공격 대상 제외",
+    "발동-전투 파괴 시",
+    "발동-묘지에서",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-덱샐비지"
+  ],
+  "code": 71519605,
+  "defense": 800,
+  "description": "이 카드가 자신 필드 위에 앞면 공격 표시로 존재하는 한, 상대는 \"오샤레온\" 이외의 몬스터를 공격 대상으로 선택할 수 없다. 이 카드가 전투에 의해서 파괴되어 묘지로 보내졌을 때, 자신의 덱에서 공격력 500 이하의 파충류족 몬스터 1장을 패에 넣을 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "98c3bd681213a94892ae362dfa5967ec74421c26c55dd73239b004a478761249",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3867.jpg",
+  "level": 3,
+  "links": [],
+  "name": "오샤레온",
+  "name_english": "Oshaleon",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "오샤레온",
+    "Oshaleon"
+  ],
+  "source_id": 3867,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2899
+}

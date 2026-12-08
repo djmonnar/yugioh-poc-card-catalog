@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3853",
+  "attack": 1200,
+  "attribute": 16,
+  "categories": [
+    "지원-묘지",
+    "지원-전개",
+    "소환-묘지",
+    "발동-묘지에서",
+    "발동-묘지로 보내졌을 때",
+    "발동-패에서 묘지로 보내졌을 때",
+    "제약-싱크로 소재 불가"
+  ],
+  "code": 55501446,
+  "defense": 800,
+  "description": "이 카드가 패에서 묘지로 보내졌을 경우, 이 카드를 묘지에서 특수 소환할 수 있다. 이 카드는 싱크로 소재로 할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "80d9684cc1feafdcdc6ccd6721a0a967994070bd4f633333b944219be7921211",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3853.jpg",
+  "level": 3,
+  "links": [],
+  "name": "라이트 서펜트",
+  "name_english": "Lightserpent",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "라이트 서펜트",
+    "Lightserpent"
+  ],
+  "source_id": 3853,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2885
+}

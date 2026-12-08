@@ -1,0 +1,45 @@
+{
+  "artKey": "CharacterPresentation012/images/bonz/start",
+  "banlistEnabled": false,
+  "deckName": "알구울 마제라",
+  "extra": [],
+  "id": "enc-973e368b-025f-4b15-9eb7-16245511e4d0",
+  "lpBonus": 0,
+  "main": [
+    3797,
+    3797,
+    3797,
+    1978,
+    1978,
+    1997,
+    1997,
+    575,
+    575,
+    3264,
+    3264,
+    399,
+    399,
+    399,
+    3695,
+    3695,
+    521,
+    1977,
+    1979,
+    1979
+  ],
+  "name": "해골수스",
+  "openingDrawBonus": 0,
+  "profileId": "bonz",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_monster",
+      "position": 4,
+      "sourceId": 82,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-973e368b-025f-4b15-9eb7-16245511e4d0",
+  "usesNativeRules035": true
+}

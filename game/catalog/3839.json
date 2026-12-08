@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3839",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "지원-레프티레스",
+    "지원-공격력 0",
+    "지원-전개",
+    "지원-싱크로",
+    "발동-일반 소환 시",
+    "효과-컨트롤"
+  ],
+  "code": 42303365,
+  "defense": 0,
+  "description": "이 카드가 일반 소환에 성공했을 때, 상대 필드 위에 앞면 표시로 존재하는 공격력이 0인 몬스터 1장을 선택하고 컨트롤을 얻을 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "35909013fbc49fe83b8dafe84dec798a27e8247aa4caa4108386993311f12995",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3839.jpg",
+  "level": 2,
+  "links": [],
+  "name": "레프티레스 바이퍼",
+  "name_english": "Reptilianne Viper",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "SR",
+  "search_aliases": [
+    "레프티레스 바이퍼",
+    "Reptilianne Viper"
+  ],
+  "source_id": 3839,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 몬스터",
+  "web_slot": 2871
+}

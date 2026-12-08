@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3869",
+  "attack": 0,
+  "attribute": 1,
+  "categories": [
+    "지원-레프티레스",
+    "지원-토큰"
+  ],
+  "code": 21179144,
+  "defense": 0,
+  "description": "「레프티레스 스폰」 또는 「레프티레스 리코일」의 효과로 특수 소환된다.",
+  "draw_enabled": false,
+  "identity_key": "9368f27fda41a137018c94bd3bfa32768d560b04b47bc2e6caaee49a20b027e9",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3869.jpg",
+  "level": 1,
+  "links": [],
+  "name": "레프티레스 토큰",
+  "name_english": "Reptilianne Token",
+  "native_type": 16401,
+  "normal_limit": 0,
+  "playable": false,
+  "race": 524288,
+  "rarity": "N",
+  "search_aliases": [
+    "레프티레스 토큰",
+    "Reptilianne Token"
+  ],
+  "source_id": 3869,
+  "speed_limit": null,
+  "stock": false,
+  "token": true,
+  "type_name": "토큰",
+  "web_slot": 2901
+}

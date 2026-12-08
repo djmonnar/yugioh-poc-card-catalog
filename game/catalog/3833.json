@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards264/3833",
+  "attack": 100,
+  "attribute": 32,
+  "categories": [
+    "지원-레프티레스",
+    "효과-자괴",
+    "발동-대상이 되었을 때",
+    "제약-일반 소환 불가"
+  ],
+  "code": 16008155,
+  "defense": 100,
+  "description": "필드 위에 이 카드 이외의 몬스터가 앞면 표시로 존재할 경우, 이 카드를 파괴한다. 이 카드가 마법/함정 카드의 효과의 대상이 되었을 때, 이 카드를 파괴한다. 이 카드가 필드 위에 앞면 표시로 존재하는 한, 서로 몬스터를 일반 소환할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "a3d28ff58bc8b29e31556740382d95c5e61a69bba0165814cf96ea377e0487d2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native264/cards/3833.jpg",
+  "level": 1,
+  "links": [],
+  "name": "레프티레스 서번트",
+  "name_english": "Reptilianne Servant",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "N",
+  "search_aliases": [
+    "레프티레스 서번트",
+    "Reptilianne Servant"
+  ],
+  "source_id": 3833,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2865
+}
