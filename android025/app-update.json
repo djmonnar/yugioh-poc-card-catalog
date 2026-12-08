@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.173",
-  "versionCode": 192,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.173/YGOClassicExpedition-0.18.173-arm64.apk",
-  "sizeBytes": 1214860113,
-  "sha256": "733047087ecf0696cd76644e2356232e9dc6a6f31af84b9817de504c03280316",
-  "releaseNotes": "네크로피어·해피·크리보 카드 16종을 도감에 추가하고 AI의 카드 전개와 방어 판단을 개선했습니다."
+  "versionName": "0.18.174",
+  "versionCode": 193,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.174/YGOClassicExpedition-0.18.174-arm64.apk",
+  "sizeBytes": 1237636295,
+  "sha256": "bf3714bd147f5500f5fae0be54bae69af00559647ed9bee4e07332429874dd5c",
+  "releaseNotes": "레프티레스와 파충류 카드, 최대 LP 유물 2종을 추가했습니다. 상점 카드 잠금과 선호 진열을 추가하고 싱크로 소환과 피격 연출을 보강했습니다."
 }
