@@ -151,6 +151,31 @@
       }
     ]
   },
+  "unified039_20ccc4b5c61e66bf64b2a896f698d9a2a55c9d80": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [
+      "level_seal1_193"
+    ],
+    "skills": []
+  },
+  "unified039_20ffee271e5183c410d0d6889b86da84b944f7e6": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "duel_ready209",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
   "unified039_210202631108a0023d2e9f116111f3d8135e2b7f": {
     "gold": 0,
     "lp": 4000,
@@ -498,22 +523,6 @@
       }
     ]
   },
-  "unified039_628ab5caa39c0051d1d1b64063fb406bf9cf4d34": {
-    "gold": 0,
-    "lp": 4000,
-    "openingDrawBonus": 0,
-    "relicIds": [],
-    "skills": [
-      {
-        "entries": [],
-        "kind": "destiny_draw",
-        "position": 0,
-        "sourceId": -1,
-        "threshold": 0,
-        "value": 0
-      }
-    ]
-  },
   "unified039_696c16c636a8ab91eaffeb0595e1ac8eb98318f8": {
     "gold": 0,
     "lp": 4000,
@@ -568,22 +577,6 @@
     "openingDrawBonus": 0,
     "relicIds": [],
     "skills": []
-  },
-  "unified039_81140665a7e7f6f943e267f6e19cdf0b7d4ea45e": {
-    "gold": 0,
-    "lp": 4000,
-    "openingDrawBonus": 0,
-    "relicIds": [],
-    "skills": [
-      {
-        "entries": [],
-        "kind": "start_field",
-        "position": 0,
-        "sourceId": 2004,
-        "threshold": 0,
-        "value": 0
-      }
-    ]
   },
   "unified039_82b21aa6547fa2150999bdab059f64db39d7a2f7": {
     "gold": 0,
@@ -675,6 +668,22 @@
         "kind": "fusion_recover",
         "position": 0,
         "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
+  "unified039_978ef6738d9eff4e8cd103f52f577b19170db6be": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "start_field",
+        "position": 0,
+        "sourceId": 2004,
         "threshold": 0,
         "value": 0
       }
@@ -829,6 +838,13 @@
       }
     ]
   },
+  "unified039_c698486ed105b8c929c62b32f77390520f0ac909": {
+    "gold": 0,
+    "lp": 5500,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": []
+  },
   "unified039_c7541d56168b4d3283af0a2f829f41e576ea40c4": {
     "gold": 0,
     "lp": 4000,
@@ -858,6 +874,22 @@
         "sourceId": -1,
         "threshold": 0,
         "value": 0
+      }
+    ]
+  },
+  "unified039_cb1b9765ff0297166d994875c42b259e3c25db63": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "counter_gain253",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 2,
+        "value": 4105
       }
     ]
   },

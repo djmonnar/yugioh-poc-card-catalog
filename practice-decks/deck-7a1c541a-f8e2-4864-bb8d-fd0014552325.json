@@ -1,0 +1,54 @@
+{
+  "banlist_enabled": false,
+  "extra": [],
+  "id": "deck-7a1c541a-f8e2-4864-bb8d-fd0014552325",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "a9953da1e89556761ff922e406f65abc8ce8e14ffcad5a493bda848bc0b973c6",
+      "source_id": 3811
+    },
+    {
+      "count": 2,
+      "identity_key": "4cbab92cbfb90679f99897bda519e884ce1b0faa3947db73047bc7d944a8b497",
+      "source_id": 3812
+    },
+    {
+      "count": 2,
+      "identity_key": "ab779655d2603ad9fc87f61a6b74a833a6d61529fd509fd639a5ac1b487941bc",
+      "source_id": 2638
+    },
+    {
+      "count": 3,
+      "identity_key": "e482ae48702c6d09b37a0dce9b3ae0f638252949e17981d50ab53123ade26d08",
+      "source_id": 405
+    },
+    {
+      "count": 2,
+      "identity_key": "3f200f8a0c7eabfc472f13b23f4318e4b62e0db2a02f3170e58b4eb3794c4c60",
+      "source_id": 1984
+    },
+    {
+      "count": 2,
+      "identity_key": "1a0521301c49056d22a41a8cab3179e044439f9ffa85a41121eb6a866bd62292",
+      "source_id": 1985
+    },
+    {
+      "count": 2,
+      "identity_key": "e70e5fa9202828bf383f3b4776bd7ab33d3ceca9ba6ca6d85cd4a7947be8d473",
+      "source_id": 3509
+    },
+    {
+      "count": 2,
+      "identity_key": "f2689223b9219d762bf88ee30db9568eca4c7e5ca2f9a667abcd22fc99f81927",
+      "source_id": 1937
+    },
+    {
+      "count": 3,
+      "identity_key": "7059a52b58a0c3660d72930a02ed1272b2cabb207f5d50218cf8e03957eaaacd",
+      "source_id": 837
+    }
+  ],
+  "name": "자칼의성전사",
+  "version": 1168
+}

@@ -1,0 +1,54 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-7a66ad07-6ff9-4e9e-8933-a42595056040",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "1ffec6c1ccc750081216a9426282fe6416b0a0f84fb420e378f52c48870d4406",
+      "source_id": 2032
+    },
+    {
+      "count": 2,
+      "identity_key": "ac510ff379ca4203d93d0cbfa38356fd33ec3c9a0dcc55b38d2575563865d7ac",
+      "source_id": 3798
+    },
+    {
+      "count": 3,
+      "identity_key": "481949b2dc0c8f1599c8a3a7e7a6cb175af3f87ed0eb29c252da7bfa1faf1797",
+      "source_id": 227
+    },
+    {
+      "count": 3,
+      "identity_key": "e256dd5bfd39ab06196f61db51794a8e14143e3c30922f799a6cea000cf001a5",
+      "source_id": 2004
+    },
+    {
+      "count": 2,
+      "identity_key": "a9df18c754db146b8bdfceb293e10794903578c19b8117bc5f8f0305ab2a4aff",
+      "source_id": 3597
+    },
+    {
+      "count": 2,
+      "identity_key": "a80e735029b3e028cdac3a760c3036737ce521569cdd6761558340cf2091fda2",
+      "source_id": 2083
+    },
+    {
+      "count": 2,
+      "identity_key": "45928a14f0571aaa914a1cd4c0ad38889b5649fab68b7cbd0cf20ab9d42da475",
+      "source_id": 3598
+    },
+    {
+      "count": 2,
+      "identity_key": "74ce2d213073ed98888c123018b65739dcf029cfe1ba59e397cc16da3384a1ad",
+      "source_id": 2084
+    },
+    {
+      "count": 2,
+      "identity_key": "856db37937bc4e8435ddf669e4de0d752b9bc9afcb5c54772cf95e28c47da525",
+      "source_id": 2604
+    }
+  ],
+  "name": "대천사 제라토",
+  "version": 1172
+}

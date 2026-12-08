@@ -1,6 +1,6 @@
 {
   "extra": [],
-  "id": "unified039_81140665a7e7f6f943e267f6e19cdf0b7d4ea45e",
+  "id": "unified039_c698486ed105b8c929c62b32f77390520f0ac909",
   "main": [
     2032,
     2032,
@@ -15,15 +15,15 @@
     2035,
     275,
     275,
-    275,
     2084,
     2084,
     2622,
     2622,
     2083,
-    2083
+    2083,
+    2082
   ],
-  "name": "천사족",
-  "representativeSourceId": 2035,
+  "name": "천공용사 파샤스",
+  "representativeSourceId": 2082,
   "sourceId": "b3bccddd-23c6-44ab-8977-635d9a29c986"
 }

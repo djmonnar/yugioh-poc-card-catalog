@@ -29,7 +29,7 @@
       "source_id": 2035
     },
     {
-      "count": 3,
+      "count": 2,
       "identity_key": "fc99f09581dc32afcd4eac98e90f54e9acb605a2a69d9467c6238664cbfe8166",
       "source_id": 275
     },
@@ -47,8 +47,13 @@
       "count": 2,
       "identity_key": "a80e735029b3e028cdac3a760c3036737ce521569cdd6761558340cf2091fda2",
       "source_id": 2083
+    },
+    {
+      "count": 1,
+      "identity_key": "84fdf374562c5c486b67cd56147a498442bca51b2dbc5373e20a56b57b356311",
+      "source_id": 2082
     }
   ],
-  "name": "천사족",
-  "version": 695
+  "name": "천공용사 파샤스",
+  "version": 1171
 }

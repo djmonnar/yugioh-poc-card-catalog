@@ -1,0 +1,45 @@
+{
+  "artKey": "CharacterPresentation012/images/bakura/start",
+  "banlistEnabled": false,
+  "deckName": "데블 마제라",
+  "extra": [],
+  "id": "enc-60930a2a-17ed-410a-92ab-e7135ddefcf9",
+  "lpBonus": 0,
+  "main": [
+    227,
+    227,
+    227,
+    3796,
+    3796,
+    1840,
+    1840,
+    1840,
+    3791,
+    3791,
+    3822,
+    3822,
+    3137,
+    3137,
+    3139,
+    3139,
+    521,
+    521,
+    3819,
+    3819
+  ],
+  "name": "어둠의 바쿠라",
+  "openingDrawBonus": 0,
+  "profileId": "bakura",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 1840,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-60930a2a-17ed-410a-92ab-e7135ddefcf9",
+  "usesNativeRules035": true
+}

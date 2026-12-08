@@ -1,0 +1,54 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-e048dad6-8bcf-437c-84d3-72dbda6cbba6",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "300e9659380c2851e76d9fb54283b574bc1e7d7e055dba04fd202347a24501bb",
+      "source_id": 3778
+    },
+    {
+      "count": 2,
+      "identity_key": "a37eabd63a6b5f235da0ac1b8bc7511b52c40421680b7ef841967969641492a7",
+      "source_id": 3771
+    },
+    {
+      "count": 2,
+      "identity_key": "470e5cfefaf967e5dc3105b07e1ffeaf9a412e46767dfa248919c71c5686f440",
+      "source_id": 3772
+    },
+    {
+      "count": 2,
+      "identity_key": "5d8c0bfdb5debca7259781f0ea2c417655bdd7e2e6cccfd1747992a6c08938bc",
+      "source_id": 3775
+    },
+    {
+      "count": 2,
+      "identity_key": "56b7a59825f2a5c912d415bc24cf5cd73b50e03816781c588658c9f2ba840cac",
+      "source_id": 3773
+    },
+    {
+      "count": 3,
+      "identity_key": "3bd257a8025213a184d28cc63f8a125590a80cb5aae1134be6b5ae4317e27c1f",
+      "source_id": 3774
+    },
+    {
+      "count": 2,
+      "identity_key": "f6a3cf6b77e6f45c750a5b43e8954565a8264981b8f0265b37974ecbd7dae8a4",
+      "source_id": 3776
+    },
+    {
+      "count": 2,
+      "identity_key": "30faf5670d32012273b31e10912f43d93576794b69d2ab24797e3a8a9f372be8",
+      "source_id": 3777
+    },
+    {
+      "count": 2,
+      "identity_key": "12935475cffba0e125502f5db4814f4eba26e10fcf49a067ab2d698d221f1f55",
+      "source_id": 2582
+    }
+  ],
+  "name": "바바리안",
+  "version": 1158
+}

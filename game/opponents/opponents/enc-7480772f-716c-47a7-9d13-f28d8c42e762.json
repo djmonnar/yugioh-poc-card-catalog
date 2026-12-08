@@ -1,7 +1,7 @@
 {
   "artKey": "CharacterPresentation012/images/tea/start",
   "banlistEnabled": false,
-  "deckName": "천사족",
+  "deckName": "천공용사 파샤스",
   "extra": [],
   "id": "enc-7480772f-716c-47a7-9d13-f28d8c42e762",
   "lpBonus": 0,
@@ -19,13 +19,13 @@
     2035,
     275,
     275,
-    275,
     2084,
     2084,
     2622,
     2622,
     2083,
-    2083
+    2083,
+    2082
   ],
   "name": "안수진",
   "openingDrawBonus": 0,

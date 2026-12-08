@@ -1,0 +1,45 @@
+{
+  "artKey": "Character090/images/tristan/start",
+  "banlistEnabled": false,
+  "deckName": "바바리안",
+  "extra": [],
+  "id": "enc-5a472512-7c8a-4898-ad9c-5d4a5e08b8ca",
+  "lpBonus": 0,
+  "main": [
+    3778,
+    3778,
+    3778,
+    3771,
+    3771,
+    3772,
+    3772,
+    3775,
+    3775,
+    3773,
+    3773,
+    3774,
+    3774,
+    3774,
+    3776,
+    3776,
+    3777,
+    3777,
+    2582,
+    2582
+  ],
+  "name": "전우혁",
+  "openingDrawBonus": 0,
+  "profileId": "tristan",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 2619,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-5a472512-7c8a-4898-ad9c-5d4a5e08b8ca",
+  "usesNativeRules035": true
+}

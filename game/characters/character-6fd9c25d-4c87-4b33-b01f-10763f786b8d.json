@@ -4,10 +4,16 @@
   "profile": {
     "name": "마루후지 료(카이저)",
     "portrait": "assets/native035/characters/zane.png",
-    "skill_profiles": [],
+    "skill_profiles": [
+      {
+        "name": "듀얼준비완료",
+        "profile_id": "profile-9e9e9903-e1d9-4069-96a5-d4e7ac658dd6",
+        "skills": []
+      }
+    ],
     "skills": []
   },
   "profile_id": "zane",
-  "updated_at": "2026-10-25T22:45:47.196224+00:00",
-  "version": 3044
+  "updated_at": "2026-12-07T18:16:54.038413+00:00",
+  "version": 6572
 }

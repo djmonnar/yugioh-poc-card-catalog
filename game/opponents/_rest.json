@@ -182,6 +182,10 @@
           {
             "opponentId": "enc-d9890da9-2079-4b87-8d7d-f9d6e9387bf7",
             "weight": 1
+          },
+          {
+            "opponentId": "enc-bf89b64a-c155-4878-a02f-037a7151b01e",
+            "weight": 1
           }
         ],
         "lpBonus": 0
@@ -326,6 +330,14 @@
           },
           {
             "opponentId": "enc-984dc0a9-a6c5-478f-9b84-ec70944bb019",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-f0207bb2-755e-466c-97af-425a0b98cfc4",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-60930a2a-17ed-410a-92ab-e7135ddefcf9",
             "weight": 1
           }
         ],
@@ -497,6 +509,10 @@
           },
           {
             "opponentId": "enc-c242b2b0-5198-49d2-8b7a-e371f60b9d35",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-5a472512-7c8a-4898-ad9c-5d4a5e08b8ca",
             "weight": 1
           }
         ],
@@ -686,6 +702,10 @@
           },
           {
             "opponentId": "enc-189ba077-2833-49e0-aae9-ee775302b832",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-73d24ade-6c42-4e8c-9b15-48c21d477eb2",
             "weight": 1
           }
         ],
@@ -1003,6 +1023,14 @@
           {
             "opponentId": "enc-2c4e6b86-e5c3-4f33-9888-f6b1c9aa4a77",
             "weight": 1
+          },
+          {
+            "opponentId": "enc-042b8015-4952-41be-be98-a97a6710ec58",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-d6a13825-b30b-417b-9c09-e65b83df9f92",
+            "weight": 1
           }
         ],
         "lpBonus": 1000
@@ -1191,6 +1219,14 @@
           },
           {
             "opponentId": "enc-8aca893f-25b6-41cc-9349-fe9f669e2951",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-29781dfd-686a-4beb-90b3-fd4ba2f11e4f",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-ef71ca47-07ed-45be-9c55-6fdef3e50aa9",
             "weight": 1
           }
         ],
