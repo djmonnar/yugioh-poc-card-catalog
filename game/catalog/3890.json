@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3890",
+  "attack": 1500,
+  "attribute": 1,
+  "categories": [
+    "지원-데몬",
+    "지원-마법사",
+    "지원-묘지",
+    "지원-전개",
+    "소환-패에서",
+    "소환-묘지",
+    "파괴-몬스터",
+    "발동-엔드 페이즈 시",
+    "효과-파괴",
+    "지원-자괴"
+  ],
+  "code": 60666820,
+  "defense": 200,
+  "description": "①: \"데몬 이터\"는 자신 필드에 1장밖에 앞면 표시로 존재할 수 없다.\n②: 자신 필드에 마법사족 몬스터가 존재할 경우, 이 카드는 패에서 특수 소환할 수 있다.\n③: 이 카드가 묘지에 존재할 경우, 상대 엔드 페이즈에, 자신 필드의 앞면 표시 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 파괴하고, 이 카드를 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "8f8002489c3cd214ab95804bdf8022c1c92ba48d67989a6c1912652eb97690c8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3890.jpg",
+  "level": 4,
+  "links": [],
+  "name": "데몬 이터",
+  "name_english": "Nefarious Archfiend Eater of Nefariousness",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "SR",
+  "search_aliases": [
+    "데몬 이터",
+    "Nefarious Archfiend Eater of Nefariousness"
+  ],
+  "source_id": 3890,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2922
+}

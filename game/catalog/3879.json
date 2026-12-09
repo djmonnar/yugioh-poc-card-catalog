@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3879",
+  "attack": 1500,
+  "attribute": 1,
+  "categories": [
+    "발동-리버스",
+    "효과-소환 봉쇄"
+  ],
+  "code": 57346400,
+  "defense": 500,
+  "description": "리버스 : 이 턴에 상대 플레이어는 특수 소환할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "0dbd6d91792acbfbaab222d407e5f137a7736c28383b91af952aa0a1da36391a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3879.jpg",
+  "level": 3,
+  "links": [],
+  "name": "가드 도그",
+  "name_english": "Guard Dog",
+  "native_type": 2097185,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "R",
+  "search_aliases": [
+    "가드 도그",
+    "Guard Dog"
+  ],
+  "source_id": 3879,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "리버스 몬스터",
+  "web_slot": 2911
+}

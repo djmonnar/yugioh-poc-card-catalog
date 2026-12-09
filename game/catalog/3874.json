@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3874",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-야수족",
+    "지원-비행야수족",
+    "지원-제외",
+    "지원-전개",
+    "소환-제외",
+    "효과-제외"
+  ],
+  "code": 63595262,
+  "defense": 0,
+  "description": "게임에서 제외되어 있는 레벨 5 이하의 야수족 또는 비행야수족 몬스터 1장을 선택하고 발동한다. 패를 1장 게임에서 제외하고, 선택한 몬스터를 공격 표시로 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "a401ad466eada4365ad5ae4d5b6eaa5fa6307dc8954f0184bcf7e7fe611ac12a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3874.jpg",
+  "level": 0,
+  "links": [],
+  "name": "유니콘의 인도",
+  "name_english": "Unicorn Beacon",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "유니콘의 인도",
+    "Unicorn Beacon"
+  ],
+  "source_id": 3874,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2906
+}

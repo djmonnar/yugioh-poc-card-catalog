@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3883",
+  "attack": 2600,
+  "attribute": 16,
+  "categories": [
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-회복"
+  ],
+  "code": 50781944,
+  "defense": 1800,
+  "description": "자신 필드 위에 존재하는 몬스터가 파괴되어 묘지로 보내졌을 때, 자신은 1000 라이프 포인트를 회복한다.",
+  "draw_enabled": true,
+  "identity_key": "025b29753e891957e20a2e2319c9b7019ccae12f8ab32861a40de8b81df091c6",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3883.jpg",
+  "level": 7,
+  "links": [],
+  "name": "고대 크림즌 에이프",
+  "name_english": "Ancient Crimson Ape",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "R",
+  "search_aliases": [
+    "고대 크림즌 에이프",
+    "Ancient Crimson Ape"
+  ],
+  "source_id": 3883,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2915
+}

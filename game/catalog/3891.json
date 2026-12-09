@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3891",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-바운스",
+    "발동-전투 시",
+    "효과-바운스"
+  ],
+  "code": 50675040,
+  "defense": 0,
+  "description": "이 카드명의 ①의 효과는 동일한 체인 위에서는 1번밖에 발동할 수 없다.\n①: 1턴에 1번, 자신 몬스터가 자신과 같은 세로열인 상대 몬스터와 전투를 실행하는 데미지 스텝 개시시에 발동할 수 있다. 그 자신 몬스터와 같은 세로열인 카드를 전부 주인의 패로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "f5ed60d783db53bbb6252b45480350aef53d67daa9b1d81434d71865eec73db2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3891.jpg",
+  "level": 0,
+  "links": [],
+  "name": "수왕무진",
+  "name_english": "Beast King Unleashed",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "수왕무진",
+    "Beast King Unleashed"
+  ],
+  "source_id": 3891,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2923
+}

@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3871",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-야수족",
+    "지원-전개",
+    "소환-패에서",
+    "발동-공격 선언 시"
+  ],
+  "code": 60534585,
+  "defense": 0,
+  "description": "상대가 직접 공격을 선언했을 때, 자신 필드 위에 몬스터가 존재하지 않을 경우 발동할 수 있다. 패에서 레벨 4 이하의 야수족 몬스터 1장을 앞면 공격 표시로 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "8342ef30aa40d6733d2394b6e1a16fa9e773a8dc39b1e4ce9d6626d8a35f4dee",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3871.jpg",
+  "level": 0,
+  "links": [],
+  "name": "투쟁 본능",
+  "name_english": "Battle Instinct",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "투쟁 본능",
+    "Battle Instinct"
+  ],
+  "source_id": 3871,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2903
+}

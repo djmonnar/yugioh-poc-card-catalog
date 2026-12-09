@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3884",
+  "attack": 800,
+  "attribute": 1,
+  "categories": [
+    "지원-묘지",
+    "발동-스탠바이 페이즈 시",
+    "발동-LP 지불",
+    "효과-덱에서 묘지로 보내기",
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-묘지샐비지",
+    "효과-공격력 상승",
+    "효과-수비력 상승"
+  ],
+  "code": 28139785,
+  "defense": 800,
+  "description": "①: 자신 / 상대의 스탠바이 페이즈에 500 LP를 지불하고 발동할 수 있다. 자신의 덱 맨 위의 카드를 묘지로 보내고, 그 카드가 몬스터였을 경우, 이 카드의 공격력 / 수비력은 그 몬스터의 레벨 × 200 올린다.\n②: 이 카드가 상대에 의해 파괴되어 묘지로 보내졌을 경우에 발동할 수 있다. 자신의 묘지에서 레벨이 가장 낮은 몬스터 1장을 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "3d33f4990843addcaa6a9a081465f47be6754ff2c75dbd0111175856e6480502",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3884.jpg",
+  "level": 2,
+  "links": [],
+  "name": "렉카팬더",
+  "name_english": "Wrecker Panda",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "SR",
+  "search_aliases": [
+    "렉카팬더",
+    "Wrecker Panda"
+  ],
+  "source_id": 3884,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2916
+}

@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3877",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-야수족",
+    "지원-묘지",
+    "효과-공격력 상승",
+    "효과-발동 제한",
+    "발동-파괴 시"
+  ],
+  "code": 78082039,
+  "defense": 0,
+  "description": "①: 자신 필드의 야수족 몬스터의 공격력은, 자신 묘지의 몬스터의 수 × 100 올린다.\n②: 이 카드가 필드 존에 존재하는 한, 서로 필드 마법 카드를 발동할 수 없다.\n③: 이 카드가 파괴된 턴에, 서로 필드 마법 카드를 발동할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "39552d756937e018b77959e3cbb5c12bec02d3ddf86b3c9f43892bdb552b8c26",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3877.jpg",
+  "level": 0,
+  "links": [],
+  "name": "클로저 포레스트",
+  "name_english": "Closed Forest",
+  "native_type": 524290,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "클로저 포레스트",
+    "Closed Forest"
+  ],
+  "source_id": 3877,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "필드 마법",
+  "web_slot": 2909
+}

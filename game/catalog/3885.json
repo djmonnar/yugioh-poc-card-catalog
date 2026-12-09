@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3885",
+  "attack": 1800,
+  "attribute": 1,
+  "categories": [
+    "제약-표시 형식 변경 불가",
+    "발동-스탠바이 페이즈 시",
+    "효과-표시 형식 변경"
+  ],
+  "code": 59784896,
+  "defense": 400,
+  "description": "자신의 스텐바이 페이즈에, 자신이 컨트롤할 몬스터가 이 카드뿐일 경우, 이 카드는 수비 표시가 된다. 그 턴에 표시 형식은 변경할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "220f8cbe961f32fe17cd0037119360d2015c9dc1aacb74d9d63854429cd0b0db",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3885.jpg",
+  "level": 4,
+  "links": [],
+  "name": "다크 제브라",
+  "name_english": "Dark Zebra",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "N",
+  "search_aliases": [
+    "다크 제브라",
+    "Dark Zebra"
+  ],
+  "source_id": 3885,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2917
+}

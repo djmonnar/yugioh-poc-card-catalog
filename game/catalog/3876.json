@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3876",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-야수족",
+    "발동-전투 데미지를 주었을 때",
+    "효과-데미지"
+  ],
+  "code": 76539047,
+  "defense": 0,
+  "description": "야수족 몬스터가 상대 플레이어에게 전투 데미지를 줄 때마다, 상대 라이프에 500 포인트 데미지를 준다.",
+  "draw_enabled": true,
+  "identity_key": "d698eb4062a1778681268703b56f60a0d853c02c97bc1f9a207e7a6f5170fab8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3876.jpg",
+  "level": 0,
+  "links": [],
+  "name": "포이즌 팽",
+  "name_english": "Poison Fangs",
+  "native_type": 131074,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "포이즌 팽",
+    "Poison Fangs"
+  ],
+  "source_id": 3876,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 마법",
+  "web_slot": 2908
+}

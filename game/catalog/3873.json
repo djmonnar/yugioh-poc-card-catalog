@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3873",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-야수족",
+    "발동-전투 시",
+    "효과-공격력 감소",
+    "효과-공격력 상승"
+  ],
+  "code": 56535497,
+  "defense": 0,
+  "description": "1턴에 1번, 필드 위에 앞면 표시로 존재하는 야수족 몬스터 2장을 선택하고 발동할 수 있다. 그 턴의 엔드 페이즈시까지, 선택한 몬스터 1장의 공격력을 절반으로 하고, 그 수치만큼 나머지 1장의 몬스터 공격력을 올린다. 이 효과는 자신의 메인 페이즈시 및 상대의 배틀 페이즈시에만 발동할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "5bc6545f29760679dfd2c9510462e51b3e318b97aa7a2cbd45d87c9763814939",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3873.jpg",
+  "level": 0,
+  "links": [],
+  "name": "버서킹",
+  "name_english": "Berserking",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "버서킹",
+    "Berserking"
+  ],
+  "source_id": 3873,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2905
+}

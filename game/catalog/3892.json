@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3892",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "무효-몬스터효과"
+  ],
+  "code": 5779502,
+  "defense": 0,
+  "description": "①: 이 카드가 마법 & 함정 존에 존재하는 한, 자신 턴 동안, 상대 필드의 앞면 표시 몬스터의 효과는 무효화되고, 상대 턴 동안, 자신 필드의 앞면 표시 몬스터의 효과는 무효화된다.",
+  "draw_enabled": true,
+  "identity_key": "9922b8cf86b5da944faf7746651b5a9188e233793a392447825346469ba684e2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3892.jpg",
+  "level": 0,
+  "links": [],
+  "name": "형세반전",
+  "name_english": "Underdog",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "형세반전",
+    "Underdog"
+  ],
+  "source_id": 3892,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2924
+}

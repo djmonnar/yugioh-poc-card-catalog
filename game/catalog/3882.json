@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3882",
+  "attack": 1700,
+  "attribute": 1,
+  "categories": [
+    "파괴-몬스터",
+    "발동-일반 소환 시",
+    "효과-파괴",
+    "발동-소환 시"
+  ],
+  "code": 83986578,
+  "defense": 1000,
+  "description": "이 카드가 앞면 표시로 필드 위에 존재하는 한, 일반 소환/특수 소환한 공격력 1400 이하의 몬스터를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "4d62414133216bc7dbbc25362af97d12af93432534fcbfcb4817f772c0249c25",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3882.jpg",
+  "level": 4,
+  "links": [],
+  "name": "왕호 왕후",
+  "name_english": "King Tiger Wanghu",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "SR",
+  "search_aliases": [
+    "왕호 왕후",
+    "King Tiger Wanghu"
+  ],
+  "source_id": 3882,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2914
+}

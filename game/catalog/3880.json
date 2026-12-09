@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3880",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "발동-LP 지불",
+    "효과-드로우"
+  ],
+  "code": 11830996,
+  "defense": 0,
+  "description": "자신의 라이프 포인트가 9000 이상일 경우, 2000 라이프 포인트를 지불하고 발동할 수 있다. 자신의 덱에서 카드를 2장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "13a65a15b0e9bee6593b616c26596dcaa30b783234cb061e9d29a60da3616f1f",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3880.jpg",
+  "level": 0,
+  "links": [],
+  "name": "고대 리프",
+  "name_english": "Ancient Leaf",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "고대 리프",
+    "Ancient Leaf"
+  ],
+  "source_id": 3880,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2912
+}

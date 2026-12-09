@@ -1,0 +1,34 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3886",
+  "attack": 1600,
+  "attribute": 1,
+  "categories": [
+    "보호-데미지"
+  ],
+  "code": 9637706,
+  "defense": 300,
+  "description": "이 카드가 필드 위에 앞면 표시로 존재하는 한, 카드의 효과에 의한 컨트롤러에게로의 데미지를 0 으로 한다.",
+  "draw_enabled": true,
+  "identity_key": "fea912f67f0c1fd4d56dbfae42fd0d33a00be4037fb79c522c47a93f34ba651b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3886.jpg",
+  "level": 3,
+  "links": [],
+  "name": "데스 웜뱃",
+  "name_english": "Des Wombat",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "R",
+  "search_aliases": [
+    "데스 웜뱃",
+    "Des Wombat"
+  ],
+  "source_id": 3886,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2918
+}

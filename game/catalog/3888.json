@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3888",
+  "attack": 200,
+  "attribute": 1,
+  "categories": [
+    "지원-묘지",
+    "지원-전개",
+    "소환-묘지",
+    "지원-리버스",
+    "발동-묘지로 보내졌을 때",
+    "발동-패에서 묘지로 보내졌을 때",
+    "발동-덱에서 묘지로 보내졌을 때"
+  ],
+  "code": 11024707,
+  "defense": 200,
+  "description": "이 카드명의 ①②의 효과는 각각 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가 패 / 덱에서 묘지로 보내졌을 경우에 발동할 수 있다. 이 카드를 뒷면 수비 표시로 특수 소환한다.\n②: 리버스한 이 카드가 몬스터 존에 존재하는 상태에서, 몬스터가 패 / 덱에서 자신 묘지로 보내졌을 경우, 그 중의 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 뒷면 수비 표시로 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "ea325b60b0f4e11e4dd0e82ab30639b9d984ea79986ae7dd33ae961b36e31199",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3888.jpg",
+  "level": 2,
+  "links": [],
+  "name": "돌앗냥",
+  "name_english": "Flipping Feline",
+  "native_type": 2097185,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "SR",
+  "search_aliases": [
+    "돌앗냥",
+    "Flipping Feline"
+  ],
+  "source_id": 3888,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "리버스 몬스터",
+  "web_slot": 2920
+}

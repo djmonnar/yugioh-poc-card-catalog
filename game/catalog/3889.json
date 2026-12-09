@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards268/3889",
+  "attack": 1700,
+  "attribute": 1,
+  "categories": [
+    "지원-야수족",
+    "발동-전투 파괴 시",
+    "효과-덱샐비지"
+  ],
+  "code": 42908201,
+  "defense": 1400,
+  "description": "①: 이 카드가 전투로 상대 몬스터를 파괴했을 때에 발동할 수 있다. 덱에서 레벨 4 이하의 야수족 몬스터 1장을 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "b47774e79a1808b434ee23ca2bc44376db0f6cde8ba5c5e4eb052c4f7c1e14bb",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native268/cards/3889.jpg",
+  "level": 4,
+  "links": [],
+  "name": "데스매니아 데블",
+  "name_english": "Desmanian Devil",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16384,
+  "rarity": "R",
+  "search_aliases": [
+    "데스매니아 데블",
+    "Desmanian Devil"
+  ],
+  "source_id": 3889,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2921
+}
