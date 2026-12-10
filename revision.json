@@ -1,6 +1,6 @@
 {
-  "authoring_revision": 1184,
-  "game_revision": 1184,
+  "authoring_revision": 1185,
+  "game_revision": 1185,
   "identity": {
     "base_catalog_sha256": "b73dd51c78aeab8c9beebf936b46e4cac16040e70df3a7980dec38c40db21e09",
     "catalog035_sha256": "b5f1e9749cec0c1497c5fdcbfb2dc9c64895dcd859f083ec0ec4014580f05308",
@@ -55,6 +55,7 @@
     "catalog261_sha256": "376f76cdf2149bdd48f1ded7d145bac25bc78e27d45aa8771a1fbccddafcb4ba",
     "catalog264_sha256": "6b07938b6666b64c1c726b4b11b43677c0d58e88e713f5fbac1f11c2cab55c37",
     "catalog268_sha256": "0c1dd9ecefbf7cfd5cc3757a47c3ec0bb5752646ba5f30e7a12df4563dc2ce78",
+    "catalog271_sha256": "1edcb24c841ee7c81e295b2731b528cc51de22d4fd903abcbe88e490483468e9",
     "native_manifest049_sha256": "843bc3bcebe36bcbfe7f5f6e2584222f5ab67bc5175c590b37d2963839134e7f",
     "native_manifest053_sha256": "205ef763b65335d553c1e5870e84f6237814b65b1481c96de06503684dd455aa",
     "native_manifest067_sha256": "5d671f09f3754cef65f05af7344745372404e8f28ed2e1e15cdafcc409c36d3f",
@@ -106,13 +107,14 @@
     "native_manifest261_sha256": "85101e21306ff2f0d63786fd2e3f552ae3ad22d02f02516c0f31d387d2421ae7",
     "native_manifest264_sha256": "7496be5e20993ccc6effc4bda0657a36e91cb4b5952c50d904909d6fc714d5cb",
     "native_manifest268_sha256": "3b4456ea5715dd360bbc23f9f704b57f1634b93cc58e8ecfec56ffac76e7d990",
+    "native_manifest271_sha256": "8f6d90d9cbac94e24d28bec5cf603d5baef80d43ed1cbe4f659c0ace9402277a",
     "native_manifest_sha256": "4674de031c9e3044c86b90fcd402d9533d9353347802f268863746bf3bd7e4d7"
   },
   "map_rules_revision": 858,
-  "metadata_revision": "1184",
+  "metadata_revision": "1185",
   "practice_decks_sha256": "af945944023903e5641d4adbe53bf6cf135a7e234a4d434033da9d702a081e17",
   "project_id": "ygoclassic-expedition",
-  "project_revision": 1184,
-  "route": "poc_bootstrap268",
-  "source_fingerprint": "798b9b74910c0d2cc856925012e3197bd666b8d40dba3211e4885b21249ba97a"
+  "project_revision": 1185,
+  "route": "poc_bootstrap271",
+  "source_fingerprint": "4dd150b4902cb7d721f2a5960b918b64d0d0debf188ab46eb7625404d82d002f"
 }

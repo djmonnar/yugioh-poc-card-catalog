@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3914",
+  "attack": 300,
+  "attribute": 8,
+  "categories": [
+    "지원-튜너",
+    "지원-전개",
+    "소환-덱리크루터",
+    "발동-리버스"
+  ],
+  "code": 27189308,
+  "defense": 200,
+  "description": "리버스 : 덱에서 레벨 5 이상의 튜너 1장을 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "8b69517ebfdb6f8c24e502dee25076ed5787fb681e61be6ee749a0f56483409c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3914.jpg",
+  "level": 1,
+  "links": [],
+  "name": "삐악꼬꼬",
+  "name_english": "Cheepcheepcheep",
+  "native_type": 2097185,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "R",
+  "search_aliases": [
+    "삐악꼬꼬",
+    "Cheepcheepcheep"
+  ],
+  "source_id": 3914,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "리버스 몬스터",
+  "web_slot": 2946
+}

@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3905",
+  "attack": 800,
+  "attribute": 2,
+  "categories": [
+    "지원-묘지",
+    "지원-튜너",
+    "지원-싱크로",
+    "지원-전개",
+    "소환-패에서",
+    "발동-패에서",
+    "발동-묘지로 보내기",
+    "발동-소환 시",
+    "효과-소환 봉쇄"
+  ],
+  "code": 98684051,
+  "defense": 0,
+  "description": "이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 덱에서 \"화이트 사딘\" 1장을 묘지로 보내고 발동할 수 있다. 이 카드를 패에서 특수 소환한다. 이 효과의 발동 후, 턴 종료시까지 자신은 물 속성 몬스터밖에 엑스트라 덱에서 특수 소환할 수 없다.\n②: 이 카드를 묘지에서 특수 소환했을 경우에 발동할 수 있다. 이 턴에, 이 카드를 튜너로 취급한다.",
+  "draw_enabled": true,
+  "identity_key": "2e00104e4a86edfc4190d20a172d54712f89ad1edd5385db659342ab49eede00",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3905.jpg",
+  "level": 2,
+  "links": [],
+  "name": "화이트 사딘",
+  "name_english": "White Sardine",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 131072,
+  "rarity": "SR",
+  "search_aliases": [
+    "화이트 사딘",
+    "White Sardine"
+  ],
+  "source_id": 3905,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2937
+}

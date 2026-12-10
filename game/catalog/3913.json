@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3913",
+  "attack": 100,
+  "attribute": 32,
+  "categories": [
+    "지원-묘지",
+    "지원-제외",
+    "발동-패에서",
+    "발동-패 버리기",
+    "효과-제외",
+    "효과-묘지 카드 제외"
+  ],
+  "code": 24508238,
+  "defense": 100,
+  "description": "①: 자신 / 상대 턴에, 이 카드를 패에서 묘지로 버리고, 상대 묘지의 카드 1장을 대상으로 하여 발동할 수 있다. 그 카드를 제외한다.",
+  "draw_enabled": true,
+  "identity_key": "001a5a49ceb0f5eee5906fd6ef2251c699bb5ae9040b5a9814228d277fa0b608",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3913.jpg",
+  "level": 1,
+  "links": [],
+  "name": "D.D. 크로우",
+  "name_english": "D.D. Crow",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "UR",
+  "search_aliases": [
+    "D.D. 크로우",
+    "D.D. Crow"
+  ],
+  "source_id": 3913,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2945
+}

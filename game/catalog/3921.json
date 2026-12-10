@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3921",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-비행야수족",
+    "발동-LP 지불",
+    "효과-드로우"
+  ],
+  "code": 8843569,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 자신 필드의 몬스터가, 비행야수족 몬스터뿐이고, 원래의 카드명이 다른 몬스터 2장 이상일 경우, 600 LP를 지불하고 발동할 수 있다. 자신은 덱에서 2장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "eb22d360bc8959b8f241843b845123d0092e32144704367ca3f347a756fc77ac",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3921.jpg",
+  "level": 0,
+  "links": [],
+  "name": "날개의 보은",
+  "name_english": "Wing Requital",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "날개의 보은",
+    "Wing Requital"
+  ],
+  "source_id": 3921,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2953
+}

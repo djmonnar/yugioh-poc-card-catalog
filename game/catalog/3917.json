@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3917",
+  "attack": 200,
+  "attribute": 8,
+  "categories": [
+    "지원-묘지",
+    "지원-패 버리기",
+    "발동-리버스",
+    "효과-드로우",
+    "효과-패 버리기",
+    "효과-사이클 리버스",
+    "효과-표시 형식 변경"
+  ],
+  "code": 53620899,
+  "defense": 2000,
+  "description": "①: 자신 메인 페이즈에 발동할 수 있다. 이 카드를 뒷면 수비 표시로 한다(1턴에 1번만).\n②: 이 카드가 리버스했을 경우에 발동할 수 있다. 자신은 덱에서 1장 드로우하고, 그 후 패를 1장 골라 버린다.",
+  "draw_enabled": true,
+  "identity_key": "c47a66303eace4acf232a2e4641c2797ea9c66568f4103fe97f1480ee896dd56",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3917.jpg",
+  "level": 2,
+  "links": [],
+  "name": "작자매",
+  "name_english": "Mahjong Munia Maidens",
+  "native_type": 2097185,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "R",
+  "search_aliases": [
+    "작자매",
+    "Mahjong Munia Maidens"
+  ],
+  "source_id": 3917,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "리버스 몬스터",
+  "web_slot": 2949
+}

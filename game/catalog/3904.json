@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3904",
+  "attack": 600,
+  "attribute": 2,
+  "categories": [
+    "지원-튜너",
+    "지원-싱크로",
+    "지원-묘지",
+    "발동-일반 소환 시",
+    "발동-소환 시",
+    "효과-직접공격"
+  ],
+  "code": 32825095,
+  "defense": 200,
+  "description": "①: 이 카드가 일반 소환에 성공한 턴에, 이 카드는 상대에게 직접 공격할 수 있다.\n②: 이 카드가 묘지에서의 특수 소환에 성공했을 경우에 발동할 수 있다. 이 턴에, 이 카드를 튜너로 취급한다.",
+  "draw_enabled": true,
+  "identity_key": "b566785732382cf6dd5f9fb359ffaecf54f44571ac86c471c8bd939ef615134d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3904.jpg",
+  "level": 2,
+  "links": [],
+  "name": "화이트 모레이",
+  "name_english": "White Moray",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 131072,
+  "rarity": "R",
+  "search_aliases": [
+    "화이트 모레이",
+    "White Moray"
+  ],
+  "source_id": 3904,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2936
+}

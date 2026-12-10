@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3920",
+  "attack": 1700,
+  "attribute": 32,
+  "categories": [
+    "지원-비행야수족",
+    "파괴-마법",
+    "파괴-함정",
+    "효과-공격력 상승",
+    "효과-파괴"
+  ],
+  "code": 69695704,
+  "defense": 1000,
+  "description": "이 카드의 공격력은 자신 필드 위에 앞면 표시로 존재하는 비행야수족 몬스터의 수 × 100 포인트 올린다. 자신 필드 위에 비행야수족 몬스터가 앞면 표시로 3장 이상 존재할 경우, 상대 필드 위에 존재하는 마법/함정 카드 1장을 파괴할 수 있다. 이 효과는 1턴에 1번밖에 사용할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "6519938d19047ab0c9030cb5a3a6d57a7144ac4f0bed08d14ac2f143a2e5e074",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3920.jpg",
+  "level": 4,
+  "links": [],
+  "name": "블러드 스톰",
+  "name_english": "Battlestorm",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "R",
+  "search_aliases": [
+    "블러드 스톰",
+    "Battlestorm"
+  ],
+  "source_id": 3920,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2952
+}

@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3916",
+  "attack": 2300,
+  "attribute": 8,
+  "categories": [
+    "지원-바람 속성",
+    "지원-바운스",
+    "발동-어드밴스 소환 시",
+    "효과-바운스"
+  ],
+  "code": 81896370,
+  "defense": 1400,
+  "description": "바람 속성 몬스터를 제물로 해서 제물 소환에 성공했을 경우, 필드 위의 마법/함정 카드를 전부 주인의 패로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "3360d6d6b185f23a175430866d9441e238af30efb4af248578a8bee8787d97e0",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3916.jpg",
+  "level": 6,
+  "links": [],
+  "name": "질풍조인 죠",
+  "name_english": "Swift Birdman Joe",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "R",
+  "search_aliases": [
+    "질풍조인 죠",
+    "Swift Birdman Joe"
+  ],
+  "source_id": 3916,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2948
+}

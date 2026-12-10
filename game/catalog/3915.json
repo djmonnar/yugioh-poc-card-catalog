@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3915",
+  "attack": 1200,
+  "attribute": 8,
+  "categories": [
+    "지원-묘지",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "소환-묘지",
+    "발동-전투 파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "무효-몬스터효과"
+  ],
+  "code": 86174055,
+  "defense": 1000,
+  "description": "이 카드가 전투에 의해서 파괴되어 묘지로 보내졌을 때, 자신의 묘지에 존재하는 레벨 2의 몬스터 2장을 선택하고 특수 소환할 수 있다. 이 효과로 특수 소환한 몬스터의 효과는 무효화된다.",
+  "draw_enabled": true,
+  "identity_key": "5f46629b39f141a91e09ee587c5a927d6d5b24564e9cfa804f355a728d7435a1",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3915.jpg",
+  "level": 4,
+  "links": [],
+  "name": "스피드 버드",
+  "name_english": "Speed Bird",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "SR",
+  "search_aliases": [
+    "스피드 버드",
+    "Speed Bird"
+  ],
+  "source_id": 3915,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2947
+}

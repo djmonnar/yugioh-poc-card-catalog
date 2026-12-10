@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3922",
+  "attack": 0,
+  "attribute": 32,
+  "categories": [
+    "지원-융합",
+    "소환제약",
+    "소환-엑스트라 덱에서",
+    "지원-묘지",
+    "발동-소환 시",
+    "소환-묘지로 보내기"
+  ],
+  "code": 6205579,
+  "defense": 0,
+  "description": "이 카드는, 이 카드의 ①의 효과를 적용할 경우에만 융합 소재로 할 수 있다.\n①: 이 카드는, 융합 몬스터 카드에 카드명이 쓰여 있는 융합 소재 몬스터 1장 대신으로 할 수 있다. 그때, 다른 융합 소재 몬스터는 규정한 것이어야 한다.\n②: 이 카드가 특수 소환에 성공했을 경우에 발동할 수 있다. 융합 몬스터 카드에 기재된, 이 카드를 포함하는 융합 소재 몬스터를 자신 필드에서 묘지로 보내고, 그 융합 몬스터 1장을 엑스트라 덱에서 융합 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "8a95e5701eaee627e2277b12610e8af6a9c6d9be6e2f06364369bc5f20862800",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3922.jpg",
+  "level": 1,
+  "links": [],
+  "name": "패러사이트 퓨저너",
+  "name_english": "Fusion Parasite",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2048,
+  "rarity": "SR",
+  "search_aliases": [
+    "패러사이트 퓨저너",
+    "Fusion Parasite"
+  ],
+  "source_id": 3922,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2954
+}

@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3906",
+  "attack": 1400,
+  "attribute": 2,
+  "categories": [
+    "지원-물 속성",
+    "지원-묘지",
+    "지원-튜너",
+    "지원-싱크로",
+    "지원-전개",
+    "소환-패에서",
+    "소환-패 버리기",
+    "발동-소환 시"
+  ],
+  "code": 49930315,
+  "defense": 1000,
+  "description": "이 카드명의, ①의 방법에 의한 특수 소환은 1턴에 1번밖에 할 수 없으며, ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드는 패의 물 속성 몬스터 1장을 버리고, 패에서 특수 소환할 수 있다.\n②: 이 카드가 묘지에서의 특수 소환에 성공했을 경우에 발동할 수 있다. 이 턴에, 이 카드를 튜너로 취급한다.",
+  "draw_enabled": true,
+  "identity_key": "74106fc8b726dd62aa86ab4ed3f5d45f962c64838bdfe206ef5065c857715a31",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3906.jpg",
+  "level": 4,
+  "links": [],
+  "name": "화이트 스팅레이",
+  "name_english": "White Stingray",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 131072,
+  "rarity": "SR",
+  "search_aliases": [
+    "화이트 스팅레이",
+    "White Stingray"
+  ],
+  "source_id": 3906,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2938
+}

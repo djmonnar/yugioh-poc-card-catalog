@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3908",
+  "attack": 1200,
+  "attribute": 2,
+  "categories": [
+    "지원-어류족",
+    "지원-묘지",
+    "지원-튜너",
+    "지원-싱크로",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "소환-패에서",
+    "소환-묘지",
+    "발동-패에서",
+    "발동-소환 시"
+  ],
+  "code": 52596406,
+  "defense": 1000,
+  "description": "이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가 패에 존재할 경우, 같은 이름의 카드가 자신 필드에 존재하는 자신 묘지의 레벨 4 이하의 어류족 몬스터 1장을 대상으로 하고 발동할 수 있다. 이 카드를 특수 소환하고, 대상 몬스터를 특수 소환한다.\n②: 이 카드를 묘지에서 특수 소환했을 경우에 발동할 수 있다. 이 턴에, 이 카드를 튜너로 취급한다.",
+  "draw_enabled": true,
+  "identity_key": "f86e285df7e726e5e1c839a7007d251a64cd3196b9db71c6bed9466b57594172",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3908.jpg",
+  "level": 4,
+  "links": [],
+  "name": "화이트 맘보",
+  "name_english": "White Sunfish",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 131072,
+  "rarity": "SR",
+  "search_aliases": [
+    "화이트 맘보",
+    "White Sunfish"
+  ],
+  "source_id": 3908,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2940
+}

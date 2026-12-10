@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards271/3918",
+  "attack": 1200,
+  "attribute": 8,
+  "categories": [
+    "지원-바람 속성",
+    "지원-묘지",
+    "발동-릴리즈됐을 때",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-덱샐비지",
+    "효과-묘지샐비지"
+  ],
+  "code": 24384095,
+  "defense": 900,
+  "description": "필드 위의 이 카드가 릴리스되어 묘지로 보내졌을 경우, 자신의 덱 / 묘지에서 \"구사공작\" 이외의 레벨 4 이하의 바람 속성 몬스터 1장을 고르고 패에 넣을 수 있다. \"구사공작\"의 효과는 1턴에 1번밖에 사용할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "f081e8411b2a1a5ad80bd0259ab7ca35d51372615f07813b4a785028ea0a202f",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native271/cards/3918.jpg",
+  "level": 3,
+  "links": [],
+  "name": "구사공작",
+  "name_english": "Kujakujaku",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "R",
+  "search_aliases": [
+    "구사공작",
+    "Kujakujaku"
+  ],
+  "source_id": 3918,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2950
+}
