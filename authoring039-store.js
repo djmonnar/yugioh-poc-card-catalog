@@ -3,7 +3,7 @@
 import {parseMapRules052,parseMapPatch052} from './authoring052-map.js?v=20261030-052';
 import {rejectionReason065,validationInfo065} from './authoring065-errors.js?v=20261101-065';
 import {completeEventText066,validateAuthoringChange066} from './authoring066-validation.js?v=20261101-066';
-import {gameIdentityAccepts268} from './authoring268-identity.js?v=20261209-beast-support268';
+import {gameIdentityAccepts271} from './authoring271-identity.js?v=white-winged-beast271';
 import {createAuthoringCache256,readAuthoringCache256} from './authoring256-cache.js';
 import {decodeAuthoringParts256,encodeAuthoringParts256,knownAuthoringParts256,mergeAuthoringParts256,sha256256 as digest} from './authoring256-sync.js';
 import {batchChanges068,batchFields068,batchWriteState068,restoreBatch068,enqueueBatch068,drainBatch068,getRejectedBatch068 as readRejectedBatch068,releaseRejectedBatch068 as releaseBatch068,resolveBatchConflict068} from './authoring068-batch.js?v=20261102-068';
@@ -118,7 +118,7 @@ export async function normalizeBootstrap039(raw,crypto=globalThis.crypto) {
   }
   const env = raw.game;
   need(object(env) && env.schema === 1 && env.kind === 'poc-unified-game039' && integer(env.game_revision) && integer(env.authoring_revision) && /^\d+$/.test(env.metadata_revision) && HASH.test(env.source_fingerprint) && typeof env.payload_json === 'string','게임용 제작 데이터의 형식이 올바르지 않아.');
-  need(env.authoring_revision<=raw.project_revision&&env.game_revision<=raw.project_revision&&gameIdentityAccepts268(env.identity),'제작 데이터의 게임 버전이 일치하지 않아.');
+  need(env.authoring_revision<=raw.project_revision&&env.game_revision<=raw.project_revision&&gameIdentityAccepts271(env.identity),'제작 데이터의 게임 버전이 일치하지 않아.');
   need(await digest(env.payload_json,crypto) === env.source_fingerprint,'게임용 제작 데이터의 검증값이 일치하지 않아.');
   const payload = safe(JSON.parse(env.payload_json));
   for (const field of ['catalog','deck_rules035','opponents','starters','content022','meta017','characters','shop_rules']) need(payload[field] !== undefined,`게임용 ${field} 데이터가 없어.`);
