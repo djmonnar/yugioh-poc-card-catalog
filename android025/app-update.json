@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.176",
-  "versionCode": 195,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.176/YGOClassicExpedition-0.18.176-arm64.apk",
-  "sizeBytes": 1270809041,
-  "sha256": "788fab988e4104f9a79e15444b0ccf6bec07c2b7fa22afe6c7d7126b03bf71ac",
-  "releaseNotes": "화이트·어류족과 비행야수족 지원 카드 28장을 추가했습니다. 스피드 워리어의 효과 발동과 마력 카운터 카드의 AI 소환 판단을 개선했습니다."
+  "versionName": "0.18.177",
+  "versionCode": 196,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.177/YGOClassicExpedition-0.18.177-arm64.apk",
+  "sizeBytes": 1283979997,
+  "sha256": "9bdba240cd09567aa445a22785a970cf61c1f118f43e8d0b589907e180c252ca",
+  "releaseNotes": "파괴검과 함정 카드 21장을 추가했습니다. 전투 AI가 불리한 공격을 피하고 필드 카드를 패로 되돌리는 연계를 평가합니다."
 }
