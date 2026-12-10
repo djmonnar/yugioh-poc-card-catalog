@@ -3,7 +3,7 @@ import {GAME_IDENTITY268, gameIdentityAccepts268} from './authoring268-identity.
 export const CONTENT_PROFILE271 = Object.freeze({schema: 1, card_set: 'white-winged-beast271'});
 export const GAME_IDENTITY271 = Object.freeze({...GAME_IDENTITY268,...{
   "catalog271_sha256": "1edcb24c841ee7c81e295b2731b528cc51de22d4fd903abcbe88e490483468e9",
-  "native_manifest271_sha256": "3eed69302d242e3ed55e6b109e195a8bce60a00f8db9a3f31f907b482ae0a954"
+  "native_manifest271_sha256": "8f6d90d9cbac94e24d28bec5cf603d5baef80d43ed1cbe4f659c0ace9402277a"
 }});
 const webOnly271 = new Set(['catalog234_sha256', 'native_manifest234_sha256']);
 const ANDROID_IDENTITY271 = Object.freeze(Object.fromEntries(

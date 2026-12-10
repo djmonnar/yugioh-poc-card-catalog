@@ -57,8 +57,8 @@ export function deckDisplayName039(state,deck,displayTitle){const all=entities03
 export function sourceId039(card){const id=card?.source_id??card?.sourceId??card?.internal_id;return Number.isSafeInteger(id)&&id>=0?id:null;}
 export function fieldValue039(value,path,next){const parts=Array.isArray(path)?path:[path];if(!parts.length||parts.some(k=>['__proto__','prototype','constructor'].includes(k)))throw Error('편집할 항목을 확인해 주세요.');const result=clone(value),first=parts[0];let node=result;for(const k of parts.slice(0,-1)){if(!node[k]||typeof node[k]!=='object'||Array.isArray(node[k]))node[k]={};node=node[k];}node[parts.at(-1)]=next;return {[first]:result[first]};}
 import {cardMetadata109} from './authoring109-catalog.js?v=20261114-109';
-import {cardMetadata271} from './authoring271-catalog.js?v=white-winged-beast271';
-import {officialCardText271} from './authoring271-official.js?v=white-winged-beast271';
+import {cardMetadata271} from './authoring271-catalog.js?v=white-winged-beast271-8f6d90d9cbac';
+import {officialCardText271} from './authoring271-official.js?v=white-winged-beast271-8f6d90d9cbac';
 import {canonicalPositionCategory212,canonicalPositionCategories212} from './authoring131-category-aliases.js?v=20261126-position-taxonomy212';
 
 const cardOverrides039=new Set(['card_display','card_setting','card_annotation','card_limit']);

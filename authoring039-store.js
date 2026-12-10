@@ -3,7 +3,7 @@
 import {parseMapRules052,parseMapPatch052} from './authoring052-map.js?v=20261030-052';
 import {rejectionReason065,validationInfo065} from './authoring065-errors.js?v=20261101-065';
 import {completeEventText066,validateAuthoringChange066} from './authoring066-validation.js?v=20261101-066';
-import {gameIdentityAccepts271} from './authoring271-identity.js?v=white-winged-beast271';
+import {gameIdentityAccepts271} from './authoring271-identity.js?v=white-winged-beast271-8f6d90d9cbac';
 import {createAuthoringCache256,readAuthoringCache256} from './authoring256-cache.js';
 import {decodeAuthoringParts256,encodeAuthoringParts256,knownAuthoringParts256,mergeAuthoringParts256,sha256256 as digest} from './authoring256-sync.js';
 import {batchChanges068,batchFields068,batchWriteState068,restoreBatch068,enqueueBatch068,drainBatch068,getRejectedBatch068 as readRejectedBatch068,releaseRejectedBatch068 as releaseBatch068,resolveBatchConflict068} from './authoring068-batch.js?v=20261102-068';

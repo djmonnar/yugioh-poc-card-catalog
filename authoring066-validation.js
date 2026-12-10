@@ -3,7 +3,7 @@ import {auraValid199} from './authoring199-traits.js';
 import {destructionRewardValid211} from './authoring211-traits.js';
 import {counterTypeValid253} from './authoring253-counter-traits.js';
 import {GRAVE_RECOVER_TYPES259,traitKindOffered259} from './authoring259-grave-recover.js';
-import {cardMetadata271} from './authoring271-catalog.js?v=white-winged-beast271';
+import {cardMetadata271} from './authoring271-catalog.js?v=white-winged-beast271-8f6d90d9cbac';
 // Local preflight explains known server contracts. The server remains authoritative.
 const own=(value,key)=>Object.prototype.hasOwnProperty.call(value??{},key);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
