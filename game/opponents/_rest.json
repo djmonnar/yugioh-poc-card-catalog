@@ -190,6 +190,10 @@
           {
             "opponentId": "enc-58daccb1-13ab-4266-ba43-a46242a30c8e",
             "weight": 1
+          },
+          {
+            "opponentId": "enc-8ee0b6cf-a9a3-449f-8a6d-8da78e06bd24",
+            "weight": 1
           }
         ],
         "lpBonus": 0

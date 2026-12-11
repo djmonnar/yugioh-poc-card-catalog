@@ -1,0 +1,49 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-67905751-311f-4365-a14e-5ffb24cb6a8a",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "58dda3bd96b37ad4fe015348a2c0af256307876bebfa25589422fc5283327d82",
+      "source_id": 3934
+    },
+    {
+      "count": 3,
+      "identity_key": "ee5374ae4b607470d1a88b6fa2047dcac3e0ae45969b4fde43a2979ef9ddfbb3",
+      "source_id": 3939
+    },
+    {
+      "count": 3,
+      "identity_key": "f0d959e022143fa3bb82fc15ca28ca7a75985b5a6b45ff245f8afb403be46b22",
+      "source_id": 808
+    },
+    {
+      "count": 3,
+      "identity_key": "643eabd270671776b78e22b01c54885c1dbf89d9b118206695e85b5b72e065a0",
+      "source_id": 2706
+    },
+    {
+      "count": 2,
+      "identity_key": "10ea3cb3e7ca9ce12f88d8bc1f0fa80dd3e4e59dd82b7fe2fbec0152013321c1",
+      "source_id": 2103
+    },
+    {
+      "count": 2,
+      "identity_key": "33c0c538e5689bb6db9ade4d7aba79c1208a5f7b931616e3523c48f81980eb10",
+      "source_id": 3933
+    },
+    {
+      "count": 2,
+      "identity_key": "22062080449e6f0d71125c10a9e30aed6853f82c8ba3dc71b34fe2c7a2dd39b7",
+      "source_id": 3936
+    },
+    {
+      "count": 2,
+      "identity_key": "2e5b09e8cbb003a78a38101064462aeb0d78745bbca28fb850e2f1911f497552",
+      "source_id": 1079
+    }
+  ],
+  "name": "버스터블레이드",
+  "version": 1191
+}
