@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards272/3942",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-묘지",
+    "발동-묘지로 보내기",
+    "효과-묘지샐비지"
+  ],
+  "code": 29228529,
+  "defense": 0,
+  "description": "패의 마법 카드를 2장 묘지로 보낸다. 자신의 묘지에서 마법 카드를 1장 선택하여, 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "c9df0114a2254f580efb81a223f0b3eb5a6e386f1c3d3e5d9da0d852c2b738f1",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native272/cards/3942.jpg",
+  "level": 0,
+  "links": [],
+  "name": "마법 재생",
+  "name_english": "Spell Reproduction",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "마법 재생",
+    "Spell Reproduction"
+  ],
+  "source_id": 3942,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2974
+}

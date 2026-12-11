@@ -1,0 +1,59 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-71e1b16a-c541-49c0-b635-b66c0e6ee080",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "f438d7509c103a96c9e14e7d3a1c251fcad129d6ac4ed173b78dc271983e4da7",
+      "source_id": 3881
+    },
+    {
+      "count": 2,
+      "identity_key": "220f8cbe961f32fe17cd0037119360d2015c9dc1aacb74d9d63854429cd0b0db",
+      "source_id": 3885
+    },
+    {
+      "count": 2,
+      "identity_key": "b47774e79a1808b434ee23ca2bc44376db0f6cde8ba5c5e4eb052c4f7c1e14bb",
+      "source_id": 3889
+    },
+    {
+      "count": 2,
+      "identity_key": "e358a65c96249cb8be8fe53238986cabb1e286fa26c1c0c9d1f692feec7dcfa8",
+      "source_id": 3872
+    },
+    {
+      "count": 2,
+      "identity_key": "26d345706314ef334c9c4b5fe698e73b06fc83465aab226cef4fecd01fb7f7e5",
+      "source_id": 3875
+    },
+    {
+      "count": 2,
+      "identity_key": "39552d756937e018b77959e3cbb5c12bec02d3ddf86b3c9f43892bdb552b8c26",
+      "source_id": 3877
+    },
+    {
+      "count": 2,
+      "identity_key": "e18bfa84cfdffbc5f7680ba291d125d138abf433d20bbe968c71b5d2dec49ab8",
+      "source_id": 2617
+    },
+    {
+      "count": 2,
+      "identity_key": "76c7129b5fb2f31f439e917210ffccf21b7adcf79ea62e283f2fd5187b4f8bd8",
+      "source_id": 3870
+    },
+    {
+      "count": 1,
+      "identity_key": "6e4b1984f463a4719ab4f592d91d40920d24ceb1c9bc9990917a55a97abb22f6",
+      "source_id": 2616
+    },
+    {
+      "count": 2,
+      "identity_key": "b9cf4b42ad473e1a6864720b17aa72f8a9225c121ea8e0d5cf337df9d238861d",
+      "source_id": 2618
+    }
+  ],
+  "name": "옐로 바분",
+  "version": 1186
+}

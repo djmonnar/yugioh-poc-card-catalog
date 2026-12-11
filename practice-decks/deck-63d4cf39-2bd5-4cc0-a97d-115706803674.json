@@ -1,0 +1,65 @@
+{
+  "banlist_enabled": true,
+  "extra": [
+    {
+      "count": 1,
+      "identity_key": "1af4376f4820de4a572bf242af1596f5a98900be5ded5a2df6662610f110fa69",
+      "source_id": 3355
+    },
+    {
+      "count": 2,
+      "identity_key": "a85f61ebb479557e1c4bf48037d2a5fece218c03662fe0132e76cf4ed04e1ef0",
+      "source_id": 3543
+    }
+  ],
+  "id": "deck-63d4cf39-2bd5-4cc0-a97d-115706803674",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "53e18ab94e0454d41dcf5186a875b0477a50fab5a21758c219767eec9f510979",
+      "source_id": 2126
+    },
+    {
+      "count": 2,
+      "identity_key": "af14e572b64d62675175b0c1cf85bf2980502a5643a0c3aa9a33ab59f13984fb",
+      "source_id": 2625
+    },
+    {
+      "count": 2,
+      "identity_key": "03a2a706aba3018ddbe8e45ccf76065324c89c5da9e6d68560fc6a5411b12cf9",
+      "source_id": 3356
+    },
+    {
+      "count": 3,
+      "identity_key": "058174b6971c95a3edba7606899865a7a5e8b9365fbdaa2265d647f8786474bd",
+      "source_id": 3366
+    },
+    {
+      "count": 2,
+      "identity_key": "d3153e3c2c7e12fc0437e87ec4ece4c709a15d42069cd2a32fe6a5689c1c432e",
+      "source_id": 3363
+    },
+    {
+      "count": 2,
+      "identity_key": "14ed19ca22d444a2c0c191e14c53b736907be0e6610c18cc5665837175ce974b",
+      "source_id": 2847
+    },
+    {
+      "count": 2,
+      "identity_key": "1518074e1d68f471de2af9c6bdb10e4e3fdfc1d7fa3fe4117f36dfc060938f21",
+      "source_id": 3787
+    },
+    {
+      "count": 2,
+      "identity_key": "0055baeeba8df234a97ecff259dabf614873650b5678a740bd36b056842fdeb0",
+      "source_id": 2123
+    },
+    {
+      "count": 2,
+      "identity_key": "700fde8859d973fdcefb68a64de41c7e6f6619025b1309c4e06bba58da071b22",
+      "source_id": 1832
+    }
+  ],
+  "name": "안개골짜기의 팔콘",
+  "version": 1187
+}

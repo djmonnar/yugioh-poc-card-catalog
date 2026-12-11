@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards272/3925",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-자괴",
+    "지원-전투",
+    "파괴-몬스터",
+    "보호-전투 파괴",
+    "보호-효과 파괴",
+    "보호-효과 대상 제외",
+    "발동-필드를 벗어났을 때",
+    "효과-파괴",
+    "효과-공격 제한"
+  ],
+  "code": 38296564,
+  "defense": 0,
+  "description": "필드의 앞면 공격 표시 몬스터 1장을 대상으로 하고 이 카드를 발동할 수 있다.\n①: 이 카드가 마법 & 함정 존에 존재하는 한, 그 앞면 표시 몬스터는, 상대 효과의 대상이 되지 않고, 전투 및 상대 효과로는 파괴되지 않으며, 상대에게 직접 공격할 수 없다. 이 카드가 필드에서 벗어났을 때에 그 몬스터는 파괴된다. 그 몬스터가 필드에서 벗어났을 때에 이 카드는 파괴된다.",
+  "draw_enabled": true,
+  "identity_key": "9667fe854d903d016cfd369dd27e3a837521939a7f6cf68493efbb7dbd3d671e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native272/cards/3925.jpg",
+  "level": 0,
+  "links": [],
+  "name": "안전지대",
+  "name_english": "Safe Zone",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "안전지대",
+    "Safe Zone"
+  ],
+  "source_id": 3925,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 2957
+}

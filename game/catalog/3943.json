@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards272/3943",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-묘지",
+    "지원-패 버리기",
+    "발동-패 버리기",
+    "효과-묘지샐비지"
+  ],
+  "code": 98494543,
+  "defense": 0,
+  "description": "①: 패를 2장 버리고, 자신 묘지의 마법 카드 1장을 대상으로 하여 발동할 수 있다. 그 카드를 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "7b74d3a9bf939d917af47c4ab08de540b56f1872d6444740fbd1ba72e9d109d4",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native272/cards/3943.jpg",
+  "level": 0,
+  "links": [],
+  "name": "마법돌의 채굴",
+  "name_english": "Magical Stone Excavation",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "마법돌의 채굴",
+    "Magical Stone Excavation"
+  ],
+  "source_id": 3943,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2975
+}

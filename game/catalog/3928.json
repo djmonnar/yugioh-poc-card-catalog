@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards272/3928",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-묘지",
+    "지원-제외",
+    "지원-패 버리기",
+    "발동-패 버리기",
+    "효과-제외",
+    "효과-묘지 카드 제외"
+  ],
+  "code": 71587526,
+  "defense": 0,
+  "description": "패를 1장 버리고 발동할 수 있다. 상대 필드 위에 앞면 표시로 존재하는 몬스터 1장을 선택하고 게임에서 제외한다. 이 효과에 의해서 제외한 몬스터와 같은 이름의 카드가 상대의 묘지에 존재할 경우, 다시 그 같은 이름의 카드를 전부 게임에서 제외한다.",
+  "draw_enabled": true,
+  "identity_key": "7468a159c09c9a46b8f4b9b0c760395f381a88858168daa04f73a92121324693",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native272/cards/3928.jpg",
+  "level": 0,
+  "links": [],
+  "name": "인과절단",
+  "name_english": "Karma Cut",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "인과절단",
+    "Karma Cut"
+  ],
+  "source_id": 3928,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2960
+}

@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards272/3932",
+  "attack": 2600,
+  "attribute": 1,
+  "categories": [
+    "지원-버스터 블레이더",
+    "지원-툰",
+    "효과-공격 제한",
+    "효과-직접공격",
+    "효과-공격력 상승"
+  ],
+  "code": 61190918,
+  "defense": 2300,
+  "description": "①: 이 카드의 공격력은, 상대의 필드 / 묘지의 드래곤족 몬스터의 수 × 500 올린다.\n②: 이 카드는 일반 소환 / 반전 소환 / 특수 소환한 턴에는 공격할 수 없다.\n③: 자신 필드에 \"툰 월드\"가 존재하고, 상대 필드에 툰 몬스터가 존재하지 않을 경우, 이 카드는 직접 공격할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "c5e2889f21b1ecd154f2643ebe8b2c0942fd314d8193e77a89517754f85d8866",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native272/cards/3932.jpg",
+  "level": 7,
+  "links": [],
+  "name": "툰 버스터 블레이더",
+  "name_english": "Toon Buster Blader",
+  "native_type": 4194337,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "SR",
+  "search_aliases": [
+    "툰 버스터 블레이더",
+    "Toon Buster Blader"
+  ],
+  "source_id": 3932,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "툰 몬스터",
+  "web_slot": 2964
+}

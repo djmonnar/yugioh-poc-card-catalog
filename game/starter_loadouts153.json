@@ -1095,6 +1095,27 @@
       }
     ]
   },
+  "unified039_fb8ba4d859cd6cd67278649d4abfcc161380dec3": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [
+          {
+            "count": 1,
+            "sourceId": 2128
+          }
+        ],
+        "kind": "start_deck",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
   "unified039_fd32f65886586ea650a3284e708a3f52dfd48f1a": {
     "gold": 0,
     "lp": 4000,

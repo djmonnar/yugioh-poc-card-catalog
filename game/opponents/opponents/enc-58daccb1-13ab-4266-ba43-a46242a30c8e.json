@@ -1,0 +1,45 @@
+{
+  "artKey": "Character090/images/tristan/start",
+  "banlistEnabled": false,
+  "deckName": "옐로 바분",
+  "extra": [],
+  "id": "enc-58daccb1-13ab-4266-ba43-a46242a30c8e",
+  "lpBonus": 0,
+  "main": [
+    3881,
+    3881,
+    3881,
+    3885,
+    3885,
+    3889,
+    3889,
+    3872,
+    3872,
+    3875,
+    3875,
+    3877,
+    3877,
+    2617,
+    2617,
+    3870,
+    3870,
+    2616,
+    2618,
+    2618
+  ],
+  "name": "전우혁",
+  "openingDrawBonus": 0,
+  "profileId": "tristan",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 329,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-58daccb1-13ab-4266-ba43-a46242a30c8e",
+  "usesNativeRules035": true
+}

@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards272/3933",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-버스터 블레이더",
+    "지원-묘지",
+    "효과-덱샐비지",
+    "효과-묘지샐비지"
+  ],
+  "code": 6390406,
+  "defense": 0,
+  "description": "①: 자신의 덱 / 묘지에서 \"버스터 블레이더\" 1장을 고르고 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "33c0c538e5689bb6db9ade4d7aba79c1208a5f7b931616e3523c48f81980eb10",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native272/cards/3933.jpg",
+  "level": 0,
+  "links": [],
+  "name": "용파괴의 상징",
+  "name_english": "Emblem of Dragon Destroyer",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "용파괴의 상징",
+    "Emblem of Dragon Destroyer"
+  ],
+  "source_id": 3933,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2965
+}

@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards272/3929",
+  "attack": 400,
+  "attribute": 32,
+  "categories": [
+    "지원-버스터 블레이더",
+    "지원-파괴검",
+    "지원-장착",
+    "지원-전개",
+    "지원-튜너",
+    "소환-마법·함정에서",
+    "효과-장착",
+    "효과-소환 봉쇄"
+  ],
+  "code": 76218313,
+  "defense": 300,
+  "description": "\"파괴검－드래곤버스터블레이드\"의 ③의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 자신 메인 페이즈에 자신 필드의 \"버스터 블레이더\" 1장을 대상으로 하고 발동할 수 있다. 자신의 패 / 필드에서 이 몬스터를 장착 카드 취급하여 그 자신의 몬스터에 장착한다.\n②: 이 카드가 장착되어 있을 경우, 상대는 엑스트라 덱에서 몬스터를 특수 소환할 수 없다.\n③: 이 카드가 장착되어 있을 경우에 발동할 수 있다. 장착되어 있는 이 카드를 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "5d680e07918407be6c9821d4925b6976f4321d4464084a7be3a10b229a78fe74",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native272/cards/3929.jpg",
+  "level": 1,
+  "links": [],
+  "name": "파괴검－드래곤버스터블레이드",
+  "name_english": "Dragon Buster Destruction Sword",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8192,
+  "rarity": "SR",
+  "search_aliases": [
+    "파괴검－드래곤버스터블레이드",
+    "Dragon Buster Destruction Sword"
+  ],
+  "source_id": 3929,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 몬스터",
+  "web_slot": 2961
+}
