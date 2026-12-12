@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3967",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-앤틱 기어",
+    "지원-자괴",
+    "소환제약",
+    "파괴-몬스터",
+    "발동-묘지로 보내기",
+    "소환-패에서",
+    "소환-덱리크루터",
+    "효과-파괴",
+    "효과-자괴",
+    "제약-일반 소환 불가"
+  ],
+  "code": 313513,
+  "defense": 0,
+  "description": "자신 필드 위에 앞면 표시로 존재하는 \"앤틱 기어\"라는 이름이 붙은 카드 3장을 묘지로 보내고 발동한다. 자신의 패 및 덱에서 각각 \"앤틱 기어 골렘\" 1장을 소환 조건을 무시하고 특수 소환을 할 수 있다. 그 후, 자신 필드 위에 존재하는 \"앤틱 기어 골렘\" 이외의 몬스터를 전부 파괴한다. 발동 후, 자신의 턴에서 세어서 2턴 동안, 자신은 일반 소환/세트를 할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "b5cd772932615f6483b5710f1c2665b2f7d0ae20e3ed34b9532b987f085efcbc",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3967.jpg",
+  "level": 0,
+  "links": [],
+  "name": "매직 기어",
+  "name_english": "Spell Gear",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "매직 기어",
+    "Spell Gear"
+  ],
+  "source_id": 3967,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2999
+}

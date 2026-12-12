@@ -210,6 +210,10 @@
     "card_set": "buster-blader-traps272",
     "schema": 1
   },
+  "content_profile275": {
+    "card_set": "counter-tribute-gear275",
+    "schema": 1
+  },
   "content_relics160": {
     "relic_set": "relics160",
     "schema": 1

@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3948",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-어둠 속성",
+    "지원-장착",
+    "지원-릴리즈",
+    "지원-묘지",
+    "효과-공격력 상승",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-묘지샐비지"
+  ],
+  "code": 17589298,
+  "defense": 0,
+  "description": "어둠 속성 몬스터만 장착 가능. 장착 몬스터의 공격력은 400 포인트 올린다. 장착 몬스터가 제물로 바쳐지는 것에 의해서 이 카드가 묘지로 보내졌을 경우, 이 카드를 패로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "d36cf44377548e70fe2b65ac78405c26e3e539704318304874824f07f63dc122",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3948.jpg",
+  "level": 0,
+  "links": [],
+  "name": "새크리파이스 스워드",
+  "name_english": "Sword of Dark Rites",
+  "native_type": 262146,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "새크리파이스 스워드",
+    "Sword of Dark Rites"
+  ],
+  "source_id": 3948,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "장착 마법",
+  "web_slot": 2980
+}

@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3954",
+  "attack": 1800,
+  "attribute": 16,
+  "categories": [
+    "지원-카운터·무효",
+    "지원-천사족",
+    "지원-빛 속성",
+    "효과-덱샐비지"
+  ],
+  "code": 89055154,
+  "defense": 1050,
+  "description": "이 카드명의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 자신이 몬스터의 효과 / 마법 / 함정 카드의 발동을 무효로 했을 경우에 발동한다. 덱에서 천사족 / 빛 속성 몬스터 1장을 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "458e08631df26510a6f33caa66c4216ccdc6c833599040d009ddb2ccf73d2d35",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3954.jpg",
+  "level": 4,
+  "links": [],
+  "name": "역천사 발키리어",
+  "name_english": "Power Angel Valkyria",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "역천사 발키리어",
+    "Power Angel Valkyria"
+  ],
+  "source_id": 3954,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2986
+}

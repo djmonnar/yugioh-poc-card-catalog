@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3980",
+  "attack": 200,
+  "attribute": 1,
+  "categories": [
+    "지원-릴리즈",
+    "발동-릴리즈됐을 때",
+    "발동-어드밴스 소환 시",
+    "효과-바운스"
+  ],
+  "code": 72237166,
+  "defense": 100,
+  "description": "이 카드를 릴리스하고 어드밴스 소환에 성공했을 때, 이 카드를 패로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "32cdba13c7c72f46377b2fc3d52b042c7b9bfb93a02ba6918f2f9f86b45e8af0",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3980.jpg",
+  "level": 2,
+  "links": [],
+  "name": "카이저 새크리파이스",
+  "name_english": "Samsara Kaiser",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "N",
+  "search_aliases": [
+    "카이저 새크리파이스",
+    "Samsara Kaiser"
+  ],
+  "source_id": 3980,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3012
+}

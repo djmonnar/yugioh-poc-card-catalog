@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3977",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-묘지",
+    "지원-마도서",
+    "효과-덱으로 되돌리기"
+  ],
+  "code": 21840375,
+  "defense": 0,
+  "description": "자신의 턴에만 발동할 수 있다. 자신의 묘지의 마법 카드 2장을 선택하여, 덱에 넣고 셔플한다.",
+  "draw_enabled": true,
+  "identity_key": "c09fb2dd7e8bc084293c3a74c55a9e61a855680c2184fe56f74177ce6a39f6ca",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3977.jpg",
+  "level": 0,
+  "links": [],
+  "name": "숨겨진 마도서",
+  "name_english": "Hidden Spellbook",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "숨겨진 마도서",
+    "Hidden Spellbook"
+  ],
+  "source_id": 3977,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3009
+}

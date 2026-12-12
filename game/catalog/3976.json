@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3976",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-마법사",
+    "지원-전투",
+    "효과-공격 제한",
+    "효과-공격력 설정"
+  ],
+  "code": 36045450,
+  "defense": 0,
+  "description": "①: 자신 필드에 공격 표시의 마법사족 몬스터가 2장 이상 존재할 경우, 그 중 1장을 대상으로 하고 발동할 수 있다. 그 몬스터의 공격력은 턴 종료시까지 3000 이 된다. 이 카드의 발동 후, 턴 종료시까지 그 몬스터 이외의 마법사족 몬스터는 공격할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "1a7c95805bb7e8c6ece3d1786bca1f7dbefaa4fcb99e38d8fe771923d4c9fc5b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3976.jpg",
+  "level": 0,
+  "links": [],
+  "name": "매지션즈 크로스",
+  "name_english": "Magicians Unite",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "매지션즈 크로스",
+    "Magicians Unite"
+  ],
+  "source_id": 3976,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 3008
+}

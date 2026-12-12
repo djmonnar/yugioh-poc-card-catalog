@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3961",
+  "attack": 2000,
+  "attribute": 16,
+  "categories": [
+    "지원-빛 속성",
+    "지원-묘지",
+    "지원-제외",
+    "지원-전투",
+    "지원-전개",
+    "소환제약",
+    "제약-일반 소환 불가",
+    "소환-패에서",
+    "소환-제외 코스트",
+    "효과-공격력 감소"
+  ],
+  "code": 77527210,
+  "defense": 1800,
+  "description": "이 카드는 통상 소환할 수 없다. 자신 묘지에서 빛 속성 몬스터 2장을 제외했을 경우에 특수 소환할 수 있다.\n①: 이 카드가 몬스터 존에 존재하는 한, 상대 필드의 몬스터의 공격력은, 상대 배틀 페이즈 동안 300 내린다.",
+  "draw_enabled": true,
+  "identity_key": "75c1d589f7dbee796327cf749b573cd006791efb01f58908fb8790ea834dbc14",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3961.jpg",
+  "level": 6,
+  "links": [],
+  "name": "신성한 혼",
+  "name_english": "Soul of Purity and Light",
+  "native_type": 33554465,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "신성한 혼",
+    "Soul of Purity and Light"
+  ],
+  "source_id": 3961,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "특수 소환 몬스터",
+  "web_slot": 2993
+}

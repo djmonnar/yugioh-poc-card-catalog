@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3950",
+  "attack": 1200,
+  "attribute": 32,
+  "categories": [
+    "지원-어둠 속성",
+    "지원-묘지",
+    "지원-제외",
+    "발동-일반 소환 시",
+    "효과-제외",
+    "효과-묘지 카드 제외",
+    "효과-공격력 상승"
+  ],
+  "code": 82213171,
+  "defense": 800,
+  "description": "①: 이 카드가 일반 소환에 성공했을 경우에 발동한다. 자신 묘지의 어둠 속성 몬스터를 임의의 수만큼 고르고 제외한다. 이 카드의 공격력은 턴 종료시까지, 제외한 수 × 400 올린다.",
+  "draw_enabled": true,
+  "identity_key": "3298693f2c2295caff72b7b0e39d839ff11f99c940696c16cfacee54e455f958",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3950.jpg",
+  "level": 4,
+  "links": [],
+  "name": "암왕 프로메티스",
+  "name_english": "Prometheus, King of the Shadows",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "R",
+  "search_aliases": [
+    "암왕 프로메티스",
+    "Prometheus, King of the Shadows"
+  ],
+  "source_id": 3950,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2982
+}

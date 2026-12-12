@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3962",
+  "attack": 1800,
+  "attribute": 16,
+  "categories": [
+    "지원-함정",
+    "지원-카운터·무효",
+    "지원-묘지",
+    "발동-전투 파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-묘지샐비지"
+  ],
+  "code": 85399281,
+  "defense": 1000,
+  "description": "①: 이 카드가 전투로 파괴되어 묘지로 보내졌을 때, 자신 묘지의 카운터 함정 카드 1장을 대상으로 하고 발동할 수 있다. 그 카드를 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "4b7d39da9f153e06abba6d667e1834bde99d88c670dc25aa493bd3dc0eed96b4",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3962.jpg",
+  "level": 4,
+  "links": [],
+  "name": "지천사 하비스트",
+  "name_english": "Harvest Angel of Wisdom",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "지천사 하비스트",
+    "Harvest Angel of Wisdom"
+  ],
+  "source_id": 3962,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2994
+}

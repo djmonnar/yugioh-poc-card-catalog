@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3966",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-앤틱 기어",
+    "지원-묘지",
+    "효과-묘지샐비지"
+  ],
+  "code": 59811955,
+  "defense": 0,
+  "description": "①: 자신 묘지의 \"앤틱 기어\" 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "e28d4d593402be037ff179bad38b565409ef291eb6eaa8ea2c49d33f1373ae52",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3966.jpg",
+  "level": 0,
+  "links": [],
+  "name": "앤틱 기어 개라지",
+  "name_english": "Ancient Gear Workshop",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "앤틱 기어 개라지",
+    "Ancient Gear Workshop"
+  ],
+  "source_id": 3966,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 2998
+}

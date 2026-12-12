@@ -1,0 +1,70 @@
+{
+  "banlist_enabled": true,
+  "extra": [
+    {
+      "count": 2,
+      "identity_key": "a07bdf32f30fe5406f159996691234a5bb0b18f45face5ad3a713dbb0d4f7214",
+      "source_id": 3940
+    }
+  ],
+  "id": "deck-b6d5d263-bc7f-49c5-a363-4be742d00d51",
+  "main": [
+    {
+      "count": 1,
+      "identity_key": "53f6abde06d1348b49e60dab4e8630df30570c22b58537dc07141515c0622f18",
+      "source_id": 3930
+    },
+    {
+      "count": 3,
+      "identity_key": "a92d199ff259c3b82b0d120a3758ce08cb55ba03d79f6801477507081446ce14",
+      "source_id": 3941
+    },
+    {
+      "count": 3,
+      "identity_key": "ee5374ae4b607470d1a88b6fa2047dcac3e0ae45969b4fde43a2979ef9ddfbb3",
+      "source_id": 3939
+    },
+    {
+      "count": 2,
+      "identity_key": "9e56ee5871ee00d538e1d0a6d5bd65275680a5c6a4889e6d45f654985bbf443b",
+      "source_id": 3938
+    },
+    {
+      "count": 2,
+      "identity_key": "22062080449e6f0d71125c10a9e30aed6853f82c8ba3dc71b34fe2c7a2dd39b7",
+      "source_id": 3936
+    },
+    {
+      "count": 1,
+      "identity_key": "5fee74539c23a0a03a815f09fb574ae58845b325fa06086a559e8316a343f0cb",
+      "source_id": 3937
+    },
+    {
+      "count": 2,
+      "identity_key": "58dda3bd96b37ad4fe015348a2c0af256307876bebfa25589422fc5283327d82",
+      "source_id": 3934
+    },
+    {
+      "count": 1,
+      "identity_key": "3378ffe45a6f427021ae9a9be35ffe6bffead4371f4348a63f4d3814138bab3e",
+      "source_id": 3931
+    },
+    {
+      "count": 1,
+      "identity_key": "5d680e07918407be6c9821d4925b6976f4321d4464084a7be3a10b229a78fe74",
+      "source_id": 3929
+    },
+    {
+      "count": 3,
+      "identity_key": "f0d959e022143fa3bb82fc15ca28ca7a75985b5a6b45ff245f8afb403be46b22",
+      "source_id": 808
+    },
+    {
+      "count": 1,
+      "identity_key": "db5b4da7b369739dfb61840c029d6783be1a54dd4f346c5d15dbfd367212a3b0",
+      "source_id": 2615
+    }
+  ],
+  "name": "용파괴의 검사",
+  "version": 1192
+}

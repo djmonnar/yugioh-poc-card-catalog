@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3949",
+  "attack": 1000,
+  "attribute": 32,
+  "categories": [
+    "지원-전투",
+    "지원-자괴",
+    "효과-공격력 설정",
+    "발동-엔드 페이즈 시",
+    "효과-자괴"
+  ],
+  "code": 55696885,
+  "defense": 1000,
+  "description": "①: 1턴에 1번, 자신 메인 페이즈에 발동할 수 있다. 이 카드의 공격력은 턴 종료시까지 원래 공격력의 배가 된다.\n②: 이 카드의 ①의 효과를 발동했을 경우, 엔드 페이즈에 발동한다. 이 카드를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "02b55ecb12df6e7d3c37a7ad0be272570ab859d4ec5111bf7d7ea47505345c9f",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3949.jpg",
+  "level": 3,
+  "links": [],
+  "name": "역병 늑대",
+  "name_english": "Plague Wolf",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 16,
+  "rarity": "N",
+  "search_aliases": [
+    "역병 늑대",
+    "Plague Wolf"
+  ],
+  "source_id": 3949,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2981
+}

@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3975",
+  "attack": 100,
+  "attribute": 2,
+  "categories": [
+    "지원-리버스",
+    "발동-리버스",
+    "효과-덱 위 공개",
+    "효과-덱샐비지",
+    "효과-덱으로 되돌리기"
+  ],
+  "code": 82099401,
+  "defense": 100,
+  "description": "리버스 : 자신 덱의 맨 위에서 2장을 넘겨, 그 중에 1장을 선택해서 패에 넣는다. 남은 카드는 덱의 맨 아래로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "c7a5892c315e0bacde8e3152ad2db52f906fcbcf2c11b6d35b23d34bdbb0a4eb",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3975.jpg",
+  "level": 1,
+  "links": [],
+  "name": "수정의 점술사",
+  "name_english": "Crystal Seer",
+  "native_type": 2097185,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "R",
+  "search_aliases": [
+    "수정의 점술사",
+    "Crystal Seer"
+  ],
+  "source_id": 3975,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "리버스 몬스터",
+  "web_slot": 3007
+}

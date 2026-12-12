@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3953",
+  "attack": 1600,
+  "attribute": 16,
+  "categories": [
+    "지원-카운터·무효",
+    "지원-함정",
+    "발동-함정 발동 시",
+    "효과-드로우"
+  ],
+  "code": 32296881,
+  "defense": 1700,
+  "description": "①: 이 카드가 몬스터 존에 존재하는 한, 자신 또는 상대가 카운터 함정 카드를 발동할 때마다, 자신은 덱에서 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "e4975de7bdd787ef2ace66c19b4a7cc2aa85180b8152e21095fc37803acf2c7b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3953.jpg",
+  "level": 4,
+  "links": [],
+  "name": "풍양의 아르테미스",
+  "name_english": "Bountiful Artemis",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "풍양의 아르테미스",
+    "Bountiful Artemis"
+  ],
+  "source_id": 3953,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2985
+}

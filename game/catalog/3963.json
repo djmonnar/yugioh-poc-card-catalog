@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3963",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-전투",
+    "지원-표시 형식 변경",
+    "효과-표시 형식 변경",
+    "효과-수비력 설정",
+    "제약-표시 형식 변경 불가"
+  ],
+  "code": 66742250,
+  "defense": 0,
+  "description": "필드 위에 앞면 표시로 존재하는 효과 몬스터는 전부 수비 표시가 된다. 발동 턴, 그 효과 몬스터들의 원래 수비력은 0 이 되며, 표시 형식의 변경을 할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "66c3528f0ef228e7023e2538cf39559a42dbfd08411c6a02ac8c8a82a3f2cbe7",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3963.jpg",
+  "level": 0,
+  "links": [],
+  "name": "아누비스의 저주",
+  "name_english": "Curse of Anubis",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "아누비스의 저주",
+    "Curse of Anubis"
+  ],
+  "source_id": 3963,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 2995
+}

@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3968",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-앤틱 기어",
+    "지원-장착",
+    "지원-전투",
+    "효과-장착",
+    "파괴-몬스터",
+    "발동-데미지 스텝 종료 시",
+    "효과-파괴"
+  ],
+  "code": 40830387,
+  "defense": 0,
+  "description": "\"앤틱 기어\"라는 이름이 붙은 몬스터에만 장착 가능. 장착 몬스터와 전투를 실행한 몬스터를 그 데미지 스텝 종료시에 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "8dd591a10e4073b11350de6e19bee256dc9da7c90949974a3369d4dbd2eacbdf",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3968.jpg",
+  "level": 0,
+  "links": [],
+  "name": "앤틱 기어 핸드",
+  "name_english": "Ancient Gear Fist",
+  "native_type": 262146,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "앤틱 기어 핸드",
+    "Ancient Gear Fist"
+  ],
+  "source_id": 3968,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "장착 마법",
+  "web_slot": 3000
+}

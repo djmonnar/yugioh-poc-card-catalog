@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3970",
+  "attack": 2300,
+  "attribute": 16,
+  "categories": [
+    "지원-전투",
+    "지원-제외",
+    "발동-전투 파괴 시",
+    "효과-제외"
+  ],
+  "code": 57902462,
+  "defense": 1800,
+  "description": "이 카드가 전투에 의해서 파괴한 몬스터는 게임에서 제외된다.",
+  "draw_enabled": true,
+  "identity_key": "528b997d9aee75a3655da2571e80f0e4d00c6538b05f49ca0234706c65bc402b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3970.jpg",
+  "level": 6,
+  "links": [],
+  "name": "성도기사 이슈자크",
+  "name_english": "Divine Knight Ishzark",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "R",
+  "search_aliases": [
+    "성도기사 이슈자크",
+    "Divine Knight Ishzark"
+  ],
+  "source_id": 3970,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3002
+}

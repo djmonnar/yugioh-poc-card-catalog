@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3981",
+  "attack": 1300,
+  "attribute": 16,
+  "categories": [
+    "지원-제외",
+    "지원-묘지",
+    "지원-전투",
+    "효과-제외",
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-제외샐비지",
+    "효과-공격력 상승"
+  ],
+  "code": 36733451,
+  "defense": 200,
+  "description": "1턴에 1번, 자신의 메인 페이즈시에 발동할 수 있다. 덱 맨 위의 카드를 앞면 표시로 게임에서 제외하고, 이 카드의 공격력을 엔드 페이즈시까지 500 포인트 올린다. 또한, 자신 필드 위의 이 카드가 파괴되어 묘지로 보내졌을 때, 게임에서 제외되어 있는 자신의 몬스터 1장을 선택하고, 패에 넣을 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "ef8ed79da3624b634d68a561bc68dd46f8c3768b48e1a408329f05ef4711a786",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3981.jpg",
+  "level": 4,
+  "links": [],
+  "name": "차원합성사",
+  "name_english": "Dimensional Alchemist",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "차원합성사",
+    "Dimensional Alchemist"
+  ],
+  "source_id": 3981,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3013
+}

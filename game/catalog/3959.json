@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3959",
+  "attack": 1400,
+  "attribute": 16,
+  "categories": [
+    "지원-천사족",
+    "지원-함정",
+    "지원-카운터·무효",
+    "지원-제외",
+    "발동-함정 발동 시",
+    "효과-제외샐비지"
+  ],
+  "code": 67468948,
+  "defense": 1500,
+  "description": "①: 이 카드가 몬스터 존에 존재하는 한, 자신 또는 상대가 카운터 함정 카드를 발동할 때마다, 제외되어 있는 자신의 천사족 몬스터 2장을 고르고 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "c5d9c409f668914b7ec766eff7d1fc51abf60ea4e0f4640768a4da422e1536a4",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3959.jpg",
+  "level": 4,
+  "links": [],
+  "name": "구제의 레이야드",
+  "name_english": "Layard the Liberator",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 4,
+  "rarity": "R",
+  "search_aliases": [
+    "구제의 레이야드",
+    "Layard the Liberator"
+  ],
+  "source_id": 3959,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 2991
+}

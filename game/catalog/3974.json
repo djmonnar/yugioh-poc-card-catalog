@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards275/3974",
+  "attack": 1700,
+  "attribute": 16,
+  "categories": [
+    "지원-라이트로드",
+    "지원-묘지",
+    "파괴-마법",
+    "파괴-함정",
+    "효과-표시 형식 변경",
+    "효과-파괴",
+    "발동-엔드 페이즈 시",
+    "효과-덱에서 묘지로 보내기"
+  ],
+  "code": 22624373,
+  "defense": 200,
+  "description": "①: 상대 필드의 마법 / 함정 카드 1장을 대상으로 하고 발동할 수 있다. 자신 필드의 앞면 공격 표시의 이 카드를 수비 표시로 하고, 대상 상대의 카드를 파괴한다. 이 효과의 발동 후, 다음 자신 턴의 종료시까지 이 카드는 표시 형식을 변경할 수 없다.\n②: 자신 엔드 페이즈에 발동한다. 자신의 덱 위에서 카드를 3장 묘지로 보낸다.",
+  "draw_enabled": true,
+  "identity_key": "fa4ce80377303bfed228632649767872c8805ccf4c59ed2776a756385570d165",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native275/cards/3974.jpg",
+  "level": 4,
+  "links": [],
+  "name": "라이트로드 매지션 라일라",
+  "name_english": "Lyla, Lightsworn Sorceress",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "SR",
+  "search_aliases": [
+    "라이트로드 매지션 라일라",
+    "Lyla, Lightsworn Sorceress"
+  ],
+  "source_id": 3974,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3006
+}
