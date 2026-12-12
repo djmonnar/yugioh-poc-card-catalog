@@ -1,0 +1,54 @@
+.au-app .au-compare-trigger276 {
+  width: 100%;
+  min-height: 46px;
+  font-size: 14px;
+  color: var(--au-cyan);
+}
+.au-app .au-compare-dialog276 {
+  box-sizing: border-box;
+  width: min(640px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom)));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background: var(--au-panel);
+  color: var(--au-text);
+  border: 1px solid var(--au-line);
+  border-radius: 12px;
+  text-align: start;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.au-app .au-compare-dialog276[open] { display: flex; flex-direction: column }
+.au-compare-dialog276::backdrop { background: rgb(2 10 18 / .78) }
+.au-compare-dialog276 header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--au-line);
+}
+.au-compare-dialog276 header h2 { margin: 0; font-size: 18px }
+.au-app .au-compare-dialog276 header button { min-width: 60px; min-height: 44px; flex: none }
+.au-compare-content276 { min-height: 0; padding: 0 16px; overflow-y: auto; overscroll-behavior: contain; background: var(--au-bg) }
+.au-compare-content276:focus-visible { outline: 2px solid var(--au-cyan); outline-offset: -3px }
+.au-compare-content276 section { padding: 16px 0 }
+.au-compare-content276 section + section { border-top: 1px solid var(--au-line) }
+.au-compare-content276 h3 { margin: 0; font-size: 16px; color: var(--au-gold) }
+.au-compare-warning276 { color: var(--au-error) }
+.au-compare-links276 { color: var(--au-muted); margin: 6px 0; white-space: pre-line; font-size: 14px }
+.au-compare-row276 { margin-top: 12px; font-variant-numeric: tabular-nums }
+.au-compare-row276 dl { margin: 4px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px }
+.au-compare-row276 dt { color: var(--au-muted); font-size: 14px; font-weight: 500 }
+.au-compare-row276 dd { margin: 0; white-space: pre-wrap; word-break: keep-all }
+.au-compare-row276 dl > div:last-child dt { color: var(--au-cyan) }
+@media(max-width: 519px) {
+  .au-compare-row276 dl:not(.au-compare-short276) { grid-template-columns: minmax(0, 1fr); gap: 6px }
+  .au-compare-row276 dl:not(.au-compare-short276) > div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 4px }
+  .au-compare-row276 dt { line-height: 24px }
+}

@@ -1,3 +1,4 @@
+import {renderCompare276} from './authoring276-compare.js';
 import {AUTHORING_SECTIONS039,createAuthoringPanels039,entities039,normalizeCatalog039} from './authoring039-panels.js?v=20261110-101';
 import {createAuthoringDrafts060} from './authoring060-drafts.js?v=20261103-071';
 import {completeCharacterTraits065} from './authoring065-errors.js?v=20261101-065';
@@ -30,7 +31,8 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   const el=(tag,value,cls)=>{const n=doc.createElement(tag);if(value!=null)n.textContent=String(value);if(cls)n.className=cls;return n;};
   const button=(label,fn,cls='')=>{const b=el('button',label,cls);b.type='button';b.onclick=()=>{try{Promise.resolve(fn()).catch(notify);}catch(e){notify(e);}};return b;};
   const undo170=createUndoStack170(),restoreDismissed170=new Set();
-  const readView039=()=>store.snapshot({readOnlyGame:true});
+  const readView039=()=>store.snapshot({readOnlyGame:true,readOnlyEntities:true});
+  let lastFrozenEntities276=null;
   let state=readView039(),route=route039(win.location.href),toastTimer,lastCardHash='',lastContentSignature='',lastReadOnlyCatalog=null,observedDraftSnapshot=null,forceRenderNext=true,destroyed060=false,draftRenderQueued060=false,latestSnapshot060=state,localIssue066=null,localDeckSetup068=null,reloadBusy083=false;
   function savePatch066(...args){
     try{return store.patch(...args);}
@@ -74,6 +76,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   reload083.title='최신 저장 내용을 확인합니다. 편집 중인 변경은 유지됩니다.';syncControls083.append(saveStatus,reload083,syncText083);
   const authButton=button('로그인',()=>state.user?prepareNavigation068(()=>store.logout()):login.showModal(),'au-auth');header.append(brand,syncControls083,authButton);
   const saveBar060=el('section',null,'au-manual-save060'),draftMessage060=el('p',null,'au-manual-message060'),draftActions060=el('div',null,'au-manual-actions060'),saveAll060=button('변경 사항 저장',()=>saveDrafts060(),'au-primary'),undoButton170=button('되돌리기',()=>undoLast170()),cancelAll060=button('변경 취소',()=>{panels.cancelLocalSetup068();return drafts060?.cancel();}),draftConflicts060=el('div',null,'au-manual-conflicts060');saveBar060.setAttribute('aria-label','제작소 저장');draftMessage060.setAttribute('role','status');draftActions060.append(saveAll060,undoButton170,cancelAll060);saveBar060.append(draftMessage060,draftActions060,draftConflicts060);saveBar060.hidden=true;if(manualSave)shell.append(saveBar060);shell.classList.toggle('au-manual-mode060',manualSave);
+  const compareHost276=el('div',null,'au-compare276');draftActions060.append(compareHost276);
   const layout=el('div',null,'au-layout'),nav=el('nav',null,'au-navigation');nav.setAttribute('aria-label','원정 제작 영역');const view=el('main',null,'au-main');view.id='authoring-main';view.setAttribute('tabindex','-1');const notice=el('section',null,'au-notice');notice.setAttribute('role','status');const content=el('div',null,'au-content');view.append(notice,content);layout.append(nav,view);const restore170=el('section',null,'au-restore170');restore170.hidden=true;restore170.setAttribute('aria-label','보관한 초안 복원');
   const previewBanner170=preview170?el('p','로컬 미리보기 · 합성 자료로 편집 화면을 확인합니다. 실제 DB와 연결되지 않으며 저장 내용은 이 브라우저에만 남습니다.','au-preview170'):null;
   shell.append(header,...(previewBanner170?[previewBanner170]:[]),restore170,layout);root.replaceChildren(shell);
@@ -113,18 +116,25 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   function latestState068(){const snapshot=readView039();return drafts060?{...drafts060.overlay(snapshot,{shareUntouched:true}),manualSave060:true,manualDrafts060:drafts060.summary(),canonicalEntities068:snapshot.entities??snapshot.bootstrap?.authoring?.entities??[]}:snapshot;}
   function stageMany071(changes){
     if(!drafts060)throw Error('수동 저장 화면에서 여러 구역을 편집해 주세요.');
-    const preview=structuredClone(latestState068());
-    for(const change of changes){validateAuthoringChange066(preview,change.type,change.id,change.fields,{operation:change.operation??'patch'});const row=preview.entities.find(row=>row.entity_type===change.type&&row.entity_id===change.id);if(row)row.content={...row.content,...structuredClone(change.fields)};}
+    const state276=latestState068(),preview={...state276,entities:state276.entities.slice()};
+    for(const change of changes){
+      validateAuthoringChange066(preview,change.type,change.id,change.fields,{operation:change.operation??'patch'});
+      const index=preview.entities.findIndex(row=>row.entity_type===change.type&&row.entity_id===change.id);
+      if(index>=0){const row=preview.entities[index];preview.entities[index]={...row,content:{...row.content,...structuredClone(change.fields)}};}
+      else if(change.operation==='create')preview.entities.push({entity_type:change.type,entity_id:change.id,version:0,content:structuredClone(change.fields)});
+    }
     const result=drafts060.stageTogether071(changes);undo170.group(()=>{for(const change of changes)undo170.record({type:change.type,id:change.id});});return result;
   }
   async function saveDrafts060(scope={}){
     if(!drafts060)return;
     await panels.prepareSave068(scope);
-    const keys=draftScope068({scope,items:drafts060.summary().items,state:latestState068(),canonical:readView039()}),atomic=keys.filter(row=>['deck','chapter_role'].includes(row.type)),characters=atomic.length?keys.filter(row=>row.type==='character'):[],other=keys.filter(row=>!['deck','chapter_role'].includes(row.type)&&!characters.includes(row));
-    // A deck or placement may link a trait set added in a character draft; the
-    // server checks the link against saved characters, so characters go first.
-    if(characters.length){const first=await drafts060.saveAll({keys:characters});if(first?.ownerChanged||first?.discarded)return first;}
-    if(atomic.length){const result=await drafts060.saveTogether068({keys:atomic});if(result.success!==true||!other.length)return result;}
+    const fieldsByKey=new Map(),keys=draftScope068({scope,items:drafts060.summary().items,state:latestState068(),canonical:readView039(),fieldsByKey});
+    const atomic=keys.filter(row=>['deck','chapter_role','character'].includes(row.type)),other=keys.filter(row=>!atomic.includes(row));
+    // A linked character, a new deck and its placements share one CAS, one
+    // project revision and one projection rebuild. Never commit half a link.
+    if(atomic.some(row=>row.type!=='character')||fieldsByKey.size){
+      const result=await drafts060.saveTogether068({keys:atomic,fieldsByKey});if(result.success!==true||!other.length)return result;
+    }else return drafts060.saveAll({keys});
     return drafts060.saveAll({keys:other});
   }
   function renderSync083(){
@@ -162,12 +172,13 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     openWrite065({entityType:record.type,entityId:record.id,fields:Object.keys(record.fields)});
   }
   function renderDraftBar060(){
-    if(!drafts060)return;const summary=drafts060.summary(),hasLocal=localDeckSetup068?.hasLocal===true,idleChapter066=['chapters','history'].includes(route.section)&&!hasLocal&&!summary.dirtyCount&&!summary.saving&&!summary.submittedCount&&!state.pending&&!state.error&&!localIssue066&&!summary.storageError&&!summary.error&&!summary.blockedReason;saveBar060.hidden=!state.canEdit||idleChapter066;shell.classList.toggle('au-chapter-idle066',idleChapter066);
+    if(!drafts060)return;const summary=drafts060.summary(),hasLocal=localDeckSetup068?.hasLocal===true,idleChapter066=!hasLocal&&!summary.dirtyCount&&!summary.saving&&!summary.submittedCount&&!state.pending&&!state.error&&!localIssue066&&!summary.storageError&&!summary.error&&!summary.blockedReason;saveBar060.hidden=!state.canEdit||idleChapter066;shell.classList.toggle('au-chapter-idle066',idleChapter066);
     const rejected=state.phase==='invalid'&&state.writeState?.rejected===true;
     if(hasLocal&&!summary.saving&&!state.pending&&!state.error&&!localIssue066){saveStatus.textContent=localDeckSetup068?.scope071?'저장 전 여러 구역 설정':'저장 전 새 배치';saveStatus.dataset.state='draft';}else{saveStatus.textContent=saveLabel039({...state,manualDrafts060:summary});saveStatus.dataset.state=state.error||localIssue066?'error':state.pending?'saving':summary.dirtyCount?'draft':'saved';}
     saveAll060.textContent=summary.saving&&!rejected?'저장 확인 중…':'변경 사항 저장';saveAll060.disabled=!state.canEdit||summary.saving||!summary.dirtyCount&&!hasLocal||Boolean(summary.blockedReason);cancelAll060.disabled=summary.saving||Boolean(summary.submittedCount)||!summary.dirtyCount&&!hasLocal;saveBar060.setAttribute('aria-busy',String(summary.saving&&!rejected));
     saveAll060.setAttribute('aria-keyshortcuts','Control+S Meta+S');saveAll060.title='변경 사항 저장 (Ctrl+S / ⌘S)';
     draftMessage060.textContent=summary.storageError||(rejected?'저장이 거절됐습니다. 상단 안내에서 항목을 열거나 초안으로 돌려 수정해 주세요.':summary.error||(summary.saving?'보낸 내용을 확인하고 있습니다.':summary.blockedReason||(hasLocal?(localDeckSetup068?.scope071?'설정 중인 여러 구역의 변경을 덱과 함께 저장합니다.':'설정 중인 새 배치를 덱과 함께 저장합니다.'):summary.dirtyCount?`${draftLabel083(summary)} · 저장하면 반영됩니다.`:'저장할 변경이 없습니다.')));
+    renderCompare276({host:compareHost276,el,button,state,summary,base:latestSnapshot060.entities??latestSnapshot060.bootstrap?.authoring?.entities??[],cards:()=>normalizeCatalog039(state),hasLocal,typeNames:TYPE_NAMES060,fieldNames:FIELD_NAMES060});
     renderSync083();
     const undoReady170=!summary.saving&&undo170.available((type,id)=>drafts060.canUndo(type,id));undoButton170.disabled=!state.canEdit||!undoReady170;undoButton170.title=undoReady170?'마지막 변경 1단계를 되돌립니다 (Ctrl+Z / ⌘Z). 저장한 내용은 바뀌지 않습니다.':'되돌릴 저장 전 변경이 없습니다.';undoButton170.setAttribute('aria-keyshortcuts','Control+Z Meta+Z');
     draftConflicts060.replaceChildren();const conflicted170=summary.items.filter(item=>item.conflicts?.length),canonical170=conflicted170.length?new Map((latestSnapshot060.bootstrap?.authoring?.entities??[]).map(row=>[`${row.entity_type}\n${row.entity_id}`,row])):null,cards170=conflicted170.some(item=>item.type.startsWith('card_')||item.type==='deck')?normalizeCatalog039(state):[];
@@ -198,11 +209,13 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     }
     const catalog=state.bootstrap.catalog??state.gamePayload?.catalog??state.bootstrap.game?.catalog;
     const readOnlyCatalog=catalog&&Object.isFrozen(catalog)?catalog:null;
-    const signature=JSON.stringify([route.section,state.entities??state.bootstrap.authoring?.entities,readOnlyCatalog?null:catalog,state.bootstrap.game?.source_fingerprint,state.canEdit,state.recoveries,state.phase,state.error,state.localValidation066,state.writeState,state.manualDrafts060,state.user?.id]);
-    if(signature!==lastContentSignature||readOnlyCatalog!==lastReadOnlyCatalog){lastContentSignature=signature;lastReadOnlyCatalog=readOnlyCatalog;panels.render(route.section,content,state,{force:forceRenderNext});forceRenderNext=false;}
+    const baseEntities=state.canonicalEntities068??state.entities??state.bootstrap.authoring?.entities;
+    const frozenRows=Array.isArray(baseEntities)&&Object.isFrozen(baseEntities)?baseEntities:null;
+    const signature=JSON.stringify([route.section,frozenRows?null:baseEntities,readOnlyCatalog?null:catalog,state.bootstrap.game?.source_fingerprint,state.canEdit,state.recoveries,state.phase,state.error,state.localValidation066,state.writeState,state.manualDrafts060,state.user?.id]);
+    if(lastFrozenEntities276!==frozenRows||signature!==lastContentSignature||readOnlyCatalog!==lastReadOnlyCatalog){lastFrozenEntities276=frozenRows;lastContentSignature=signature;lastReadOnlyCatalog=readOnlyCatalog;panels.render(route.section,content,state,{force:forceRenderNext});forceRenderNext=false;}
     if(route.card&&lastCardHash!==route.card){const card=normalizeCatalog039(state).find(c=>String(c.slot??c.legacy_slot)===route.card);if(card){lastCardHash=route.card;panels.openCard(card);}}
   }
-  const unsubscribe=store.subscribe(render,{readOnlyGame:true});const pop=()=>prepareNavigation068(()=>{const previousSection=route.section;route=route039(win.location.href);if(route.section==='cards')panels.restoreCatalog170(catalogUrl170.read());lastContentSignature='';forceRenderNext=true;render(readView039());if(route.section!==previousSection)focusSection();revealNavigation();});win.addEventListener('popstate',pop);win.addEventListener('hashchange',pop);
+  const unsubscribe=store.subscribe(render,{readOnlyGame:true,readOnlyEntities:true});const pop=()=>prepareNavigation068(()=>{const previousSection=route.section;route=route039(win.location.href);if(route.section==='cards')panels.restoreCatalog170(catalogUrl170.read());lastContentSignature='';forceRenderNext=true;render(readView039());if(route.section!==previousSection)focusSection();revealNavigation();});win.addEventListener('popstate',pop);win.addEventListener('hashchange',pop);
   const beforeUnload060=event=>{if(drafts060?.summary().dirtyCount||localDeckSetup068?.hasLocal){event.preventDefault?.();event.returnValue='';}};if(manualSave)win.addEventListener('beforeunload',beforeUnload060);
   const saveShortcut083=event=>{if(!manualSave||event.isComposing||event.altKey||!(event.ctrlKey||event.metaKey)||String(event.key).toLowerCase()!=='s')return;event.preventDefault?.();if(state.canEdit&&!saveAll060.disabled)Promise.resolve(saveDrafts060()).catch(notify);};
   if(manualSave)win.addEventListener('keydown',saveShortcut083);

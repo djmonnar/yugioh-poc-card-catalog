@@ -5,16 +5,30 @@ export function createAuthoringCache256(indexedDb){
   if(!indexedDb?.open)return null;
   let connection;
   function open(){
-    return connection??=new Promise(resolve=>{
+    if(connection)return connection;
+    let pending;
+    pending=new Promise(resolve=>{
       let request,done=false;
-      function finish(db){if(done){db?.close();return;}done=true;resolve(db);}
+      function release(){if(connection===pending)connection=null;}
+      function finish(db){
+        if(done){db?.close();return;}
+        done=true;
+        if(!db)queueMicrotask(release);
+        resolve(db);
+      }
       try{request=indexedDb.open('poc-authoring256-cache',1);}catch{finish(null);return;}
       request.onupgradeneeded=()=>request.result.createObjectStore(STORE256);
       request.onerror=request.onblocked=()=>finish(null);
       request.onsuccess=()=>{
-        const db=request.result;db.onversionchange=()=>{db.close();connection=null;};finish(db);
+        const db=request.result;
+        db.onversionchange=()=>{db.close();release();};
+        db.onclose=release;
+        finish(db);
       };
     });
+    // Browser eviction or a temporary version lock must not turn the rest of
+    // this session into full downloads after IndexedDB becomes available.
+    connection=pending;return pending;
   }
   async function transaction(mode,work){
     const db=await open();if(!db)return null;

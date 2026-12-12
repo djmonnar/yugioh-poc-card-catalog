@@ -19,6 +19,23 @@ function mount({rows=[deck(),role()],storage=memory(),onBatch=null,onSave=null}=
 }
 function stage(h){h.drafts.stage('chapter_role','1:battle',{entries:[{entry_id:'enc-1',deck_id:'d',weight:1,encounter:{name:'카이바',skills:[]}}]});h.drafts.stage('deck','d',{deck_name:'함께 저장'});}
 
+test('a pending sibling edit keeps the normalized deck name after a scoped ACK',async()=>{
+  const first={entry_id:'one',deck_id:'d',weight:1,encounter:{deck_name:'old'}},sibling={entry_id:'two',deck_id:'sibling',weight:1};
+  const base=role();base.content.entries=[first,sibling];
+  const h=mount({rows:[deck(),base],onBatch:(changes,commit)=>{
+    changes[0].fields.entries[0].encounter.deck_name='new';
+    return commit(changes);
+  }});
+  const edit={...first,weight:5},other={...sibling,weight:3};
+  h.drafts.stage('chapter_role','1:battle',{entries:[edit,other]});
+  const fieldsByKey=new Map([[h.drafts.key('chapter_role','1:battle'),{entries:[edit,sibling]}]]);
+  await h.drafts.saveTogether068({keys:[{type:'chapter_role',id:'1:battle'}],fieldsByKey});
+  const [pending]=h.drafts.summary().items;
+  assert.equal(pending.content.entries[0].encounter.deck_name,'new');
+  assert.deepEqual(pending.content.entries[1],other);
+  assert.deepEqual(pending.conflicts,[]);
+});
+
 test('together sends one frozen batch in dependency order despite earlier role staging and scopes unrelated drafts',async()=>{
   const h=mount({rows:[deck(),role(),deck('other'),row('character','c',{name:'기존'})]});stage(h);h.drafts.stage('deck','other',{deck_name:'나중'});h.drafts.stage('character','c',{name:'캐릭터 초안'});
   const result=await h.drafts.saveTogether068({keys:[{type:'chapter_role',id:'1:battle'},{type:'deck',id:'d'}]});

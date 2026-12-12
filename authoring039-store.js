@@ -128,8 +128,13 @@ export async function normalizeBootstrap039(raw,crypto=globalThis.crypto) {
   need(Array.isArray(rows),'제작 항목 목록이 올바르지 않아.');
   const seen = new Set();
   for (const row of rows) { validEntity(row); const k=key(row.entity_type,row.entity_id); need(!seen.has(k),'DB에 중복된 제작 항목이 있어.'); seen.add(k); }
-  const normalized={...clone(raw),mapRules052,gameEnvelope:clone(env),gamePayload:payload,game:{...clone(env),...payload}};
-  if(raw.authoring||categoryGroups055.length||categoryGroupOrder056.length)normalized.authoring={...(clone(raw.authoring)??{}),entities:clone(rows)};
+  // Detach the incoming wire data once. Cloning raw, then authoring, then rows
+  // used to traverse the entire editable graph three times on every refresh.
+  const source={...raw};
+  if(raw.authoring||categoryGroups055.length||categoryGroupOrder056.length)source.authoring={...raw.authoring,entities:rows};
+  const normalized={...clone(source),mapRules052,gamePayload:payload};
+  normalized.gameEnvelope=normalized.game;
+  normalized.game={...clone(env),...payload};
   return normalized;
 }
 
@@ -149,20 +154,48 @@ export class AuthoringStore039 {
     this.visible170=()=>{if(this.hidden170())return;this.activeAt203=Date.now();if(this.due203(this.pollMs/2))this.pollOnce170();};
     this.activity203=()=>{const now=Date.now(),wasIdle=this.idle203(now);this.activeAt203=now;if(wasIdle&&this.due203(this.pollMs))this.pollOnce170();};
   }
-  subscribe(fn,{readOnlyGame=false}={}) { this.listeners.set(fn,readOnlyGame); fn(this.snapshot({readOnlyGame})); return ()=>this.listeners.delete(fn); }
+  subscribe(fn,{readOnlyGame=false,readOnlyEntities=false}={}) {
+    const mode=readOnlyEntities?2:readOnlyGame?1:0;
+    this.listeners.set(fn,mode);
+    fn(this.snapshot({readOnlyGame,readOnlyEntities}));
+    return ()=>this.listeners.delete(fn);
+  }
   canEdit083(){return !!this.user&&!this.cacheEditRevoked256&&this.bootstrap?.permissions?.can_edit===true;}
-  viewBootstrap039() {
+  viewBootstrap039(immutableRows=false) {
     if(!this.bootstrap){this.viewGame039=null;return null;}
     const {game,gameEnvelope,gamePayload,game_payload,catalog,...editable}=this.bootstrap;
     const readOnly={game,gameEnvelope,gamePayload,game_payload,catalog};
     const stored=this.viewGame039;
     if(!stored||Object.keys(readOnly).some(key=>readOnly[key]!==stored.source[key]))
       this.viewGame039={source:readOnly,copy:freezeView039(clone(readOnly))};
-    return {...clone(editable),...this.viewGame039.copy};
+    if(!immutableRows)return {...clone(editable),...this.viewGame039.copy};
+    const source=this.bootstrap;
+    // ACKs replace rows and advance the revision in place. An unchanged
+    // project may still receive a new permission or map envelope.
+    const prior=this.renderView276,{authoring,...metadata}=editable;
+    if(prior?.source===source&&prior.game===this.viewGame039&&prior.revision===source.project_revision&&prior.permissions===source.permissions&&
+       prior.map===source.mapRules052&&prior.mapWire===source.map_rules052&&prior.authoring===authoring)return prior.view;
+    const view={...clone(metadata),...this.viewGame039.copy};
+    if(authoring){
+      const {entities,...fields}=authoring;
+      // Validated rows are never mutated by an ACK. Keep a detached frozen
+      // copy for each row and share it until that row is replaced.
+      const cache=this.rowCopies276??=new WeakMap();
+      view.authoring={...clone(fields),entities:(entities??[]).map(row=>{
+        let copy=cache.get(row);
+        if(!copy){copy=freezeView039(clone(row));cache.set(row,copy);}
+        return copy;
+      })};
+    }else if(Object.hasOwn(source,'authoring'))view.authoring=authoring;
+    this.renderView276={source,game:this.viewGame039,revision:source.project_revision,permissions:source.permissions,map:source.mapRules052,
+      mapWire:source.map_rules052,authoring,view:freezeView039(view)};
+    return view;
   }
-  snapshot({readOnlyGame=false}={}) {
+  snapshot({readOnlyGame=false,readOnlyEntities=false}={}) {
     if(this.refreshTask?.generation===this.generation)this.refreshTask.checkingExposed083=true;
-    const entities=clone(this.cacheEditRevoked256?[]:this.bootstrap?.authoring?.entities??[]);
+    const bootstrap=this.cacheEditRevoked256?null:readOnlyEntities||readOnlyGame?this.viewBootstrap039(readOnlyEntities):clone(this.bootstrap);
+    const rows=bootstrap?.authoring?.entities??[];
+    const entities=readOnlyEntities?(this.queue.length?[...rows]:rows):clone(rows);
     for (const item of this.cacheEditRevoked256?[]:this.queue) for (const q of batchChanges068(item)) {
       const i=entities.findIndex(e=>key(e.entity_type,e.entity_id)===key(q.type,q.id));
       if(q.operation==='delete') { if(i>=0) entities.splice(i,1); continue; }
@@ -173,13 +206,13 @@ export class AuthoringStore039 {
     const head=this.queue[0],primary=head?batchChanges068(head)[0]:null,batchState=batchWriteState068(head),writeFields=batchFields068(head),writeState=head?{entityType:primary.type,entityId:primary.id,operation:primary.operation,fields:writeFields,phase:this.phase,rejected:head.rejected===true,uncertain:this.phase==='error'&&Boolean(head.body),...batchState,...(head.rejected?{validation:{...validationInfo065(head.rejectionReason,writeFields),...batchState}}:{}),...(this.phase==='conflict'&&this.conflictInfo?{conflict:clone(this.conflictInfo)}:{})}:null;
     // Rendering and validation share a detached immutable game projection. The
     // regular snapshot stays fully detached for consumers that edit a copy.
-    const bootstrap=this.cacheEditRevoked256?null:readOnlyGame?this.viewBootstrap039():clone(this.bootstrap);
+    if(readOnlyEntities)freezeView039(entities);
     return {bootstrap,entities,gamePayload:bootstrap?.gamePayload??null,phase:this.phase,status,error:this.error,writeState,user:this.user?{id:this.user.id,email:this.user.email}:null,canEdit:this.canEdit083(),pending:this.queue.length,
       sync083:{checking:!!this.refreshTask&&this.refreshTask.generation===this.generation,checkedAt:this.checkedAt083,savedAt:this.savedAt083,readError:this.readError083}};
   }
   emit() {
-    let snapshot,view;
-    for(const [fn,readOnlyGame] of this.listeners)fn(readOnlyGame?(view??=this.snapshot({readOnlyGame:true})):(snapshot??=this.snapshot()));
+    const snapshots=[];
+    for(const [fn,mode] of this.listeners)fn(snapshots[mode]??=this.snapshot({readOnlyGame:mode!==0,readOnlyEntities:mode===2}));
   }
   getRow(type,id) { return this.bootstrap?.authoring?.entities?.find(e=>e.entity_type===type&&e.entity_id===id); }
   outboxKey() { return this.user?`poc-authoring039-outbox:${this.user.id}`:null; }
@@ -231,6 +264,7 @@ export class AuthoringStore039 {
     const priorCacheKey=this.cacheKey256;
     this.cacheKey256=id&&this.cacheScope256&&this.snapshotCache256?JSON.stringify([this.cacheScope256,PROJECT039,id]):null;
     this.syncSnapshot256=null;this.syncUnavailable256=false;this.cacheEditRevoked256=false;
+    this.renderView276=null;this.viewGame039=null;this.rowCopies276=null;
     this.started=true; this.persist(); this.generation++; const generation=this.generation; clearTimeout(this.idleTimer); this.busy=false; this.pendingRevision=null; this.retryRequestId=null; this.retryNotBefore=0; this.conflictInfo=null; this.checkedAt083=null;this.savedAt083=null;this.readError083=null;this.user=session?.user??null; this.queue=[]; this.bootstrap=null; this.fetchedRevision=null; this.phase='loading'; this.error=null; this.emit();
     if(priorCacheKey&&priorCacheKey!==this.cacheKey256)void this.clearCachedRead256(priorCacheKey);
     try {
@@ -308,7 +342,18 @@ export class AuthoringStore039 {
       if(!parts&&this.cacheKey256)this.revokeCachedEdit256(next.permissions);
       this.bootstrap=next;this.fetchedRevision=next.project_revision;this.cacheEditRevoked256=false;
     }
-    else { need(this.bootstrap,'DB가 첫 응답을 생략했어. 다시 연결해줘.');changed||=!equal(this.bootstrap.permissions,next.permissions);this.bootstrap.permissions=clone(next.permissions);if(next.mapRules052){need(!this.bootstrap.mapRules052||next.mapRules052.revision>=this.bootstrap.mapRules052.revision,'이전 맵 분포가 도착했습니다. 다시 불러와 주세요.');changed||=!equal(this.bootstrap.mapRules052,next.mapRules052);this.bootstrap.mapRules052=clone(next.mapRules052);this.bootstrap.map_rules052=clone(next.map_rules052);} }
+    else {
+      need(this.bootstrap,'DB가 첫 응답을 생략했어. 다시 연결해줘.');
+      if(!equal(this.bootstrap.permissions,next.permissions)){
+        this.bootstrap.permissions=clone(next.permissions);changed=true;
+      }
+      if(next.mapRules052){
+        need(!this.bootstrap.mapRules052||next.mapRules052.revision>=this.bootstrap.mapRules052.revision,'이전 맵 분포가 도착했습니다. 다시 불러와 주세요.');
+        if(!equal(this.bootstrap.mapRules052,next.mapRules052)||!equal(this.bootstrap.map_rules052,next.map_rules052)){
+          this.bootstrap.mapRules052=clone(next.mapRules052);this.bootstrap.map_rules052=clone(next.map_rules052);changed=true;
+        }
+      }
+    }
     if(parts){this.syncSnapshot256=parts;void this.cacheRead256(parts,generation,this.cacheKey256);}
     if(this.pendingRevision!==null&&this.fetchedRevision>=this.pendingRevision) this.pendingRevision=null;
     if(!this.queue.length) { changed||=this.phase!=='ready'||this.error!==null;this.phase='ready'; this.error=null; }
@@ -327,8 +372,15 @@ export class AuthoringStore039 {
       }
       return result.data;
     };
-    if(base&&!force){
-      const probe=await read(null);
+    // A successful save already tells us that this revision is outdated.
+    // Skip the redundant probe in that case. The delta RPC authorizes the
+    // account again, and both paths still verify the complete game hash.
+    if(base&&!force&&!(this.pendingRevision>revision)){
+      const check=read(null);
+      // Validate the cached snapshot while waiting for the live revision.
+      // Keep it private until both permissions and revision are confirmed.
+      const cached=!this.bootstrap?normalizeBootstrap039(base.raw,this.crypto).catch(()=>null):null;
+      const probe=await check;
       if(generation!==this.generation)return {};
       if(probe?.kind==='unified039-bootstrap'){
         const live=await normalizeBootstrap039(probe,this.crypto);
@@ -336,9 +388,11 @@ export class AuthoringStore039 {
         need(live.unchanged&&live.project_revision===revision,'개정 확인 응답이 올바르지 않습니다.');
         if(live.permissions.can_edit===base.raw.permissions.can_edit){
           if(this.bootstrap)return {next:live};
-          const raw={...base.raw,permissions:live.permissions};
-          if(live.map_rules052)raw.map_rules052=live.map_rules052;
-          return {next:await normalizeBootstrap039(raw,this.crypto)};
+          const next=await cached;
+          need(next,'저장된 제작 자료를 다시 받아야 합니다.');
+          next.permissions=live.permissions;
+          if(live.map_rules052){next.map_rules052=live.map_rules052;next.mapRules052=live.mapRules052;}
+          return {next};
         }
       }else{
         need(probe?.schema===1&&probe.kind==='unified039-authoring-probe256'&&integer(probe.project_revision)&&
@@ -355,17 +409,22 @@ export class AuthoringStore039 {
   revokeCachedEdit256(permissions){
     if(permissions?.can_edit!==false||this.cacheEditRevoked256||(!this.bootstrap?.permissions.can_edit&&!this.syncSnapshot256?.raw.permissions.can_edit))return;
     this.syncSnapshot256=null;void this.clearCachedRead256(this.cacheKey256);
-    if(this.bootstrap?.permissions.can_edit){this.cacheEditRevoked256=true;this.emit();}
+    if(this.bootstrap?.permissions.can_edit){this.cacheEditRevoked256=true;this.renderView276=null;this.rowCopies276=null;this.emit();}
   }
   async cacheRead256(parts,generation,key){
     try{
+      // JSON encoding a fresh cache can take a frame on a phone. Let the
+      // first editor frame paint first, and avoid serializing obsolete data.
+      if(typeof globalThis.requestIdleCallback==='function')
+        await new Promise(resolve=>globalThis.requestIdleCallback(resolve,{timeout:500}));
+      if(this.stopped||generation!==this.generation||key!==this.cacheKey256||parts!==this.syncSnapshot256)return;
       const record=await encodeAuthoringParts256(key,parts,this.crypto);
       await this.snapshotCache256.write(key,record,()=>generation===this.generation&&key===this.cacheKey256&&parts===this.syncSnapshot256);
     }catch{/* The live DB read succeeded even if this device cannot store it. */}
   }
   async clearCachedRead256(key){try{await this.snapshotCache256.clear(key);}catch{/* The cache can be unavailable. */}}
   patch(type,id,fields,{operation='patch'}={}) {
-    need(this.canEdit083(),'편집자로 로그인해줘.'); const snapshot=this.snapshot({readOnlyGame:true});need(KINDS.has(type)&&typeof id==='string'&&id.length>0&&id.length<=200&&object(fields)&&['create','patch','delete'].includes(operation),'저장할 항목을 확인해줘.'); safe(fields);
+    need(this.canEdit083(),'편집자로 로그인해줘.'); const snapshot=this.snapshot({readOnlyGame:true,readOnlyEntities:true});need(KINDS.has(type)&&typeof id==='string'&&id.length>0&&id.length<=200&&object(fields)&&['create','patch','delete'].includes(operation),'저장할 항목을 확인해줘.'); safe(fields);
     if(type==='event'&&operation!=='delete')fields=completeEventText066(snapshot.entities.find(row=>row.entity_type===type&&row.entity_id===id)?.content,fields);
     validateAuthoringChange066(snapshot,type,id,fields,{operation});
     if(type==='map_rules'){need(id==='main'&&operation==='patch','맵 분포는 기존 항목에서 변경해 주세요.');parseMapPatch052(fields);}

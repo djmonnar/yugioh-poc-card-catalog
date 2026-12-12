@@ -2,9 +2,13 @@
 export const batchChanges068=item=>item?.batch068===true?item.changes:[item];
 export const batchFields068=item=>[...new Set(batchChanges068(item).flatMap(change=>Object.keys(change?.fields??{})))];
 export const batchWriteState068=item=>item?.batch068===true?{batch068:true,batchId:item.batchId,changes:item.changes.map(change=>({type:change.type,id:change.id,operation:change.operation,fields:Object.keys(change.fields)}))}:{};
-const allowed=change=>change.type==='deck'&&['create','patch','delete'].includes(change.operation)||change.type==='chapter_role'&&change.operation==='patch';
+const allowed=change=>change.type==='deck'&&['create','patch','delete'].includes(change.operation)||['character','chapter_role'].includes(change.type)&&change.operation==='patch';
 const deleting=changes=>changes[0]?.operation==='delete';
-const ordered=changes=>[...changes].sort((a,b)=>(a.type==='deck'?0:1)-(b.type==='deck'?0:1)||(a.id<b.id?-1:a.id>b.id?1:0));
+// The writer validates each reference inside the same transaction. Persist the
+// order in the outbox so a replay cannot change the hash of a pending intent.
+const rank={character:0,deck:1,chapter_role:2};
+export const compareChanges276=(a,b)=>rank[a.type]-rank[b.type]||(a.id<b.id?-1:a.id>b.id?1:0);
+const ordered=changes=>[...changes].sort(compareChanges276);
 const wire=change=>({entity_type:change.type,entity_id:change.id,expected_entity_version:change.baseVersion,operation:change.operation,fields:structuredClone(change.fields)});
 function checkChanges(changes,c){
   c.need(Array.isArray(changes)&&changes.length>=1&&changes.length<=32,'함께 저장할 항목은 1~32개여야 합니다.');
@@ -45,7 +49,8 @@ export function enqueueBatch068(store,input,c){
     return {type,id,operation,fields:c.clone(fields),baseVersion:row?.version??0,baseContent:c.clone(row?.content??{})};
   }));
   checkChanges(changes,c);
-  const preview=store.snapshot({readOnlyGame:true});
+  const view=store.snapshot({readOnlyGame:true,readOnlyEntities:true});
+  const preview={...view,entities:view.entities.slice()};
   for(const change of changes){
     c.validateAuthoringChange066(preview,change.type,change.id,change.fields,{operation:change.operation});
     const index=preview.entities.findIndex(row=>row.entity_type===change.type&&row.entity_id===change.id),row=index<0?{entity_type:change.type,entity_id:change.id,version:0,content:{}}:preview.entities[index];
@@ -104,7 +109,9 @@ export async function drainBatch068(store,c){
     // The server can normalize accepted metadata. Its complete versioned ACK
     // is authoritative; field equality is reserved for no-write CAS proofs.
     for(const change of item.changes){const row=rows.find(row=>row.entity_type===change.type&&row.entity_id===change.id);c.need(row&&Boolean(row.deleted)===(change.operation==='delete')&&row.version===ack.applied_revision,'함께 저장한 항목 전체를 확인하지 못했습니다. 같은 요청으로 다시 확인합니다.');}
-    const next=c.clone(store.bootstrap);
+    // The current ACK only replaces entity rows. Avoid a deep copy of the
+    // entire immutable game catalog and of every unmodified entity.
+    const next={...store.bootstrap,authoring:{...store.bootstrap.authoring,entities:store.bootstrap.authoring.entities.slice()}};
     if(ack.applied_revision>=next.project_revision){
       for(const row of rows){const index=next.authoring.entities.findIndex(value=>value.entity_type===row.entity_type&&value.entity_id===row.entity_id);if(row.deleted){if(index>=0)next.authoring.entities.splice(index,1);}else if(index<0)next.authoring.entities.push(c.clone(row));else next.authoring.entities[index]=c.clone(row);}next.project_revision=ack.applied_revision;
     }

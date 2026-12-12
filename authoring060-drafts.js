@@ -1,4 +1,5 @@
 // Uncommitted edits only. The existing store owns every RPC, CAS and outbox retry.
+import { compareChanges276 } from './authoring068-batch.js?v=20261102-068';
 const clone=value=>structuredClone(value);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const own=(value,key)=>Object.prototype.hasOwnProperty.call(value,key);
@@ -86,6 +87,16 @@ export class AuthoringDrafts060 {
     const bank=this._bank(owner),key=this.key(record.type,record.id);if(!bank||bank.records.get(key)!==record||record.submitted!==submitted)return;
     const oldBase=clone(record.baseContent);if(row&&validNumber(row.version)&&object(row.content)){const latest=bank.latest.get(key);if(!latest||row.version>=latest.version)bank.latest.set(key,clone(row));}
     const current=this._row(bank,record),basis=current?.content??row?.content??{...record.baseContent,...submitted.fields};record.baseContent=clone(basis);record.baseVersion=current?.version??row?.version??record.baseVersion;
+    // A scoped save can leave siblings in the same array dirty. Carry forward
+    // server-normalized rows (e.g. a deck rename) only where the user did not
+    // change that row again, so saving the siblings cannot undo the rename.
+    const arrayKey=record.type==='chapter_role'?'entries':record.type==='character'?'skill_profiles':null;
+    if(arrayKey&&Array.isArray(record.fields[arrayKey])&&Array.isArray(submitted.fields[arrayKey])&&Array.isArray(row?.content?.[arrayKey])){
+      const idKey=arrayKey==='entries'?'entry_id':'profile_id';
+      const sent=new Map(submitted.fields[arrayKey].map(item=>[item[idKey],item]));
+      const accepted=new Map(row.content[arrayKey].map(item=>[item[idKey],item]));
+      record.fields[arrayKey]=record.fields[arrayKey].map(item=>accepted.has(item[idKey])&&same(item,sent.get(item[idKey]))?clone(accepted.get(item[idKey])):item);
+    }
     for(const field of Object.keys(record.fields)){
       if(!own(submitted.fields,field))copyField(record.baseContent,field,oldBase);
       else copyField(record.baseContent,field,row?.content??submitted.fields);
@@ -102,7 +113,18 @@ export class AuthoringDrafts060 {
     need(object(state),'제작 자료를 확인할 수 없습니다.');const nextOwner=state.user?.id??null;need(nextOwner===null||idValid(nextOwner),'편집 계정을 확인해 주세요.');
     if(nextOwner!==this.owner){const previous=this._bank();if(previous?.task)previous.task.leaveOwner();this._persist();this.owner=nextOwner;if(nextOwner&&!this.banks.has(nextOwner))this._load(nextOwner);}
     this.state=state;const bank=this._bank();if(!bank)return this.summary();
-    const rows=state.bootstrap?.authoring?.entities;if(Array.isArray(rows)){bank.latest=new Map(rows.filter(row=>row&&!row.deleted&&kindValid(row.entity_type)&&idValid(row.entity_id)&&validNumber(row.version)&&object(row.content)).map(row=>[this.key(row.entity_type,row.entity_id),clone(row)]));bank.canonicalReady=true;}
+    const rows=state.bootstrap?.authoring?.entities;
+    if(Array.isArray(rows)&&rows!==bank.readOnlyRows276){
+      // Render snapshots supplied by the store are deeply frozen. Mutable
+      // test/legacy snapshots still get a private copy on every observation.
+      const frozen=Object.isFrozen(rows);
+      bank.latest=new Map();
+      for(const row of rows)if(row&&!row.deleted&&kindValid(row.entity_type)&&idValid(row.entity_id)&&validNumber(row.version)&&object(row.content)){
+        bank.latest.set(this.key(row.entity_type,row.entity_id),frozen&&Object.isFrozen(row)&&Object.isFrozen(row.content)?row:clone(row));
+      }
+      bank.readOnlyRows276=frozen&&rows.every(row=>Object.isFrozen(row)&&Object.isFrozen(row?.content))?rows:null;
+      bank.canonicalReady=true;
+    }
     const checkedBatches=new Set();
     for(const record of [...bank.records.values()]){
       const row=this._row(bank,record),submitted=record.submitted,keys=submitted?.batchKeys068;
@@ -206,7 +228,7 @@ export class AuthoringDrafts060 {
     }
     bank.error=message;this._persist(owner);this._emit(owner);
   }
-  saveTogether068({keys=null}={}){
+  saveTogether068({keys=null,fieldsByKey=null}={}){
     const bank=this._bank();need(bank,'편집 계정으로 로그인해 주세요.');
     if(bank.task){need(bank.task.atomic068,'기존 저장이 끝난 뒤 함께 저장해 주세요.');return bank.task.promise;}
     need(typeof this.onSaveBatch==='function','덱과 편성을 함께 저장할 연결이 없습니다.');
@@ -214,11 +236,11 @@ export class AuthoringDrafts060 {
     need(selected.length<=32,'덱과 편성은 한 번에 32개까지 함께 저장할 수 있습니다. 저장 범위를 줄여 주세요.');need(!this._blocked(bank),this._blocked(bank));
     const plans=[];let alreadyCurrent=0;
     for(const key of selected){
-      const record=bank.records.get(key);need(record.type==='deck'&&['patch','create'].includes(record.operation)||record.type==='chapter_role'&&record.operation==='patch','함께 저장할 수 있는 항목은 덱과 기존 장별 편성입니다.');
+      const record=bank.records.get(key);need(record.type==='deck'&&['patch','create'].includes(record.operation)||(record.type==='chapter_role'||record.type==='character'&&keys!==null)&&record.operation==='patch','덱과 기존 장별 편성, 저장 범위에 포함한 캐릭터만 함께 저장할 수 있습니다.');
       const row=this._row(bank,record),structural=this._structural(bank,record,row);need(!structural,structural);need(!this._conflicts(record,row).length,'DB에서 같은 필드가 바뀌었습니다. 초안을 유지할지 DB 내용을 사용할지 선택해 주세요.');
-      plans.push({key,record,fields:clone(record.fields),operation:record.operation});
+      plans.push({key,record,fields:clone(fieldsByKey?.get(key)??record.fields),operation:record.operation});
     }
-    plans.sort((a,b)=>(a.record.type==='deck'?0:1)-(b.record.type==='deck'?0:1)||(a.record.id<b.record.id?-1:a.record.id>b.record.id?1:0));
+    plans.sort((a,b)=>compareChanges276(a.record,b.record));
     const owner=this.owner;let leaveOwner;
     const left=new Promise(resolve=>leaveOwner=()=>resolve({ownerChanged:true})),task={leaveOwner,promise:null,atomic068:true};bank.task=task;bank.error=null;
     task.promise=Promise.resolve().then(async()=>{
@@ -267,7 +289,7 @@ export class AuthoringDrafts060 {
     need(typeof this.storage?.getItem==='function'&&typeof this.storage?.setItem==='function','초안 보관소를 사용할 수 없어 기존 저장 요청을 유지합니다. 브라우저 저장 공간을 확인해 주세요.');
     const bank=this._bank(),replacements=[],keys=new Set();
     for(const change of value.changes){
-      const {type,id,operation,baseVersion,baseContent}=change;this._check(type,id);need(type==='deck'&&['patch','create'].includes(operation)||type==='chapter_role'&&operation==='patch','함께 저장할 초안 종류를 확인해 주세요.');
+      const {type,id,operation,baseVersion,baseContent}=change;this._check(type,id);need(type==='deck'&&['patch','create'].includes(operation)||['chapter_role','character'].includes(type)&&operation==='patch','함께 저장할 초안 종류를 확인해 주세요.');
       need(validNumber(baseVersion)&&object(baseContent),'초안으로 돌릴 내용을 확인해 주세요.');safe(baseContent);const fields=this._fields(change.fields),key=this.key(type,id);need(!keys.has(key)&&Object.keys(fields).length>0,'함께 저장할 초안 항목을 확인해 주세요.');keys.add(key);
       const existing=bank.records.get(key),base=clone(baseContent);if(existing)for(const field of Object.keys(existing.fields))copyField(base,field,existing.baseContent);
       replacements.push({key,existing,record:{type,id,operation,baseVersion,baseContent:base,fields:{...fields,...clone(existing?.fields??{})},submitted:null,history:[]}});

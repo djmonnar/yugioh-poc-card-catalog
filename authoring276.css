@@ -1,0 +1,63 @@
+/* Deck studio. Keep the same palette and controls as the catalogue. */
+.au-app .au-shortcuts276{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;align-items:start;margin:8px 0 12px}
+.au-app .au-shortcuts276 > button,.au-app .au-shortcuts276 summary{font-size:.94rem;min-height:46px;padding:8px 4px;text-align:center;white-space:normal;word-break:keep-all}
+.au-app .au-shortcuts276 .au-deck-files276{margin:0}
+.au-app .au-shortcuts276 details[open]{grid-column:1/-1}
+.au-app .au-shortcuts276 details[open] summary{text-align:left}
+.au-app .au-shortcuts276:has(details[open]) > button{display:none}
+.au-app .au-deck-studio276 .au-deck-tabs{scroll-margin-top:82px}
+.au-app .au-deck-studio276 .au-deck-badge276 .au-entity-status{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+.au-app .au-deck-studio276 .au-deck-badge276 .au-entity-status .au-game-detail170{flex-basis:100%}
+
+.au-app .au-picker276 > summary, .au-app .au-deck-files276 > summary,
+.au-app :is(.au-management276,.au-trait-actions276,.au-impact276,.au-related276) summary {
+  cursor:pointer; min-height:44px; padding:10px 0; line-height:1.45; color:#f2d693; overflow-wrap:anywhere;
+}
+.au-app .au-picker276 > summary { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.au-picker276 > summary::after { content:"덱 선택 ▾"; white-space:nowrap; font-size:.89rem; color:#97e5df }
+.au-picker276[open] > summary::after { content:"목록 접기 ▴" }
+.au-app .au-picker276 .au-deck-current170{margin:0; min-width:0; line-height:1.45}
+.au-app .au-picker276 .au-deck-item170{display:flex;align-items:center; gap:4px; border-bottom:1px solid #233f54}
+.au-app .au-picker276 .au-deck-option170{flex:1; min-width:0; display:flex; align-items:center; gap:7px; padding:8px; line-height:1.5;overflow-wrap:anywhere}
+.au-app .au-picker276 .au-star276{flex:0 0 44px;padding:0; font-size:1.35rem; background:none; border:0; color:#9fbaca}
+.au-app .au-picker276 .au-star276[aria-pressed=true]{color:#fbd47d}
+.au-app .au-picker276 img.au-cover276{width:30px;height:44px;object-fit:contain}
+.au-app .au-picker276 img.au-face276{width:36px;height:36px;object-fit:cover;object-position:50% 20%;border-radius:50%;background:#081421}
+.au-app .au-filter276,.au-app .au-trait-search276{display:grid;grid-template-columns:1fr 1fr; gap:8px; margin:8px 0}
+.au-app :is(.au-filter276,.au-management276,.au-trait-search276,.au-trait-actions276) :is(select,input:not([type=checkbox])){width:100%; min-width:0; max-width:100%; box-sizing:border-box; text-overflow:ellipsis}
+.au-app .au-management276{border-block:1px solid #345167; margin-top:8px; display:grid; gap:0 18px; grid-template-columns:1fr 1fr}
+.au-management276 > details{min-width:0}
+.au-management276 > details[open]{grid-column:1/-1; padding-bottom:12px}
+.au-app :is(.au-audit276,.au-bulk276,.au-trait-actions276,.au-impact276,.au-related276) :is(button,select,input:not([type=checkbox])){margin:3px 0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.au-app :is(.au-audit276,.au-related276) button{display:block;text-align:left; width:100%}
+.au-app .au-bulk276 > div,.au-app .au-trait-actions276{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.au-app .au-bulk-list276{max-height:min(16rem,35dvh);overflow:auto;overscroll-behavior:contain}
+.au-app .au-pick276,.au-app .au-copy-settings276 label{display:flex;gap:9px;min-height:44px;align-items:center;cursor:pointer}
+.au-app .au-copy-settings276{width:100%}
+.au-app :is(.au-pick276,.au-copy-settings276) input[type=checkbox]{width:20px;height:20px;flex:none}
+.au-app .au-deck-files276{margin-bottom:4px}
+.au-app .au-picker276 .au-deck-list170{max-height:min(320px,36dvh);overflow:auto}
+.au-app .au-deck-badge276 .au-game-live170 + .au-game-detail170{display:none}
+.au-app .au-deck-badge276 .au-entity-status{margin-bottom:4px}
+.au-app.au-chapter-idle066 .au-main{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.au-app :is(.au-deck-picker170,.au-deck-settings,.au-trait-actions276,.au-management276 details,.au-related276,.au-bulk276){scroll-margin-top:84px}
+@media(max-width:700px){
+  .au-app .au-manual-save060 .au-manual-actions060{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));gap:5px}
+  .au-app .au-manual-save060 .au-manual-actions060 > button[aria-keyshortcuts],
+  .au-app .au-manual-save060 .au-manual-actions060 > button,
+  .au-app .au-manual-save060 .au-manual-actions060 .au-compare-trigger276{min-width:0;width:100%;height:100%;white-space:normal;word-break:keep-all;font-size:clamp(12px,3.4vw,15px)}
+  .au-app .au-manual-save060 .au-compare276{min-width:0}
+  .au-app .au-manual-actions060 button{min-width:0;min-height:44px;font-size:.85rem;line-height:1.25;padding:5px 3px}
+  .au-app .au-deck-picker170{margin-bottom:2px}
+  .au-app .au-management276{display:block}
+  .au-app .au-view:has(.au-picker276)>h1{font-size:1.18rem; margin-bottom:0}
+  .au-app .au-deck-settings{margin-top:0}
+  .au-app .au-manual-message060{font-size:.85rem}
+  .au-app .au-picker276 .au-deck-option170{font-size:.94rem}
+  .au-app .au-picker276 .au-deck-current170{word-break:keep-all}
+  .au-app .au-picker276 .au-deck-option170{word-break:keep-all;overflow-wrap:anywhere}
+  .au-app .au-manual-actions060 .au-compare-dialog276 button{min-width:50px}
+  .au-app .au-deck-setup068 .au-setup-editor068{scroll-margin-top:80px}
+  .au-app .au-encounter-advanced068 > summary{scroll-margin-top:80px}
+  .au-app .au-picker276 > summary{list-style:none}
+}

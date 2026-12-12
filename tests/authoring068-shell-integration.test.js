@@ -103,10 +103,19 @@ test('a fully configured local Add enables the global footer and saves character
 test('clicking Add then global Save in the same turn waits for local preparation and stages only one entry',async t=>{
   const m=await setup(t);await openAdd(m);await input(m,'캐릭터','character-kaiba','change');await input(m,'덱 이름','빠른 추가 저장');const id=setupEditor(m).dataset.entryId;click(m,'이 배치 추가');click(m,'변경 사항 저장',footer(m));await drain(m);assert.equal(m.remote.writes.length,1);assert.equal(m.remote.writes[0].changes.length,2);assert.deepEqual(m.canonical('chapter_role','1:battle').content.entries.map(e=>e.entry_id),[id]);
 });
-test('the scoped setup Save includes removals and new deck dependencies even when a role was staged first',async t=>{
+test('scoped Save commits only this deck’s edits and removals, then global Save resolves other new deck dependencies',async t=>{
   const m=await setup(t),existing=m.canonical('chapter_role','1:battle');existing.content.entries=[entry('remove-this')];existing.version=++m.remote.revision;await m.refresh();
   m.shell.drafts060.stage('chapter_role','1:battle',{entries:[]});m.shell.drafts060.stage('chapter_role','2:elite',{entries:[entry('a-use'),entry('new-use','new-deck')]});m.shell.drafts060.stage('deck','new-deck',deck('new-deck',1).content,{operation:'create'});m.shell.drafts060.stage('deck','deck-a',{deck_name:'범위 저장'});m.shell.drafts060.stage('deck','deck-b',{deck_name:'범위 밖 덱'});m.shell.drafts060.stage('chapter_role','3:boss',{lp_bonus:700});await flush();
-  click(m,'덱과 배치 저장');await drain(m);const changes=m.remote.writes[0].changes;assert.deepEqual(changes.map(c=>[c.entity_type,c.entity_id]),[['deck','deck-a'],['deck','new-deck'],['chapter_role','1:battle'],['chapter_role','2:elite']]);assert.deepEqual(m.canonical('chapter_role','1:battle').content.entries,[]);assert.equal(m.canonical('chapter_role','2:elite').content.entries[1].deck_id,'new-deck');assert.equal(changes.find(c=>c.entity_id==='new-deck').expected_entity_version,0);assert.deepEqual(m.shell.drafts060.summary().items.map(r=>r.id).sort(),['3:boss','deck-b']);assert.equal(m.remote.commits,1);
+  click(m,'덱과 배치 저장');await drain(m);const changes=m.remote.writes[0].changes;
+  assert.deepEqual(changes.map(c=>[c.entity_type,c.entity_id]),[['deck','deck-a'],['chapter_role','1:battle'],['chapter_role','2:elite']]);
+  assert.deepEqual(m.canonical('chapter_role','1:battle').content.entries,[]);
+  assert.deepEqual(m.canonical('chapter_role','2:elite').content.entries.map(value=>value.deck_id),['deck-a']);
+  assert.deepEqual(m.shell.drafts060.summary().items.map(r=>r.id).sort(),['2:elite','3:boss','deck-b','new-deck']);
+  assert.equal(m.remote.commits,1);
+  click(m,'변경 사항 저장',footer(m));await drainAll(m);
+  assert.equal(m.canonical('chapter_role','2:elite').content.entries[1].deck_id,'new-deck');
+  assert.equal(m.remote.writes[1].changes.find(c=>c.entity_id==='new-deck').expected_entity_version,0);
+  assert.equal(m.remote.commits,2);assert.equal(m.shell.drafts060.summary().dirtyCount,0);
 });
 test('any invalid role prevents the renamed deck and every placement from reaching RPC',async t=>{
   const m=await setup(t),bad=entry('invalid-encounter');bad.encounter.skills=[{kind:'draw_once',value:4,threshold:100,sourceId:-1,position:0,entries:[]}];m.shell.drafts060.stage('chapter_role','2:boss',{entries:[bad]});m.shell.drafts060.stage('deck','deck-a',{deck_name:'거절돼야 하는 덱 이름'});await flush();click(m,'덱과 배치 저장');await flush();assert.equal(m.remote.writes.length,0);assert.equal(m.remote.commits,0);assert.equal(m.store.queue.length,0);assert.equal(m.shell.drafts060.summary().submittedCount,0);assert.equal(m.shell.drafts060.summary().dirtyCount,2);assert.equal(m.canonical('deck','deck-a').content.deck_name,'deck-a');assert.match(m.root.querySelector('.au-notice').textContent,/invalid-encounter|특성/);
@@ -156,9 +165,13 @@ function rejectUnsavedTraitSets(m){
   const rpc=m.store.client.rpc;
   m.store.client.rpc=async(name,args)=>{
     if(name==='poc_apply_intent039'){
-      const saved=(id,profile)=>(m.remote.rows.find(r=>r.entity_type==='character'&&r.entity_id===id)?.content.skill_profiles??[]).some(p=>p.profile_id===profile);
-      const links=args.p_intent.changes.flatMap(c=>c.entity_type==='deck'?[c.fields]:c.entity_type==='chapter_role'?(c.fields.entries??[]).map(e=>e.encounter):[]).filter(v=>v?.use_shared_skills&&v.shared_skill_profile_id);
-      if(links.some(v=>!saved(v.shared_character_id,v.shared_skill_profile_id))){m.remote.writes.push(copy(args.p_intent));return {error:{code:'P0001',message:'unified039_validation',details:'{"reason": "unified039_invalid_shared_profile"}'}};}
+      // The existing SQL writer sees rows earlier in the same transaction.
+      const profiles=new Map(m.remote.rows.filter(row=>row.entity_type==='character').map(row=>[row.entity_id,row.content.skill_profiles??[]]));
+      for(const c of args.p_intent.changes){
+        if(c.entity_type==='character'&&c.fields.skill_profiles)profiles.set(c.entity_id,c.fields.skill_profiles);
+        const links=(c.entity_type==='deck'?[c.fields]:c.entity_type==='chapter_role'?(c.fields.entries??[]).map(e=>e.encounter):[]).filter(v=>v?.use_shared_skills&&v.shared_skill_profile_id);
+        if(links.some(v=>!profiles.get(v.shared_character_id)?.some(p=>p.profile_id===v.shared_skill_profile_id))){m.remote.writes.push(copy(args.p_intent));return {error:{code:'P0001',message:'unified039_validation',details:'{"reason": "unified039_invalid_shared_profile"}'}};}
+      }
     }
     return rpc(name,args);
   };
@@ -173,11 +186,11 @@ async function stageTraitDeck(m){
   m.shell.drafts060.stage('chapter_role','2:battle',{entries:[use]});await flush();
 }
 async function drainAll(m){for(let i=0;i<8;i++){await flush();if(m.store.queue.length)await m.store.drain();}await flush();}
-test('a new trait set in a character draft is saved before the deck and placements that link it',async t=>{
+test('a new trait set, deck and linked placements commit once in dependency order',async t=>{
   const m=await setup(t);rejectUnsavedTraitSets(m);await stageTraitDeck(m);
   click(m,'변경 사항 저장',footer(m));await drainAll(m);
-  assert.deepEqual(m.remote.writes.map(w=>w.changes.map(c=>[c.entity_type,c.entity_id])),[[['character','character-kaiba']],[['deck','trait-deck'],['chapter_role','1:elite'],['chapter_role','2:battle']]]);
-  assert.equal(m.remote.commits,2);assert.ok(m.canonical('character','character-kaiba').content.skill_profiles.some(p=>p.profile_id==='kaiba-new'));
+  assert.deepEqual(m.remote.writes.map(w=>w.changes.map(c=>[c.entity_type,c.entity_id])),[[['character','character-kaiba'],['deck','trait-deck'],['chapter_role','1:elite'],['chapter_role','2:battle']]]);
+  assert.equal(m.remote.commits,1);assert.ok(m.canonical('character','character-kaiba').content.skill_profiles.some(p=>p.profile_id==='kaiba-new'));
   assert.equal(m.canonical('deck','trait-deck').content.shared_skill_profile_id,'kaiba-new');assert.equal(m.canonical('chapter_role','2:battle').content.entries[0].deck_id,'trait-deck');
   assert.equal(m.shell.drafts060.summary().dirtyCount,0);
 });
@@ -185,4 +198,67 @@ test('the scoped deck Save also takes the character draft that its trait set liv
   const m=await setup(t);rejectUnsavedTraitSets(m);await stageTraitDeck(m);m.shell.drafts060.stage('character','character-yugi',{name:'범위 밖 캐릭터'});await flush();
   const keys=(await import('../authoring068-scope.js')).draftScope068({scope:{deckSetup068:'trait-deck'},items:m.shell.drafts060.summary().items,state:m.store.snapshot(),canonical:m.store.snapshot()});
   assert.deepEqual(keys.map(k=>[k.type,k.id]).sort(),[['chapter_role','1:elite'],['chapter_role','2:battle'],['character','character-kaiba'],['deck','trait-deck']]);
+});
+test('saving one deck edits its linked trait only, leaving sibling profiles, portrait and unlinked placements as drafts',async t=>{
+  const m=await setup(t);rejectUnsavedTraitSets(m);
+  const kaiba=m.canonical('character','character-kaiba').content;
+  const selected=entry('selected'),other=entry('other','deck-b');
+  const link={shared_character_id:'character-kaiba',use_shared_skills:true};
+  Object.assign(selected.encounter,link,{shared_skill_profile_id:'kaiba-one'});
+  Object.assign(other.encounter,link,{shared_skill_profile_id:'kaiba-two'});
+  const role=m.canonical('chapter_role','1:battle');role.content.entries=[selected,other];role.version=++m.remote.revision;await m.refresh();
+  m.shell.drafts060.stage('character','character-kaiba',{portrait:'assets/portrait.png',skill_profiles:kaiba.skill_profiles.map((p,i)=>({...p,name:'새 이름 '+i}))});
+  m.shell.drafts060.stage('chapter_role','1:battle',{entries:[{...selected,weight:7},{...other,weight:5}]});await flush();
+  click(m,'덱과 배치 저장');await drain(m);
+  assert.deepEqual(m.remote.writes[0].changes.map(c=>c.entity_type),['character','chapter_role']);
+  const after=m.canonical('character','character-kaiba').content;
+  assert.equal(after.portrait,'');assert.equal(after.skill_profiles[0].name,'새 이름 0');
+  assert.deepEqual(after.skill_profiles[1],kaiba.skill_profiles[1]);
+  assert.deepEqual(m.canonical('chapter_role','1:battle').content.entries.map(e=>e.weight),[7,1]);
+  const pending=m.shell.drafts060.summary();assert.equal(pending.dirtyCount,2);assert.equal(pending.blockedReason,null);
+  assert.equal(pending.items.find(r=>r.type==='character').content.skill_profiles[1].name,'새 이름 1');
+  assert.deepEqual(pending.items.find(r=>r.type==='chapter_role').content.entries.map(e=>e.weight),[7,5]);
+});
+test('a rejected three-kind batch retains every draft and recovers as one new request',async t=>{
+  const m=await setup(t);rejectUnsavedTraitSets(m);await stageTraitDeck(m);
+  m.remote.rejectOnce={code:'P0001',message:'unified039_validation',details:JSON.stringify({reason:'unified039_invalid_shared_profile'})};
+  click(m,'변경 사항 저장',footer(m));await drain(m);
+  assert.equal(m.remote.commits,0);assert.equal(m.store.phase,'invalid');
+  assert.equal(m.shell.drafts060.summary().submittedCount,4);
+  assert.ok(!m.canonical('character','character-kaiba').content.skill_profiles.some(p=>p.profile_id==='kaiba-new'));
+  click(m,'초안으로 돌려 수정',m.root.querySelector('.au-notice'));await flush();
+  assert.equal(m.shell.drafts060.summary().dirtyCount,4);assert.equal(m.store.queue.length,0);
+  click(m,'변경 사항 저장',footer(m));await drain(m);
+  assert.equal(m.remote.commits,1);assert.equal(m.shell.drafts060.summary().dirtyCount,0);
+  assert.notEqual(m.remote.writes[0].request_id,m.remote.writes[1].request_id);
+  assert.deepEqual(m.remote.writes[0].changes,m.remote.writes[1].changes);
+});
+test('a linked profile-only edit enables scoped Save and an unrelated edit cannot trigger that Save',async t=>{
+  const m=await setup(t);
+  const role=m.canonical('chapter_role','1:battle'),selected=entry('existing');
+  Object.assign(selected.encounter,{shared_character_id:'character-kaiba',use_shared_skills:true,shared_skill_profile_id:'kaiba-one'});
+  role.content.entries=[selected];role.version=++m.remote.revision;await m.refresh();
+  const kaiba=m.canonical('character','character-kaiba').content;
+  m.shell.drafts060.stage('character','character-kaiba',{skill_profiles:kaiba.skill_profiles.map((p,i)=>i?p:{...p,name:'새 공용 특성'})});
+  await flush();assert.equal(button041(m.root,'덱과 배치 저장').disabled,false);
+  click(m,'덱과 배치 저장');await drain(m);
+  assert.equal(m.canonical('character','character-kaiba').content.skill_profiles[0].name,'새 공용 특성');
+  assert.deepEqual(m.remote.writes[0].changes.map(c=>c.entity_type),['character']);
+  m.shell.drafts060.stage('character','character-kaiba',{name:'나중에 바꿀 이름'});await flush();
+  assert.equal(button041(m.root,'덱과 배치 저장').disabled,true);
+});
+test('a malformed role draft blocks its deck save without breaking the editor',async t=>{
+  const m=await setup(t);
+  m.shell.drafts060.stage('chapter_role','1:battle',{entries:[entry('dup'),entry('dup')]});await flush();
+  const save=button041(m.root,'덱과 배치 저장');
+  assert.equal(save.disabled,true);assert.match(save.title,/중복/);assert.equal(m.remote.writes.length,0);
+});
+test('a portrait binding with shared skills off cannot accidentally publish a pending base trait',async t=>{
+  const m=await setup(t),selected=entry('portrait-only');
+  Object.assign(selected.encounter,{shared_character_id:'character-kaiba',use_shared_skills:false,shared_skill_profile_id:null});
+  m.shell.drafts060.stage('character','character-kaiba',{skills:[{kind:'lp_bonus',value:300}]});
+  m.shell.drafts060.stage('chapter_role','1:battle',{entries:[selected]});await flush();
+  click(m,'덱과 배치 저장');await drain(m);
+  assert.deepEqual(m.remote.writes[0].changes.map(c=>c.entity_type),['chapter_role']);
+  assert.equal(m.shell.drafts060.summary().dirtyCount,1);
 });

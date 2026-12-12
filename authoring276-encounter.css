@@ -1,0 +1,55 @@
+/* The summary stays in the deck editor. Only one opponent editor opens at a time. */
+#deck-setup276 { margin: 12px 0; padding: 12px 0; scroll-margin-block-start: 88px }
+#deck-setup276 .au-deck-setup-heading068 { align-items: center; flex-wrap: wrap; gap: 6px }
+#deck-setup276 .au-deck-setup-heading068 > div { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline }
+#deck-setup276 .au-deck-setup-heading068 h2 { margin: 0 }
+#deck-setup276 .au-setup-purpose068 { margin: 6px 0 12px }
+#deck-setup276 .au-overview276 { display: grid; gap: 0 16px; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+#deck-setup276 .au-counts276 { margin: 0 }
+#deck-setup276 .au-counts276 > p { position:absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#deck-setup276 .au-quick276 {
+  display: grid; min-width: 0; width: 100%; padding: 11px 2px; gap: 4px; text-align: start;
+  align-content: start; background: transparent; border: 0; border-block-start: 1px solid var(--au-line); border-radius: 0;
+}
+#deck-setup276 :is(.au-quick276,.au-setup-placement068) strong {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; color: var(--au-gold); line-height: 1.45;
+}
+#deck-setup276 :is(.au-quick276,.au-setup-placement068) strong span { color: var(--au-text) }
+#deck-setup276 .au-quick276 small { color: var(--au-muted); line-height: 1.5; font-size: 14px }
+#deck-setup276 :is(.au-quick276,.au-setup-placement068,.au-copy276) { overflow-wrap: anywhere; word-break: keep-all }
+#deck-setup276 .au-stats276 { display: block; font-size: 14px; line-height: 1.5; color: var(--au-text); margin: 0; font-variant-numeric: tabular-nums }
+#deck-setup276 .au-detail276 { overflow-wrap: anywhere; line-height: 1.6; margin: 4px 0 10px }
+#deck-setup276 .au-quick276:is(:hover,:focus-visible) { background: var(--au-surface,#103246) }
+#deck-setup276 :is(.au-actions276,.au-copy-actions276) { display: flex; gap: 8px; flex-wrap: wrap }
+#deck-setup276 .au-actions276 > button { flex: 1; min-width: min(100%,124px); padding-inline: 6px; margin: 8px 0 0 }
+#deck-setup276 .au-setup-list068 strong { display: grid }
+#deck-setup276 .au-copy276 { margin: 12px 0; border-block: 1px solid var(--au-line) }
+#deck-setup276 .au-copy276 summary { min-height: 44px; padding: 10px 0; color: var(--au-gold); cursor: pointer }
+#deck-setup276 .au-copy276 select { width: 100%; margin: 8px 0 }
+#deck-setup276 .au-copy276 h4 { margin: 16px 0 10px }
+#deck-setup276 .au-copy276 > button { width: 100%; margin-bottom: 8px }
+#deck-setup276 .au-copy276 label { display: flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer }
+#deck-setup276 .au-copy276 input { flex: 0 0 21px; width: 21px; height: 21px; margin: 0 }
+#deck-setup276 .au-copy-groups276 { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,155px),1fr)); gap: 2px 8px }
+#deck-setup276 .au-copy-targets276 { max-height: 230px; overflow-y: auto; margin: 8px 0 }
+#deck-setup276 .au-copy-targets276 > label + label { border-block-start: 1px solid var(--au-line) }
+#deck-setup276 .au-extra276 { min-width: 0; margin: 0 0 12px; word-break: keep-all }
+#deck-setup276 .au-extra276 summary { cursor: pointer; color: var(--au-gold); min-height: 44px; padding: 10px 0 }
+#deck-setup276 .au-dest276 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px }
+#deck-setup276 .au-dest276 label {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 4px 7px; padding: 7px 3px; min-height: 50px; margin: 0;
+  border: 1px solid var(--au-line); border-radius: 8px; cursor: pointer;
+  line-height: 1.45; font-size: 14px; text-align: center;
+}
+#deck-setup276 .au-dest276 label:has(:checked) { color: var(--au-gold); border-color: currentColor }
+#deck-setup276 .au-dest276 input { margin: 0; width: 20px; height: 20px }
+#deck-setup276 .au-dest276 small { flex-basis: 100%; color: var(--au-muted); font-size: 13px }
+@media (max-width: 420px) {
+  #deck-setup276 .au-dest276 label { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start }
+  #deck-setup276 .au-dest276 small { flex-basis: auto; overflow-wrap: anywhere }
+}
+@media (max-width: 420px) {
+  #deck-setup276 .au-copy-groups276 { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); font-size: 14px }
+  #deck-setup276 .au-copy276 label { margin: 0 }
+}
