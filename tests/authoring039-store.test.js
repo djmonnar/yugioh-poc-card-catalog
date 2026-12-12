@@ -60,6 +60,12 @@ test('read-only account cannot enqueue or upload recovery; unsafe property rejec
 test('authoring game refresh is not skipped after a minimal successful ACK',async t=>{
  const {store,state}=await setup();t.after(()=>store.stop());store.patch('deck','deck',{name:'최신'});await store.drain();assert.equal(store.bootstrap.project_revision,2);assert.equal(store.fetchedRevision,1);await store.refresh();assert.equal(store.fetchedRevision,2);assert.equal(state.calls.at(-1).args.p_known_revision,1);
 });
+// A read can already have started while its asynchronous digest is still pending.
+async function waitForRevision039(store,revision){
+ const deadline=performance.now()+2000;
+ while(store.fetchedRevision<revision&&performance.now()<deadline)await new Promise(r=>setTimeout(r,5));
+ assert.equal(store.fetchedRevision,revision);
+}
 test('dependent readiness refreshes once after the complete write queue becomes idle',async t=>{
  const {store,state,client}=await setup({rows:[row(),row('dependent')],idleRefreshMs:10});t.after(()=>store.stop());const rpc=client.rpc;let writes=0,release;
  client.rpc=async(name,args)=>{if(name==='poc_apply_intent039'&&++writes===2)await new Promise(r=>release=r);return rpc(name,args);};
@@ -68,7 +74,7 @@ test('dependent readiness refreshes once after the complete write queue becomes 
  await new Promise(r=>setTimeout(r,25));assert.equal(state.calls.filter(c=>c.name==='poc_bootstrap039').length,1);assert.equal(store.pendingRevision,2);
  // The server projection also changed a dependent row that was not in the minimal ACK.
  release();await second;state.rows[0].state='ready';state.rows[0].issues=[];
- await new Promise(r=>setTimeout(r,30));
+ await waitForRevision039(store,3);
  assert.equal(state.calls.filter(c=>c.name==='poc_bootstrap039').length,2);assert.equal(store.fetchedRevision,3);assert.equal(store.pendingRevision,null);assert.equal(store.getRow('deck','deck').state,'ready');assert.equal(store.snapshot().pending,0);
 });
 test('failed idle snapshot refresh retries reads without replaying committed writes',async t=>{
@@ -81,7 +87,7 @@ test('unchanged game ACK avoids a full read unless projection issues need refres
  const {store,state,client}=await setup({idleRefreshMs:10});t.after(()=>store.stop());const rpc=client.rpc;let issues=[];
  client.rpc=async(name,args)=>{const result=await rpc(name,args);if(name==='poc_apply_intent039'){result.data.game_source_fingerprint=store.bootstrap.game.source_fingerprint;result.data.issues=clone(issues);}return result;};
  store.patch('deck','deck',{name:'같은 게임 투영'});await store.drain();await new Promise(r=>setTimeout(r,25));assert.equal(state.calls.filter(c=>c.name==='poc_bootstrap039').length,1);assert.equal(store.pendingRevision,null);
- issues=[{entity_type:'chapter_role',entity_id:'1:normal',reason:'needs_review'}];store.patch('deck','deck',{name:'연결된 편성 확인'});await store.drain();await new Promise(r=>setTimeout(r,30));assert.equal(state.calls.filter(c=>c.name==='poc_bootstrap039').length,2);assert.equal(store.fetchedRevision,3);assert.equal(store.pendingRevision,null);
+ issues=[{entity_type:'chapter_role',entity_id:'1:normal',reason:'needs_review'}];store.patch('deck','deck',{name:'연결된 편성 확인'});await store.drain();await waitForRevision039(store,3);assert.equal(state.calls.filter(c=>c.name==='poc_bootstrap039').length,2);assert.equal(store.fetchedRevision,3);assert.equal(store.pendingRevision,null);
 });
 test('confirmed validation rejection pauses and can be corrected without replaying invalid input',async t=>{
  const {store,state}=await setup();t.after(()=>store.stop());state.once=()=>({error:{message:'unified039_validation',details:'invalid_name'}});const a=store.patch('deck','deck',{name:'x'.repeat(101)});await store.drain();assert.equal(store.phase,'invalid');assert.equal(store.queue[0].body,undefined);assert.equal(state.revision,1);const b=store.patch('deck','deck',{name:'정상 이름'});await store.drain();await Promise.all([a,b]);assert.equal(state.rows[0].content.name,'정상 이름');assert.equal(state.revision,2);

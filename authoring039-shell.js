@@ -24,7 +24,7 @@ export function writeSubject060(snapshot,{type,id,fields=[]}={}){
 }
 
 export function route039(url){const parsed=url instanceof URL?url:new URL(url,'https://example.invalid/'),section=parsed.searchParams.get('section');return {section:AUTHORING_SECTIONS039.some(([key])=>key===section)?section:'cards',deck:parsed.searchParams.get('deck'),card:/^#card-(\d+)$/.exec(parsed.hash)?.[1]??null};}
-export function saveLabel039(snapshot){if(snapshot.phase==='loading'||!snapshot.bootstrap)return '자료를 불러오는 중…';if(snapshot.phase==='conflict')return '저장 기준 확인 필요';if((snapshot.phase==='invalid'||snapshot.localValidation066))return '입력 확인 필요';if(snapshot.error)return '연결 확인 필요';if(snapshot.pending>0||snapshot.phase==='saving')return '저장 중…';if(snapshot.manualDrafts060?.dirtyCount)return draftLabel083(snapshot.manualDrafts060);return snapshot.canEdit?'저장됨':'열람 중';}
+export function saveLabel039(snapshot){if(!snapshot.bootstrap&&snapshot.error)return '연결 확인 필요';if(snapshot.phase==='loading'||!snapshot.bootstrap)return '자료를 불러오는 중…';if(snapshot.phase==='conflict')return '저장 기준 확인 필요';if((snapshot.phase==='invalid'||snapshot.localValidation066))return '입력 확인 필요';if(snapshot.error)return '연결 확인 필요';if(snapshot.pending>0||snapshot.phase==='saving')return '저장 중…';if(snapshot.manualDrafts060?.dirtyCount)return draftLabel083(snapshot.manualDrafts060);return snapshot.canEdit?'저장됨':'열람 중';}
 
 export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=false,draftStorage=null,manualKinds=MANUAL_KINDS060,draftBackup170=null,history170=null,preview170=false,document:doc=globalThis.document,window:win=globalThis.window}={}){
   if(!root||!store)throw Error('제작 화면을 준비하지 못했습니다.');
@@ -59,7 +59,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
       else notice.append(button('다시 연결',()=>store.retry()));
       return;
     }
-    notice.append(el('strong',state.phase==='conflict'?'DB 내용과 저장 대기분이 다릅니다.':local?'저장 전에 확인할 항목이 있습니다.':invalid?'변경 내용을 저장하지 못했습니다.':'DB에 저장하지 못했습니다.'));
+    notice.append(el('strong',state.phase==='conflict'?'DB 내용과 저장 대기분이 다릅니다.':local?'저장 전에 확인할 항목이 있습니다.':invalid?'변경 내용을 저장하지 못했습니다.':!head&&!state.pending?'자료를 불러오지 못했습니다.':'DB에 저장하지 못했습니다.'));
     if(head){const changes=head.batch068?head.changes??[]:[{type:head.entityType,id:head.entityId,fields:head.validation?.fields??head.conflict?.fields?.filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field)??head.fields??[]}];for(const change of changes){const subject=writeSubject060(state,{type:change.type??change.entityType,id:change.id??change.entityId,fields:Array.isArray(change.fields)?change.fields:Object.keys(change.fields??{})});notice.append(el('p',subject.title+(subject.fields?` · ${subject.fields}`:''),'au-write-subject060'));}if(head.batch068)notice.append(el('p','덱과 출현 설정을 함께 저장하지 못했습니다. 아래 항목 전체가 초안으로 유지됩니다.','au-hint'));}
     notice.append(el('p',head?.validation?.message??state.error?.message??state.error));
     if(state.phase==='conflict'&&head?.conflict&&!head.batch068){const fields=(head.conflict.fields??[]).filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field);const mine=(latestSnapshot060.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{},db=(latestSnapshot060.bootstrap?.authoring?.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{};if(fields.length)notice.append(renderConflictTable170(doc,conflictRows170({fields,mine,db,labels:FIELD_NAMES060,cards:head.entityType.startsWith('card_')||head.entityType==='deck'?normalizeCatalog039(state):[]}),{caption:head.conflict.currentMissing?'DB에서 이 항목이 사라졌습니다':'저장 대기분과 현재 DB 비교'}));}
@@ -196,8 +196,16 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   function render(snapshot){if((state.user?.id??null)!==(snapshot.user?.id??null)){toast.hidden=true;toast.textContent='';win.clearTimeout(toastTimer);}latestSnapshot060=snapshot;if(localIssue066&&localIssue066.owner!==(snapshot.user?.id??null))localIssue066=null;if(drafts060){if(!snapshot.gamePayload||!Object.isFrozen(snapshot.gamePayload)||observedDraftSnapshot!==snapshot){drafts060.observe(snapshot);observedDraftSnapshot=snapshot;}state={...drafts060.overlay(snapshot,{shareUntouched:true}),manualSave060:true,manualDrafts060:drafts060.summary(),canonicalEntities068:snapshot.entities??snapshot.bootstrap?.authoring?.entities??[]};}else state=snapshot;if(localIssue066&&manualSet060.has(localIssue066.entityType)&&!state.manualDrafts060?.items.some(item=>item.type===localIssue066.entityType&&item.id===localIssue066.entityId))localIssue066=null;state={...state,localValidation066:localIssue066};saveStatus.textContent=saveLabel039(state);saveStatus.dataset.state=state.error||localIssue066?'error':state.pending?'saving':state.manualDrafts060?.dirtyCount?'draft':'saved';authButton.textContent=state.user?'로그아웃':'로그인';authButton.title=state.user?.email??'편집 계정으로 로그인';notice.replaceChildren();notice.hidden=true;renderDraftBar060();renderRestore170();
     renderSync083();renderNotice066();
     for(const b of nav.children){b.classList.toggle('active',b.dataset.section===route.section);b.setAttribute('aria-current',b.dataset.section===route.section?'page':'false');}
-    if(!state.bootstrap){content.replaceChildren(el('section','카드와 원정 제작 자료를 DB에서 불러오고 있습니다.','au-loading'));content.setAttribute('aria-busy','true');return;}
-    content.setAttribute('aria-busy','false');if(!state.canEdit){notice.hidden=false;notice.append(el('p','저장된 자료를 보고 있습니다. 편집하려면 로그인해 주세요.'));}
+    if(!state.bootstrap){
+      if(state.error){content.replaceChildren();content.setAttribute('aria-busy','false');return;}
+      content.replaceChildren(el('section','카드와 원정 제작 자료를 DB에서 불러오고 있습니다.','au-loading'));content.setAttribute('aria-busy','true');return;}
+    content.setAttribute('aria-busy','false');
+    // Public snapshots omit private deck rows. Keep a direct link intact across login.
+    if(route.section==='decks'&&!state.canEdit&&!entities039(state).some(row=>row.entity_type==='deck'&&!row.deleted)){
+      content.replaceChildren(el('h2','덱 만들기'),el('p',state.user?'덱을 보려면 편집 권한이 있는 계정으로 로그인해 주세요.':'로그인하면 기존 덱과 연결된 캐릭터, 특성, 배치를 확인할 수 있습니다.','au-empty'));
+      return;
+    }
+    if(!state.canEdit){notice.hidden=false;notice.append(el('p','저장된 자료를 보고 있습니다. 편집하려면 로그인해 주세요.'));}
     if(route.section==='decks'&&route.deck){
       if(entities039(state).some(row=>row.entity_type==='deck'&&row.entity_id===route.deck&&!row.deleted))panels.selectDeck(route.deck);
       else{

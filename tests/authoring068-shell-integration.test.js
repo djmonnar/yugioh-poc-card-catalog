@@ -16,12 +16,12 @@ const entry=(id,deckId='deck-a')=>({entry_id:id,deck_id:deckId,weight:1,encounte
 const role=(id,entries=[])=>{const [chapter,kind]=id.split(':');return row('chapter_role',id,{chapter:Number(chapter),role:kind,lp_bonus:0,entries});};
 const characters=[{id:'character-yugi',profile_id:'yugi',art_key:'CharacterPresentation012/images/yugi/start',profile:{name:'합성 유희',skills:[],skill_profiles:[]}},{id:'character-kaiba',profile_id:'kaiba',art_key:'CharacterPresentation012/images/kaiba/start',profile:{name:'합성 카이바',skills:[{kind:'lp_bonus',value:500}],skill_profiles:[{profile_id:'kaiba-one',name:'같은 이름 특성',skills:[{kind:'lp_bonus',value:1200}]},{profile_id:'kaiba-two',name:'같은 이름 특성',skills:[{kind:'lp_bonus',value:2400}]}]}}];
 characters.push({id:'character-yugi-alt',profile_id:'yugi',art_key:'CharacterPresentation012/images/yugi/start',profile:{name:'합성 다른 유희',skills:[{kind:'lp_bonus',value:700}],skill_profiles:[{profile_id:'alt-profile',name:'다른 유희 특성',skills:[{kind:'lp_bonus',value:1400}]}]}});
-async function setup(t){
+async function setup(t,{guest=false}={}){
   const capabilities=JSON.parse(fs.readFileSync(new URL('./fixtures/authoring-capabilities066.json',import.meta.url),'utf8'));capabilities.deck_compositions044=true;
   const initial=[deck(),deck('deck-b',1),...['1:battle','1:elite','1:boss','2:battle','2:elite','2:boss','3:battle','3:elite','3:boss'].map(id=>role(id)),...characters.map(c=>row('character',c.id,{...c.profile,portrait:''}))];
   const remote={rows:initial,revision:1,writes:[],requests:new Map(),commits:0,rejectOnce:null},payload=JSON.stringify({catalog:cards,deck_rules035:{rows:[]},opponents:{opponents:[],chapters:[]},starters:{starters:[]},content022:{relics:[],events:[]},meta017:{},characters,shop_rules:{}});
-  const wire=()=>({schema:1,kind:'unified039-bootstrap',project_id:PROJECT039,view:'authoring',project_revision:remote.revision,unchanged:false,permissions:{can_edit:true},capabilities:copy(capabilities),catalog:{cards:copy(cards)},characters:copy(characters),authoring:{entities:copy(remote.rows)},game:{schema:1,kind:'poc-unified-game039',authoring_revision:remote.revision,game_revision:1,metadata_revision:'1',identity:IDENTITY039,source_fingerprint:hash(payload),payload_json:payload}});
-  const client={auth:{getSession:async()=>({data:{session:{user:{id:'synthetic068-editor'}}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},rpc:async(name,args)=>{
+  const wire=()=>({schema:1,kind:'unified039-bootstrap',project_id:PROJECT039,view:'authoring',project_revision:remote.revision,unchanged:false,permissions:{can_edit:!guest},capabilities:copy(capabilities),catalog:{cards:copy(cards)},characters:copy(characters),authoring:guest?null:{entities:copy(remote.rows)},game:{schema:1,kind:'poc-unified-game039',authoring_revision:remote.revision,game_revision:1,metadata_revision:'1',identity:IDENTITY039,source_fingerprint:hash(payload),payload_json:payload}});
+  const client={auth:{getSession:async()=>({data:{session:guest?null:{user:{id:'synthetic068-editor'}}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},rpc:async(name,args)=>{
     if(name==='poc_bootstrap039')return {data:wire()};assert.equal(name,'poc_apply_intent039');const intent=copy(args.p_intent);remote.writes.push(intent);if(remote.requests.has(intent.request_id))return {data:copy(remote.requests.get(intent.request_id))};if(remote.rejectOnce){const error=remote.rejectOnce;remote.rejectOnce=null;return {error};}
     assert.equal(intent.expected_project_revision,remote.revision);assert.ok(intent.changes.length<=32);for(const c of intent.changes){const before=remote.rows.find(r=>r.entity_type===c.entity_type&&r.entity_id===c.entity_id);assert.equal(c.expected_entity_version,before?.version??0);}
     const next=copy(remote.rows),revision=remote.revision+1,changed=[];
@@ -42,13 +42,24 @@ async function setup(t){
   const store=new AuthoringStore039({client,storage:new Storage068(),crypto:webcrypto,events:{},debounceMs:100000,idleRefreshMs:100000,pollMs:0});await store.start();
   store.flushPending083=()=>{}; // This fixture inspects the durable queue before explicitly draining it.
   const document=new Document041(),root=document.createElement('main');document.body.append(root);
-  const window={location:{href:'https://example.test/index.html?section=decks&deck=deck-a'},history:{pushState(_state,_title,url){window.location.href=new URL(url,window.location.href).href;}},addEventListener(){},removeEventListener(){},setTimeout(fn,ms){const timer=setTimeout(fn,ms);timer.unref?.();return timer;},clearTimeout,scrollTo(){}};
+  const window={location:{href:'https://example.test/index.html?section=decks&deck=deck-a'},history:{replaceState(_state,_title,url){window.location.href=new URL(url,window.location.href).href;},pushState(_state,_title,url){window.location.href=new URL(url,window.location.href).href;}},addEventListener(){},removeEventListener(){},setTimeout(fn,ms){const timer=setTimeout(fn,ms);timer.unref?.();return timer;},clearTimeout,scrollTo(){}};
   const shell=mountAuthoringShell039({root,store,manualSave:true,draftStorage:new Storage068(),document,window});t.after(()=>{shell.destroy();store.stop();});
   return {store,shell,root,document,window,remote,canonical:(type,id)=>remote.rows.find(r=>r.entity_type===type&&r.entity_id===id),async refresh(){await store.refresh(true);await flush();}};
 }
 function click(m,label,root=m.root){const node=button041(root,label);assert.ok(node,'Missing '+label);node.click();return node;}
 async function input(m,label,value,event='input',root=m.root){const control=field041(root,label);assert.ok(control,'Missing '+label);control.focus();control.value=String(value);control.fire(event);control.blur();await flush();return control;}
 const setupEditor=m=>m.root.querySelector('.au-setup-editor068');
+test('a private deck link survives public mode and read errors are not reported as failed writes',async t=>{
+  const m=await setup(t,{guest:true});
+  assert.match(m.root.textContent,/로그인하면 기존 덱/);
+  assert.doesNotMatch(m.root.textContent,/새 덱을 만들어/);
+  assert.equal(new URL(m.window.location.href).searchParams.get('deck'),'deck-a');
+  m.store.setError(new Error('network unavailable'));
+  await flush();
+  assert.match(m.root.textContent,/자료를 불러오지 못했습니다/);
+  assert.doesNotMatch(m.root.textContent,/DB에 저장하지 못했습니다/);
+  assert.equal(m.remote.writes.length,0);
+});
 const footer=m=>m.root.querySelector('.au-manual-save060');
 async function openAdd(m){click(m,'배치 설정');await flush();click(m,'배치 추가');await flush();return setupEditor(m);}
 async function drain(m){await flush();assert.equal(m.store.queue.length,1,'One atomic outbox item must contain the whole save');await m.store.drain();await flush();}
