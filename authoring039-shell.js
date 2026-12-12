@@ -149,8 +149,19 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     reloadBusy083=true;renderSync083();
     // (203) A conditional read: an unchanged DB answers without the 3~4MB payload. A full read only when the
     // last read failed or nothing is loaded yet.
-    try{await store.refresh(!state.bootstrap||Boolean(state.sync083?.readError)||state.phase==='error');}
-    finally{reloadBusy083=false;if(!destroyed060&&typeof store.snapshot==='function')render(readView039());else renderSync083();}
+    let changed;
+    try{changed=await store.refresh(!state.bootstrap||Boolean(state.sync083?.readError)||state.phase==='error');}
+    finally{
+      reloadBusy083=false;
+      if(!destroyed060&&typeof store.snapshot==='function'){
+        const latest=readView039();
+        // An unchanged revision only advances the check timestamp. Keep the
+        // current editing controls, draft overlay and focus exactly as they are.
+        if(changed===false&&latest.bootstrap===latestSnapshot060?.bootstrap){
+          state={...state,sync083:latest.sync083};renderSync083();
+        }else render(latest);
+      }else renderSync083();
+    }
   }
   function openWrite065(head=state.writeState){
     if(!head)return;

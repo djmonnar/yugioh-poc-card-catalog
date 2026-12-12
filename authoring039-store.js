@@ -140,6 +140,40 @@ export async function normalizeBootstrap039(raw,crypto=globalThis.crypto) {
 
 const BATCH068={HASH,UUID,PROJECT039,clone,equal,key,integer,object,need,safe,validEntity,categoryGroupRows055,categoryGroupOrderRows056,validateAuthoringChange066,rejectionReason065,validationInfo065};
 
+// The anonymous RPC exposes ready decks (without management titles) in
+// authoring044 and public category groups outside authoring. Never persist the
+// normalized object: it combines these public rows with the editor row shape.
+const guestFields277=new Set(['schema','kind','project_id','project_revision','view','permissions','unchanged',
+  'identity','capabilities','authoring','authoring044','game','map_rules052','category_groups055','category_group_order056']);
+const guestGameFields277=new Set(['schema','kind','game_revision','authoring_revision','metadata_revision','identity','source_fingerprint','payload_json']);
+const guestRowFields277=new Set(['entity_type','entity_id','version','state','issues','content']);
+function guestWire277(raw){
+  return raw?.view==='authoring'&&raw.permissions?.can_edit===false&&raw.authoring===null;
+}
+function cacheableGuest277(raw){
+  if(!guestWire277(raw)||raw.unchanged!==false||Object.keys(raw.permissions).length!==1||
+     !Object.keys(raw).every(k=>guestFields277.has(k))||!object(raw.game)||!Object.keys(raw.game).every(k=>guestGameFields277.has(k))||
+     (raw.identity&&!equal(raw.identity,raw.game.identity)))return false;
+  const graph=raw.authoring044;
+  if(graph&&!Object.keys(graph).every(k=>['schema','decks','chapter_roles','starter_list'].includes(k)))return false;
+  const rows=graph?[...graph.decks,...graph.chapter_roles,graph.starter_list]:[];
+  rows.push(...(raw.category_groups055?.groups??[]));
+  if(raw.category_group_order056?.entity)rows.push(raw.category_group_order056.entity);
+  for(const row of rows){
+    if(!Object.keys(row).every(k=>guestRowFields277.has(k))||row.state!=='saved'||!Array.isArray(row.issues)||
+       row.issues.length||Object.hasOwn(row.content,'management_title'))return false;
+  }
+  return true;
+}
+async function decodeGuest277(key,record,crypto){
+  try{
+    if(await digest(record.body,crypto)!==record.checksum)return null;
+    const [scope,raw]=JSON.parse(record.body);
+    if(scope!==key||raw.project_revision!==record.revision||!cacheableGuest277(raw))return null;
+    return await normalizeBootstrap039(raw,crypto);
+  }catch{return null;}
+}
+
 export class AuthoringStore039 {
   // (203) Supabase 전송량: the conditional check runs every 60 s while the tab is shown and someone uses it, every
   // 5 minutes after 10 minutes without a tap or key, never while hidden; showing the tab again checks at once only
@@ -263,6 +297,7 @@ export class AuthoringStore039 {
     if(this.started&&id===(this.user?.id??null)) return;
     const priorCacheKey=this.cacheKey256;
     this.cacheKey256=id&&this.cacheScope256&&this.snapshotCache256?JSON.stringify([this.cacheScope256,PROJECT039,id]):null;
+    this.guestKey277=!id&&this.cacheScope256?JSON.stringify([this.cacheScope256,PROJECT039,null,'public277']):null;
     this.syncSnapshot256=null;this.syncUnavailable256=false;this.cacheEditRevoked256=false;
     this.renderView276=null;this.viewGame039=null;this.rowCopies276=null;
     this.started=true; this.persist(); this.generation++; const generation=this.generation; clearTimeout(this.idleTimer); this.busy=false; this.pendingRevision=null; this.retryRequestId=null; this.retryNotBefore=0; this.conflictInfo=null; this.checkedAt083=null;this.savedAt083=null;this.readError083=null;this.user=session?.user??null; this.queue=[]; this.bootstrap=null; this.fetchedRevision=null; this.phase='loading'; this.error=null; this.emit();
@@ -275,7 +310,7 @@ export class AuthoringStore039 {
         this.syncSnapshot256=cached;
         if(stored&&!cached)void this.clearCachedRead256(key);
       }
-      await this.refresh(!this.syncSnapshot256);
+      await this.refresh(!this.syncSnapshot256&&!this.guestKey277);
       if(generation!==this.generation)return;
       if(this.canEdit083()) { this.restore(); await this.archiveLegacy(); if(generation===this.generation&&this.queue.length) this.schedule(0); }
     }
@@ -294,7 +329,7 @@ export class AuthoringStore039 {
       return this.refresh(force||active.generation!==generation);
     }
     const task={generation,force,pendingAtStart:this.pendingRevision,canFollowAck:false,changed:false,promise:null};this.refreshTask=task;
-    task.promise=this.refreshOnce(force,generation).then(changed=>{task.canFollowAck=true;task.changed=changed===true;}).catch(e=>{if(e.code==='authoring039_stale_read')task.canFollowAck=true;if(generation===this.generation){const message=explain(e);task.changed=this.readError083!==message;this.readError083=message;throw e;}}).finally(()=>{
+    task.promise=this.refreshOnce(force,generation).then(changed=>{task.canFollowAck=true;task.changed=changed===true;return changed;}).catch(e=>{if(e.code==='authoring039_stale_read')task.canFollowAck=true;if(generation===this.generation){const message=explain(e);task.changed=this.readError083!==message;this.readError083=message;throw e;}}).finally(()=>{
       if(this.refreshTask===task){
         this.refreshTask=null;
         if(generation===this.generation&&!this.stopped&&(force||task.changed||task.checkingExposed083))this.emit();
@@ -309,7 +344,12 @@ export class AuthoringStore039 {
     return task.promise;
   }
   async refreshOnce(force,generation) {
-    let next,parts,forceLegacy=force;
+    let next,parts,guestWire,forceLegacy=force;
+    if(this.guestKey277){
+      const guest=await this.readGuest277(force,generation);
+      if(!guest)return false;
+      ({next,guestWire}=guest);
+    }
     if(this.cacheKey256&&!this.syncUnavailable256){
       try{({next,parts}=await this.readParts256(force,generation));}
       catch(error){
@@ -355,9 +395,61 @@ export class AuthoringStore039 {
       }
     }
     if(parts){this.syncSnapshot256=parts;void this.cacheRead256(parts,generation,this.cacheKey256);}
+    if(guestWire&&this.snapshotCache256)void this.cacheGuest277(guestWire,next,generation,this.guestKey277);
     if(this.pendingRevision!==null&&this.fetchedRevision>=this.pendingRevision) this.pendingRevision=null;
     if(!this.queue.length) { changed||=this.phase!=='ready'||this.error!==null;this.phase='ready'; this.error=null; }
     this.checkedAt083=Date.now();this.readError083=null;return changed;
+  }
+  async readGuest277(force,generation){
+    const key=this.guestKey277;
+    let record=force||this.bootstrap||!this.snapshotCache256?null:await readAuthoringCache256(this.snapshotCache256,key);
+    if(generation!==this.generation||this.stopped)return;
+    if(record&&(record.schema!==1||!integer(record.revision)||typeof record.body!=='string'||
+       record.body.length>16000000||!HASH.test(record.checksum))){
+      void this.clearCachedRead256(key);record=null;
+    }
+    const known=force?null:record?.revision??this.fetchedRevision;
+    // Verify the cache while the server checks this revision and access.
+    const request=this.client.rpc('poc_bootstrap039',{p_view:'authoring',p_known_revision:known});
+    const cached=record?decodeGuest277(key,record,this.crypto):null;
+    const result=await request;
+    if(generation!==this.generation||this.stopped)return;
+    if(result.error)throw result.error;
+    if(!guestWire277(result.data)){
+      // A session transition must never display or cache an editor reply.
+      this.readError083='공개 자료를 확인하지 못했습니다. 다시 불러와 주세요.';
+      this.setError(Error(this.readError083));return;
+    }
+    const next=await normalizeBootstrap039(result.data,this.crypto);
+    if(!next.unchanged){
+      // A corrupted high revision would otherwise block the IndexedDB
+      // guard against an older tab replacing a newer snapshot.
+      if(cached&&known>next.project_revision&&!(await cached)&&generation===this.generation&&!this.stopped)
+        void this.clearCachedRead256(key);
+      return {next,guestWire:result.data};
+    }
+    need(next.project_revision===known,'개정 확인 응답이 올바르지 않습니다.');
+    if(!cached)return {next};
+    const restored=await cached;
+    if(generation!==this.generation||this.stopped)return;
+    if(!restored){
+      void this.clearCachedRead256(key);
+      return this.readGuest277(true,generation);
+    }
+    if(next.map_rules052){restored.map_rules052=next.map_rules052;restored.mapRules052=next.mapRules052;}
+    return {next:restored};
+  }
+  async cacheGuest277(raw,next,generation,key){
+    const current=()=>!this.stopped&&generation===this.generation&&key===this.guestKey277&&next===this.bootstrap;
+    try{
+      if(typeof globalThis.requestIdleCallback==='function')
+        await new Promise(resolve=>globalThis.requestIdleCallback(resolve,{timeout:500}));
+      if(!current()||!cacheableGuest277(raw))return;
+      const body=JSON.stringify([key,raw]);
+      if(body.length>16000000)return;
+      const record={schema:1,revision:raw.project_revision,body,checksum:await digest(body,this.crypto)};
+      if(current())await this.snapshotCache256.write(key,record,current);
+    }catch{/* A valid public response remains usable if storage is full. */}
   }
   async readParts256(force,generation){
     const base=this.syncSnapshot256,revision=base?.revision??null;
