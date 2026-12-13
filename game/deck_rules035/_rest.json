@@ -1,9 +1,9 @@
 {
   "baseBindingSha256": "3889a4f651854c23ddb8b03d90841a6c380c8be4a6d4f1858d6fd59e4968586e",
-  "catalogSha256": "47039fb80345bd0877d460917a871fcbc68780f66d39d7ed6a29875887bd9d6e",
+  "catalogSha256": "c6ec2b2ba10d3f31f6109041d5553979824cf1e1d513350bee111cf3f0114b83",
   "engine": "unity-native-035",
   "origin": "online",
   "schema": 1,
-  "sha256": "c2a5503bf9e6f37c11594ce5d424e3d1addd55053f369307171a17d5f05e0d04",
-  "sourceSha256": "9d7308cec98a54ff7d71fbba363589da1eeffea776ab07d1179cbcfc171c89ec"
+  "sha256": "1c7e2cf2dc26005a0f23e35d6bad6539f4bbf64e2b7207c6bf35fb36efbe7bdc",
+  "sourceSha256": "3a3aaa201e1cfc7e950f5fc0586f2fe18aecb6018f547aaad70069cd6aa296b0"
 }

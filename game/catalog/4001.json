@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards279/4001",
+  "attack": -2,
+  "attribute": 1,
+  "categories": [
+    "지원-사이버",
+    "지원-함정",
+    "지원-전투",
+    "소환-함정 몬스터",
+    "소환-마법·함정에서",
+    "발동-공격 선언 시",
+    "발동-엔드 페이즈 시",
+    "효과-뒷면표시",
+    "효과-공격력 설정",
+    "효과-수비력 설정"
+  ],
+  "code": 90440725,
+  "defense": -2,
+  "description": "상대의 메인 페이즈시에 발동할 수 있다. 이 카드는 발동 후, 몬스터 카드(기계족 / 땅 속성 / 레벨 4 / 공격력 ? / 수비력 ?)가 되어, 자신의 몬스터 카드 존에 특수 소환한다. 이 카드를 공격 대상으로 한 상대 몬스터의 공격 선언시, 이 카드의 공격력 / 수비력은 상대 공격 몬스터와 같은 수치가 된다. 이 카드는 상대의 엔드 페이즈시에 마법 & 함정 카드 존에 세트된다. 이 카드는 함정 카드로도 취급한다.",
+  "draw_enabled": true,
+  "identity_key": "fc67473c9607c9b6ac7b32d139455201706d2c1f85151327d7876299ead8f42c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native279/cards/4001.jpg",
+  "level": 4,
+  "links": [],
+  "name": "사이버 섀도우 가드너",
+  "name_english": "Cyber Shadow Gardna",
+  "native_type": 131076,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32,
+  "rarity": "R",
+  "search_aliases": [
+    "사이버 섀도우 가드너",
+    "Cyber Shadow Gardna"
+  ],
+  "source_id": 4001,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "지속 함정",
+  "web_slot": 3033
+}

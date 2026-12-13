@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards279/4004",
+  "attack": 1900,
+  "attribute": 1,
+  "categories": [
+    "지원-사이버",
+    "지원-전투",
+    "지원-패 버리기",
+    "발동-전투 시",
+    "발동-패에서",
+    "발동-패 버리기",
+    "무효-공격",
+    "효과-공격력 상승",
+    "발동-데미지 스텝 종료 시"
+  ],
+  "code": 64268668,
+  "defense": 1200,
+  "description": "이 카드를 패에서 묘지에 버린다. 자신 필드 위에 존재하는 \"사이버 오우거\" 1장이 실행하는 전투를 1번만 무효로 하고, 다시 다음 전투 종료시까지 공격력은 2000 포인트 올린다. 이 효과는 상대 턴에도 발동할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "c6c389ed2e09de0345334a31dc80df538e21ad4ce7f241f8a7e57f7aed244074",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native279/cards/4004.jpg",
+  "level": 5,
+  "links": [],
+  "name": "사이버 오우거",
+  "name_english": "Cyber Ogre",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32,
+  "rarity": "R",
+  "search_aliases": [
+    "사이버 오우거",
+    "Cyber Ogre"
+  ],
+  "source_id": 4004,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3036
+}

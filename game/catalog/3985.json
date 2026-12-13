@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards279/3985",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-푸른눈",
+    "지원-블랙매지션",
+    "지원-카운터·무효",
+    "무효-몬스터효과"
+  ],
+  "code": 22634473,
+  "defense": 0,
+  "description": "이 카드명의 카드는 1턴에 1장밖에 발동할 수 없다.\n①: 자신 필드에 \"푸른 눈의 백룡\"이나 \"블랙 매지션\"이 존재할 경우에 발동할 수 있다. 상대 필드의 모든 앞면 표시 몬스터의 효과는 턴 종료시까지 무효화된다.",
+  "draw_enabled": true,
+  "identity_key": "2ba98766c7c5890f150bafc87bb76892b4cdafa1641808764c6af979b28c11a2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native279/cards/3985.jpg",
+  "level": 0,
+  "links": [],
+  "name": "대치의 숙명",
+  "name_english": "Destined Rivals",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "대치의 숙명",
+    "Destined Rivals"
+  ],
+  "source_id": 3985,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3017
+}

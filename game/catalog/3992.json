@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards279/3992",
+  "attack": 800,
+  "attribute": 16,
+  "categories": [
+    "지원-푸른눈",
+    "지원-빛 속성",
+    "지원-튜너",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "발동-소환 시",
+    "발동-일반 소환 시",
+    "소환-패에서",
+    "효과-묘지로 보내기"
+  ],
+  "code": 72855441,
+  "defense": 1300,
+  "description": "\"파란 눈의 호인\"의 ②의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드가 일반 소환에 성공했을 때에 발동할 수 있다. 패에서 빛 속성 / 레벨 1 튜너 1장을 특수 소환한다.\n②: 자신 필드의 효과 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 묘지로 보내고, 패에서 \"푸른 눈\" 몬스터 1장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "390771097be8e37208e1553953a9ed1a9e6f9cf9a9fa0f605b0c310c650d461e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native279/cards/3992.jpg",
+  "level": 1,
+  "links": [],
+  "name": "파란 눈의 호인",
+  "name_english": "Protector with Eyes of Blue",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "R",
+  "search_aliases": [
+    "파란 눈의 호인",
+    "Protector with Eyes of Blue"
+  ],
+  "source_id": 3992,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 몬스터",
+  "web_slot": 3024
+}
