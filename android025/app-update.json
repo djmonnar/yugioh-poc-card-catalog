@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.179",
-  "versionCode": 198,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.179/YGOClassicExpedition-0.18.179-arm64.apk",
-  "sizeBytes": 1313042577,
-  "sha256": "c84a8d5905c96841d1e6750bce4541f8261b5709e8191fc067693005f09027c0",
-  "releaseNotes": "시작 덱을 열고 검색할 때와 덱·카드함을 오갈 때 대기 시간을 줄였습니다. 타이틀과 업데이트, 원정 기록, 시작 덱 화면을 새롭게 꾸몄습니다. 공격 대상을 가리키면 양쪽 카드에 전투 중 적용되는 공격력과 수비력이 표시됩니다."
+  "versionName": "0.18.180",
+  "versionCode": 199,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.180/YGOClassicExpedition-0.18.180-arm64.apk",
+  "sizeBytes": 1327792649,
+  "sha256": "960e7079cb721fa37fa7d1164a3885baaef435982b10274dcce283be97c661ec",
+  "releaseNotes": "푸른 눈과 사이버 오우거 카드 23장을 추가했습니다. 첫 선물 화면을 새롭게 꾸미고 빈 원정 슬롯에 선택한 카드 뒷면을 표시합니다. 전투에서는 이전 일반전·엘리트전·보스전 음악을 재생합니다."
 }
