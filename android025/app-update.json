@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.181",
-  "versionCode": 200,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.181/YGOClassicExpedition-0.18.181-arm64.apk",
-  "sizeBytes": 1327806049,
-  "sha256": "31780c7932108e14f6530d5e662e6d387a449cf2413809cea09421aa2c29e01d",
-  "releaseNotes": "상대가 의식·융합 소환을 앞두고 마지막 몬스터 존을 먼저 채우는 실수를 줄였습니다. 싱크로 소환에 필요한 몬스터를 꺼낼 수 있으면 그 조합도 고려합니다."
+  "versionName": "0.18.182",
+  "versionCode": 201,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.182/YGOClassicExpedition-0.18.182-arm64.apk",
+  "sizeBytes": 1327855449,
+  "sha256": "7f44bd9acceea3527135a90513b21bdd53867bb40eeee442da8385ab5b15309f",
+  "releaseNotes": "전투 피격과 파괴 연출을 강화하고 선택지 두 개를 나란히 배치했습니다. AI의 방어와 소환 판단, 상점 잠금·판매·선호 종족, 카드 정보와 전투 기록을 개선했습니다. 첫 로딩과 저장 중 중복 작업을 줄였습니다."
 }
