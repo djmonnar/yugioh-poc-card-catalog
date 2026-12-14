@@ -180,7 +180,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       }catch(error){scopeError=error.message||'함께 저장할 항목을 확인해 주세요.';}
       const items=(summary?.items??[]).filter(item=>keys.some(key=>key.type===item.type&&key.id===item.id)),dirty=Boolean(scope.localDirty068)||items.some(item=>item.dirty===true),conflicted=items.some(item=>item.conflicts?.length),structural=scopeError||items.find(item=>item.structuralConflict)?.structuralConflict;
       const busy=Boolean(summary?.saving||summary?.submittedCount||currentState?.pending>0),blocked=Boolean(currentState?.error||['loading','error','conflict','invalid'].includes(currentState?.phase));
-      const reason=!currentState?.canEdit?'편집 계정으로 로그인해 주세요.':busy?'저장 결과를 확인하고 있습니다.':blocked?'먼저 기존 저장 오류나 DB 연결을 확인해 주세요.':conflicted?'이 항목의 DB 내용이 바뀌었습니다. 사용할 내용을 골라 주세요.':structural||(!dirty?'저장할 변경이 없습니다.':'수정한 내용은 저장을 눌러 반영하세요.');
+      const reason=!currentState?.canEdit?'편집 계정으로 로그인해 주세요.':busy?'저장 결과를 확인하고 있습니다.':blocked?(currentState?.phase==='error'&&!currentState?.pending?'상단의 다시 연결을 눌러 최신 자료를 확인해 주세요.':'먼저 기존 저장 오류나 DB 연결을 확인해 주세요.'):conflicted?'이 항목의 DB 내용이 바뀌었습니다. 사용할 내용을 골라 주세요.':structural||(!dirty?'저장할 변경이 없습니다.':'수정한 내용은 저장을 눌러 반영하세요.');
       save.disabled=!currentState?.canEdit||busy||blocked||conflicted||Boolean(structural)||!dirty;save.title=save.disabled?reason:'';
       const scoped=scope.deckSetup068!=null||scope.routes071!=null;
       const scopeHint=scoped&&!save.disabled&&items.length?' · '+items.length+'개 항목'+(items.some(item=>item.type==='character')?' (공용 특성 포함)':''):'';
@@ -863,7 +863,9 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   function deckPanel(host){
     host.classList.add('au-deck-studio276');
     const composition=compositionMode044(currentState);
-    title(host,'덱 만들기');
+    const heading=el('div',null,'au-deck-heading297');
+    title(heading,'덱 만들기');
+    host.append(heading);
     const decks=entities039(currentState).filter(e=>e.entity_type==='deck'&&!e.deleted),characters=characterProfiles(),tools=el('div',null,'au-toolbar');
     if(!decks.some(e=>e.entity_id===selected.get('decks')))selected.set('decks',decks[0]?.entity_id);
     // 170: a searchable list replaces the long native dropdown (up to 1,536 decks).
@@ -963,7 +965,25 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       if(!filters.has('deck-view:'+id))filters.set('deck-view:'+id,'deck');
       return onNavigate('decks',id);
     }
-    const create=button('새 덱',async()=>{const owner=latestState068().user?.id??null;if(localDeckSetup068?.hasLocal)await localDeckSetup068.prepare();if((latestState068().user?.id??null)!==owner||!latestState068().canEdit)throw Error('로그인 계정이 바뀌었습니다. 현재 화면에서 새 덱을 다시 만들어 주세요.');const id=`deck-${crypto.randomUUID()}`,c=composition?characters.find(row=>row.profile_id==='yugi'):characters[0];selected.set('decks',id);const result=await onChange('deck',id,{name:composition?'새 덱':'새 상대',deck_name:'새 덱',profile_id:c?.profile_id??'yugi',art_key:c?.art_key??'CharacterPresentation012/images/yugi/start',banlist_enabled:false,main:[],extra:[],lp_bonus:0,opening_draw_bonus:0,skills:[],...(currentState.bootstrap?.capabilities?.entities?.deck?.fields?.shared_character_id?{shared_character_id:null,shared_skill_profile_id:null,use_shared_skills:false}:{})},{operation:'create'});if((latestState068().user?.id??null)===owner)await onNavigate('decks',id);return result;},currentState.manualSave060?'':'au-primary');create.disabled=!currentState.canEdit;tools.append(create);
+    const create=button('새 덱',async()=>{
+      if(create.disabled)return;
+      const owner=latestState068().user?.id??null;
+      create.disabled=true;
+      try{
+        if(localDeckSetup068?.hasLocal)await localDeckSetup068.prepare();
+        const state=latestState068();
+        if((state.user?.id??null)!==owner||!state.canEdit)throw Error('로그인 계정이 바뀌었습니다. 현재 화면에서 새 덱을 다시 만들어 주세요.');
+        if(state.phase==='error'||state.error)throw Error('다시 연결한 뒤 새 덱을 만들어 주세요.');
+        const id=`deck-${crypto.randomUUID()}`,c=composition?characters.find(row=>row.profile_id==='yugi'):characters[0];
+        await onChange('deck',id,{name:composition?'새 덱':'새 상대',deck_name:'새 덱',profile_id:c?.profile_id??'yugi',art_key:c?.art_key??'CharacterPresentation012/images/yugi/start',banlist_enabled:false,main:[],extra:[],lp_bonus:0,opening_draw_bonus:0,skills:[],...(currentState.bootstrap?.capabilities?.entities?.deck?.fields?.shared_character_id?{shared_character_id:null,shared_skill_profile_id:null,use_shared_skills:false}:{})},{operation:'create'});
+        if((latestState068().user?.id??null)===owner)await chooseDeck170(id);
+      }finally{
+        const state=latestState068();
+        create.disabled=!state.canEdit||state.phase==='error'||Boolean(state.error);
+      }
+    },'au-primary');
+    create.disabled=!currentState.canEdit||currentState.phase==='error'||Boolean(currentState.error);
+    heading.append(create);
     // 170: deck files. Import rebuilds the composition with changeDeckCard039 and
     // stages a new deck through the normal create path; nothing is written directly.
     const importInput170=el('input'),importDeck170=button('덱 파일 가져오기',()=>{if(!latestState068().canEdit)throw Error('편집 계정으로 로그인해 주세요.');importInput170.click?.();});

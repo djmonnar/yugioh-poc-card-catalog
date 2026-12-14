@@ -50,6 +50,32 @@ test('queued edits during an in-flight request keep server versions and preserve
 test('reload recovers only unfinished typed write and uses database baseline',async t=>{
  const storage=new Storage(),first=await setup({storage});first.store.patch('deck','deck',{name:'복구'});first.store.stop();const second=await setup({storage});t.after(()=>second.store.stop());assert.equal(second.store.snapshot().entities[0].content.name,'복구');assert.equal(second.store.snapshot().bootstrap.authoring.entities[0].content.name,'원래 덱');await second.store.drain();assert.equal(second.state.rows[0].content.name,'복구');
 });
+test('a failed first read preserves and restores a frozen outbox on reconnect',async t=>{
+  const first=await setup(),{client,state,storage}=first;
+  state.once=()=>({error:{code:'57014',message:'statement timeout'}});
+  first.store.patch('deck','deck',{name:'서버 응답 대기'});
+  await first.store.drain();first.store.stop();
+  const body=clone(first.store.queue[0].body),outbox=first.store.outboxKey();
+  assert.match(first.store.error,/저장 요청/);
+  const rpc=client.rpc;
+  let offline=true;
+  client.rpc=(name,args)=>offline?{error:{code:'57014',message:'statement timeout'}}:rpc(name,args);
+  const next=new AuthoringStore039({client,storage,crypto:webcrypto,events:{},pollMs:60000});
+  t.after(()=>next.stop());
+  await assert.rejects(next.start(),{code:'57014'});
+  assert.doesNotMatch(next.error,/저장 요청/);
+  next.persist();
+  assert.deepEqual(JSON.parse(storage.getItem(outbox)).items[0].body,body);
+  offline=false;
+  await next.retry();
+  assert.ok(next.poll);
+  assert.deepEqual(next.queue[0].body,body);
+  assert.equal(next.snapshot().entities[0].content.name,'서버 응답 대기');
+  await next.drain();
+  assert.deepEqual(state.calls.filter(c=>c.name==='poc_apply_intent039').map(c=>c.args.p_intent),[body,body]);
+  assert.equal(next.queue.length,0);
+  assert.equal(state.rows[0].content.name,'서버 응답 대기');
+});
 test('legacy recovery never reads auth/session/player keys and leaves originals intact',async t=>{
  const storage=new Storage({'poc-ai-decks-v1':'{"draft":[]}', 'poc-ai-editor-auth-v1':'PRIVATE_AUTH','yugioh-classic-roguelite-v1':'PLAYER_SAVE'}),{store,state}=await setup({storage});t.after(()=>store.stop());assert.equal(store.queue.length,1);assert.equal(store.queue[0].type,'recovery_archive');assert.equal(store.queue[0].fields.raw_json,'{"draft":[]}');await store.drain();assert.equal(state.rows.find(r=>r.entity_type==='recovery_archive').content.origin,'browser');assert.equal(storage.getItem('poc-ai-editor-auth-v1'),'PRIVATE_AUTH');assert.ok(!JSON.stringify(store.snapshot()).includes('PRIVATE_AUTH'));assert.ok(!LEGACY_CREATION_KEYS039.includes('yugioh-classic-roguelite-v1'));
 });

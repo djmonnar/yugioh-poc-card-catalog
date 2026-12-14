@@ -250,7 +250,9 @@ test('the chapter footer hides only when idle and remains available for drafts, 
  lp.blur();shell.navigate('decks','deck-a');edit(field041(root,'덱 이름'),'다른 메뉴에서 고친 덱');await flush();shell.navigate('chapters');assert.equal(footer.hidden,false);assert.equal(shell.drafts060.summary().dirtyCount,2);
  button041(footer,'변경 사항 저장').click();await flush();assert.equal(footer.hidden,false);assert.equal(store.snapshot().pending,1);assert.equal(button041(footer,'저장 확인 중…').disabled,true);
  await store.drain();await flush();assert.equal(shell.drafts060.summary().saving,false);assert.equal(shell.drafts060.summary().dirtyCount,0);assert.equal(store.snapshot().pending,0);assert.equal(remote.writes.length,1);assert.deepEqual(remote.writes[0].changes.map(change=>change.entity_type),['deck','chapter_role']);assert.equal(footer.hidden,true);assert.equal(app.classList.contains('au-chapter-idle066'),true);
- store.setError(Error('합성 서버 연결 오류'));await flush();assert.equal(store.snapshot().pending,0);assert.equal(footer.hidden,false,'A server error remains visible even with no local drafts');assert.equal(app.classList.contains('au-chapter-idle066'),false);store.retry();await flush();assert.equal(footer.hidden,true);
+ store.setError(Error('합성 서버 연결 오류'));await flush();assert.equal(store.snapshot().pending,0);assert.equal(footer.hidden,false,'A server error remains visible even with no local drafts');assert.equal(app.classList.contains('au-chapter-idle066'),false);
+ const reconnect=store.retry();assert.equal(footer.hidden,false,'Keep the error visible until the server confirms the current revision');
+ await reconnect;await flush();assert.equal(footer.hidden,true);
  void store.patch('deck','deck-a',{deck_name:'저장 대기 덱'});await flush();assert.equal(store.snapshot().pending,1);assert.equal(footer.hidden,false,'An existing queued write keeps the footer visible');assert.equal(app.classList.contains('au-chapter-idle066'),false);
 });
 

@@ -10,7 +10,7 @@ const row={entity_type:'deck',entity_id:'deck',version:1,state:'saved',issues:[]
 const turns={deck_rules035:{},opponents:{},starters:{},content022:{},meta017:{},characters:[],shop_rules:{}};
 
 function fixture(){
-  const remote={revision:1,cards,canEdit:true,calls:[],user:'editor',mutateDelta:null,beforeRead:null,rpcError:null};
+  const remote={revision:1,cards,row,canEdit:true,calls:[],user:'editor',mutateDelta:null,beforeRead:null,rpcError:null};
   const session=()=>({user:{id:remote.user}});
   const client={auth:{getSession:async()=>({data:{session:session()}})},rpc:async(name,args)=>{
     const call={name,args};remote.calls.push(call);
@@ -19,7 +19,7 @@ function fixture(){
     const payload={catalog:remote.cards,...turns},payload_json=JSON.stringify(payload);
     const identity={schema:1,kind:'unified039-bootstrap',project_id:PROJECT039,view:'authoring',project_revision,permissions};
     const game={schema:1,kind:'poc-unified-game039',authoring_revision:project_revision,game_revision:project_revision,metadata_revision:String(project_revision),identity:IDENTITY039,source_fingerprint:hash(payload_json)};
-    const full={...identity,unchanged:false,authoring:permissions.can_edit?{entities:[row]}:null,game:{...game,payload_json}};
+    const full={...identity,unchanged:false,authoring:permissions.can_edit?{entities:[remote.row]}:null,game:{...game,payload_json}};
     if(name===bootstrap)return {data:full};
     assert.equal(name,sync);
     if(remote.rpcError)return {error:remote.rpcError};
@@ -32,7 +32,7 @@ function fixture(){
     const fields={...full,game,authoring:permissions.can_edit?{}:null};
     const source=[...Object.entries(fields).map(([k,v])=>[`b:${k}`,v]),
       ...Object.entries(turns).map(([k,v])=>[`g:${k}`,v]),...remote.cards.map(card=>[`c:${card.source_id}`,card])];
-    if(permissions.can_edit)source.push(['e:0',[row]]);
+    if(permissions.can_edit)source.push(['e:0',[remote.row]]);
     const entries=source.map(([key,value])=>{const body=JSON.stringify(value);return [key,hash(body),body];});
     const keys=new Set(entries.map(part=>part[0]));
     const data={schema:1,kind:'unified039-authoring-parts256',base_revision:args.p_known_revision,project_revision,permissions,
@@ -146,6 +146,65 @@ test('a transient sync error leaves the stored fragments available for the next 
   f.remote.rpcError=null;await second.refresh();
   assert.deepEqual(f.remote.calls.map(call=>call.name),[sync,sync,bootstrap,sync]);
   assert.deepEqual(f.remote.calls.at(-1).args,{p_known_revision:1,p_known_parts:null});
+});
+
+test('a saved deck followed by two 57014 reads stays committed and retries only the read',async t=>{
+  const f=fixture(),store=f.create({idleRefreshMs:1,debounceMs:60000});
+  t.after(()=>store.stop());
+  const cached=f.nextWrite();await store.start();await cached;
+  const rpc=store.client.rpc,requests=[],timeout={code:'57014',message:'statement timeout'};
+  let failed=true;
+  store.client.rpc=async(name,args)=>{
+    requests.push(name);
+    if(name==='poc_apply_intent039'){
+      f.remote.revision=2;
+      f.remote.row={...row,version:2,content:{...row.content,name:'수정한 덱'}};
+      return {data:{schema:1,kind:'unified039-write-ack',request_id:args.p_intent.request_id,
+        applied_revision:2,observed_project_revision:2,game_revision:2,game_source_fingerprint:'0'.repeat(64),
+        entities:[f.remote.row]}};
+    }
+    if(failed)return {error:timeout};
+    return rpc(name,args);
+  };
+  const firstError=new Promise(resolve=>store.subscribe(s=>{if(s.phase==='error')resolve(s);}));
+  const saved=store.patch('deck','deck',{name:'수정한 덱'});await store.drain();await saved;
+  store.idleTimer.ref();
+  const failedRead=await firstError;
+  assert.deepEqual(requests,['poc_apply_intent039',sync,bootstrap]);
+  assert.match(failedRead.error,/저장은 완료/);
+  assert.doesNotMatch(failedRead.error,/저장 요청|같은 요청/);
+  assert.equal(failedRead.error,failedRead.sync083.readError);
+  assert.equal(failedRead.pending,0);assert.equal(failedRead.writeState,null);
+  assert.equal(failedRead.entities[0].content.name,'수정한 덱');
+  assert.equal(f.readCache.size,1);
+  const retry=store.retry();
+  assert.equal(store.phase,'error');assert.equal(store.error,failedRead.error);
+  await retry;
+  assert.equal(store.phase,'error');assert.equal(store.pendingRevision,2);
+  failed=false;await store.retry();
+  assert.deepEqual(requests,['poc_apply_intent039',sync,bootstrap,sync,bootstrap,sync]);
+  assert.equal(store.phase,'ready');assert.equal(store.pendingRevision,null);
+  assert.equal(store.getRow('deck','deck').content.name,'수정한 덱');
+  assert.equal(store.snapshot().sync083.savedAt,failedRead.sync083.savedAt);
+  assert.equal(store.snapshot().sync083.readError,null);
+});
+
+test('retry after an ordinary poll timeout requires a fresh server check even with no pending revision',async t=>{
+  const f=fixture(),store=f.create();t.after(()=>store.stop());
+  const cached=f.nextWrite();await store.start();await cached;
+  const timeout={code:'57014',message:'statement timeout'};
+  f.remote.rpcError=timeout;
+  f.remote.beforeRead=({name})=>{if(name===bootstrap)throw timeout;};
+  const error=new Promise(resolve=>store.subscribe(s=>{if(s.phase==='error')resolve(s);}));
+  store.pollOnce170();
+  const snapshot=await error;
+  assert.match(snapshot.error,/최신 자료/);assert.doesNotMatch(snapshot.error,/저장/);
+  assert.equal(store.pendingRevision,null);
+  await store.retry();assert.equal(store.phase,'error');assert.equal(store.error,snapshot.error);
+  f.remote.rpcError=null;await store.retry();
+  assert.deepEqual(f.remote.calls.map(call=>call.name),[sync,sync,bootstrap,sync,bootstrap,sync]);
+  assert.equal(store.phase,'ready');assert.equal(store.error,null);
+  assert.equal(store.snapshot().sync083.savedAt,null);
 });
 
 test('a corrupt stored checksum starts a fresh fragments read',async t=>{

@@ -1,4 +1,7 @@
 /* Deck studio. Keep the same palette and controls as the catalogue. */
+.au-app .au-deck-heading297{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.au-app .au-deck-heading297 h1{margin:0}
+.au-app .au-deck-heading297 > button{width:auto;min-height:46px;min-width:88px;padding:8px 16px;white-space:nowrap}
 .au-app .au-shortcuts276{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;align-items:start;margin:8px 0 12px}
 .au-app .au-shortcuts276 > button,.au-app .au-shortcuts276 summary{font-size:.94rem;min-height:46px;padding:8px 4px;text-align:center;white-space:normal;word-break:keep-all}
 .au-app .au-shortcuts276 .au-deck-files276{margin:0}

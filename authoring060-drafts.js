@@ -173,6 +173,7 @@ export class AuthoringDrafts060 {
     if(!this.owner||!this.state?.canEdit)return '편집 계정으로 로그인해 주세요.';
     if(this.state.phase==='invalid')return '기존 저장 요청이 거절됐습니다. 상단 안내에서 초안으로 돌려 수정해 주세요.';
     if(this.state.pending>0)return '기존 저장 요청이 끝난 뒤 초안을 저장해 주세요. 대기 중인 요청은 그대로 유지됩니다.';
+    if(this.state.phase==='error'&&!this.state.pending)return '상단의 다시 연결을 눌러 최신 자료를 확인해 주세요.';
     if(['error','conflict','invalid','loading'].includes(this.state.phase)||this.state.error)return '먼저 기존 저장 오류나 DB 연결을 확인해 주세요.';
     if([...bank.records.values()].some(record=>record.submitted))return '이전 저장 결과를 확인하고 있습니다. 같은 요청의 확인이 끝난 뒤 저장해 주세요.';
     return null;

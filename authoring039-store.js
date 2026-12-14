@@ -50,9 +50,12 @@ function categoryRename039(change){
 function renameCategoryReferences039(names,from,to){
   return [...new Set(names.map(name=>name===from?to:name))];
 }
-function explain(error) {
+function explain(error,{writing=false,saved=false}={}) {
   const message=String(error?.message??error??'DB 연결을 확인해줘.');
-  if(error?.code==='57014'||/statement timeout/i.test(message))return '서버 처리 시간이 초과됐습니다. 저장 요청은 보관되어 있으며 같은 요청으로 다시 확인합니다.';
+  if(error?.code==='57014'||/statement timeout/i.test(message)){
+    if(writing)return '서버 처리 시간이 초과됐습니다. 저장 요청은 보관되어 있으며 같은 요청으로 다시 확인합니다.';
+    return (saved?'저장은 완료됐습니다. ':'')+'최신 자료를 불러오는 시간이 초과됐습니다. 다시 연결을 눌러 주세요.';
+  }
   if(/unified039_duplicate_deck/.test(message+' '+String(error?.details??'')))return '같은 카드 구성의 덱이 이미 있습니다. 기존 덱을 선택해 주세요.';
   if(/unified039_encounter_settings_belong_to_chapter/.test(message+' '+String(error?.details??'')))return '상대 LP와 특성은 장별 적 편성에서 수정해 주세요. 화면을 새로고침하면 새 편집기를 사용할 수 있습니다.';
   if(/unified039_editor_required/.test(message))return '편집 권한을 확인하지 못했어. 편집 계정으로 다시 로그인해줘.';
@@ -236,7 +239,7 @@ export class AuthoringStore039 {
       const next={...(i<0?{entity_type:q.type,entity_id:q.id,version:0,state:'draft',issues:[]}:entities[i]),content:{...(entities[i]?.content??{}),...clone(q.fields)},pending:true};
       if(i<0) entities.push(next); else entities[i]=next;
     }
-    const status=this.phase==='conflict'?'현재 DB와 저장 대기분을 확인해 주세요.':this.phase==='invalid'?'수정할 값을 확인해줘.':this.phase==='error'?'저장을 다시 시도할게.':this.busy?'저장 중…':this.queue.length?'변경 사항 저장 대기 중…':this.phase==='loading'?'제작 데이터 불러오는 중…':'자동 저장됨';
+    const status=this.phase==='conflict'?'현재 DB와 저장 대기분을 확인해 주세요.':this.phase==='invalid'?'수정할 값을 확인해줘.':this.phase==='error'?(this.queue.length?'저장을 다시 시도할게.':'연결 확인 필요'):this.busy?'저장 중…':this.queue.length?'변경 사항 저장 대기 중…':this.phase==='loading'?'제작 데이터 불러오는 중…':'자동 저장됨';
     const head=this.queue[0],primary=head?batchChanges068(head)[0]:null,batchState=batchWriteState068(head),writeFields=batchFields068(head),writeState=head?{entityType:primary.type,entityId:primary.id,operation:primary.operation,fields:writeFields,phase:this.phase,rejected:head.rejected===true,uncertain:this.phase==='error'&&Boolean(head.body),...batchState,...(head.rejected?{validation:{...validationInfo065(head.rejectionReason,writeFields),...batchState}}:{}),...(this.phase==='conflict'&&this.conflictInfo?{conflict:clone(this.conflictInfo)}:{})}:null;
     // Rendering and validation share a detached immutable game projection. The
     // regular snapshot stays fully detached for consumers that edit a copy.
@@ -251,7 +254,8 @@ export class AuthoringStore039 {
   getRow(type,id) { return this.bootstrap?.authoring?.entities?.find(e=>e.entity_type===type&&e.entity_id===id); }
   outboxKey() { return this.user?`poc-authoring039-outbox:${this.user.id}`:null; }
   persist() {
-    if(!this.outboxKey()) return;
+    // A failed first read has not restored this account's outbox yet.
+    if(!this.outboxKey()||(!this.bootstrap&&!this.queue.length)) return;
     try { this.storage?.setItem(this.outboxKey(),JSON.stringify({schema:1,items:this.queue.map(({resolve,...q})=>q)})); }
     catch { this.error='이 기기에 저장 대기분을 보관할 수 없어. DB 연결이 돌아올 때까지 이 창을 유지해줘.'; }
   }
@@ -276,8 +280,14 @@ export class AuthoringStore039 {
     let result;try { result=await this.client.auth.getSession(); if(result.error) throw result.error; }
     catch(error) { this.setError(error); throw error; }
     await this.acceptSession(result.data?.session??null);
-    if(this.pollMs&&!this.poll) { this.poll=setInterval(()=>this.tick203(),this.pollMs); this.poll.unref?.(); this.visibility?.addEventListener?.('visibilitychange',this.visible170); for(const type of ['pointerdown','keydown'])this.events.addEventListener?.(type,this.activity203,{capture:true,passive:true}); }
     return this;
+  }
+  startPolling170(){
+    if(this.stopped||!this.watching||!this.pollMs||this.poll)return;
+    this.poll=setInterval(()=>this.tick203(),this.pollMs);
+    this.poll.unref?.();
+    this.visibility?.addEventListener?.('visibilitychange',this.visible170);
+    for(const type of ['pointerdown','keydown'])this.events.addEventListener?.(type,this.activity203,{capture:true,passive:true});
   }
   // The periodic check is a conditional read (p_known_revision): an unchanged
   // DB answers without entities or game payload. Hidden tabs skip it and check
@@ -290,7 +300,7 @@ export class AuthoringStore039 {
   pollOnce170(){
     const generation=this.generation;
     if(this.stopped||this.busy||this.queue.length||this.hidden170())return;
-    this.refresh().catch(e=>{if(generation===this.generation)this.setError(e);});
+    this.refresh().catch(e=>{if(generation===this.generation&&!this.queue.length)this.setError(e);});
   }
   async acceptSession(session) {
     const id=session?.user?.id??null;
@@ -311,8 +321,6 @@ export class AuthoringStore039 {
         if(stored&&!cached)void this.clearCachedRead256(key);
       }
       await this.refresh(!this.syncSnapshot256&&!this.guestKey277);
-      if(generation!==this.generation)return;
-      if(this.canEdit083()) { this.restore(); await this.archiveLegacy(); if(generation===this.generation&&this.queue.length) this.schedule(0); }
     }
     catch(e) { if(generation===this.generation){this.setError(e);throw e;} }
   }
@@ -329,7 +337,7 @@ export class AuthoringStore039 {
       return this.refresh(force||active.generation!==generation);
     }
     const task={generation,force,pendingAtStart:this.pendingRevision,canFollowAck:false,changed:false,promise:null};this.refreshTask=task;
-    task.promise=this.refreshOnce(force,generation).then(changed=>{task.canFollowAck=true;task.changed=changed===true;return changed;}).catch(e=>{if(e.code==='authoring039_stale_read')task.canFollowAck=true;if(generation===this.generation){const message=explain(e);task.changed=this.readError083!==message;this.readError083=message;throw e;}}).finally(()=>{
+    task.promise=this.refreshOnce(force,generation).then(changed=>{task.canFollowAck=true;task.changed=changed===true;return changed;}).catch(e=>{if(e.code==='authoring039_stale_read')task.canFollowAck=true;if(generation===this.generation){const message=this.readFailure083(e);task.changed=this.readError083!==message;this.readError083=message;throw e;}}).finally(()=>{
       if(this.refreshTask===task){
         this.refreshTask=null;
         if(generation===this.generation&&!this.stopped&&(force||task.changed||task.checkingExposed083))this.emit();
@@ -376,6 +384,7 @@ export class AuthoringStore039 {
       }
     }
     if(generation!==this.generation||this.stopped)return;
+    const firstRead=!this.bootstrap;
     let changed=!next.unchanged||this.readError083!==null;
     if(!next.unchanged) {
       if(this.bootstrap&&next.project_revision<this.bootstrap.project_revision){const error=Error('이전 DB 개정이 도착했어. 다시 확인할게.');error.code='authoring039_stale_read';throw error;}
@@ -398,7 +407,16 @@ export class AuthoringStore039 {
     if(guestWire&&this.snapshotCache256)void this.cacheGuest277(guestWire,next,generation,this.guestKey277);
     if(this.pendingRevision!==null&&this.fetchedRevision>=this.pendingRevision) this.pendingRevision=null;
     if(!this.queue.length) { changed||=this.phase!=='ready'||this.error!==null;this.phase='ready'; this.error=null; }
-    this.checkedAt083=Date.now();this.readError083=null;return changed;
+    this.checkedAt083=Date.now();this.readError083=null;
+    // The first authorized read can succeed on retry or manual reload after
+    // start() failed. Restore once, before exposing an empty editable queue.
+    if(firstRead&&this.canEdit083()){
+      this.restore();
+      await this.archiveLegacy();
+      if(generation===this.generation&&this.queue.length)this.schedule(0);
+    }
+    if(firstRead&&generation===this.generation)this.startPolling170();
+    return changed;
   }
   async readGuest277(force,generation){
     const key=this.guestKey277;
@@ -544,11 +562,18 @@ export class AuthoringStore039 {
     const generation=this.generation;
     this.idleTimer=setTimeout(()=>{
       if(this.stopped||this.busy||this.queue.length||this.pendingRevision===null) return;
-      this.refresh().catch(e=>{if(!this.stopped&&generation===this.generation)this.setError(e);});
+      this.refresh().catch(e=>{if(!this.stopped&&generation===this.generation&&!this.queue.length)this.setError(e);});
     },this.idleRefreshMs);
     this.idleTimer?.unref?.();
   }
-  setError(error) { this.phase='error'; this.error=explain(error); this.emit(); }
+  readFailure083(error) {
+    return explain(error,{saved:!this.queue.length&&this.savedAt083!==null&&this.pendingRevision!==null});
+  }
+  setError(error) {
+    this.phase='error';
+    this.error=this.queue[0]?.body?explain(error,{writing:true}):this.readFailure083(error);
+    this.emit();
+  }
   async drain() {
     if(this.busy||!this.queue.length||!this.canEdit083()||['conflict','invalid'].includes(this.phase)||this.stopped) return;
     if(this.queue[0].batch068===true)return drainBatch068(this,BATCH068);
@@ -665,7 +690,16 @@ export class AuthoringStore039 {
     this.phase=this.queue[0]?.rejected?'invalid':this.queue.length?'pending':'ready';this.error=this.phase==='invalid'?validationInfo065(this.queue[0].rejectionReason,batchFields068(this.queue[0])).message:null;
     this.persist();this.emit();this.schedule(0);return record;
   }
-  retry() { if(this.phase==='conflict'||this.phase==='invalid')return; this.retryNotBefore=0; this.error=null; const generation=this.generation;if(!this.started)return this.start().catch(e=>{if(generation===this.generation)this.setError(e);}); if(!this.bootstrap)return this.refresh(true).catch(e=>{if(generation===this.generation)this.setError(e);}); if(!this.queue.length&&this.pendingRevision!==null)return this.refresh().catch(e=>{if(generation===this.generation)this.setError(e);}); this.phase=this.queue.length?'pending':'ready'; this.schedule(0); this.emit(); }
+  retry() {
+    if(this.phase==='conflict'||this.phase==='invalid')return;
+    const generation=this.generation;
+    const failed=e=>{if(generation===this.generation&&!this.stopped&&!this.queue.length)this.setError(e);};
+    if(!this.started)return this.start().catch(failed);
+    // A read failure has no frozen write to resend. Keep the error visible
+    // and saving blocked until a real server response passes validation.
+    if(!this.bootstrap||!this.queue.length)return this.refresh(!this.bootstrap).catch(failed);
+    this.retryNotBefore=0;this.error=null;this.phase='pending';this.schedule(0);this.emit();
+  }
   resolveConflict(choice) {
     need(this.phase==='conflict'&&this.queue.length,'충돌한 수정이 없어.'); const q=this.queue[0];
     if(q.batch068===true)return resolveBatchConflict068(this,choice,BATCH068);

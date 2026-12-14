@@ -80,6 +80,24 @@ test('restriction labels appear on catalog cards, owned cards and card details',
   ui.panels.openCard(card);const dialog=ui.doc.querySelector('dialog');assert.ok(dialog.textContent.includes('스피드 제한 2'));assert.ok(dialog.textContent.includes('제한'));
 });
 
+test('new deck is visible above the closed tool menu and opens a separate empty draft',async()=>{
+  const {state,deck}=fixture044(),ui=mount(state),before=clone(deck);
+  ui.panels.render('decks',ui.root,state);
+  const start=button041(ui.root,'새 덱');
+  assert.ok(!start.closest('details'));
+  assert.ok(!ui.root.querySelector('.au-deck-files276').open);
+  start.click();start.click();await flush();
+  assert.equal(ui.changes.length,1);
+  const [type,id,fields,options]=ui.changes[0];
+  assert.equal(type,'deck');assert.notEqual(id,deck.entity_id);
+  assert.deepEqual([fields.main,fields.extra],[[],[]]);assert.equal(options.operation,'create');
+  assert.deepEqual(ui.navigations,[['decks',id]]);assert.deepEqual(deck,before);
+  ui.panels.render('decks',ui.root,{...state,phase:'error',error:'timeout'});
+  assert.equal(button041(ui.root,'새 덱').disabled,true);
+  ui.panels.render('decks',ui.root,{...state,canEdit:false,user:null});
+  assert.equal(button041(ui.root,'새 덱').disabled,true);
+});
+
 test('copy creates an independent deck with both card zones, cover and a distinct name',async()=>{
   const {state,deck,role,starter}=fixture044();
   deck.content.management_title='관리 이름';
@@ -89,7 +107,8 @@ test('copy creates an independent deck with both card zones, cover and a distinc
   const before=clone({deck,role,starter}),ui=mount(state);
   ui.panels.render('decks',ui.root,state);
   const copyButton=button041(ui.root,'덱 복사');
-  assert.equal(copyButton.parentNode,button041(ui.root,'새 덱').parentNode);
+  assert.ok(copyButton.closest('.au-deck-files276'));
+  assert.ok(button041(ui.root,'새 덱').closest('.au-deck-heading297'));
   copyButton.click();await flush();
   assert.equal(ui.changes.length,1);
   const [type,id,content,options]=ui.changes[0];
