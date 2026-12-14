@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4020",
+  "attack": 1200,
+  "attribute": 2,
+  "categories": [
+    "지원-개구리",
+    "지원-묘지",
+    "지원-전투",
+    "효과-공격력 상승"
+  ],
+  "code": 49522489,
+  "defense": 800,
+  "description": "이 카드의 공격력은 자신의 묘지에 존재하는 \"올챙이\"의 매수 × 300 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "3b67b15fd091c349cd9e8bd90563b17f1233a882f1ccc34d086fb82555b7f703",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4020.jpg",
+  "level": 3,
+  "links": [],
+  "name": "악마 개구리",
+  "name_english": "Beelze Frog",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "N",
+  "search_aliases": [
+    "악마 개구리",
+    "Beelze Frog"
+  ],
+  "source_id": 4020,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3052
+}

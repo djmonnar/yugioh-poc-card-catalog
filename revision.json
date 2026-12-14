@@ -1,6 +1,6 @@
 {
-  "authoring_revision": 1194,
-  "game_revision": 1194,
+  "authoring_revision": 1198,
+  "game_revision": 1197,
   "identity": {
     "base_catalog_sha256": "b73dd51c78aeab8c9beebf936b46e4cac16040e70df3a7980dec38c40db21e09",
     "catalog035_sha256": "b5f1e9749cec0c1497c5fdcbfb2dc9c64895dcd859f083ec0ec4014580f05308",
@@ -59,6 +59,7 @@
     "catalog272_sha256": "145ce0abd3a540ec027a1952378a37c9de486022cc7fb71a01abd097744b3211",
     "catalog275_sha256": "47039fb80345bd0877d460917a871fcbc68780f66d39d7ed6a29875887bd9d6e",
     "catalog279_sha256": "c6ec2b2ba10d3f31f6109041d5553979824cf1e1d513350bee111cf3f0114b83",
+    "catalog296_sha256": "9871d0f7132d197104dd2b7a5c5d1778b560cb402c6c2b9a0813fc5bad944f0f",
     "native_manifest049_sha256": "843bc3bcebe36bcbfe7f5f6e2584222f5ab67bc5175c590b37d2963839134e7f",
     "native_manifest053_sha256": "205ef763b65335d553c1e5870e84f6237814b65b1481c96de06503684dd455aa",
     "native_manifest067_sha256": "5d671f09f3754cef65f05af7344745372404e8f28ed2e1e15cdafcc409c36d3f",
@@ -114,13 +115,14 @@
     "native_manifest272_sha256": "e6fbfbdc5f089b5d2d19403f66c771d0a6ced5f73d45819505def4b0f619049b",
     "native_manifest275_sha256": "154903c05214359d737924acfd278b9dbc267245c77c453b7cf30bb752ed3db9",
     "native_manifest279_sha256": "3273e4409fddb98d32c0ff3de46411e0cbdbf9b653ec2b1ef0c3bd95d3115708",
+    "native_manifest296_sha256": "c80388d99748735ddbd4f986d286ad5c9e92bb962156a8bf003243d2060b8270",
     "native_manifest_sha256": "4674de031c9e3044c86b90fcd402d9533d9353347802f268863746bf3bd7e4d7"
   },
-  "map_rules_revision": 858,
-  "metadata_revision": "1194",
-  "practice_decks_sha256": "4f6636035ab6b8f12bbe908df12de8f2d097609acc4ac2dbc1b9fb6eac39723c",
+  "map_rules_revision": 1198,
+  "metadata_revision": "1195",
+  "practice_decks_sha256": "1afaa826e479118d270b708caa2836e265844e54ff1df67f5d9fe59fd4c71178",
   "project_id": "ygoclassic-expedition",
-  "project_revision": 1194,
-  "route": "poc_bootstrap279",
-  "source_fingerprint": "89f19ed1f45dd8cfcf87e91c49a1732b7edd92d26926edb2e3e2b1f528ce7d7d"
+  "project_revision": 1198,
+  "route": "poc_bootstrap296",
+  "source_fingerprint": "5e337b918f3440b32bf2cd457c3c0656a7f30ac52ffaad6dfbb1e241a83e5e58"
 }

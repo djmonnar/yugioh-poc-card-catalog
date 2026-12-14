@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4009",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-어류족",
+    "지원-해룡족",
+    "지원-물족",
+    "지원-제외",
+    "지원-패 버리기",
+    "지원-묘지",
+    "발동-패 버리기",
+    "효과-제외샐비지"
+  ],
+  "code": 21507589,
+  "defense": 0,
+  "description": "패를 1장 버리고, 게임에서 제외되어 있는 자신의 어류족 / 해룡족 / 물족 몬스터 2장을 선택하고 발동할 수 있다. 선택한 몬스터를 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "b6e1d8b680b4cea2af944c888b5cb12d31b1bc4fb1e7c94b2b8815858c86f334",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4009.jpg",
+  "level": 0,
+  "links": [],
+  "name": "피시 앤 백스",
+  "name_english": "Fish and Swaps",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "피시 앤 백스",
+    "Fish and Swaps"
+  ],
+  "source_id": 4009,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 3041
+}

@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4007",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-어류족",
+    "지원-해룡족",
+    "지원-물족",
+    "지원-제외",
+    "지원-저레벨",
+    "지원-함정",
+    "발동-제외됐을 때",
+    "효과-덱샐비지"
+  ],
+  "code": 51324455,
+  "defense": 0,
+  "description": "자신 필드 위에 앞면 표시로 존재하는 어류족 / 해룡족 / 물족 몬스터가 게임에서 제외되었을 때에 발동할 수 있다. 자신의 덱에서 레벨 4 이하의 어류족 / 해룡족 / 물족 몬스터 1장을 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "c9fdf0f45cff096cf946bd5d3ffe29aa63ad67afac4cb68defae7bdf75c1da3a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4007.jpg",
+  "level": 0,
+  "links": [],
+  "name": "언더월드 에그 클러치",
+  "name_english": "Underworld Egg Clutch",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "언더월드 에그 클러치",
+    "Underworld Egg Clutch"
+  ],
+  "source_id": 4007,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3039
+}

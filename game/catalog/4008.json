@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4008",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-어류족",
+    "지원-제외",
+    "지원-묘지",
+    "발동-메인 페이즈 1 개시 시",
+    "발동-제외",
+    "효과-덱에서 묘지로 보내기",
+    "효과-묘지로 보내기",
+    "효과-제외",
+    "소환제약"
+  ],
+  "code": 74271714,
+  "defense": 0,
+  "description": "①: 자신 메인 페이즈 1 개시시에, 패를 1장 제외하고 발동할 수 있다. 상대는 패를 2장 제외할 수 있다. 제외하지 않았을 경우, 자신은 이하의 효과를 적용한다.\n●덱에서 어류족 몬스터 2장을 고르고, 전부 묘지로 보내거나 전부 제외한다. 이 턴에, 자신은 어류족 몬스터밖에 특수 소환할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "7d71cef1af545130296fd8b44c8ca3c45ab915fca7f8fbd6004e8ea3901552b2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4008.jpg",
+  "level": 0,
+  "links": [],
+  "name": "피시 앤드 비즈",
+  "name_english": "Fish and Bids",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "피시 앤드 비즈",
+    "Fish and Bids"
+  ],
+  "source_id": 4008,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 3040
+}

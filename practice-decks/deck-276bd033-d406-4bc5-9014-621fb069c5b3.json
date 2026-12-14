@@ -1,0 +1,90 @@
+{
+  "banlist_enabled": true,
+  "extra": [
+    {
+      "count": 3,
+      "identity_key": "94cd6ad334951fd8bc88e823c8a2f49fdee790561c066d6c7d35ce3003943799",
+      "source_id": 4024
+    }
+  ],
+  "id": "deck-276bd033-d406-4bc5-9014-621fb069c5b3",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "4a24dfbd474979f89ddb4a17a03df143270f5fa40c5e4e3ba44274daa4895bf5",
+      "source_id": 4025
+    },
+    {
+      "count": 2,
+      "identity_key": "0f586c879afdb596b2374faf00087949d48e607327b20a196647ccddc4cc6666",
+      "source_id": 4023
+    },
+    {
+      "count": 1,
+      "identity_key": "f9f1135758f994dfd09654364bbe09efa5b95415a113acef7b079a3bfc0e4e74",
+      "source_id": 4022
+    },
+    {
+      "count": 1,
+      "identity_key": "5b97ebbed355212b4a8a8180891f6526a23bc2d17820402797305891025abaef",
+      "source_id": 4021
+    },
+    {
+      "count": 1,
+      "identity_key": "fe470700a8c1161726f879e83eb437cd896a9be959c512c3b8163d92d76a2a4e",
+      "source_id": 4019
+    },
+    {
+      "count": 1,
+      "identity_key": "fe2043722a0ccf9ae87e5ee85be7f310fcbce22edce300cd7eb7169fa7bddde6",
+      "source_id": 4018
+    },
+    {
+      "count": 2,
+      "identity_key": "6e88143a6d19b63d51f9f78d79264941a106691798fb78f1579481304fad7560",
+      "source_id": 1003
+    },
+    {
+      "count": 1,
+      "identity_key": "b586063b0f1cdcb6683c85373df8809914b1f5946f9cda116cd89a01f1530344",
+      "source_id": 2742
+    },
+    {
+      "count": 1,
+      "identity_key": "7ef5b198380f416b5f3ce6e3f214eda58b354613e8e49d240fa5ece1fd4dade2",
+      "source_id": 2743
+    },
+    {
+      "count": 1,
+      "identity_key": "3ecdeaa289ea1e6aefc1b1946b172768343d75542ce8c102a590f706d42803a0",
+      "source_id": 3010
+    },
+    {
+      "count": 2,
+      "identity_key": "1943f64005f7efd3dd4621fb6a29e94ddd8237fb9e6ac9d827c95d05c8f1729e",
+      "source_id": 3009
+    },
+    {
+      "count": 1,
+      "identity_key": "573393acd81aac2b7ef5797bbf5aee9a9893fafccf16010d0c1c9d77799aca92",
+      "source_id": 4026
+    },
+    {
+      "count": 1,
+      "identity_key": "0817007f585fe352c1d5832bd7ba045b1bdb912424c98c8b02ef64cd6e9171ac",
+      "source_id": 2016
+    },
+    {
+      "count": 1,
+      "identity_key": "157126802564b0006076f1563c20e7409b8be9482f1808b39e72bb009f50e4b1",
+      "source_id": 2073
+    },
+    {
+      "count": 1,
+      "identity_key": "e84d94a4fae01c996a8987182984fb3ffa213f361b0ab853eb512074b855dd20",
+      "source_id": 2013
+    }
+  ],
+  "name": "데스개구리",
+  "version": 1197
+}

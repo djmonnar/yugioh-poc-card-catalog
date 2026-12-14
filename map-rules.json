@@ -1,13 +1,13 @@
 {
   "config": {
-    "battle_percent": 60,
+    "battle_percent": 55,
     "elite_percent": 30,
-    "event_percent": 20,
-    "rest_percent": 10,
+    "event_percent": 23,
+    "rest_percent": 12,
     "schema": 1,
     "shop_percent": 10
   },
-  "revision": 858,
+  "revision": 1198,
   "schema": 1,
-  "sha256": "aa209e158c19701f999485c4e3632432b3607ed3fca8bc0a254f21f80453b92e"
+  "sha256": "c2b22bbcd19481545a0d27bfe117cf409319b6f7d0b7a98cc03aa5127909596b"
 }

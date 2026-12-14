@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4021",
+  "attack": 100,
+  "attribute": 2,
+  "categories": [
+    "지원-개구리",
+    "지원-묘지",
+    "지원-제외",
+    "지원-전개",
+    "효과-카드명 변경",
+    "발동-묘지에서",
+    "발동-제외",
+    "소환-묘지",
+    "제약-싱크로 소재 불가"
+  ],
+  "code": 1357146,
+  "defense": 2000,
+  "description": "이 카드는 싱크로 소재로 할 수 없다.\n①: 이 카드는 몬스터 존에 존재하는 한, 카드명을 \"데스 개구리\"로 취급한다.\n②: 이 카드가 묘지에 존재할 경우, 자신 묘지에서 \"개구리\" 몬스터 1장을 제외하고 발동할 수 있다. 이 카드를 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "5b97ebbed355212b4a8a8180891f6526a23bc2d17820402797305891025abaef",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4021.jpg",
+  "level": 2,
+  "links": [],
+  "name": "풍류 깨구리",
+  "name_english": "Ronintoadin",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "SR",
+  "search_aliases": [
+    "풍류 깨구리",
+    "Ronintoadin"
+  ],
+  "source_id": 4021,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3053
+}

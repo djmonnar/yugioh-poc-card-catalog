@@ -1,0 +1,40 @@
+{
+  "artKey": "Character253/jim_crocodile_cook_cutin",
+  "banlistEnabled": false,
+  "deckName": "데스개구리",
+  "extra": [
+    4024,
+    4024,
+    4024
+  ],
+  "id": "enc-95f96ae7-2560-4a0c-8776-3772a3bc2dfb",
+  "lpBonus": 0,
+  "main": [
+    4025,
+    4025,
+    4025,
+    4023,
+    4023,
+    4022,
+    4021,
+    4019,
+    4018,
+    1003,
+    1003,
+    2742,
+    2743,
+    3010,
+    3009,
+    3009,
+    4026,
+    2016,
+    2073,
+    2013
+  ],
+  "name": "짐 크로커다일 쿡",
+  "openingDrawBonus": 0,
+  "profileId": "jim_crocodile_cook",
+  "skills": [],
+  "templateId": "unified039:enc-95f96ae7-2560-4a0c-8776-3772a3bc2dfb",
+  "usesNativeRules035": true
+}

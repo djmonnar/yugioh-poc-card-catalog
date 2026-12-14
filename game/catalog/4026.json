@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4026",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-어류족",
+    "지원-해룡족",
+    "지원-물족",
+    "지원-저레벨",
+    "지원-묘지",
+    "지원-전개",
+    "소환-묘지"
+  ],
+  "code": 33057951,
+  "defense": 0,
+  "description": "①: 자신 묘지의 레벨 3 이하의 어류족 / 해룡족 / 물족 몬스터 1장을 대상으로 하고 발동할 수 있다. 그 몬스터를 수비 표시로 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "573393acd81aac2b7ef5797bbf5aee9a9893fafccf16010d0c1c9d77799aca92",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4026.jpg",
+  "level": 0,
+  "links": [],
+  "name": "부상",
+  "name_english": "Surface",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "SR",
+  "search_aliases": [
+    "부상",
+    "Surface"
+  ],
+  "source_id": 4026,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 3058
+}

@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4023",
+  "attack": 0,
+  "attribute": 2,
+  "categories": [
+    "지원-개구리",
+    "지원-묘지",
+    "지원-전투",
+    "발동-전투 파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-덱샐비지"
+  ],
+  "code": 10456559,
+  "defense": 0,
+  "description": "자신 필드 위에 존재하는 이 카드가 전투에 의해서 파괴되어 묘지로 보내졌을 때, 자신의 덱에서 \"올챙이\"를 패에 넣을 수 있다. 그 후 덱을 셔플한다.",
+  "draw_enabled": true,
+  "identity_key": "0f586c879afdb596b2374faf00087949d48e607327b20a196647ccddc4cc6666",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4023.jpg",
+  "level": 1,
+  "links": [],
+  "name": "올챙이",
+  "name_english": "T.A.D.P.O.L.E.",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "N",
+  "search_aliases": [
+    "올챙이",
+    "T.A.D.P.O.L.E."
+  ],
+  "source_id": 4023,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3055
+}

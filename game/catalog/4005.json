@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4005",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-어류족",
+    "지원-해룡족",
+    "지원-물족",
+    "지원-제외",
+    "지원-저레벨",
+    "지원-전개",
+    "지원-함정",
+    "발동-제외됐을 때",
+    "소환-패에서"
+  ],
+  "code": 94626050,
+  "defense": 0,
+  "description": "필드 위에 앞면 표시로 존재하는 어류족 / 해룡족 / 물족 몬스터가 게임에서 제외되었을 때 발동할 수 있다. 자신의 패에서 레벨 3 이하의 어류족 / 해룡족 / 물족 몬스터 1장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "f92406f8b4d60dda4d18f38ffc36c2a8cee85b9feb55851b3b94d638a3d3c7c8",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4005.jpg",
+  "level": 0,
+  "links": [],
+  "name": "피시 레인",
+  "name_english": "Fish Rain",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "피시 레인",
+    "Fish Rain"
+  ],
+  "source_id": 4005,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3037
+}

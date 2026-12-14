@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4024",
+  "attack": 2500,
+  "attribute": 2,
+  "categories": [
+    "지원-개구리",
+    "지원-묘지",
+    "지원-융합",
+    "지원-전투",
+    "소환제약",
+    "효과-공격력 상승"
+  ],
+  "code": 9910360,
+  "defense": 2000,
+  "description": "\"데스 개구리\" ＋ \"데스 개구리\" ＋ \"데스 개구리\"\n이 몬스터의 융합 소환은 상기의 카드로밖에 실행할 수 없다. 이 카드의 공격력은 자신의 묘지에 존재하는 \"황천 개구리\"의 매수 × 500 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "94cd6ad334951fd8bc88e823c8a2f49fdee790561c066d6c7d35ce3003943799",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4024.jpg",
+  "level": 8,
+  "links": [],
+  "name": "쓰리 데스 개구리",
+  "name_english": "D.3.S. Frog",
+  "native_type": 97,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "UR",
+  "search_aliases": [
+    "쓰리 데스 개구리",
+    "D.3.S. Frog"
+  ],
+  "source_id": 4024,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "융합 몬스터",
+  "web_slot": 3056
+}

@@ -1,0 +1,43 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4025",
+  "attack": 1900,
+  "attribute": 2,
+  "categories": [
+    "지원-개구리",
+    "지원-묘지",
+    "지원-릴리즈",
+    "지원-전개",
+    "지원-전개 2장 이상",
+    "발동-소환 시",
+    "발동-일반 소환 시",
+    "발동-어드밴스 소환 시",
+    "소환-패에서",
+    "소환-덱리크루터"
+  ],
+  "code": 84451804,
+  "defense": 0,
+  "description": "이 카드의 제물 소환에 성공했을 때, 자신의 묘지에 존재하는 \"올챙이\"의 매수만큼까지, \"데스 개구리\"를 패 또는 덱에서 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "4a24dfbd474979f89ddb4a17a03df143270f5fa40c5e4e3ba44274daa4895bf5",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4025.jpg",
+  "level": 5,
+  "links": [],
+  "name": "데스 개구리",
+  "name_english": "Des Frog",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "R",
+  "search_aliases": [
+    "데스 개구리",
+    "Des Frog"
+  ],
+  "source_id": 4025,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3057
+}

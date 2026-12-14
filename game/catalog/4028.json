@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4028",
+  "attack": 1700,
+  "attribute": 8,
+  "categories": [
+    "지원-전개",
+    "발동-필드를 벗어났을 경우",
+    "소환-덱리크루터"
+  ],
+  "code": 10028593,
+  "defense": 600,
+  "description": "①: 앞면 표시의 이 카드가 필드에서 벗어났을 경우에 발동한다. 덱에서 \"윤회탱구\" 1장을 특수 소환한다.",
+  "draw_enabled": true,
+  "identity_key": "29b17d4c8214adcea45db1621fc68cd0569e4ae10610b72bc2d1f3d086cff362",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4028.jpg",
+  "level": 4,
+  "links": [],
+  "name": "윤회탱구",
+  "name_english": "Reborn Tengu",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32768,
+  "rarity": "SR",
+  "search_aliases": [
+    "윤회탱구",
+    "Reborn Tengu"
+  ],
+  "source_id": 4028,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3060
+}

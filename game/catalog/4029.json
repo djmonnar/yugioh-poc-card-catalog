@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4029",
+  "attack": 800,
+  "attribute": 2,
+  "categories": [
+    "지원-튜너",
+    "지원-싱크로",
+    "지원-전투",
+    "면역-전투",
+    "보호-전투 파괴"
+  ],
+  "code": 30276969,
+  "defense": 800,
+  "description": "①: 이 카드는 레벨 4 이상의 몬스터와의 전투로는 파괴되지 않는다.",
+  "draw_enabled": true,
+  "identity_key": "e2a6cf6d5eedcde8bbb67908ee5904838e31981567c2b9139d07fd6a1605de8e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4029.jpg",
+  "level": 2,
+  "links": [],
+  "name": "빙탄사 레이스",
+  "name_english": "Reese the Ice Mistress",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 262144,
+  "rarity": "R",
+  "search_aliases": [
+    "빙탄사 레이스",
+    "Reese the Ice Mistress"
+  ],
+  "source_id": 4029,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 몬스터",
+  "web_slot": 3061
+}

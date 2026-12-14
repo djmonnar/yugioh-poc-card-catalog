@@ -1,0 +1,48 @@
+{
+  "artKey": "DuelUi011/legacy/joey_intro",
+  "banlistEnabled": false,
+  "deckName": "용파괴의 검사",
+  "extra": [
+    3940,
+    3940
+  ],
+  "id": "enc-fd3b1f0b-1cdc-46b2-9c6f-8b1cf3fe2bee",
+  "lpBonus": 0,
+  "main": [
+    3930,
+    3941,
+    3941,
+    3941,
+    3939,
+    3939,
+    3939,
+    3938,
+    3938,
+    3936,
+    3936,
+    3937,
+    3934,
+    3934,
+    3931,
+    3929,
+    808,
+    808,
+    808,
+    2615
+  ],
+  "name": "조이",
+  "openingDrawBonus": 0,
+  "profileId": "joey",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 2659,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-fd3b1f0b-1cdc-46b2-9c6f-8b1cf3fe2bee",
+  "usesNativeRules035": true
+}

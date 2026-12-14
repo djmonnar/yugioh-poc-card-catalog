@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4015",
+  "attack": 1300,
+  "attribute": 2,
+  "categories": [
+    "지원-어류족",
+    "지원-해룡족",
+    "지원-물족",
+    "지원-제외",
+    "지원-장착",
+    "지원-전투",
+    "효과-장착",
+    "보호-파괴 대체",
+    "효과-공격력 상승"
+  ],
+  "code": 22842214,
+  "defense": 1000,
+  "description": "게임에서 제외되어 있는 자신의 어류족 / 해룡족 / 물족 몬스터를 임의의 수만큼 선택하고, 장착 카드로 취급하여 이 카드에 장착할 수 있다. 이 효과는 이 카드가 필드 위에 앞면 표시로 존재하는 한, 1번밖에 사용할 수 없다. 이 효과로 몬스터를 장착하고 있을 경우, 이 카드의 공격력은 1000 포인트 올린다. 또한, 필드 위의 이 카드가 파괴될 경우, 대신에 이 카드의 효과로 장착한 몬스터 1장을 파괴할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "bdfbebbe4df286797fe8ecb4eb55e72d37fa3e791ecaeddc2320e1fcaf845f2b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4015.jpg",
+  "level": 5,
+  "links": [],
+  "name": "씨 랜서",
+  "name_english": "Sea Lancer",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 32768,
+  "rarity": "SR",
+  "search_aliases": [
+    "씨 랜서",
+    "Sea Lancer"
+  ],
+  "source_id": 4015,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3047
+}

@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4013",
+  "attack": 1700,
+  "attribute": 8,
+  "categories": [
+    "지원-어류족",
+    "지원-해룡족",
+    "지원-물족",
+    "지원-제외",
+    "지원-전투",
+    "효과-공격력 상승"
+  ],
+  "code": 84569017,
+  "defense": 1100,
+  "description": "이 카드의 공격력은, 게임에서 제외되어 있는 자신의 어류족 / 해룡족 / 물족 몬스터의 수 × 100 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "c65b4188eebe2d99df6e807d4e71526844a75994f3bf96fc7fe3d0540d523b2a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4013.jpg",
+  "level": 4,
+  "links": [],
+  "name": "스피어피시 솔저",
+  "name_english": "Spearfish Soldier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 262144,
+  "rarity": "N",
+  "search_aliases": [
+    "스피어피시 솔저",
+    "Spearfish Soldier"
+  ],
+  "source_id": 4013,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3045
+}

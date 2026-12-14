@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards296/4016",
+  "attack": 100,
+  "attribute": 2,
+  "categories": [
+    "지원-개구리",
+    "지원-묘지",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-드로우"
+  ],
+  "code": 56840658,
+  "defense": 100,
+  "description": "①: 필드의 앞면 표시의 이 카드가 묘지로 보내졌을 때에 발동할 수 있다. 자신은 덱에서 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "63e91a21fd896f9f6c951f1996f3e4888f0d61e3f1d0bf1b1a4c7b076867838b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native296/cards/4016.jpg",
+  "level": 2,
+  "links": [],
+  "name": "드로우 개구리",
+  "name_english": "Poison Draw Frog",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "R",
+  "search_aliases": [
+    "드로우 개구리",
+    "Poison Draw Frog"
+  ],
+  "source_id": 4016,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3048
+}
