@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.182",
-  "versionCode": 201,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.182/YGOClassicExpedition-0.18.182-arm64.apk",
-  "sizeBytes": 1327855449,
-  "sha256": "7f44bd9acceea3527135a90513b21bdd53867bb40eeee442da8385ab5b15309f",
-  "releaseNotes": "전투 피격과 파괴 연출을 강화하고 선택지 두 개를 나란히 배치했습니다. AI의 방어와 소환 판단, 상점 잠금·판매·선호 종족, 카드 정보와 전투 기록을 개선했습니다. 첫 로딩과 저장 중 중복 작업을 줄였습니다."
+  "versionName": "0.18.183",
+  "versionCode": 202,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.183/YGOClassicExpedition-0.18.183-arm64.apk",
+  "sizeBytes": 1342840385,
+  "sha256": "cfdac8899e990903da73887a835bdaf06b3ff72d9b582fe8312902088c6c74ec",
+  "releaseNotes": "개구리와 제외를 활용하는 어류 카드 25종을 추가했습니다. AI가 묘지와 제외된 카드를 활용해 소환과 공격을 선택합니다. 파괴를 막은 효과를 표시하고 카드 발동과 소환 판단을 개선했습니다."
 }
