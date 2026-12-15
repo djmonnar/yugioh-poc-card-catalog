@@ -1,0 +1,45 @@
+{
+  "artKey": "Character258/edo_phoenix_cutin",
+  "banlistEnabled": false,
+  "deckName": "성도기사 이슈자크",
+  "extra": [],
+  "id": "enc-3077c27b-f982-4217-848e-b8bf7b0d6c12",
+  "lpBonus": 0,
+  "main": [
+    3970,
+    3970,
+    3785,
+    3785,
+    3040,
+    3040,
+    3961,
+    3961,
+    3981,
+    3981,
+    3981,
+    3534,
+    3041,
+    3041,
+    3039,
+    3039,
+    3928,
+    3928,
+    2760,
+    2875
+  ],
+  "name": "에드 피닉스",
+  "openingDrawBonus": 0,
+  "profileId": "edo_phoenix",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_monster",
+      "position": 1,
+      "sourceId": 1117,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-3077c27b-f982-4217-848e-b8bf7b0d6c12",
+  "usesNativeRules035": true
+}

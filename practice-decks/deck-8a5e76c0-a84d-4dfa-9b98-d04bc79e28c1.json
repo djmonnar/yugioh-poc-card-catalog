@@ -1,0 +1,64 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-8a5e76c0-a84d-4dfa-9b98-d04bc79e28c1",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "528b997d9aee75a3655da2571e80f0e4d00c6538b05f49ca0234706c65bc402b",
+      "source_id": 3970
+    },
+    {
+      "count": 2,
+      "identity_key": "d804a23626501e5381405816617c7566244f694369828d888ae16a8e30d247bf",
+      "source_id": 3785
+    },
+    {
+      "count": 2,
+      "identity_key": "abfe20f3f16d2ae16639e6c52f64e7c1922320eee638492a1b4f5a07bcdeaa42",
+      "source_id": 3040
+    },
+    {
+      "count": 2,
+      "identity_key": "75c1d589f7dbee796327cf749b573cd006791efb01f58908fb8790ea834dbc14",
+      "source_id": 3961
+    },
+    {
+      "count": 3,
+      "identity_key": "ef8ed79da3624b634d68a561bc68dd46f8c3768b48e1a408329f05ef4711a786",
+      "source_id": 3981
+    },
+    {
+      "count": 1,
+      "identity_key": "ef021cacfc340194de4a938e8c50823a88269c47da97e6841600fe52411caf18",
+      "source_id": 3534
+    },
+    {
+      "count": 2,
+      "identity_key": "5e1cad5f7f50e912e1027cc6916241b80b0527d3cc429774cf462a67401a12cf",
+      "source_id": 3041
+    },
+    {
+      "count": 2,
+      "identity_key": "3943653b79485c8980beda62e7f0f819e761941ac5609653c6d65f058d5c1d9e",
+      "source_id": 3039
+    },
+    {
+      "count": 2,
+      "identity_key": "7468a159c09c9a46b8f4b9b0c760395f381a88858168daa04f73a92121324693",
+      "source_id": 3928
+    },
+    {
+      "count": 1,
+      "identity_key": "56915bb7040839bf86da578d290aca108036bb5dfc4af2b1b7eabc82953f11d2",
+      "source_id": 2760
+    },
+    {
+      "count": 1,
+      "identity_key": "83592e7186d26c7c5df52d0066c503cb58ce169d23041fe0df4338efdb30441a",
+      "source_id": 2875
+    }
+  ],
+  "name": "성도기사 이슈자크",
+  "version": 1201
+}

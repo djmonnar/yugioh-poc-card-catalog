@@ -5,9 +5,20 @@
     "name": "에드 피닉스",
     "portrait": "assets/actors/native258/edo_phoenix/cutin.png",
     "skill_profiles": [],
-    "skills": []
+    "skills": [
+      {
+        "card": {
+          "identity_key": "16c4b283dc56a51fc5ea3b9def1591e93bebe375442d0232258f477121138c75",
+          "internal_id": 1117,
+          "name_ko": "샤이닝 엔젤",
+          "slot": 385
+        },
+        "kind": "start_monster",
+        "position": "attack"
+      }
+    ]
   },
   "profile_id": "edo_phoenix",
-  "updated_at": "2026-12-07T04:56:02.080166+00:00",
-  "version": 1152
+  "updated_at": "2026-12-15T00:19:25.579868+00:00",
+  "version": 6619
 }

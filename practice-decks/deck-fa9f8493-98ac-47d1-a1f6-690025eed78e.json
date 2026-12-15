@@ -1,0 +1,74 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-fa9f8493-98ac-47d1-a1f6-690025eed78e",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "0f0dde12ee7387ee64402ccf77c4e5065cca90f531179d980be358bb56803be1",
+      "source_id": 4014
+    },
+    {
+      "count": 2,
+      "identity_key": "bdfbebbe4df286797fe8ecb4eb55e72d37fa3e791ecaeddc2320e1fcaf845f2b",
+      "source_id": 4015
+    },
+    {
+      "count": 2,
+      "identity_key": "c65b4188eebe2d99df6e807d4e71526844a75994f3bf96fc7fe3d0540d523b2a",
+      "source_id": 4013
+    },
+    {
+      "count": 2,
+      "identity_key": "ba717450fc72a5cf8c9b744135424d94acf3fb407009cffad58afb2b650762ee",
+      "source_id": 4012
+    },
+    {
+      "count": 2,
+      "identity_key": "803ed140e0329b5c3c3bf08afc467be07f0516aa4f710af42ac871de6118c05b",
+      "source_id": 4011
+    },
+    {
+      "count": 2,
+      "identity_key": "0d3762a89ed66fa3cc26e8f27839a8f7289ca1315f6b4a6b77a32bf97a643437",
+      "source_id": 4010
+    },
+    {
+      "count": 1,
+      "identity_key": "b6e1d8b680b4cea2af944c888b5cb12d31b1bc4fb1e7c94b2b8815858c86f334",
+      "source_id": 4009
+    },
+    {
+      "count": 1,
+      "identity_key": "7d71cef1af545130296fd8b44c8ca3c45ab915fca7f8fbd6004e8ea3901552b2",
+      "source_id": 4008
+    },
+    {
+      "count": 1,
+      "identity_key": "c9fdf0f45cff096cf946bd5d3ffe29aa63ad67afac4cb68defae7bdf75c1da3a",
+      "source_id": 4007
+    },
+    {
+      "count": 1,
+      "identity_key": "961bef2d578089a66d95c9054ba771d4a5e767fb373b4feee84c8810db69869a",
+      "source_id": 4006
+    },
+    {
+      "count": 2,
+      "identity_key": "f92406f8b4d60dda4d18f38ffc36c2a8cee85b9feb55851b3b94d638a3d3c7c8",
+      "source_id": 4005
+    },
+    {
+      "count": 1,
+      "identity_key": "83592e7186d26c7c5df52d0066c503cb58ce169d23041fe0df4338efdb30441a",
+      "source_id": 2875
+    },
+    {
+      "count": 1,
+      "identity_key": "679c0491f59fd33ed906a7f44e5eab2a6533e69fb51cb4dd6b479dfa468257c5",
+      "source_id": 3042
+    }
+  ],
+  "name": "씨 랜서",
+  "version": 1199
+}

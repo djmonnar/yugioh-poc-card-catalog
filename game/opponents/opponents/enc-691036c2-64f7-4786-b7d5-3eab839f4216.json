@@ -1,0 +1,45 @@
+{
+  "artKey": "CharacterPresentation012/images/mako/start",
+  "banlistEnabled": false,
+  "deckName": "씨 랜서",
+  "extra": [],
+  "id": "enc-691036c2-64f7-4786-b7d5-3eab839f4216",
+  "lpBonus": 0,
+  "main": [
+    4014,
+    4014,
+    4015,
+    4015,
+    4013,
+    4013,
+    4012,
+    4012,
+    4011,
+    4011,
+    4010,
+    4010,
+    4009,
+    4008,
+    4007,
+    4006,
+    4005,
+    4005,
+    2875,
+    3042
+  ],
+  "name": "마해룡",
+  "openingDrawBonus": 0,
+  "profileId": "mako",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 2040,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-691036c2-64f7-4786-b7d5-3eab839f4216",
+  "usesNativeRules035": true
+}
