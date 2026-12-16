@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.184",
-  "versionCode": 203,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.184/YGOClassicExpedition-0.18.184-arm64.apk",
-  "sizeBytes": 1342841761,
-  "sha256": "95cb804f88d07bd4308cc7d07e0b6bb443f957d7816e8bb6cf65665e897521dd",
-  "releaseNotes": "그레비티 베히모스 등 여러 몬스터가 공격 대상을 고를 때 효과 대상과 혼동해 더 강한 몬스터에 돌진하던 문제를 수정했습니다."
+  "versionName": "0.18.185",
+  "versionCode": 204,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.185/YGOClassicExpedition-0.18.185-arm64.apk",
+  "sizeBytes": 1342885769,
+  "sha256": "abd42eb1a938dbd3bf4db969ce68b1ff88f94f7a925f2cb2da64f1ae6ebf21d1",
+  "releaseNotes": "AI가 다크 제로이드로 상대 공격력을 낮춘 뒤 다크 루시어스 LV6을 소환하고 데몬의 도끼를 장착하는 등, 어드밴스 소환과 장착 마법을 연계하도록 개선했습니다."
 }
