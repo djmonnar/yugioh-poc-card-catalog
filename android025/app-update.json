@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.185",
-  "versionCode": 204,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.185/YGOClassicExpedition-0.18.185-arm64.apk",
-  "sizeBytes": 1342885769,
-  "sha256": "abd42eb1a938dbd3bf4db969ce68b1ff88f94f7a925f2cb2da64f1ae6ebf21d1",
-  "releaseNotes": "AI가 다크 제로이드로 상대 공격력을 낮춘 뒤 다크 루시어스 LV6을 소환하고 데몬의 도끼를 장착하는 등, 어드밴스 소환과 장착 마법을 연계하도록 개선했습니다."
+  "versionName": "0.18.186",
+  "versionCode": 205,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.186/YGOClassicExpedition-0.18.186-arm64.apk",
+  "sizeBytes": 1342916005,
+  "sha256": "167ebb49bb6b96c30d9b8fec72ff901c52ba2f9a440ee7e2fb1c5ffae26c9395",
+  "releaseNotes": "정룡 4종의 효과 번호와 발동 버튼을 바로잡았습니다. 이제 기존 카드의 효과 번호, 지원되는 카드 스크립트와 AI 설정을 앱 재설치 없이 갱신할 수 있습니다. 진행 중인 전투는 시작 당시 규칙으로 이어집니다."
 }
