@@ -4,10 +4,26 @@
   "profile": {
     "name": "오스틴 오브라이언",
     "portrait": "assets/actors/native258/austin_obrien/cutin.png",
-    "skill_profiles": [],
+    "skill_profiles": [
+      {
+        "name": "염정룡",
+        "profile_id": "profile-d97bd3f1-96f2-4b04-9abc-2278ff6ab306",
+        "skills": [
+          {
+            "card": {
+              "identity_key": "8685527dee478ca8969bdf442af96a0494c354464eed55aa36c648b472f5f2f3",
+              "internal_id": 1516,
+              "name_ko": "염정룡－블래스터",
+              "slot": 860
+            },
+            "kind": "start_hand"
+          }
+        ]
+      }
+    ],
     "skills": []
   },
   "profile_id": "austin_obrien",
-  "updated_at": "2026-12-07T04:56:02.080166+00:00",
-  "version": 1152
+  "updated_at": "2026-12-16T09:10:11.897115+00:00",
+  "version": 6621
 }

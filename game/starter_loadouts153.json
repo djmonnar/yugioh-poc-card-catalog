@@ -87,6 +87,22 @@
       }
     ]
   },
+  "unified039_14867bf54df358b523466ff16f19359233bcca8f": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "start_hand",
+        "position": 0,
+        "sourceId": 4016,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
   "unified039_165c090bc5c9075cdd9067352cd1ddee4da94f11": {
     "gold": 0,
     "lp": 4000,
@@ -240,6 +256,22 @@
       "thorn_armor"
     ],
     "skills": []
+  },
+  "unified039_2930acf4750ed63d64c1d5977df6c8a103be6f7d": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "counter_gain253",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 2,
+        "value": 4105
+      }
+    ]
   },
   "unified039_2bd2a3599eedc0fe1c7f387e0a3405852e2d849a": {
     "gold": 0,
@@ -749,6 +781,15 @@
       }
     ]
   },
+  "unified039_b591cc928f2c37ab074371a29e561be3e2d7c6bd": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [
+      "flame_scroll"
+    ],
+    "skills": []
+  },
   "unified039_bcfdb0ab1c2fe4d81ba22ace30457c38c9503711": {
     "gold": 0,
     "lp": 4000,
@@ -874,22 +915,6 @@
         "sourceId": -1,
         "threshold": 0,
         "value": 0
-      }
-    ]
-  },
-  "unified039_cb1b9765ff0297166d994875c42b259e3c25db63": {
-    "gold": 0,
-    "lp": 4000,
-    "openingDrawBonus": 0,
-    "relicIds": [],
-    "skills": [
-      {
-        "entries": [],
-        "kind": "counter_gain253",
-        "position": 0,
-        "sourceId": -1,
-        "threshold": 2,
-        "value": 4105
       }
     ]
   },

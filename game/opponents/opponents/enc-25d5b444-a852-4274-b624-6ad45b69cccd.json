@@ -1,0 +1,45 @@
+{
+  "artKey": "Character258/austin_obrien_cutin",
+  "banlistEnabled": false,
+  "deckName": "염정룡 상급",
+  "extra": [],
+  "id": "enc-25d5b444-a852-4274-b624-6ad45b69cccd",
+  "lpBonus": 0,
+  "main": [
+    1516,
+    1516,
+    615,
+    615,
+    615,
+    2745,
+    2745,
+    2745,
+    1348,
+    3158,
+    1967,
+    1127,
+    1127,
+    2114,
+    1110,
+    1110,
+    2752,
+    1914,
+    1930,
+    1930
+  ],
+  "name": "오스틴 오브라이언",
+  "openingDrawBonus": 0,
+  "profileId": "austin_obrien",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_hand",
+      "position": 0,
+      "sourceId": 1516,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-25d5b444-a852-4274-b624-6ad45b69cccd",
+  "usesNativeRules035": true
+}

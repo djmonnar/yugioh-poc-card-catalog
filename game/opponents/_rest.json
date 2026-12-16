@@ -892,6 +892,10 @@
           {
             "opponentId": "enc-fd3b1f0b-1cdc-46b2-9c6f-8b1cf3fe2bee",
             "weight": 1
+          },
+          {
+            "opponentId": "enc-25d5b444-a852-4274-b624-6ad45b69cccd",
+            "weight": 1
           }
         ],
         "lpBonus": 2000
@@ -1523,6 +1527,10 @@
           },
           {
             "opponentId": "enc-303e0ca3-2fc1-42c4-89f9-82f3f9082810",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-4c1bc6e5-31c1-4572-ba0e-aa2f22a80f30",
             "weight": 1
           }
         ],
@@ -11792,7 +11800,7 @@
         "identityKey": "99671c3ee186622841d591fb906bf0e5173c6b861861184cd6b9204831f5e55e",
         "normalLimit": 3,
         "sourceId": 1991,
-        "speedLimit": 2
+        "speedLimit": null
       },
       {
         "alias": 0,
@@ -25756,8 +25764,8 @@
       }
     ],
     "schema": 1,
-    "sha256": "585db764e7746cb624f31ad6f2524985b510c5669e335bb00f96c36005c589f3",
-    "sourceSha256": "6f8f0752a964fb872b4529154303990a8f86bc69bb40aba76f4c813e7f75551d"
+    "sha256": "9714d7c2c366aec19757636b113b329e4b716e1ebcd5d5c0baea8b1edb4f4ecc",
+    "sourceSha256": "1bfd4ed52aa9af5a324cc3facbd6297549bf20e7ef63874a01f7c4f16b0d46c1"
   },
   "schema": 2,
   "source": "native035",

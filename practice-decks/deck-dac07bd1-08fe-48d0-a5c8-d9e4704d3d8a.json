@@ -9,12 +9,12 @@
       "source_id": 3764
     },
     {
-      "count": 3,
+      "count": 2,
       "identity_key": "cf3485356aff77d37cb4721a63503a103b4655417c214cfea31da48c63c44707",
       "source_id": 3763
     },
     {
-      "count": 2,
+      "count": 1,
       "identity_key": "afbc83ce0e5babc52f16705ba3d8cd03ddfa4f49f2d8fdec5f7491ae807ec042",
       "source_id": 3762
     },
@@ -29,7 +29,7 @@
       "source_id": 3760
     },
     {
-      "count": 1,
+      "count": 2,
       "identity_key": "7ebeaf80dfab6f0c4628ed7711ed41aef0a7e3cc2a3bceb4cdcf80c11b01ca8d",
       "source_id": 3758
     },
@@ -59,11 +59,11 @@
       "source_id": 2829
     },
     {
-      "count": 1,
+      "count": 2,
       "identity_key": "d593bd8889fc0abc2e1ff48b0160eee98142a9fb3d0149c2930341c330e1129c",
       "source_id": 3765
     }
   ],
   "name": "베놈",
-  "version": 1150
+  "version": 1207
 }
