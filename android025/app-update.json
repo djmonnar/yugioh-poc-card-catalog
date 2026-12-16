@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.183",
-  "versionCode": 202,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.183/YGOClassicExpedition-0.18.183-arm64.apk",
-  "sizeBytes": 1342840385,
-  "sha256": "cfdac8899e990903da73887a835bdaf06b3ff72d9b582fe8312902088c6c74ec",
-  "releaseNotes": "개구리와 제외를 활용하는 어류 카드 25종을 추가했습니다. AI가 묘지와 제외된 카드를 활용해 소환과 공격을 선택합니다. 파괴를 막은 효과를 표시하고 카드 발동과 소환 판단을 개선했습니다."
+  "versionName": "0.18.184",
+  "versionCode": 203,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.184/YGOClassicExpedition-0.18.184-arm64.apk",
+  "sizeBytes": 1342841761,
+  "sha256": "95cb804f88d07bd4308cc7d07e0b6bb443f957d7816e8bb6cf65665e897521dd",
+  "releaseNotes": "그레비티 베히모스 등 여러 몬스터가 공격 대상을 고를 때 효과 대상과 혼동해 더 강한 몬스터에 돌진하던 문제를 수정했습니다."
 }
