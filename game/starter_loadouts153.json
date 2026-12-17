@@ -555,6 +555,22 @@
       }
     ]
   },
+  "unified039_65a262e16c3d10eb8360a3b3ce3317e85012416c": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "destiny_draw",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
   "unified039_696c16c636a8ab91eaffeb0595e1ac8eb98318f8": {
     "gold": 0,
     "lp": 4000,
@@ -789,6 +805,22 @@
       "flame_scroll"
     ],
     "skills": []
+  },
+  "unified039_b5f9fffffd26503973062b1ce13ecd1881c713c9": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [],
+        "kind": "start_field",
+        "position": 0,
+        "sourceId": 334,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
   },
   "unified039_bcfdb0ab1c2fe4d81ba22ace30457c38c9503711": {
     "gold": 0,
@@ -1033,22 +1065,6 @@
         },
         "entries": [],
         "kind": "stat_aura",
-        "position": 0,
-        "sourceId": -1,
-        "threshold": 0,
-        "value": 0
-      }
-    ]
-  },
-  "unified039_e9fd33d570fb523d2bd824e001f64eae1281fff3": {
-    "gold": 0,
-    "lp": 4000,
-    "openingDrawBonus": 0,
-    "relicIds": [],
-    "skills": [
-      {
-        "entries": [],
-        "kind": "destiny_draw",
         "position": 0,
         "sourceId": -1,
         "threshold": 0,

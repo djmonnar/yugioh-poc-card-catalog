@@ -9,7 +9,7 @@
       "source_id": 210
     },
     {
-      "count": 3,
+      "count": 2,
       "identity_key": "7cde00742ed7fec275902625795471075b4ec45aac30f63546334a86f670d5f7",
       "source_id": 196
     },
@@ -39,7 +39,7 @@
       "source_id": 2752
     },
     {
-      "count": 3,
+      "count": 2,
       "identity_key": "2916818ee0d98071e644c8662cf3b6f803fa3cbc74313390da72936930275c6e",
       "source_id": 194
     },
@@ -57,8 +57,13 @@
       "count": 2,
       "identity_key": "14ed19ca22d444a2c0c191e14c53b736907be0e6610c18cc5665837175ce974b",
       "source_id": 2847
+    },
+    {
+      "count": 2,
+      "identity_key": "8fc64bed9b51bffbf0fe87c2648233cb13e445b98cf279daa9867c4ff8911891",
+      "source_id": 3545
     }
   ],
   "name": "라비 드래곤",
-  "version": 798
+  "version": 1213
 }

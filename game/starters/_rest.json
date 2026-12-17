@@ -1833,6 +1833,66 @@
       "name": "베놈",
       "representativeSourceId": 3758,
       "sourceId": "unified039:deck-dac07bd1-08fe-48d0-a5c8-d9e4704d3d8a"
+    },
+    {
+      "extra": [
+        3744,
+        3745
+      ],
+      "id": "unified039_89bce86c478de76453b5aac3510618a39b17c7ad",
+      "main": [
+        3479,
+        3479,
+        3482,
+        3481,
+        3480,
+        3480,
+        1441,
+        1441,
+        3728,
+        3728,
+        3637,
+        3637,
+        3976,
+        3976,
+        3458,
+        3458,
+        3731,
+        3731,
+        3729,
+        3729
+      ],
+      "name": "마법나라왕녀",
+      "sourceId": "unified039:deck-2c4cc276-7d62-4fdf-b8a3-470ce21bb4b0"
+    },
+    {
+      "extra": [],
+      "id": "unified039_e9fd33d570fb523d2bd824e001f64eae1281fff3",
+      "main": [
+        210,
+        210,
+        196,
+        196,
+        196,
+        1930,
+        1930,
+        189,
+        189,
+        2711,
+        1914,
+        2752,
+        194,
+        194,
+        194,
+        710,
+        710,
+        2505,
+        2847,
+        2847
+      ],
+      "name": "라비 드래곤",
+      "representativeSourceId": 210,
+      "sourceId": "unified039:deck-ab52f7dd-a79d-4e74-afa8-6b3841601a05"
     }
   ],
   "nativeCatalogSha256": "b73dd51c78aeab8c9beebf936b46e4cac16040e70df3a7980dec38c40db21e09",

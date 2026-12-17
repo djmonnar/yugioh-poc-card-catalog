@@ -1,0 +1,48 @@
+{
+  "artKey": "DuelUi011/legacy/yugi_intro",
+  "banlistEnabled": false,
+  "deckName": "마법나라왕녀",
+  "extra": [
+    3744,
+    3745
+  ],
+  "id": "enc-70e79651-414c-45a4-887e-abcf2cccc6ed",
+  "lpBonus": 0,
+  "main": [
+    3479,
+    3479,
+    3482,
+    3481,
+    3480,
+    3480,
+    1441,
+    1441,
+    3728,
+    3728,
+    3637,
+    3637,
+    3976,
+    3976,
+    3458,
+    3731,
+    3731,
+    3729,
+    3729,
+    4030
+  ],
+  "name": "마법나라왕녀",
+  "openingDrawBonus": 0,
+  "profileId": "yugi",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 334,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-70e79651-414c-45a4-887e-abcf2cccc6ed",
+  "usesNativeRules035": true
+}

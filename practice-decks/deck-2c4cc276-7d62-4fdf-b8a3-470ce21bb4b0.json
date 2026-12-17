@@ -1,0 +1,80 @@
+{
+  "banlist_enabled": true,
+  "extra": [
+    {
+      "count": 1,
+      "identity_key": "1c347d6e22e4be6352127e4c9f2e83971b3e00c961913111894d6440add36211",
+      "source_id": 3744
+    },
+    {
+      "count": 1,
+      "identity_key": "2bfa982633fbe40fd033c33759e4371eeeff01f07aef2bd48fbfd8c93f760030",
+      "source_id": 3745
+    }
+  ],
+  "id": "deck-2c4cc276-7d62-4fdf-b8a3-470ce21bb4b0",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "7d76482a086ed13888ebe36ed733a600cd8fb349f30b118044175447150a7a43",
+      "source_id": 3479
+    },
+    {
+      "count": 1,
+      "identity_key": "77cf157838b4dc10b1b393988d70dc2e0b43ac4fc85e0b781d3646a0073a2b03",
+      "source_id": 3482
+    },
+    {
+      "count": 1,
+      "identity_key": "134fdf5360dc01888c0d2d3a7bb7009c41a92a4c62b642132d32bf6d7e56f1fd",
+      "source_id": 3481
+    },
+    {
+      "count": 2,
+      "identity_key": "31e02959aa7bccc10f11bf8f3402db1fe69192c0aac9ddaca3c7444a3560ddd2",
+      "source_id": 3480
+    },
+    {
+      "count": 2,
+      "identity_key": "de95258f2b661266d08fd8e4fa8621a33663ac37420d24b1eabb769b75d6f960",
+      "source_id": 1441
+    },
+    {
+      "count": 2,
+      "identity_key": "57e60baecd2d66921a7f4d7ac7c8980a92aca7ba173de4c9e53027ed30fb2817",
+      "source_id": 3728
+    },
+    {
+      "count": 2,
+      "identity_key": "e52567deb6e3e3aba95223e0e351e5918c1ab367e073b1d6a7e079aa89c83cf3",
+      "source_id": 3637
+    },
+    {
+      "count": 2,
+      "identity_key": "1a7c95805bb7e8c6ece3d1786bca1f7dbefaa4fcb99e38d8fe771923d4c9fc5b",
+      "source_id": 3976
+    },
+    {
+      "count": 1,
+      "identity_key": "cb7fb366bb51e029e87cb926aa487f30c27c83280e13afc680ea0ad09dcf5a7e",
+      "source_id": 3458
+    },
+    {
+      "count": 2,
+      "identity_key": "24ff7aa41a22b1c6b65adea24029b9ce4de9dfb67ff119d33d40d13a686acb85",
+      "source_id": 3731
+    },
+    {
+      "count": 2,
+      "identity_key": "11ea047664ea003580c7f151b1760456c0e25e532da016ae4e18e43647b2c101",
+      "source_id": 3729
+    },
+    {
+      "count": 1,
+      "identity_key": "c1f6fd448a42609b3f42a34c03ce6ff5b23ebfb096e6f1651a5ade6dae4f86bc",
+      "source_id": 4030
+    }
+  ],
+  "name": "마법나라왕녀",
+  "version": 1212
+}

@@ -546,6 +546,10 @@
           {
             "opponentId": "enc-acd0badb-8461-4033-a049-f3b9d6c43be7",
             "weight": 1
+          },
+          {
+            "opponentId": "enc-7b907dd0-3a58-4e35-b1a5-4fbdb3afca31",
+            "weight": 1
           }
         ],
         "lpBonus": 0
@@ -746,6 +750,10 @@
           },
           {
             "opponentId": "enc-3077c27b-f982-4217-848e-b8bf7b0d6c12",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-70e79651-414c-45a4-887e-abcf2cccc6ed",
             "weight": 1
           }
         ],
