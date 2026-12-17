@@ -1,0 +1,90 @@
+export const ADDITION_BATCHES302 = [
+  {
+    "key": "Cards302",
+    "label": "싱크로·워리어",
+    "themes": [
+      {
+        "key": "synchro-warrior302",
+        "label": "싱크로·워리어",
+        "members": [
+          [
+            4030,
+            "c1f6fd448a42609b3f42a34c03ce6ff5b23ebfb096e6f1651a5ade6dae4f86bc"
+          ],
+          [
+            4031,
+            "73add1d7935fabed2cc6a340b0b182807fd60c5ec971ac3ad9ada9dea1218d62"
+          ],
+          [
+            4032,
+            "36afecbbc0f9c086982ee8c7c0c687b2882d6312e120e05dc10dcb2c3b0e0169"
+          ],
+          [
+            4033,
+            "ef538dc81e4e6ddc51c16ff96dd5e082d7a9bf04ca03c79344135abbbafd6550"
+          ],
+          [
+            4034,
+            "042b725b345dbccc0735ea8ff9a569745c176b165ef8f5ab1f88f4ffd6f6b883"
+          ],
+          [
+            4035,
+            "e70ea5ea076e95568a15e80cd62ab05e3bc4a6a92078f5c2c521785808f3189e"
+          ],
+          [
+            4036,
+            "3a132ea085ba93708a33e1075430f0b46204d1d40cb8a931457ad586cac258d3"
+          ],
+          [
+            4037,
+            "38df4644dec0497f4c70d7588e897bfe29d015a081d6d9bd748fff56565d2ab3"
+          ],
+          [
+            4038,
+            "ca7951764d81fd3230f5e665ac3124b60944787f924b887d41738d72b08fac85"
+          ],
+          [
+            4039,
+            "26b9b2fa21711db190ae278272e81b98e0d936bb19c3b1f6c30c64c55a7d0049"
+          ],
+          [
+            4040,
+            "35cdc5d293ab8603665dc9617fa867f5ec32137e418f52ad39ea1d74f87d0f46"
+          ],
+          [
+            4041,
+            "800cd91abe14446f1558386f4238689db4f62418c821c7c45900b556b2bdcdb5"
+          ],
+          [
+            4042,
+            "2ada13d7f455e41810685b76b502b13be4b0990cc22fcaa89752de2c3f34e54c"
+          ],
+          [
+            4043,
+            "b9f802f25a515d6e8432eaa272045fe55247543bf1f79605e66ebcc57f668230"
+          ],
+          [
+            4044,
+            "bd8c98fabf029fefef4c44a21c7e29c65d11df73ecea8919e6ff518683de0a7e"
+          ],
+          [
+            4045,
+            "3a8288146f9567e30e1f300f51aec332329aee4d00bbc8b24308472c6ecc223e"
+          ],
+          [
+            4046,
+            "0cd343f85dd4b2c3c778a4faea709cb51d7a901e6fbb1198cd82aa1949539f8a"
+          ],
+          [
+            4047,
+            "1fac1c19db6b1582e51ac5715c3101342d67b195ec5d9644f42afc2c2fbefbac"
+          ],
+          [
+            4048,
+            "dcf8d4968a0b0933dec5875ff29534100fcf1e4aff53fe30137e43b303aced1c"
+          ]
+        ]
+      }
+    ]
+  }
+];
