@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4043",
+  "attack": 2100,
+  "attribute": 32,
+  "categories": [
+    "소환-싱크로",
+    "지원-싱크로",
+    "지원-저레벨",
+    "지원-전개",
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "소환-묘지"
+  ],
+  "code": 52639377,
+  "defense": 800,
+  "description": "튜너 ＋ 튜너 이외의 몬스터 1장 이상\n이 카드가 카드의 효과에 의해서 파괴되어 묘지로 보내졌을 때, 자신의 묘지에서 이 카드 이외 레벨 4 이하의 몬스터 1장을 선택하고 특수 소환할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "b9f802f25a515d6e8432eaa272045fe55247543bf1f79605e66ebcc57f668230",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4043.jpg",
+  "level": 4,
+  "links": [],
+  "name": "마계투사 발뭉",
+  "name_english": "Underworld Fighter Balmung",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "R",
+  "search_aliases": [
+    "마계투사 발뭉",
+    "Underworld Fighter Balmung"
+  ],
+  "source_id": 4043,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 3075
+}

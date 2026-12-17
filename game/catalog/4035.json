@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4035",
+  "attack": 2400,
+  "attribute": 32,
+  "categories": [
+    "소환-싱크로",
+    "지원-싱크로",
+    "지원-TG",
+    "발동-싱크로 소환 시",
+    "효과-드로우"
+  ],
+  "code": 90953320,
+  "defense": 1800,
+  "description": "튜너 ＋ 튜너 이외의 몬스터 1장 이상\n①: 이 카드가 몬스터 존에 존재하는 상태에서, 자신이나 상대가 싱크로 몬스터를 싱크로 소환했을 경우에 발동한다. 이 카드가 필드에 앞면 표시로 존재할 경우, 자신은 1장 드로우한다.",
+  "draw_enabled": true,
+  "identity_key": "e70ea5ea076e95568a15e80cd62ab05e3bc4a6a92078f5c2c521785808f3189e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4035.jpg",
+  "level": 5,
+  "links": [],
+  "name": "TG 하이퍼 라이브러리언",
+  "name_english": "T.G. Hyper Librarian",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2,
+  "rarity": "UR",
+  "search_aliases": [
+    "TG 하이퍼 라이브러리언",
+    "T.G. Hyper Librarian"
+  ],
+  "source_id": 4035,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 3067
+}

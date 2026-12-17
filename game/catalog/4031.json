@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4031",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-레벨·소환",
+    "지원-함정",
+    "소환-묘지",
+    "소환-상대필드",
+    "효과-레벨 상승"
+  ],
+  "code": 55465441,
+  "defense": 0,
+  "description": "자신의 묘지에 존재하는 몬스터 1장을 상대 필드 위에 수비 표시로 특수 소환하고, 그 레벨의 수만큼, 자신 필드 위에 앞면 표시로 존재하는 몬스터 1장의 레벨을 엔드 페이즈시까지 올린다.",
+  "draw_enabled": true,
+  "identity_key": "73add1d7935fabed2cc6a340b0b182807fd60c5ec971ac3ad9ada9dea1218d62",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4031.jpg",
+  "level": 0,
+  "links": [],
+  "name": "기브 & 테이크",
+  "name_english": "Give and Take",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "기브 & 테이크",
+    "Give and Take"
+  ],
+  "source_id": 4031,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3063
+}

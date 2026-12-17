@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4033",
+  "attack": 500,
+  "attribute": 1,
+  "categories": [
+    "지원-전사족",
+    "지원-튜너",
+    "효과-공격력 상승"
+  ],
+  "code": 83602069,
+  "defense": 1200,
+  "description": "이 카드가 필드 위에 앞면 표시로 존재하는 한, 자신 필드 위에 앞면 표시로 존재하는 전사족 몬스터의 공격력은 400 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "ef538dc81e4e6ddc51c16ff96dd5e082d7a9bf04ca03c79344135abbbafd6550",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4033.jpg",
+  "level": 3,
+  "links": [],
+  "name": "공투하는 랜드스타의 검사",
+  "name_english": "Comrade Swordsman of Landstar",
+  "native_type": 4129,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "N",
+  "search_aliases": [
+    "공투하는 랜드스타의 검사",
+    "Comrade Swordsman of Landstar"
+  ],
+  "source_id": 4033,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "튜너 몬스터",
+  "web_slot": 3065
+}

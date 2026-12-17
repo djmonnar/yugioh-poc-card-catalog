@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4045",
+  "attack": -2,
+  "attribute": 4,
+  "categories": [
+    "소환-싱크로",
+    "지원-싱크로",
+    "지원-쥬락",
+    "지원-공룡족",
+    "지원-전투",
+    "발동-전투 시",
+    "파괴-몬스터",
+    "효과-공격력 설정",
+    "효과-수비력 설정"
+  ],
+  "code": 65961683,
+  "defense": -2,
+  "description": "튜너 ＋ 튜너 이외의 공룡족 몬스터 1장 이상\n①: 이 카드의 공격력 / 수비력은, 이 카드의 싱크로 소재로 한 몬스터의 원래 공격력을 합계한 수치가 된다.\n②: 이 카드가 뒷면 수비 표시 몬스터를 공격한 데미지 스텝 개시시에 발동할 수 있다. 그 뒷면 수비 표시 몬스터를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "3a8288146f9567e30e1f300f51aec332329aee4d00bbc8b24308472c6ecc223e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4045.jpg",
+  "level": 5,
+  "links": [],
+  "name": "쥬락 벨히프트",
+  "name_english": "Jurrac Velphito",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 65536,
+  "rarity": "SR",
+  "search_aliases": [
+    "쥬락 벨히프트",
+    "Jurrac Velphito"
+  ],
+  "source_id": 4045,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 3077
+}

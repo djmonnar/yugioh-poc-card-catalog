@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4037",
+  "attack": 2200,
+  "attribute": 32,
+  "categories": [
+    "소환-싱크로",
+    "지원-싱크로",
+    "지원-악마족",
+    "지원-전투",
+    "발동-전투 파괴 시",
+    "효과-추가공격",
+    "효과-공격력 상승"
+  ],
+  "code": 86137485,
+  "defense": 1800,
+  "description": "악마족 튜너 ＋ 튜너 이외의 몬스터 1장 이상\n①: 이 카드가 전투로 상대 몬스터를 파괴하여 묘지로 보냈을 때에 발동할 수 있다. 이 카드는, 배틀 페이즈 종료시까지 공격력을 800 올리고, 1번만 더 이어서 공격할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "38df4644dec0497f4c70d7588e897bfe29d015a081d6d9bd748fff56565d2ab3",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4037.jpg",
+  "level": 5,
+  "links": [],
+  "name": "헬 트윈 컵",
+  "name_english": "Stygian Sergeants",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "SR",
+  "search_aliases": [
+    "헬 트윈 컵",
+    "Stygian Sergeants"
+  ],
+  "source_id": 4037,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 3069
+}

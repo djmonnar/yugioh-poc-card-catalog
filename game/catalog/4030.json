@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4030",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-가가가",
+    "지원-마법사",
+    "지원-장착",
+    "지원-함정",
+    "효과-장착",
+    "보호-전투 파괴",
+    "보호-효과 파괴"
+  ],
+  "code": 18446701,
+  "defense": 0,
+  "description": "①: 자신 필드의 마법사족 몬스터 1장을 대상으로 하고 이 카드를 발동할 수 있다. 이 카드를 장착 카드로 취급하여 그 자신의 마법사족 몬스터에 장착한다. 장착 몬스터는 1턴에 2번까지, 전투 / 효과로는 파괴되지 않는다.",
+  "draw_enabled": true,
+  "identity_key": "c1f6fd448a42609b3f42a34c03ce6ff5b23ebfb096e6f1651a5ade6dae4f86bc",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4030.jpg",
+  "level": 0,
+  "links": [],
+  "name": "가가가 실드",
+  "name_english": "Gagagashield",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "가가가 실드",
+    "Gagagashield"
+  ],
+  "source_id": 4030,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3062
+}

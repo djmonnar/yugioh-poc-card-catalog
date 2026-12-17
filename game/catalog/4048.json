@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4048",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-함정",
+    "발동-파괴 시",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "파괴-몬스터",
+    "효과-데미지"
+  ],
+  "code": 18271561,
+  "defense": 0,
+  "description": "자신 필드 위에 앞면 표시로 존재하는 몬스터가 파괴되어 묘지로 보내졌을 때 발동할 수 있다. 필드 위의 공격력이 가장 낮은 앞면 표시 몬스터 1장을 파괴하고, 서로 그 공격력의 절반의 데미지를 받는다.",
+  "draw_enabled": true,
+  "identity_key": "dcf8d4968a0b0933dec5875ff29534100fcf1e4aff53fe30137e43b303aced1c",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4048.jpg",
+  "level": 0,
+  "links": [],
+  "name": "헬 블래스트",
+  "name_english": "Chthonian Blast",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "헬 블래스트",
+    "Chthonian Blast"
+  ],
+  "source_id": 4048,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3080
+}

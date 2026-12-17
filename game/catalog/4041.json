@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4041",
+  "attack": 2300,
+  "attribute": 32,
+  "categories": [
+    "소환-싱크로",
+    "지원-싱크로",
+    "지원-정크",
+    "지원-워리어",
+    "지원-싱크론",
+    "지원-저레벨",
+    "발동-싱크로 소환 시",
+    "효과-공격력 상승"
+  ],
+  "code": 60800381,
+  "defense": 1300,
+  "description": "\"정크 싱크론\" ＋ 튜너 이외의 몬스터 1장 이상\n①: 이 카드를 싱크로 소환했을 경우에 발동한다. 이 카드의 공격력은, 자신 필드의 레벨 2 이하 몬스터의 공격력의 합계만큼 올린다.",
+  "draw_enabled": true,
+  "identity_key": "800cd91abe14446f1558386f4238689db4f62418c821c7c45900b556b2bdcdb5",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4041.jpg",
+  "level": 5,
+  "links": [],
+  "name": "정크 워리어",
+  "name_english": "Junk Warrior",
+  "native_type": 8225,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "SR",
+  "search_aliases": [
+    "정크 워리어",
+    "Junk Warrior"
+  ],
+  "source_id": 4041,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 몬스터",
+  "web_slot": 3073
+}

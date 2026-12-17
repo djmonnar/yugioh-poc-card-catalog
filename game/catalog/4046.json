@@ -1,0 +1,39 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4046",
+  "attack": 800,
+  "attribute": 4,
+  "categories": [
+    "소환-싱크로",
+    "지원-싱크로",
+    "지원-튜너",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-공격력 감소"
+  ],
+  "code": 37038993,
+  "defense": 1400,
+  "description": "튜너 ＋ 튜너 이외의 몬스터 1장\n이 카드가 필드 위에서 묘지로 보내졌을 때, 상대 필드 위의 모든 몬스터의 공격력을 500 포인트 내린다.",
+  "draw_enabled": true,
+  "identity_key": "0cd343f85dd4b2c3c778a4faea709cb51d7a901e6fbb1198cd82aa1949539f8a",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4046.jpg",
+  "level": 2,
+  "links": [],
+  "name": "염자룡 퓨라리스",
+  "name_english": "Puralis, the Purple Pyrotile",
+  "native_type": 12321,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 524288,
+  "rarity": "R",
+  "search_aliases": [
+    "염자룡 퓨라리스",
+    "Puralis, the Purple Pyrotile"
+  ],
+  "source_id": 4046,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "싱크로 튜너 몬스터",
+  "web_slot": 3078
+}

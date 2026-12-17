@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4032",
+  "attack": 700,
+  "attribute": 1,
+  "categories": [
+    "지원-레벨·소환",
+    "발동-패에서",
+    "발동-묘지로 보내기",
+    "효과-레벨 상승"
+  ],
+  "code": 45620686,
+  "defense": 300,
+  "description": "이 카드를 패에서 묘지로 보내고 발동한다. 필드 위에 존재하는 몬스터 1장의 레벨을 엔드 페이즈시까지 1개 올린다.",
+  "draw_enabled": true,
+  "identity_key": "36afecbbc0f9c086982ee8c7c0c687b2882d6312e120e05dc10dcb2c3b0e0169",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4032.jpg",
+  "level": 2,
+  "links": [],
+  "name": "시끄러운 매미",
+  "name_english": "Noisy Gnat",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 2048,
+  "rarity": "N",
+  "search_aliases": [
+    "시끄러운 매미",
+    "Noisy Gnat"
+  ],
+  "source_id": 4032,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3064
+}

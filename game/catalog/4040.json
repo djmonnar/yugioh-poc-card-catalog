@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards302/4040",
+  "attack": 900,
+  "attribute": 8,
+  "categories": [
+    "지원-워리어",
+    "지원-정크",
+    "지원-싱크론",
+    "지원-싱크로",
+    "발동-일반 소환 시",
+    "효과-덱샐비지",
+    "발동-소환 시",
+    "효과-공격력 상승"
+  ],
+  "code": 17201951,
+  "defense": 400,
+  "description": "이 카드명의 ①의 효과는 1턴에 1번밖에 사용할 수 없다.\n①: 이 카드를 일반 소환 / 특수 소환했을 경우에 발동할 수 있다. \"정크 싱크론\" 1장 또는 \"정크 워리어\"의 카드명이 쓰여진 마법 / 함정 카드 1장을 덱에서 패에 넣는다.\n②: 이 카드가 몬스터 존에 존재하는 한, 자신 필드의 이하의 몬스터의 공격력은, 자신 배틀 페이즈 동안에만 900 올린다.\n●\"정크 워리어\"의 카드명이 쓰여진 몬스터\n●원래의 카드명에 \"워리어\"를 포함하는 싱크로 몬스터",
+  "draw_enabled": true,
+  "identity_key": "35cdc5d293ab8603665dc9617fa867f5ec32137e418f52ad39ea1d74f87d0f46",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native302/cards/4040.jpg",
+  "level": 2,
+  "links": [],
+  "name": "풀스피드 워리어",
+  "name_english": "Full-Speed Warrior",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "R",
+  "search_aliases": [
+    "풀스피드 워리어",
+    "Full-Speed Warrior"
+  ],
+  "source_id": 4040,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3072
+}

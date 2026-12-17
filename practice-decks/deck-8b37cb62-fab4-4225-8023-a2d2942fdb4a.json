@@ -1,0 +1,64 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-8b37cb62-fab4-4225-8023-a2d2942fdb4a",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "88f8c2f69c7fd33c174380de66105213defa4063109e45fa50663ffd5ae1116e",
+      "source_id": 3623
+    },
+    {
+      "count": 2,
+      "identity_key": "a753d6be813c374d4eed075ed19a42bf784c8d3308b7beaab38e1f679dce8b70",
+      "source_id": 1111
+    },
+    {
+      "count": 3,
+      "identity_key": "52ea194f572f894c8e4f5b3c84e29e49a19f83bc0fac53fd400b0777ce531515",
+      "source_id": 3118
+    },
+    {
+      "count": 2,
+      "identity_key": "9c538a2af288b2c952dc44a83520e9e1aa666077dc0241a3c14f590c8e408b33",
+      "source_id": 1336
+    },
+    {
+      "count": 1,
+      "identity_key": "4af32731ee0c3be2adc1be97be17596a8392569d95201f766b70cb3a5fcac26d",
+      "source_id": 3554
+    },
+    {
+      "count": 1,
+      "identity_key": "bee42f428d152a02d88da4d5ea770176ce2f7d90c6987b9eef5b02116285a549",
+      "source_id": 3618
+    },
+    {
+      "count": 1,
+      "identity_key": "e0bc0164dd651fe20c51f953c98506093fb01bb2c8126086c076eb57a97787d8",
+      "source_id": 3622
+    },
+    {
+      "count": 2,
+      "identity_key": "04604a76cc29664acc9ba80085185cebf25da7702df1a8fbdf2be95318b12505",
+      "source_id": 158
+    },
+    {
+      "count": 2,
+      "identity_key": "2ea684a2eaf68718e7d921ac154f87bf332937496d69d90c5816cc2762782d64",
+      "source_id": 3495
+    },
+    {
+      "count": 2,
+      "identity_key": "ba818c9e3d3b01eb0d403818f490efcc245c3111bc485e64df0d0a5d7cbd748b",
+      "source_id": 3136
+    },
+    {
+      "count": 2,
+      "identity_key": "a91f082f2093fb1e75c466d02a50fa5c3f0d105c0e9ca14f0e4c0858d0217106",
+      "source_id": 2662
+    }
+  ],
+  "name": "헬",
+  "version": 1208
+}
