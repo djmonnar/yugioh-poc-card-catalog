@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.187",
-  "versionCode": 206,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.187/YGOClassicExpedition-0.18.187-arm64.apk",
-  "sizeBytes": 1354496953,
-  "sha256": "4fd79f9dba739665586d1345c4df5c0fcc8eb725cfda47885f6cc74cd6a1009d",
-  "releaseNotes": "스타더스트 드래곤, 블랙 로즈 드래곤, 정크 워리어 등 19장을 추가했습니다. 싱크로 소환에 쓸 소재와 효과를 고르는 AI도 다듬었습니다."
+  "versionName": "0.18.188",
+  "versionCode": 207,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.188/YGOClassicExpedition-0.18.188-arm64.apk",
+  "sizeBytes": 1354507845,
+  "sha256": "879e7070b550a6df9f86aae2d1fa4b7a05b4ae82a0a81be0a41e929e93225b4f",
+  "releaseNotes": "AI가 묘지의 동명 카드를 계산해 수호신의 창을 장착하고, 다른 천사족이 파괴될 때에 대비해 분노 모케모케를 발동하도록 수정했습니다."
 }
