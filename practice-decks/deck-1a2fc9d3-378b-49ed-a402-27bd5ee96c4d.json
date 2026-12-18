@@ -30,7 +30,7 @@
       "source_id": 3209
     },
     {
-      "count": 2,
+      "count": 1,
       "identity_key": "06d36f0333e0c5068b53775c801895bb2525acd94fabe9e030b7427883390144",
       "source_id": 3210
     },
@@ -50,11 +50,16 @@
       "source_id": 3200
     },
     {
+      "count": 1,
+      "identity_key": "6e88143a6d19b63d51f9f78d79264941a106691798fb78f1579481304fad7560",
+      "source_id": 1003
+    },
+    {
       "count": 2,
-      "identity_key": "1ac9e2b6c1ffaa9dd54b59f9026b8a8091bac80f81c766868211f12c8b369be6",
-      "source_id": 2738
+      "identity_key": "d167151555353052b8ffb1a32ad17cacc2913121ca58b9fcf4673f898259963c",
+      "source_id": 3477
     }
   ],
   "name": "다크스워드",
-  "version": 951
+  "version": 1214
 }
