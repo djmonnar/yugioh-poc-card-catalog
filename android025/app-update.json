@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.188",
-  "versionCode": 207,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.188/YGOClassicExpedition-0.18.188-arm64.apk",
-  "sizeBytes": 1354507845,
-  "sha256": "879e7070b550a6df9f86aae2d1fa4b7a05b4ae82a0a81be0a41e929e93225b4f",
-  "releaseNotes": "AI가 묘지의 동명 카드를 계산해 수호신의 창을 장착하고, 다른 천사족이 파괴될 때에 대비해 분노 모케모케를 발동하도록 수정했습니다."
+  "versionName": "0.18.189",
+  "versionCode": 208,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.189/YGOClassicExpedition-0.18.189-arm64.apk",
+  "sizeBytes": 1354532013,
+  "sha256": "7ca916656c2df11fa76a4ced8e45237561c4d011cc0758c4a5071b6d7801f63c",
+  "releaseNotes": "새로운 AI 발동 조건과 장착 전략을 앱 재설치 없이 받을 수 있습니다. 진행 중인 전투는 시작할 때의 판단 설정을 유지합니다."
 }
