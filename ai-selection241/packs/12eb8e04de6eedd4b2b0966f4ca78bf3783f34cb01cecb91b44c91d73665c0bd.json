@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "revision": 2,
+  "rules": [],
+  "plans": [
+    {
+      "source": 1965724, "action": "activate", "description": 0,
+      "when": ["all",
+        ["any", ["eq", "zone", 2], ["eq", "zone", 8]],
+        ["eq", ["count", "own", "spell", ["eq", "code", "source"]], 0],
+        ["gt", ["count", "own", "monster", ["all",
+          ["eq", "name", 27288416], ["lt", "atk", 3000], "affected",
+          ["gt", ["count", "own", "monster", ["all", "other", ["has", "race", 4]]], 0]
+        ]], 0]
+      ],
+      "value": 190
+    },
+    {
+      "source": 42709949, "action": "equip",
+      "when": ["has", "type", 1],
+      "value": ["mul", 900, ["count", "both", "grave", ["all", "other", ["eq", "name", "subjectName"]]]]
+    }
+  ]
+}
