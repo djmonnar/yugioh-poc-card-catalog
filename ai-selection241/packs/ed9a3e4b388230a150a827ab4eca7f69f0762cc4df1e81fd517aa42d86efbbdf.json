@@ -1,0 +1,1 @@
+{"schema":1,"revision":4,"rules":[{"source":10000000,"mode":1,"pick":"own","zone":"monster","set":140},{"source":10000000,"mode":1,"pick":"self","zone":"monster","set":-200}]}
