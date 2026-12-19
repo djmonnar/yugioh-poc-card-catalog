@@ -975,6 +975,27 @@
     ],
     "skills": []
   },
+  "unified039_cc36d2138e3b9f72295529f2008cf195b747e374": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "entries": [
+          {
+            "count": 1,
+            "sourceId": 3369
+          }
+        ],
+        "kind": "start_grave",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
   "unified039_dfb3a989f546ce2978ba9e9bdfafd736392655d1": {
     "gold": 0,
     "lp": 4000,
