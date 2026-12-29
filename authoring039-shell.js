@@ -2,6 +2,7 @@ import {renderCompare276} from './authoring276-compare.js';
 import {AUTHORING_SECTIONS039,createAuthoringPanels039,entities039,normalizeCatalog039} from './authoring039-panels.js?v=20261110-101';
 import {createAuthoringDrafts060} from './authoring060-drafts.js?v=20261103-071';
 import {completeCharacterTraits065} from './authoring065-errors.js?v=20261101-065';
+import {completeMapPatch307} from './authoring052-map.js?v=20261030-052';
 import {validateAuthoringChange066} from './authoring066-validation.js?v=20261101-066';
 import {draftScope068} from './authoring068-scope.js?v=20261103-071';
 import {draftLabel083,syncDetail083} from './authoring083-status.js?v=20261105-083';
@@ -12,7 +13,7 @@ import {CATALOG_PARAMS170,readCatalogParams170,writeCatalogParams170} from './au
 import {conflictRows170,renderConflictTable170} from './authoring170-conflict.js';
 import {createUndoStack170} from './authoring170-drafts.js';
 
-const MANUAL_KINDS060=['card_display','card_setting','card_annotation','card_limit','deck','chapter_role','starter_list','character','relic','event','shop_rules','meta_pack','meta_score'];
+const MANUAL_KINDS060=['card_display','card_setting','card_annotation','card_limit','deck','chapter_role','starter_list','character','relic','event','shop_rules','map_rules','meta_pack','meta_score'];
 export function writeSubject060(snapshot,{type,id,fields=[]}={}){
   const row=(snapshot.entities??[]).find(e=>e.entity_type===type&&e.entity_id===id),card=type?.startsWith('card_')?normalizeCatalog039(snapshot).find(c=>String(c.source_id)===String(id)):null;
   const name=type?.startsWith('card_')?card?.name_ko:type==='chapter_role'?row?roleName307(row.content,id):'':contentTitle307(row?.content,type);
@@ -30,17 +31,16 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   const readView039=()=>store.snapshot({readOnlyGame:true,readOnlyEntities:true});
   let lastFrozenEntities276=null;
   let state=readView039(),route=route039(win.location.href),toastTimer,lastCardHash='',lastContentSignature='',lastReadOnlyCatalog=null,observedDraftSnapshot=null,forceRenderNext=true,destroyed060=false,draftRenderQueued060=false,latestSnapshot060=state,localIssue066=null,localDeckSetup068=null,reloadBusy083=false;
-  function savePatch066(...args){
-    try{return store.patch(...args);}
-    catch(error){
-      if(error.authoringIssue066){localIssue066={...error.authoringIssue066,owner:state.user?.id??null};queueMicrotask(()=>{if(!destroyed060)render(latestSnapshot060);});}
-      throw error;
-    }
+  // A save the editor refuses itself: name the item in the notice and leave the draft as it is.
+  function refused307(error){
+    if(error.authoringIssue066){error.noticed307=true;localIssue066={...error.authoringIssue066,owner:state.user?.id??null};queueMicrotask(()=>{if(!destroyed060)render(latestSnapshot060);});}
+    throw error;
   }
-  function saveBatch068(changes){
-    try{return store.patchTogether068(changes);}
-    catch(error){if(error.authoringIssue066){localIssue066={...error.authoringIssue066,owner:state.user?.id??null};queueMicrotask(()=>{if(!destroyed060)render(latestSnapshot060);});}throw error;}
+  function savePatch066(type,id,fields,options){
+    if(type==='map_rules')fields=completeMapPatch307((readView039().entities??[]).find(row=>row.entity_type===type&&row.entity_id===id)?.content,fields);
+    try{return store.patch(type,id,fields,options);}catch(error){return refused307(error);}
   }
+  function saveBatch068(changes){try{return store.patchTogether068(changes);}catch(error){return refused307(error);}}
   const valueText307=()=>stateText307(state,{cards:()=>normalizeCatalog039(state)});
   function renderNotice066(){
     const local=state.error?null:localIssue066;
@@ -79,7 +79,10 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   shell.append(header,...(previewBanner170?[previewBanner170]:[]),restore170,layout);root.replaceChildren(shell);
   const login=el('dialog',null,'au-login');login.setAttribute('aria-label','편집 계정 로그인');const form=el('form'),email=el('input');email.type='email';email.autocomplete='email';email.required=true;email.placeholder='편집 계정 이메일';email.setAttribute('aria-label','편집 계정 이메일');const loginStatus=el('p',null,'au-hint'),send=el('button','로그인 메일 받기','au-primary');send.type='submit';form.append(el('h2','편집 계정 로그인'),el('p',manualSave?'편집한 뒤 저장 버튼을 누르면 같은 DB에 반영됩니다.':'로그인하면 모든 편집 내용이 같은 DB에 자동 저장됩니다.'),email,send,loginStatus,button('닫기',()=>login.close(),'au-text-button'));login.append(form);doc.body.append(login);form.onsubmit=async e=>{e.preventDefault();if(!email.reportValidity())return;send.disabled=true;try{await store.login(email.value.trim());loginStatus.textContent='이메일의 로그인 링크를 열어 주세요. 같은 제작 화면으로 돌아옵니다.';}catch(e){loginStatus.textContent=e.message;}finally{send.disabled=false;}};
   const toast=el('div',null,'au-toast');toast.setAttribute('role','status');toast.hidden=true;shell.append(toast);
-  function notify(error){toast.textContent=error?.message??String(error);toast.hidden=false;win.clearTimeout(toastTimer);toastTimer=win.setTimeout(()=>toast.hidden=true,6500);}
+  function notify(error){
+    // A refused save already names its item above the section: bring that into view instead of covering the form.
+    if(error?.noticed307&&!doc.querySelector('dialog[open]')){toast.hidden=true;queueMicrotask(()=>queueMicrotask(()=>{const box=notice.getBoundingClientRect?.();if(!destroyed060&&box&&(box.top<0||box.top>win.innerHeight*.6))notice.scrollIntoView?.({block:'start',behavior:'instant'});}));return;}
+    toast.textContent=error?.message??String(error);toast.hidden=false;win.clearTimeout(toastTimer);toastTimer=win.setTimeout(()=>toast.hidden=true,6500);}
   function undoLast170(){
     if(!drafts060)return 0;const summary=drafts060.summary();if(summary.saving)throw Error('저장 결과를 확인한 뒤 되돌려 주세요.');
     const count=undo170.undo((type,id)=>drafts060.canUndo(type,id),(type,id)=>drafts060.undo(type,id));
@@ -126,6 +129,11 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     if(!drafts060)return;
     await panels.prepareSave068(scope);
     const fieldsByKey=new Map(),keys=draftScope068({scope,items:drafts060.summary().items,state:latestState068(),canonical:readView039(),fieldsByKey});
+    // The map shares must add up to 100% before anything is sent, so a wrong total never leaves a half-saved set.
+    for(const {type,id} of keys)if(type==='map_rules'){
+      const live=latestState068(),content=live.entities.find(row=>row.entity_type===type&&row.entity_id===id)?.content??{};
+      try{validateAuthoringChange066(live,type,id,content);}catch(error){refused307(error);}
+    }
     const atomic=keys.filter(row=>['deck','chapter_role','character'].includes(row.type)),other=keys.filter(row=>!atomic.includes(row));
     // A linked character, a new deck and its placements share one CAS, one
     // project revision and one projection rebuild. Never commit half a link.

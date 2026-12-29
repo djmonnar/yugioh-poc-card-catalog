@@ -9,7 +9,7 @@ import {createEditingGuard041} from './authoring041-editing.js?v=20261031-060';
 import {cardLimitBadges044} from './authoring044-limits.js?v=20261029-044';
 import {catalogAdditions049,catalogAdditionMatches049} from './authoring049-recent.js?v=20261030-049';
 import {additionThemes067,additionThemeMatches067} from './authoring067-themes.js?v=20261102-067';
-import {createMapPanel052} from './authoring052-map.js?v=20261030-052';
+import {renderMap307} from './studio307-map.js';
 import {createCategoryPicker054,categoryMatcher054} from './authoring054-categories.js?v=20261031-060';
 import {createCategoryGroupManager055} from './authoring055-category-groups.js?v=20261031-060';
 import {completeCharacterTraits065} from './authoring065-errors.js?v=20261101-065';
@@ -157,15 +157,14 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   }
   function restoreScroll056(rows){for(const {node,top,left} of rows)if(node.isConnected!==false){node.scrollTop=top;node.scrollLeft=left;}}
   const invalidFields041=new Map(),editing041=createEditingGuard041({document:doc,getRoots:()=>[currentRoot,dialog?.open?dialog:null].filter(Boolean),onEditingChange});
-  const mapPanel052=createMapPanel052({document:doc,getState:mapState052,onSave:config=>patch(mapState052().entity,config),onError,bindControl:control=>editing041.bind(control)});
   const categoryManager055=createCategoryGroupManager055({document:doc,getState:()=>({groups:entities039(currentState).filter(row=>row.entity_type==='category_group'),order:categoryGroupOrder056(),categories:categoryEntities212().map(row=>({...row.content})),canEdit:currentState.canEdit===true,canWrite:currentState.bootstrap?.capabilities?.entities?.category_group?.operations?.includes('patch')===true,canOrderWrite:currentState.bootstrap?.capabilities?.entities?.category_group_order?.operations?.includes('patch')===true,owner:currentState.user?.id??(currentState.canEdit?'editor':'public'),phase:currentState.phase,error:currentState.error,writeState:currentState.writeState}),onSave:(...args)=>onChange(...args),onRetry:onRetryWrite,onError,bindControl:control=>editing041.bind(control)});
-  function mapState052(){
-    const live=entities039(currentState).find(row=>row.entity_type==='map_rules'&&row.entity_id==='main'&&!row.deleted),authoritative=currentState.bootstrap?.authoring?.entities?.find(row=>row.entity_type==='map_rules'&&row.entity_id==='main'&&!row.deleted),metadata=currentState.bootstrap?.mapRules052;
-    const row=authoritative??(!live?.pending?live:null),capability=currentState.bootstrap?.capabilities?.entities?.map_rules;
-    return {config:row?.content??metadata?.config??null,revision:row?.version??metadata?.revision??0,entity:live,owner:currentState.user?.id??(currentState.canEdit?'editor':'public'),canEdit:currentState.canEdit===true,
-      canWrite:currentState.canEdit===true&&!!live&&capability?.operations?.includes('patch')===true,pending:live?.pending===true,phase:currentState.phase};
+  function mapPanel307(host){
+    const find=rows=>(rows??[]).find(row=>row.entity_type==='map_rules'&&row.entity_id==='main'&&!row.deleted),live=find(entities039(currentState)),stored=find(currentState.bootstrap?.authoring?.entities)??(live?.pending||live?.localDraft060?null:live);
+    title(host,'맵 분포');
+    renderMap307({host,el,saved:stored?.content??currentState.bootstrap?.mapRules052?.config??null,draft:live?.content,canEdit:currentState.canEdit===true,
+      canWrite:currentState.canEdit===true&&Boolean(live)&&currentState.bootstrap?.capabilities?.entities?.map_rules?.operations?.includes('patch')===true,
+      editKey:entityKey039('map_rules','main'),onStage:fields=>onChange('map_rules','main',fields,{operation:'patch'}),onError,bindControl:control=>editing041.bind(control)});
   }
-  function mapSettings052(host){title(host,'맵 분포','새 원정에서 생성할 전투·이벤트·상점·휴식 칸의 비율을 설정하세요.');host.append(el('p','1층 전투와 마지막 보스는 고정입니다. 그 사이에는 2층부터 각 갈래마다 아래 확률을 적용합니다. 엘리트는 5층부터 전투 칸에서 추가로 판정합니다.','au-hint'),el('p','저장한 설정은 새로 시작하는 원정에 적용됩니다. 이미 진행 중인 원정의 맵은 바뀌지 않습니다.','au-hint'));mapPanel052.render(host);}
   function el(tag,value,cls){const n=doc.createElement(tag);if(value!=null)n.textContent=text(value);if(cls)n.className=cls;return n;}
   function button(label,fn,cls=''){const b=el('button',label,cls);b.type='button';if(!currentState?.canEdit&&['덱 복사','목록에서 제외','특성 제거','특성 묶음 제거','특성 묶음 추가'].includes(label))b.disabled=true;b.onclick=()=>{try{Promise.resolve(fn()).catch(onError);}catch(e){onError(e);}};return b;}
   function refreshManualControls060(){for(const [node,refresh] of manualControls060){if(node.isConnected===false)manualControls060.delete(node);else refresh();}}
@@ -1459,7 +1458,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     }host.append(list,status(entity));
   }
   function genericPanel(host,section){
-    if(section==='map'){mapSettings052(host);return;}
+    if(section==='map'){mapPanel307(host);return;}
     const type={characters:'character',relics:'relic',events:'event',shop:'shop_rules',packs:'meta_pack',balance:'meta_score'}[section],titleText=AUTHORING_SECTIONS039.find(r=>r[0]===section)?.[1]??'설정';title(host,titleText,!currentState.canEdit?'저장된 정보를 확인할 수 있습니다. 편집하려면 로그인해 주세요.':currentState.manualSave060?'항목을 수정한 뒤 변경 사항 저장을 눌러 반영하세요.':'변경 내용은 같은 DB에 자동으로 저장됩니다.');
     const all=entities039(currentState).filter(e=>e.entity_type===type),tools=el('div',null,'au-toolbar'),select=el('select');select.setAttribute('aria-label',`${titleText} 선택`);for(const entity of all){const option=el('option',entity.content.title??entity.content.name??titleText);option.value=entity.entity_id;select.append(option);}if(!all.some(e=>e.entity_id===selected.get(section)))selected.set(section,all[0]?.entity_id);select.value=selected.get(section)??'';select.onchange=()=>{selected.set(section,select.value);render(section,currentRoot,currentState);};tools.append(select);
     if(section==='packs'){const add=button('새 카드팩',()=>{const id=`pack-${crypto.randomUUID()}`;selected.set(section,id);return onChange('meta_pack',id,{id,name:'새 카드팩',description:'',enabled:true,sourceIds:[]},{operation:'create'});},'au-primary');add.disabled=!currentState.canEdit;tools.append(add);}host.append(tools);
@@ -1493,5 +1492,5 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     if(target?.tagName==='DETAILS')target.open=true;
     if(!target)return;for(let parent=target.parentElement;parent&&parent!==currentRoot;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
     const block=target.closest('.au-field')??target;block.classList.add('au-error-target065');if(!target.matches('input,select,textarea'))target.setAttribute('tabindex','-1');target.focus?.({preventScroll:true});block.scrollIntoView?.({block:'center',behavior:'instant'});
-  },destroy(){manualControls060.clear();editing041.dispose();mapPanel052.destroy();dialog?.remove();}};
+  },destroy(){manualControls060.clear();editing041.dispose();dialog?.remove();}};
 }
