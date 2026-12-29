@@ -41,24 +41,29 @@ const EMPTY307={text:'',multiline:'',integer:null,nullable_integer:null,boolean:
 export function reverseSave307({save,rows=[],drafts=[],definitions={}}){
   const now=new Map(rows.filter(row=>!row.deleted).map(row=>[`${row.entity_type}\n${row.entity_id}`,row.content])),changes=[],refused=[];
   const refuse=(item,reason)=>refused.push({type:item.type,id:item.id,reason});
-  // A renamed category lives under its new name.
+  // A renamed category lives under its new name, also on the cards and in the groups that named it. The rename goes back
+  // last, so until then the drafts use the names the DB has now.
+  const categories=list(save?.items).filter(item=>item.type==='category'&&item.operation==='patch'),renames=new Map(categories.filter(item=>own(item.fields,'name')&&item.fields.name!==item.id).map(item=>[item.id,item.fields.name])),away=new Set(categories.filter(item=>item.fields.archived===true).map(item=>item.id));
+  const names307={card_annotation:'tags',category_group:'categories'},named=(item,name,value)=>renames.size&&names307[item.type]===name&&Array.isArray(value)?[...new Set(value.map(entry=>renames.get(entry)??entry))]:value;
   const where=item=>item.type==='category'&&item.operation==='patch'&&own(item.fields,'name')?item.fields.name:item.id;
   for(const item of [...list(save?.items)].reverse()){
     const id=where(item),content=now.get(`${item.type}\n${id}`),names=Object.keys(item.fields);
     if(!content){refuse(item,'gone');continue;}
-    if(names.some(name=>!same307(content[name],item.fields[name]))){refuse(item,'changed');continue;}
+    // Bringing the category back also puts it on this card again, at the same moment: two hands on one list.
+    if(item.type==='card_annotation'&&list(item.fields.tags).some(tag=>away.has(tag))){refuse(item,'archived');continue;}
+    if(names.some(name=>!same307(content[name],named(item,name,item.fields[name])))){refuse(item,'changed');continue;}
     if(drafts.some(draft=>draft.type===item.type&&draft.id===id&&(item.operation==='create'||names.some(name=>own(draft.fields,name))))){refuse(item,'draft');continue;}
     if(item.operation==='create'){
       if(['category','category_group'].includes(item.type))changes.push({type:item.type,id,fields:{...(item.type==='category'?{name:content.name}:{}),archived:true}});else refuse(item,'created');continue;
     }
     const empty=name=>{const type=definitions[item.type]?.fields?.[name]?.type;return own(EMPTY307,type)?EMPTY307[type]:name==='archived'?false:Array.isArray(item.fields[name])?[]:null;};
-    changes.push({type:item.type,id,fields:Object.fromEntries(names.map(name=>[name,clone(own(item.before,name)?item.before[name]:empty(name))]))});
+    changes.push({type:item.type,id,fields:Object.fromEntries(names.map(name=>[name,clone(own(item.before,name)?named(item,name,item.before[name]):empty(name))]))});
   }
   return {changes,refused};
 }
 // One sentence per reason, with the names of what stays.
 export function refusedText307(refused,nameOf){
-  const said={changed:'저장한 뒤 다른 곳에서 바뀌어 그대로 두었습니다.',draft:'저장 전 변경이 있어 그대로 두었습니다.',gone:'지금 목록에 없어 되돌리지 못했습니다.',created:'새로 만든 항목이라 남아 있습니다. 필요 없으면 그 화면에서 삭제해 주세요.'};
+  const said={changed:'저장한 뒤 다른 곳에서 바뀌어 그대로 두었습니다.',draft:'저장 전 변경이 있어 그대로 두었습니다.',gone:'지금 목록에 없어 되돌리지 못했습니다.',archived:'함께 보관한 카테고리가 붙어 있던 카드라 그대로 두었습니다. 카테고리를 되돌려 저장하면 다시 붙습니다.',created:'새로 만든 항목이라 남아 있습니다. 필요 없으면 그 화면에서 삭제해 주세요.'};
   return Object.entries(said).flatMap(([reason,sentence])=>{
     const names=[...new Set(refused.filter(item=>item.reason===reason).map(nameOf))];if(!names.length)return [];
     return [`${withParticle307(names.length>2?`${names.slice(0,2).join(', ')} 외 ${names.length-2}개`:names.join(', '),'은/는')} ${sentence}`];

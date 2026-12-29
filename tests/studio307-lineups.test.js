@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fixture041,field041,button041,named041} from './authoring041-test-dom.js';
-import {character307,encounter307,panels307,placements307,tick307} from './studio307-kit.js';
+import {addTrait307,character307,encounter307,panels307,placements307,tick307,trait307,traitName307,traits307,typed307} from './studio307-kit.js';
 const copy=structuredClone,settle=async()=>{await tick307();await tick307();};
 const KAIBA={name:'테스트 카이바',profile_id:'kaiba',art_key:'CharacterPresentation012/images/kaiba/start'},MAI={name:'테스트 메이',profile_id:'mai',art_key:'CharacterPresentation012/images/mai/start'};
 const ZONES=['1:battle','1:elite','1:boss','2:battle','2:elite','2:boss','3:battle','3:elite','3:boss'];
@@ -136,4 +136,39 @@ test('307 a character with linked traits stays linked through every change of th
   const ui=three(t,{place:{entry:'yugi-1'},change:state=>{const row=character307(state,{id:'fixture-character-yugi',skill_profiles:[{profile_id:'royal',name:'왕의 묶음',skills:[{kind:'lp_bonus',value:1800,threshold:0,sourceId:-1,position:0,entries:[]}]}]});for(const item of state.entities.filter(entry=>entry.entity_type==='chapter_role'))for(const entry of item.content.entries)if(entry.entry_id.startsWith('yugi'))Object.assign(entry.encounter,{shared_character_id:row.entity_id,shared_skill_profile_id:'royal',use_shared_skills:true});}});
   type(ui.root.querySelector('.s307-place'),'추가 LP',900);await settle();cell(ui.root.querySelector('.s307-place'),'1:boss').click();await settle();
   for(const id of ['1:battle','2:boss','3:elite','1:boss']){const row=zone(ui,id).content.entries.find(entry=>entry.encounter.name==='테스트 유희').encounter;assert.equal(row.lp_bonus,900);assert.equal(row.shared_skill_profile_id,'royal');assert.equal(row.use_shared_skills,true);assert.deepEqual(row.skills,[]);}
+});
+
+// Zones that differ: each has traits the others do not. Only the trait that was touched may change anywhere.
+function differing(t,options){
+  const skills={'yugi-1':[{...typed307('heal_once',500)},{...typed307('parasite_deck')}],'yugi-2':[{...typed307('heal_once',900)},{...typed307('draw_once',1),threshold:1000}],'yugi-3':[{...typed307('draw_once',1),threshold:1000}]};
+  return three(t,{place:{entry:'yugi-1'},options:{apply:true,...options},change:state=>{for(const row of state.entities.filter(item=>item.entity_type==='chapter_role'))for(const entry of row.content.entries)if(skills[entry.entry_id])entry.encounter.skills=copy(skills[entry.entry_id]);}});
+}
+const own=ui=>Object.fromEntries([['1:battle','yugi-1'],['2:boss','yugi-2'],['3:elite','yugi-3']].map(([id,entry])=>[id,zone(ui,id).content.entries.find(row=>row.entry_id===entry).encounter.skills.map(row=>[row.kind,row.value])]));
+
+test('307 one trait changes in every zone that has it, and no zone loses a trait only it had',async t=>{
+  const ui=differing(t),before=own(ui),form=()=>ui.root.querySelector('.s307-place');assert.match(form().querySelector('.s307-differs').textContent,/다른 특성은 그대로 둡니다/);
+  const heal=trait307(form(),'LP 회복 1회');assert.ok(heal,traits307(form()).map(traitName307).join(','));type(heal,'LP 수치',600);await settle();assert.deepEqual(ui.errors,[]);
+  assert.deepEqual(own(ui),{'1:battle':[['heal_once',600],['parasite_deck',0]],'2:boss':[['heal_once',600],['draw_once',1]],'3:elite':before['3:elite']});
+  // Adding gives it to the zones without it; taking away takes only this kind.
+  await addTrait307(ui,'start_hand',form());assert.deepEqual(ui.errors,[]);let now=own(ui);for(const id of Object.keys(now))assert.equal(now[id].at(-1)[0],'start_hand');assert.equal(now['3:elite'].length,2);assert.equal(now['1:battle'].length,3);
+  button041(trait307(form(),'LP 회복 1회'),'특성 제거').click();await settle();now=own(ui);assert.deepEqual(Object.values(now).map(rows=>rows.map(row=>row[0])),[['parasite_deck','start_hand'],['draw_once','start_hand'],['draw_once','start_hand']]);
+});
+
+test('307 "이 편성만 따로 편집" gives every zone the traits of its own link',async t=>{
+  const profile=(profile_id,name,skills)=>({profile_id,name,skills}),links={'yugi-1':'one','yugi-2':'two','yugi-3':null};
+  const ui=three(t,{place:{entry:'yugi-1'},change:state=>{
+    character307(state,{id:'fixture-character-yugi',skill_profiles:[profile('one','첫 묶음',[{kind:'heal_once',value:700},{kind:'lp_bonus',value:300}]),profile('two','둘째 묶음',[{kind:'draw_once',value:1,threshold:1000},{kind:'lp_bonus',value:2000}])]});
+    for(const row of state.entities.filter(item=>item.entity_type==='chapter_role'))for(const entry of row.content.entries)if(entry.entry_id in links)Object.assign(entry.encounter,{shared_character_id:'fixture-character-yugi',shared_skill_profile_id:links[entry.entry_id],use_shared_skills:links[entry.entry_id]!=null,skills:links[entry.entry_id]?[]:[typed307('heal_once',500)]});
+  }}),third=copy(zone(ui,'3:elite').content.entries[0]);
+  button041(ui.root.querySelector('.s307-place'),'이 편성만 따로 편집').click();await settle();assert.deepEqual(ui.errors,[]);
+  const at=(id,entry)=>zone(ui,id).content.entries.find(row=>row.entry_id===entry).encounter,a=at('1:battle','yugi-1'),b=at('2:boss','yugi-2');
+  assert.deepEqual([a.use_shared_skills,a.lp_bonus,a.skills.map(row=>[row.kind,row.value])],[false,300,[['heal_once',700]]]);assert.deepEqual([b.use_shared_skills,b.lp_bonus,b.skills.map(row=>row.kind)],[false,2000,['draw_once']]);
+  assert.deepEqual(zone(ui,'3:elite').content.entries[0],third,'a zone that had no link is not written');
+});
+
+test('307 a 편성 that stands twice in a zone keeps both rows: off and on again, and one weight each',async t=>{
+  const ui=three(t,{place:{entry:'yugi-1'},change:state=>{const row=state.entities.find(item=>item.entity_id==='1:battle');row.content.entries.push({...copy(row.content.entries[0]),entry_id:'yugi-1b',weight:9});},options:{apply:true}}),before=copy(zone(ui,'1:battle').content.entries),form=()=>ui.root.querySelector('.s307-place');
+  ui.state.canonicalEntities068=copy(ui.state.entities);ui.panels.openPlace307('chapters',{entry:'yugi-2'},ui.state);ui.draw();
+  type(form(),'1장 일반 2번째',30);await settle();assert.deepEqual(zone(ui,'1:battle').content.entries.map(row=>row.weight),[4,1,30]);type(form(),'1장 일반 2번째',9);await settle();
+  cell(form(),'1:battle').click();await settle();assert.deepEqual(zone(ui,'1:battle').content.entries.map(row=>row.entry_id),['kaiba-1']);cell(form(),'1:battle').click();await settle();assert.deepEqual(zone(ui,'1:battle').content.entries,before);
 });

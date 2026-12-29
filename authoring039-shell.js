@@ -5,6 +5,7 @@ import {completeMapPatch307} from './authoring052-map.js?v=20261030-052';
 import {validateAuthoringChange066} from './authoring066-validation.js?v=20261101-066';
 import {createDraftCheck307,createTyped307,itemKey307,waitingItems307} from './studio307-check.js';
 import {createSaveBar307} from './studio307-savebar.js';
+import {changeUnits307,savePlan307} from './studio307-save-plan.js';
 import {createSavedLog307,refusedText307,reverseSave307} from './studio307-undo-save.js';
 import {draftScope068} from './authoring068-scope.js?v=20261103-071';
 import {categoryWrite307,saveRank307,withCategories307} from './studio307-categories.js';
@@ -40,7 +41,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   let lastFrozenEntities276=null;
   // (307) place307 is what the address says is open. wanted307 waits for rows the current account cannot see yet.
   const scroll307=createScroll307(win);let place307=readPlace307(new URL(win.location.href),route039(win.location.href).section),wanted307=place307;
-  let state=readView039(),route=route039(win.location.href),toastTimer,lastCardHash='',lastContentSignature='',lastReadOnlyCatalog=null,observedDraftSnapshot=null,forceRenderNext=true,destroyed060=false,draftRenderQueued060=false,latestSnapshot060=state,refused307=null,issues307=[],offer307=null,reloadBusy083=false;
+  let state=readView039(),route=route039(win.location.href),toastTimer,lastCardHash='',lastContentSignature='',lastReadOnlyCatalog=null,observedDraftSnapshot=null,forceRenderNext=true,destroyed060=false,draftRenderQueued060=false,latestSnapshot060=state,refused307=null,issues307=[],offer307=null,sending307=null,reloadBusy083=false;
   // What is wrong in the drafts and in the fields; the save bar counts it and leads there. A refusal the store finds
   // on its own joins the list until its item changes.
   const check307=createDraftCheck307(),typed307=createTyped307({onChange:()=>{if(!destroyed060)renderDraftBar060({mark:true});}}),saved307=createSavedLog307({storage:savedStorage307});
@@ -129,8 +130,11 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     }});
   }
   // A save of this browser, put back as drafts. Nothing is written until 저장 is pressed again.
-  function reverseSaved307(save){
-    if(!save||!drafts060)return;const summary=drafts060.summary();if(summary.saving)throw Error('저장 결과를 확인한 뒤 되돌려 주세요.');
+  async function reverseSaved307(save){
+    if(!save||!drafts060)return;const busy=()=>{if(drafts060.summary().saving)throw Error('저장 결과를 확인한 뒤 되돌려 주세요.');},owner=state.user?.id;busy();
+    // A category that was put away is no longer among the rows until they are read again.
+    if(save.items.some(item=>item.type==='category'&&item.fields.archived===true&&!savedContent307('category',item.id))){await store.refresh(true);if(destroyed060||state.user?.id!==owner)return;busy();}
+    const summary=drafts060.summary();
     const canonical=latestSnapshot060.entities??latestSnapshot060.bootstrap?.authoring?.entities??[],plan=reverseSave307({save,rows:canonical,drafts:summary.items,definitions:state.bootstrap?.capabilities?.entities??{}}),cardName=cardNamer307(()=>normalizeCatalog039(state));
     const named=({type,id})=>{const name=entityName307(type,id,{find:(kind,key)=>canonical.find(row=>row.entity_type===kind&&row.entity_id===key)?.content??null,cardName});return name?`「${name}」`:typeLabel307(type);};
     undo170.group(()=>{for(const change of plan.changes)change060(change.type,change.id,change.fields,{operation:'patch'});});offer307=null;renderDraftBar060();
@@ -179,20 +183,35 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     if(!drafts060)return;
     const items=drafts060.summary().items,wanted=withCategories307(draftScope068({scope,items}),items),issues=findIssues307(items),held=waitingItems307(issues,items),keys=wanted.filter(row=>!held.has(itemKey307(row)));
     if(!keys.length&&issues.length)return openIssue307(issues.find(issue=>wanted.some(row=>itemKey307(row)===itemKey307(issue)))??issues[0]);
-    saved307.begin(state.user?.id);
-    try{
-      const atomic=keys.filter(row=>['deck','chapter_role','character'].includes(row.type)),other=keys.filter(row=>!atomic.includes(row));
-      // A linked character, a new deck and its placements share one CAS, one
-      // project revision and one projection rebuild. Never commit half a link.
-      if(atomic.some(row=>row.type!=='character')){
-        const result=await drafts060.saveTogether068({keys:atomic});if(result.success!==true||!other.length)return result;
-        return await drafts060.saveAll({keys:other});
-      }
-      return await drafts060.saveAll({keys});
-    }catch(error){
+    // A second press while the rows are on their way is the same save.
+    if(sending307)return sending307.promise;
+    const plan=savePlan307(keys,items,{before:savedContent307}),taken=new Set(keys.map(itemKey307)),left=()=>units307(drafts060.summary().items.filter(item=>taken.has(itemKey307(item))).map(item=>({...item,dirty:true}))).size,total=left(),owner=state.user?.id??null;
+    saved307.begin(owner);sending307={left,total,many:plan.groups.length+plan.single.length>1,promise:null};
+    return sending307.promise=sendPlan307(plan).catch(error=>{
       if(error.authoringIssue066&&refused307){renderDraftBar060();openIssue307(refused307);return;}
       throw error;
-    }finally{const save=saved307.end();if(save)offer307=state.user?.id??null;if(!destroyed060)renderDraftBar060();}
+    }).finally(()=>{
+      sending307=null;if(saved307.end())offer307={owner,count:Math.max(0,total-left())};if(!destroyed060)renderDraftBar060();
+    });
+  }
+  // A linked trait set, a new deck and its placements share one request: never half a link. What has nothing to do
+  // with a group that could not go is still sent, and the first error is told at the end.
+  async function sendPlan307({groups,single}){
+    let saved=0,failure=null;const lost=new Set(),ready=()=>!drafts060.summary().saving&&!state.error&&!['error','conflict','invalid'].includes(state.phase);
+    for(const group of groups){
+      if(group.needs&&lost.has(group.needs)){lost.add(group);continue;}
+      try{const result=await drafts060.saveTogether068({keys:group.rows});if(result.success!==true)return result;saved+=result.saved;}
+      catch(error){lost.add(group);failure??=error;if(!ready())throw error;}
+    }
+    // The list of starting decks cannot name a deck the DB does not have yet.
+    const missing=new Set(drafts060.summary().items.filter(item=>item.type==='deck'&&item.operation==='create').map(item=>item.id)),rest=single.filter(row=>row.type!=='starter_list'||!drafts060.summary().items.find(item=>itemKey307(item)===itemKey307(row))?.content.entries?.some(entry=>missing.has(entry.deck_id)));
+    if(rest.length){const result=await drafts060.saveAll({keys:rest});if(result.ownerChanged||result.discarded)return result;saved+=result.saved;}
+    if(failure)throw failure;return {success:true,saved};
+  }
+  const savedRows307=()=>latestSnapshot060.entities??latestSnapshot060.bootstrap?.authoring?.entities??[],savedContent307=(type,id)=>savedRows307().find(row=>row.entity_type===type&&row.entity_id===id&&!row.deleted)?.content??null;
+  function units307(items){
+    if(!items.length)return new Set();const rows=new Map(savedRows307().map(row=>[`${row.entity_type}\n${row.entity_id}`,row])),decks=new Map(entities039(state).filter(row=>row.entity_type==='deck').map(row=>[row.entity_id,row]));
+    return changeUnits307(items,{before:(type,id)=>rows.get(`${type}\n${id}`)?.content??null,deck:id=>decks.get(id)??null,characters:panels.characters307()});
   }
   function renderSync083(){
     const checking=reloadBusy083||state.sync083?.checking===true;
@@ -244,12 +263,18 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     drafts060.recoverRejected065(record);store.releaseRejected065({type:record.type,id:record.id});
     openWrite065({entityType:record.type,entityId:record.id,fields:Object.keys(record.fields)});
   }
+  // The bar counts what a person changed, not the rows of the DB; while several requests run it says how far they are.
+  function counted307(summary){
+    const sending=sending307?.many?{done:Math.max(0,sending307.total-sending307.left()),total:sending307.total}:null;
+    return {...summary,saving:summary.saving||Boolean(sending307),units307:summary.dirtyCount?[...units307(summary.items)].filter(key=>!key.startsWith('card\n')).length:0,...(sending?{progress307:sending}:{})};
+  }
   function findIssues307(items){return check307(state,items,{typed:typed307.entries(),refused:refused307,zonesOf:id=>panels.lineupZones307(id)});}
   function renderDraftBar060({mark=false}={}){
-    if(!drafts060)return;const summary=drafts060.summary();issues307=state.canEdit?findIssues307(summary.items):[];
+    if(!drafts060)return;const summary=counted307(drafts060.summary());issues307=state.canEdit?findIssues307(summary.items):[];
+    const held=waitingItems307(issues307,summary.items),offered=offer307?.owner===state.user?.id?offer307:null;
     const idle=!summary.dirtyCount&&!summary.saving&&!summary.submittedCount&&!state.pending&&!state.error&&!issues307.length&&!summary.storageError&&!summary.error&&!summary.blockedReason;
     state={...state,localValidation066:issues307[0]??null};
-    saveBar307.sync({state,summary,issues:issues307,base:latestSnapshot060.entities??latestSnapshot060.bootstrap?.authoring?.entities??[],cards:()=>normalizeCatalog039(state),canUndo:!summary.saving&&(typed307.size>0||undo170.available((type,id)=>drafts060.canUndo(type,id))),offer:offer307!==null&&offer307===state.user?.id,idle});
+    saveBar307.sync({state,summary,issues:issues307,base:savedRows307(),cards:()=>normalizeCatalog039(state),canUndo:!summary.saving&&(typed307.size>0||undo170.available((type,id)=>drafts060.canUndo(type,id))),offer:Boolean(offered),said:offered?.count??0,sendable:summary.items.some(item=>item.dirty!==false&&!held.has(itemKey307(item))),idle});
     saveStatus.textContent=saveLabel039({...state,manualDrafts060:summary});saveStatus.dataset.state=state.error||issues307.length?'error':state.pending?'saving':summary.dirtyCount?'draft':'saved';
     renderSync083();if(conflictSheet307.key){if(summary.items.some(item=>item.conflicts?.length))conflictSheet307.refresh();else conflictSheet307.close();}
     if(mark)panels.mark307(issues307);

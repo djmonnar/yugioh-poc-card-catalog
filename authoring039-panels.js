@@ -492,7 +492,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     restoreScroll056(scrollPositions056);editing041.refreshSignal();return true;
   }
   const itemAt307=section=>section==='decks'||ITEM_TYPES307[section]?selected.get(section):null;
-  return {render,openCard,openCatalog307:partial=>cards307.open(partial),restoreCatalog170(partial={}){cards307.open(partial);},
+  return {render,openCard,characters307,openCatalog307:partial=>cards307.open(partial),restoreCatalog170(partial={}){cards307.open(partial);},
     // Where a section stands: written in the address, and where it is returned to from the menu.
     place307(section){
       if(section==='chapters')return lineups307Screen.place();const id=itemAt307(section);if(!id)return {};

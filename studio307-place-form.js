@@ -57,7 +57,7 @@ export function createPlaceForm307(kit){
       const use=button('이 설정으로 맞추기',()=>{const {entities}=live();return stage(unifyLineup307(entities,now(entryId),now(entryId).variants.find(row=>JSON.stringify(row.encounter)===JSON.stringify(variant.encounter))?.encounter??variant.encounter));});use.disabled=!kit.canEdit();
       item.append(where,list,use);box.append(item);
     }
-    box.append(el('p','아래에서 값을 바꾸면 그 값은 모든 구역에 적용됩니다.','au-hint'));host.append(box);
+    box.append(el('p',lineup.differs.includes('traits')?'아래에서 바꾸는 값은 모든 구역에 적용됩니다. 특성의 값은 그 특성이 있는 구역만 바꾸고, 다른 특성은 그대로 둡니다.':'아래에서 바꾸는 값은 모든 구역에 적용됩니다.','au-hint'));host.append(box);
   }
 
   // lineup: one of lineups307(); entryId: the row the address points at; moved(row|null): the row to point at next.
@@ -91,11 +91,11 @@ export function createPlaceForm307(kit){
     const shared=traitChoices068(value,characters);
     if(shared.choices.length>1)skills.append(field('공용 특성',shared.current,{type:'string',enum:shared.choices.map(row=>row.value),enumNames:shared.choices.map(row=>row.label)},id=>change(changeTrait068(id,now(entryId).characterId)),`${key}.shared`));
     traits.shown(skills,value,characters);
-    traits.edit(skills,{rows:value.skills??[],onRows:rows=>change({skills:rows}),key:`${key}.skills`,getRows:()=>now(entryId).encounter.skills??[]});
+    traits.edit(skills,{rows:value.skills??[],onEdit:step=>change(own=>({skills:step(own.skills??[])})),key:`${key}.skills`,getRows:()=>now(entryId).encounter.skills??[]});
     traits.warning(skills,value.skills,lineup.deck?.content?.main);
     if(kit.canEdit()){
       const tools=el('div',null,'s307-tools');skills.append(tools);
-      if(value.use_shared_skills&&!effectiveEncounter276(value,null,characters).shared?.missing)tools.append(button('이 편성만 따로 편집',()=>change(personalSkills276(now(entryId).encounter,kit.characters(),kit.traitForm()))));
+      if(value.use_shared_skills&&!effectiveEncounter276(value,null,characters).shared?.missing)tools.append(button('이 편성만 따로 편집',()=>{const people=kit.characters(),form=kit.traitForm();return change(own=>own.use_shared_skills?personalSkills276(own,people,form):{});}));
       if(lineup.character&&kit.characterRow(lineup.characterId))tools.append(button('공용 특성 편집',()=>openShared(lineup.characterId,value.use_shared_skills?value.shared_skill_profile_id??null:undefined)));
       if(lineups307(entities,characters).some(row=>row.key!==lineup.key&&row.hasTraits&&!row.missing))tools.append(button('다른 편성에서 가져오기',()=>openCopy(entryId)));
     }
@@ -105,8 +105,12 @@ export function createPlaceForm307(kit){
       field('시작 패 추가 장수',value.opening_draw_bonus??0,{type:'integer',minimum:0,maximum:3},opening_draw_bonus=>change({opening_draw_bonus}),`${key}.hand`),field('카드 제한 적용',value.banlist_enabled===true,{type:'boolean'},banlist_enabled=>change({banlist_enabled}),`${key}.limit`));
     const weights=el('fieldset',null,'s307-weights');weights.append(el('legend','등장 가중치'));more.append(weights);
     for(const zone of zones.filter(item=>lineup.zones.includes(item.id))){
-      const rows=zone.row.content.entries??[],total=rows.reduce((n,row)=>n+(row.weight??1),0),mine=lineup.rows.filter(row=>row.zone===zone.id),line=field(zone.name,mine[0].weight,{type:'integer',minimum:1,maximum:10000},weight=>stage(weighLineup307(kit.entities(),now(entryId),weight,zone.id)),`${key}.weight.${zone.id}`);
-      line.append(el('small',`${(mine.reduce((n,row)=>n+row.weight,0)*100/total).toFixed(1)}%`,'s307-share'));weights.append(line);
+      const total=(zone.row.content.entries??[]).reduce((n,row)=>n+(row.weight??1),0),mine=lineup.rows.filter(row=>row.zone===zone.id);
+      // A 편성 that stands twice in one zone has two rows there, each with its own weight.
+      for(const [at,row] of mine.entries()){
+        const line=field(mine.length>1?`${zone.name} ${at+1}번째`:zone.name,row.weight,{type:'integer',minimum:1,maximum:10000},weight=>stage(weighLineup307(kit.entities(),now(entryId),weight,zone.id,row.entryId)),`${key}.weight.${zone.id}${at?`.${row.entryId}`:''}`);
+        line.append(el('small',`${(row.weight*100/total).toFixed(1)}%`,'s307-share'));weights.append(line);
+      }
     }
     const out=button('편성에서 빼기',()=>leave(leaveZones307(kit.entities(),[now(entryId)]),()=>moved(null)),'s307-danger');out.disabled=!kit.canEdit();box.append(out);return box;
   }

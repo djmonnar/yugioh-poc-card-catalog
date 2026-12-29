@@ -76,6 +76,12 @@ test('307 switching a zone on copies the settings under a new number; off and on
   const changed=land(gone,setLineup307(gone,yugi(gone),{lp_bonus:900})),again=land(changed,enterZone307(changed,yugi(changed),'1:battle',{characters,canonical:rows}));assert.equal(again.find(row=>row.entity_id==='1:battle').content.entries[0].entry_id,'a1');assert.equal(again.find(row=>row.entity_id==='1:battle').content.entries[0].encounter.lp_bonus,900);
 });
 
+test('307 off and on again gives a zone its own values back, and only what was changed in between comes along',()=>{
+  const rows=source();Object.assign(rows.find(row=>row.entity_id==='2:boss').content.entries[0].encounter,{lp_bonus:2000,skills:[{kind:'draw_once',value:900}]});deepFreeze(rows);
+  const gone=land(rows,leaveZones307(rows,[yugi(rows)],['2:boss']));assert.deepEqual(land(gone,enterZone307(gone,yugi(gone),'2:boss',{characters,canonical:rows})),rows,'a zone that differed is not made like the others');
+  const changed=land(gone,setLineup307(gone,yugi(gone),{opening_draw_bonus:3})),back=land(changed,enterZone307(changed,yugi(changed),'2:boss',{characters,canonical:rows})).find(row=>row.entity_id==='2:boss').content.entries[0].encounter;assert.deepEqual([back.lp_bonus,back.opening_draw_bonus,back.skills[0].kind],[2000,3,'draw_once']);
+});
+
 test('307 leaving zones removes exactly these rows and names the zones that would be empty',()=>{
   const rows=deepFreeze(source()),mine=yugi(rows),all=leaveZones307(rows,[mine]);assert.deepEqual(all.map(row=>[row.id,row.fields.entries.map(item=>item.entry_id)]),[['1:battle',['x']],['1:elite',[]],['2:boss',[]]]);
   assert.deepEqual(emptiedZones307(rows,all),['1장 엘리트','2장 보스']);assert.equal(rows.filter(row=>row.entity_type==='deck').length,5,'decks and their cards stay');

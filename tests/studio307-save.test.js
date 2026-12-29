@@ -170,3 +170,47 @@ test('307 the tap on 저장 that ends typing is not lost: leaving the field neit
   await m.save();await m.send();assert.equal(m.entries('1:battle')[0].encounter.lp_bonus,1700);assert.equal(save.textContent,'변경 사항 저장');
   const css=await readFile(new URL('../studio307.css',import.meta.url),'utf8');assert.match(css,/\.s307-nav\{transition:visibility 0s \.25s!important\}/);assert.match(css,/\.s307-save\{transition:bottom 0s \.25s!important\}/);
 });
+
+const barText=m=>m.bar().querySelector('.s307-save-text').textContent;
+test('307 a 편성 can be edited while a save is on its way or waits for the connection; the request keeps what it took',async t=>{
+  for(const offline of [false,true]){
+    const m=await studio307(t,{zones:{...trio(),'1:elite':[entry307('other',{deck:'deck-b',who:KAIBA})]},search:'?section=chapters&entry=t1'});await m.type('추가 LP',900,{root:m.form()});m.remote.offlineOnce=offline;await m.save();if(offline)await m.send();
+    assert.equal(m.drafts().submittedCount,3);const sent=copy(m.store.queue[0].changes);
+    // The same 편성 again, and one that has nothing to do with the request.
+    await m.type('시작 패 추가 장수',2,{root:m.form()});await m.zone('1:boss');await m.go('chapters',{entry:'other'});await m.type('추가 LP',1500,{root:m.form()});
+    assert.notEqual(field041(m.form(),'추가 LP').getAttribute('aria-invalid'),'true');assert.doesNotMatch(m.link(),/확인 필요 \d/);assert.deepEqual(m.store.queue[0].changes,sent);
+    await m.store.drain();await flush307();assert.equal(m.remote.commits,1);for(const id of ['1:battle','2:boss','3:elite'])assert.deepEqual([m.entries(id)[0].encounter.lp_bonus,m.entries(id)[0].encounter.opening_draw_bonus],[900,0]);assert.deepEqual(m.entries('1:boss'),[]);
+    assert.deepEqual(m.drafts().items.filter(row=>row.dirty).map(row=>row.id).sort(),['1:battle','1:boss','1:elite','2:boss','3:elite']);await m.save();await m.send();
+    for(const id of ['1:battle','1:boss','2:boss','3:elite'])assert.deepEqual([m.entries(id)[0].encounter.lp_bonus,m.entries(id)[0].encounter.opening_draw_bonus],[900,2]);assert.equal(m.entries('1:elite')[0].encounter.lp_bonus,1500);assert.equal(m.drafts().dirtyCount,0);
+  }
+});
+
+test('307 a step that fails while a request is out leaves that request and its records alone',async t=>{
+  const m=await studio307(t,{zones:trio(),search:'?section=chapters&entry=t1'});await m.type('추가 LP',900,{root:m.form()});await m.save();const drafts=m.shell.drafts060,before=copy(drafts.summary().items);
+  assert.throws(()=>drafts.stageTogether071([{type:'chapter_role',id:'1:battle',fields:{lp_bonus:100}},{type:'chapter_role',id:'9:gone',fields:{entries:[]}}]),/DB/);assert.deepEqual(drafts.summary().items,before);
+  await m.send();assert.equal(m.drafts().submittedCount,0);assert.equal(m.drafts().dirtyCount,0,'the answer still finds its records');assert.equal(m.entries('1:battle')[0].encounter.lp_bonus,900);
+});
+
+test('307 more than 32 decks go out in several requests, a deck never without its zones, and other kinds are not held up',async t=>{
+  const many=Array.from({length:40},(_,i)=>deck307(`many-${String(i).padStart(2,'0')}`,i%2,{main:[...deck307('x',i%2).content.main.slice(0,6),{...deck307('x',i%2).content.main[6],count:1+i%2}]})),relic=content=>({entity_type:'relic',entity_id:'relic-a',version:1,state:'saved',issues:[],content});
+  const m=await studio307(t,{decks:many,zones:{'1:battle':[entry307('t1',{deck:'many-39'})]},change:rows=>rows.push(relic({name:'합성 유물',description:'효과',price:100}))}),drafts=m.shell.drafts060;
+  for(const row of many)drafts.stage('deck',row.entity_id,{deck_name:`새 ${row.entity_id}`});drafts.stage('chapter_role','1:battle',{entries:[{...entry307('t1',{deck:'many-39'}),weight:7}]});drafts.stage('relic','relic-a',{price:150});await flush307();
+  assert.match(barText(m),/42개/);await m.save();await m.send();assert.match(barText(m),/^저장하는 중 \d+\/42$/);assert.equal(m.writes[0].changes.length,32);await m.send();assert.equal(m.writes[1].changes.length,9);
+  const request=m.writes.find(row=>row.changes.some(item=>item.entity_id==='many-39'));assert.ok(request.changes.some(item=>item.entity_id==='1:battle'),'the deck and its zone travel together');
+  await m.send();assert.deepEqual(ids(m.writes[2].changes),[['relic','relic-a']]);assert.equal(m.drafts().dirtyCount,0);assert.equal(m.canonical('deck','many-33').content.deck_name,'새 many-33');assert.equal(m.entries('1:battle')[0].weight,7);
+});
+
+test('307 a group that cannot go keeps its drafts; the other groups and the other kinds are saved',async t=>{
+  const m=await studio307(t,{zones:trio(),change:rows=>rows.push({entity_type:'relic',entity_id:'relic-a',version:1,state:'saved',issues:[],content:{name:'합성 유물',description:'효과',price:100}})}),drafts=m.shell.drafts060,send=m.store.patchTogether068.bind(m.store);
+  m.store.patchTogether068=changes=>{if(changes.some(row=>row.id==='deck-a'))throw Error('합성 거절');return send(changes);};
+  drafts.stage('deck','deck-a',{deck_name:'가지 못할 이름'});drafts.stage('relic','relic-a',{price:150});await flush307();await m.save();await m.send();
+  assert.deepEqual(m.writes.map(row=>ids(row.changes)),[[['relic','relic-a']]]);assert.deepEqual(m.drafts().items.map(row=>row.id),['deck-a']);assert.match(m.root.querySelector('.au-toast').textContent,/합성 거절/);
+});
+
+test('307 the bar counts a 편성 once, says what a save took, and points at the wrong field when nothing else can go',async t=>{
+  const m=await studio307(t,{zones:trio(),search:'?section=chapters&entry=t1'});await m.type('추가 LP',900,{root:m.form()});assert.match(barText(m),/변경 1개$/,'three zones are one 편성');assert.match(m.root.querySelector('.au-save-status').textContent,/변경 1개/);await m.type('1장 일반',9,{root:m.form()});assert.match(barText(m),/변경 1개$/);
+  await m.go('decks',{deck:'deck-b',part:'name'});await m.type('덱 이름','함께 고친 덱');assert.match(barText(m),/변경 2개$/);const bad=entry307('invalid',{who:KAIBA});bad.encounter.skills=badTrait;m.shell.drafts060.stage('chapter_role','1:boss',{entries:[bad]});await flush307();
+  const save=()=>m.bar().querySelector('.au-primary');assert.match(barText(m),/변경 3개$/);assert.equal(m.bar().dataset.stuck,'false');await m.save();await m.send();
+  assert.equal(barText(m),'2개 저장했습니다');assert.equal(m.link(),'확인 필요 1개');assert.equal(m.bar().dataset.stuck,'true');assert.equal(save().getAttribute('aria-disabled'),'true');
+  await m.save();assert.equal(m.writes.length,1);assert.equal(m.param('entry'),'invalid');m.shell.drafts060.stage('chapter_role','1:boss',{entries:[entry307('invalid',{who:KAIBA})]});await flush307();assert.match(barText(m),/변경 1개$/);assert.equal(m.bar().dataset.stuck,'false');
+});

@@ -74,3 +74,25 @@ test('307 what stays behind is said once per reason, with names',()=>{
   assert.equal(refusedText307([{id:'가시 갑옷',reason:'changed'}],names),'「가시 갑옷」은 저장한 뒤 다른 곳에서 바뀌어 그대로 두었습니다.');
   assert.match(refusedText307(['하나','둘','셋','넷'].map(id=>({id,reason:'changed'})),names),/^「하나」, 「둘」 외 2개는 저장한 뒤/);assert.match(refusedText307([{id:'새 덱',reason:'created'}],names),/새로 만든 항목이라 남아 있습니다/);
 });
+
+test('307 a category renamed in the same save is no reason to refuse the cards and groups that name it',()=>{
+  const rename=item({type:'category',id:'전사',fields:{name:'전사족'},before:{name:'전사'}}),tagged=item({type:'card_annotation',id:'7',fields:{tags:['드로우','전사']},before:{tags:['전사','회복']}}),group=item({type:'category_group',id:'g',fields:{categories:['전사','드로우']},before:{categories:['드로우','전사']}});
+  const rows=[row('category','전사족',{name:'전사족'}),row('card_annotation','7',{tags:['드로우','전사족']}),row('category_group','g',{categories:['전사족','드로우']})];
+  // The rename goes back last; until then the drafts have to use the name the DB knows.
+  assert.deepEqual(reverseSave307({save:save(tagged,group,rename),rows}),{changes:[{type:'category',id:'전사족',fields:{name:'전사'}},{type:'category_group',id:'g',fields:{categories:['드로우','전사족']}},{type:'card_annotation',id:'7',fields:{tags:['전사족','회복']}}],refused:[]});
+  assert.deepEqual(reverseSave307({save:save(tagged,rename),rows:[rows[0],row('card_annotation','7',{tags:['전사족']})]}).refused,[{type:'card_annotation',id:'7',reason:'changed'}],'a card someone else touched is still refused');
+});
+
+test('307 a category put away in the same save comes back; the card it stood on is left to the DB and named',()=>{
+  const away=item({type:'category',id:'옛것',fields:{archived:true},before:{archived:false}}),on=item({type:'card_annotation',id:'7',fields:{tags:['드로우','옛것']},before:{tags:['옛것']}}),off=item({type:'card_annotation',id:'8',fields:{tags:['드로우']},before:{tags:['드로우','옛것']}});
+  const rows=[row('category','옛것',{name:'옛것',archived:true}),row('card_annotation','7',{tags:['드로우']}),row('card_annotation','8',{tags:['드로우']})];
+  assert.deepEqual(reverseSave307({save:save(on,off,away),rows}),{changes:[{type:'category',id:'옛것',fields:{archived:false}},{type:'card_annotation',id:'8',fields:{tags:['드로우','옛것']}}],refused:[{type:'card_annotation',id:'7',reason:'archived'}]});
+  assert.match(refusedText307([{id:'7',reason:'archived'}],()=>'「카드」'),/^「카드」[은는] 함께 보관한 카테고리가 붙어 있던 카드라/);
+});
+
+test('307 renaming and tagging, and putting away, are taken back through the whole editor',async t=>{
+  const m=await studio307(t,{search:'?section=relics'}),rows=()=>m.store.snapshot().entities,names=rows().filter(item=>item.entity_type==='category'&&!item.content.archived&&!item.localDraft060).map(item=>item.entity_id),card=rows().find(item=>item.entity_type==='card_annotation'&&item.content.tags?.length&&names.includes(item.content.tags[0])),name=card.content.tags[0],other=names.find(item=>!card.content.tags.includes(item)),tags=[...card.content.tags];
+  const drafts=m.shell.drafts060;drafts.stage('category',name,{name:`${name} 새`});drafts.stage('card_annotation',card.entity_id,{tags:[...tags,other]});await flush307();await save307(m);assert.deepEqual(content307(m,'card_annotation',card.entity_id).tags,[`${name} 새`,...tags.slice(1),other]);
+  await back307(m);assert.equal(m.root.querySelector('.au-toast').hidden,true,m.root.querySelector('.au-toast').textContent);await save307(m);assert.deepEqual(content307(m,'card_annotation',card.entity_id).tags,tags);assert.ok(rows().some(item=>item.entity_type==='category'&&item.entity_id===name&&!item.content.archived));
+  drafts.stage('category',other,{archived:true});await flush307();await save307(m);await back307(m);await until307(()=>drafts.summary().items.length===1,'the category did not come back');await save307(m);assert.equal(content307(m,'category',other).archived,false);
+});

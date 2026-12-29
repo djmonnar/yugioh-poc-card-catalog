@@ -53,15 +53,19 @@ export function createTraits307(kit){
     }});
   }
 
-  function edit(host,{rows,onRows,key,shared=false,getRows=()=>rows,allowed=()=>true,starter=false}){
+  // onEdit gets one step: a function from one own list of traits to the next. It touches a single kind of trait, so the
+  // zones of a 편성 can each take the same step on their own list.
+  function edit(host,{rows,onEdit,key,shared=false,getRows=()=>rows,allowed=()=>true,starter=false}){
     const definitions=kindsFor(shared,starter,allowed),box=el('div',null,'s307-traits');host.append(box);
     if(!definitions.length){box.append(el('p',`설정된 특성 ${rows.length}개. 특성 편집 자료를 확인하고 있습니다.`,'au-hint'));return box;}
     const liveRows=()=>getRows()??[],text=options();
     const replace=(kind,update)=>{
-      const latest=liveRows(),current=latest.find(row=>row.kind===kind);if(!current)throw Error('이 특성이 변경됐습니다. 현재 목록을 다시 확인해 주세요.');
-      const next=update(current),entries=next.entries??[];
-      if(LISTED.has(next.kind)&&(entries.length>12||entries.reduce((n,row)=>n+row.count,0)>12))throw Error(next.kind==='start_deck'?'시작 덱은 합계 12장까지 설정할 수 있습니다.':'시작 묘지는 합계 12장까지 설정할 수 있습니다.');
-      return onRows(latest.map(row=>row.kind===kind?next:row));
+      if(!liveRows().some(row=>row.kind===kind))throw Error('이 특성이 변경됐습니다. 현재 목록을 다시 확인해 주세요.');
+      return onEdit(own=>own.map(row=>{
+        if(row.kind!==kind)return row;const next=update(row),entries=next.entries??[];
+        if(LISTED.has(kind)&&(entries.length>12||entries.reduce((n,item)=>n+item.count,0)>12))throw Error(kind==='start_deck'?'시작 덱은 합계 12장까지 설정할 수 있습니다.':'시작 묘지는 합계 12장까지 설정할 수 있습니다.');
+        return next;
+      }));
     };
     // The chosen card first; the search opens only when it is to be changed.
     const cardPicker=(parent,label,selectedId,onPick,editKey,filter)=>{
@@ -94,7 +98,7 @@ export function createTraits307(kit){
         if(spec.type==='counted-source-cards')late.push(()=>listFields(body,row,`${key}.${index}.grave`,shared,replace,liveRows,cardPicker));
       }
       if(grid.children.length)body.append(grid);for(const add of late)add();
-      const remove=button('특성 제거',()=>onRows(liveRows().filter(item=>item.kind!==row.kind)),'s307-danger');remove.disabled=!kit.canEdit();body.append(remove);box.append(line);
+      const remove=button('특성 제거',()=>onEdit(own=>own.filter(item=>item.kind!==row.kind)),'s307-danger');remove.disabled=!kit.canEdit();body.append(remove);box.append(line);
     }
     const maximum=shared?10:8,available=definitions.filter(kind=>!rows.some(row=>row.kind===kind.kind));
     if(kit.canEdit()&&rows.length<maximum&&available.length){
@@ -102,7 +106,7 @@ export function createTraits307(kit){
         const latest=liveRows();if(latest.some(row=>row.kind===definition.kind))throw Error('이미 추가된 특성입니다. 현재 목록에서 수정해 주세요.');
         if(latest.length>=maximum)throw Error(`특성은 ${maximum}개까지 추가할 수 있습니다.`);
         // A new trait opens so its card or value can be chosen right away.
-        const next=newTrait(definition,shared);kit.keep(openKey(key,definition.kind),true);return onRows([...latest,next]);
+        const next=newTrait(definition,shared);kit.keep(openKey(key,definition.kind),true);return onEdit(own=>own.some(row=>row.kind===next.kind)?own:[...own,next]);
       }),'s307-quiet'),'plus','특성 추가');box.append(add);
     }
     return box;
@@ -155,7 +159,7 @@ export function createTraits307(kit){
     const now=name=>latest()?.[name]??[],usage=(parent,profile)=>{const count=impact(profile);parent.append(el('p',count?`편성 ${count.toLocaleString('ko-KR')}개에 함께 적용됩니다.`:'아직 쓰는 편성이 없습니다.','au-hint s307-impact'));};
     if(only===undefined||only===null){
       const box=el('section',null,'s307-block s307-own-traits');if(labels)box.append(el('h3','기본 특성'));usage(box,null);
-      edit(box,{rows:value.skills??[],onRows:skills=>change({skills}),key:`${key}.skills`,shared:true,getRows:()=>now('skills')});host.append(box);
+      edit(box,{rows:value.skills??[],onEdit:step=>change({skills:step(now('skills'))}),key:`${key}.skills`,shared:true,getRows:()=>now('skills')});host.append(box);
     }
     if(only===null)return;
     const group=only===undefined?el('section',null,'s307-block s307-own-traits'):host,profiles=value.skill_profiles??[];if(only===undefined){group.append(el('h3','특성 묶음'));host.append(group);}
@@ -164,7 +168,7 @@ export function createTraits307(kit){
       const id=profile.profile_id,mine=()=>now('skill_profiles').find(item=>item.profile_id===id),update=fields=>{if(!mine())throw Error('이 특성 묶음이 변경됐습니다. 현재 목록을 확인해 주세요.');return change({skill_profiles:now('skill_profiles').map(item=>item.profile_id===id?{...item,...fields}:item)});};
       const inside=box=>{
         usage(box,id);box.append(field('특성 묶음 이름',profile.name,{type:'string',minLength:1,maxLength:100},name=>update({name}),`${key}.profile.${id}.name`));
-        edit(box,{rows:profile.skills??[],onRows:skills=>update({skills}),key:`${key}.profile.${id}`,shared:true,getRows:()=>mine()?.skills??[]});
+        edit(box,{rows:profile.skills??[],onEdit:step=>update({skills:step(mine()?.skills??[])}),key:`${key}.profile.${id}`,shared:true,getRows:()=>mine()?.skills??[]});
       };
       if(only!==undefined){inside(host);return;}
       const line=el('details',null,'s307-set'),head=el('summary'),body=el('div',null,'s307-set-body'),texts=traitLines203(profile.skills,options());head.append(el('strong',profile.name),el('small',texts.join(', ')||'특성 없음'));kit.bindFold(line,`form-open:${kit.owner()}:${key}.profile.${id}`);

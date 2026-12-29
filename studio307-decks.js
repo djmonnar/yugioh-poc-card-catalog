@@ -224,7 +224,7 @@ export function createDecks307(kit){
     const relics=kit.relics(),box=el('section',null,'s307-block'),held=el('ul',null,'s307-held');box.append(el('h3','시작 유물'));
     for(const relicId of config.relic_ids){const relic=relics.find(row=>row.id===relicId)??{name:relicId},item=el('li'),words=el('div'),out=withIcon307(doc,button('',()=>load({relic_ids:(read()?.start_loadout?.relic_ids??[]).filter(value=>value!==relicId)}),'s307-plain'),'close',`${relic.name} 빼기`);out.disabled=!kit.canEdit();words.append(el('strong',relic.name));if(relic.description)words.append(el('small',relic.description));item.append(words,out);held.append(item);}
     if(config.relic_ids.length)box.append(held);if(kit.canEdit()&&(cap.relics_max==null||config.relic_ids.length<cap.relics_max))box.append(withIcon307(doc,button('',()=>openRelics(starterId,read,load,cap),'s307-quiet'),'plus','유물 추가'));host.append(box);
-    const skills=el('section',null,'s307-block');skills.append(el('h3','시작 특성'));traits.edit(skills,{rows:config.traits,onRows:traits=>load({traits}),key:`${key}.traits`,shared:true,getRows:()=>read()?.start_loadout?.traits??[],allowed:kind=>kind!=='lp_bonus',starter:true});host.append(skills);
+    const skills=el('section',null,'s307-block');skills.append(el('h3','시작 특성'));traits.edit(skills,{rows:config.traits,onEdit:step=>load({traits:step(read()?.start_loadout?.traits??[])}),key:`${key}.traits`,shared:true,getRows:()=>read()?.start_loadout?.traits??[],allowed:kind=>kind!=='lp_bonus',starter:true});host.append(skills);
   }
   function openRelics(starterId,read,load,cap){
     let query='';

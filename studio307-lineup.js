@@ -46,11 +46,14 @@ export const SETTINGS307=Object.freeze([
 ]);
 const settingText=(spec,value)=>JSON.stringify(stable(spec.read(value)));
 
+// What makes two placements the same 편성: the character, or the opponent as written, and the cards of the deck.
+export function lineupKey307(entry,encounter,deck,characters){
+  const id=characterChoice068(encounter,characters);return JSON.stringify([id||`?${encounter.profile_id??''}:${encounter.name??''}`,deckCards307(deck?.content)??entry.deck_id]);
+}
 export function lineups307(entities,characters=[]){
   const decks=new Map(live(entities,'deck').map(row=>[row.entity_id,row])),groups=new Map();
   for(const zone of zones307(entities))for(const entry of list(zone.row.content.entries)){
-    const deck=decks.get(entry.deck_id)??null,encounter=encounterOf307(entry,deck),characterId=characterChoice068(encounter,characters),who=characterId||`?${encounter.profile_id??''}:${encounter.name??''}`;
-    const key=JSON.stringify([who,deckCards307(deck?.content)??entry.deck_id]);let group=groups.get(key);
+    const deck=decks.get(entry.deck_id)??null,encounter=encounterOf307(entry,deck),characterId=characterChoice068(encounter,characters),key=lineupKey307(entry,encounter,deck,characters);let group=groups.get(key);
     if(!group)groups.set(key,group={key,characterId,character:characters.find(row=>row.id===characterId)??null,rows:[]});
     group.rows.push({zone:zone.id,zoneRow:zone,entryId:entry.entry_id??entry.deck_id,deckId:entry.deck_id,deck,entry,encounter,weight:entry.weight??1});
   }
@@ -80,7 +83,8 @@ function check(row,zone){
   need(typeof value.name==='string'&&value.name.trim()&&typeof value.deck_name==='string'&&value.deck_name.trim()&&value.profile_id&&value.art_key,'상대 이름과 캐릭터를 확인해 주세요.');
   need(Array.isArray(value.skills)&&value.skills.length<=8,'직접 특성은 8개까지 설정할 수 있습니다.');
 }
-// edits: {zone, entry, deck} plus one of set/weight, remove, create. Every edit is checked against the newest rows
+// edits: {zone, entry, deck} plus one of set/weight, remove, create. set is a group of values, or a function that makes
+// them from the settings this one zone has now. Every edit is checked against the newest rows
 // before anything is returned, so a zone that changed meanwhile stops the whole change instead of half of it.
 export function planRows307(entities,edits){
   const decks=new Map(live(entities,'deck').map(row=>[row.entity_id,row])),zones=new Map(live(entities,'chapter_role').map(row=>[row.entity_id,row])),taken=new Map(),next=new Map();
@@ -100,7 +104,8 @@ export function planRows307(entities,edits){
       need(at>=0&&entries[at].deck_id===edit.deck,'이 편성이 바뀌거나 빠졌습니다. 목록에서 다시 열어 주세요.');
       if(edit.remove)entries.splice(at,1);
       else{
-        const row={...entries[at],...(edit.weight===undefined?{}:{weight:edit.weight}),encounter:{...encounterOf307(entries[at],decks.get(edit.deck)),...copy(edit.set??{})}};check(row,zone);
+        const own=encounterOf307(entries[at],decks.get(edit.deck)),set=typeof edit.set==='function'?edit.set(own):edit.set;
+        const row={...entries[at],...(edit.weight===undefined?{}:{weight:edit.weight}),encounter:{...own,...copy(set??{})}};check(row,zone);
         if(JSON.stringify(row)===JSON.stringify(entries[at]))continue;entries[at]=row;
       }
     }
@@ -109,8 +114,10 @@ export function planRows307(entities,edits){
   return [...next].filter(([id,entries])=>JSON.stringify(entries)!==JSON.stringify(list(zones.get(id).content.entries))).map(([id,entries])=>({type:'chapter_role',id,fields:{entries}}));
 }
 const rowEdit=row=>({zone:row.zone,entry:row.entryId,deck:row.deckId});
+// A value goes to every zone as it is. What only makes sense inside a list, one trait of many, is given as a function:
+// zones that differ keep everything the edit did not touch.
 export const setLineup307=(entities,lineup,set)=>planRows307(entities,lineup.rows.map(row=>({...rowEdit(row),set})));
-export const weighLineup307=(entities,lineup,weight,zone=null)=>planRows307(entities,lineup.rows.filter(row=>zone==null||row.zone===zone).map(row=>({...rowEdit(row),weight})));
+export const weighLineup307=(entities,lineup,weight,zone=null,entry=null)=>planRows307(entities,lineup.rows.filter(row=>(zone==null||row.zone===zone)&&(entry==null||row.entryId===entry)).map(row=>({...rowEdit(row),weight})));
 export const settingsOf307=encounter=>Object.fromEntries(SETTINGS307.flatMap(spec=>spec.fields).filter(key=>Object.hasOwn(encounter,key)).map(key=>[key,copy(encounter[key])]));
 export const unifyLineup307=(entities,lineup,encounter)=>setLineup307(entities,lineup,settingsOf307(encounter));
 export const leaveZones307=(entities,lineups,zones=null)=>planRows307(entities,lineups.flatMap(lineup=>lineup.rows.filter(row=>zones==null||zones.includes(row.zone)).map(row=>({...rowEdit(row),remove:true}))));
@@ -118,14 +125,19 @@ export const leaveZones307=(entities,lineups,zones=null)=>planRows307(entities,l
 // in the DB either only goes back to what it was.
 export const emptiedZones307=(entities,changes,canonical=[])=>changes.filter(change=>!change.fields.entries.length&&list((live(canonical,'chapter_role').find(row=>row.entity_id===change.id)??live(entities,'chapter_role').find(row=>row.entity_id===change.id))?.content.entries).length).map(change=>zoneName307(live(entities,'chapter_role').find(row=>row.entity_id===change.id)?.content));
 
-// Switching a zone on copies the settings of the 편성. A zone that was only switched off since the last save gets its
-// old row back, number and place included, so off and on again leaves nothing to save.
+// Switching a zone on copies the settings of the 편성. A zone that was only switched off since the last save gets every
+// row it had back, number and place included, so off and on again leaves nothing to save. What was changed in between
+// comes along; a value this zone alone had stays its own.
 export function enterZone307(entities,lineup,zone,{characters=[],canonical=[],makeId=()=>`enc-${crypto.randomUUID()}`}={}){
   if(lineup.rows?.some(row=>row.zone===zone))return [];
   const now=live(entities,'chapter_role').find(row=>row.entity_id===zone),before=live(canonical,'chapter_role').find(row=>row.entity_id===zone),here=new Set(list(now?.content.entries).map(row=>row.entry_id));
-  const at=list(before?.content.entries).findIndex(row=>row.entry_id&&!here.has(row.entry_id)&&lineup.deckIds.includes(row.deck_id)&&row.encounter&&characterChoice068(row.encounter,characters)===lineup.characterId),old=at<0?null:before.content.entries[at];
-  const {entry_id,deck_id,weight,encounter,...extra}=old??lineup.rows?.[0]?.entry??{};
-  return planRows307(entities,[{zone,entry:old?old.entry_id:makeId(),deck:old?old.deck_id:lineup.deckId,create:true,restore:Boolean(old),at:old?at:undefined,weight:old?old.weight:1,extra,encounter:{...(old?.encounter??{}),...copy(lineup.encounter)}}]);
+  const old=list(before?.content.entries).map((row,at)=>({row,at})).filter(({row})=>row.entry_id&&!here.has(row.entry_id)&&lineup.deckIds.includes(row.deck_id)&&row.encounter&&characterChoice068(row.encounter,characters)===lineup.characterId);
+  if(!old.length){
+    const {entry_id,deck_id,weight,encounter,...extra}=lineup.rows?.[0]?.entry??{};
+    return planRows307(entities,[{zone,entry:makeId(),deck:lineup.deckId,create:true,weight:1,extra,encounter:lineup.encounter}]);
+  }
+  const saved=lineups307(canonical,characters).find(item=>item.rows.some(row=>row.zone===zone&&row.entryId===old[0].row.entry_id))?.encounter,changed=saved?Object.fromEntries(Object.entries(lineup.encounter).filter(([key,value])=>JSON.stringify(stable(value))!==JSON.stringify(stable(saved[key])))):lineup.encounter;
+  return planRows307(entities,old.map(({row:{entry_id,deck_id,weight,encounter,...extra},at})=>({zone,entry:entry_id,deck:deck_id,create:true,restore:true,at,weight,extra,encounter:{...encounter,...copy(changed)}})));
 }
 // One choice of character and settings for one or many decks. A deck that already has this character keeps its own
 // settings and only gains the zones it lacks.
