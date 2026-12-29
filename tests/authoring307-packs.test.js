@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {normalizeCatalog039} from '../authoring039-panels.js';
+import {cardFiltersMatch091, cardQueryTokens091} from '../authoring091-search.js';
 import {PACKS} from '../packs.js';
 import {gameIdentityAccepts, gameIdentityMatches, officialCardText, packAliases, packCard} from '../registry.js';
 import {packEntry, packsSource} from '../scripts/build-packs.mjs';
@@ -155,6 +157,15 @@ test('307 a DB row without its names or picture still gets them from the pack, a
   const special = PACKS.find(pack => pack.aliases), [id, aliases] = Object.entries(special.aliases)[0], row = manifestCards(special.n).find(item => item.sourceId === Number(id));
   assert.deepEqual(packAliases(packCard(row.sourceId, row.identity_key), undefined, [row.name, row.nameEnglish]), aliases);
   assert.deepEqual(aliases, [...new Set(row.searchAliases)]);
+});
+
+test('307 a card whose name was corrected in the DB is still found by its printed name, which stays in search_aliases', () => {
+  const printed = manifestCards(302)[0], row = {source_id: printed.sourceId, identity_key: printed.identity_key, code: printed.code, name: '고친 이름', name_english: printed.nameEnglish, search_aliases: ['고친 이름', printed.nameEnglish, printed.name]};
+  const [card] = normalizeCatalog039({bootstrap: {catalog: {cards: [row]}}, entities: []});
+  assert.equal(card.name_ko, '고친 이름');
+  assert.deepEqual(card.search_aliases, row.search_aliases);
+  for (const query of ['고친 이름', printed.name, printed.nameEnglish]) assert(cardFiltersMatch091(card, {query}, cardQueryTokens091(query)), query);
+  assert.match(read('README.md').toString('utf8'), /`search_aliases`에 이전 이름을 남깁니다/);
 });
 
 test('웹 이력을 처음 생성할 때도 최신 공개 경로를 이전 경로보다 먼저 탐색한다', () => {

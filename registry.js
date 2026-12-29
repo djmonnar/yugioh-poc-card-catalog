@@ -76,6 +76,8 @@ export function createPackRegistry(packs) {
     },
     // The DB row carries the search aliases. A row without them (an older response)
     // gets the pack's list, which is the card's two names unless packs.js says otherwise.
+    // The page does not hold the printed names again (24 KB compressed), so a DB change
+    // that corrects a card's name keeps the old one in search_aliases (README.md).
     packAliases(known, stored, names) {
       if (!known) return stored ?? [];
       return [...new Set(stored?.length ? [...stored, ...known.aliases ?? []] : known.aliases ?? names.filter(Boolean))];

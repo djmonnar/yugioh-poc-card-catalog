@@ -1,10 +1,11 @@
 import {build,transform} from 'esbuild';
 import {createHash} from 'node:crypto';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync,brotliCompressSync} from 'node:zlib';
 import {packsSource} from './build-packs.mjs';
+import {STUDIO_STYLES,unlistedStudioStyles} from './studio-styles.mjs';
 
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 const args=process.argv.slice(2);
@@ -45,13 +46,11 @@ const result=await build({
 });
 if(Object.values(result.metafile.outputs).some(output=>output.imports.length))throw new Error('The authoring bundle must not request additional JavaScript modules.');
 
-// (307) index.html loads one stylesheet. This list is the cascade: later files
-// override earlier ones, so a new file goes where its <link> would have gone.
-// authoring039.css is also loaded by the old redirect pages; the sources stay.
-const stylesheets=['authoring039.css','authoring066.css','authoring067.css','authoring068.css','authoring071.css','authoring083.css',
-  'authoring091.css','authoring170.css','authoring203.css','authoring276.css','authoring276-encounter.css','authoring276-compare.css'];
+// index.html loads one stylesheet, joined from the list in studio-styles.mjs.
+const unlisted=unlistedStudioStyles(await readdir(projectRoot));
+if(unlisted.length)throw new Error(`Studio stylesheets missing from the page: ${unlisted.join(', ')}. Add them to STUDIO_STYLES in scripts/studio-styles.mjs in cascade order.`);
 const cssPath='assets/authoring/app.css',sources=[];
-for(const file of stylesheets){
+for(const file of STUDIO_STYLES){
   const source=await readFile(path.join(projectRoot,file),'utf8');
   // The joined file lives in another folder and must not start more requests.
   if(/@import|@charset|url\(/i.test(source))throw new Error(`${file} uses @import, @charset or url(), which the joined stylesheet does not support.`);
@@ -85,4 +84,4 @@ for(const output of outputs){
 }
 const bundle=result.outputFiles[0].contents;
 console.log(JSON.stringify({mode:check?'verified':'built',modules:Object.keys(result.metafile.inputs).length,javascriptRequests:1,bytes:bundle.length,gzipBytes:gzipSync(bundle).length,brotliBytes:brotliCompressSync(bundle).length,
-  stylesheets:stylesheets.length,cssBytes:styles.length,cssGzipBytes:gzipSync(styles).length}));
+  stylesheets:STUDIO_STYLES.length,cssBytes:styles.length,cssGzipBytes:gzipSync(styles).length}));

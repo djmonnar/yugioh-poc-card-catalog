@@ -7,8 +7,10 @@ import {fileURLToPath} from 'node:url';
 import {AuthoringStore039,normalizeBootstrap039} from '../authoring039-store.js';
 import {createPreviewClient170} from '../authoring170-preview.js';
 import {createAuthoringDrafts060} from '../authoring060-drafts.js';
-import {createAuthoringPanels039,publicEntities039} from '../authoring039-panels.js';
+import {createAuthoringPanels039,normalizeCatalog039,publicEntities039} from '../authoring039-panels.js';
+import {cardFiltersMatch091,cardQueryTokens091,sortCards091} from '../authoring091-search.js';
 import {SITE_URL307,thumbnailUrl170} from '../authoring170-catalog.js';
+import {STUDIO_STYLES,unlistedStudioStyles} from '../scripts/studio-styles.mjs';
 import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
 
 const repo=new URL('../',import.meta.url),render={readOnlyGame:true,readOnlyEntities:true};
@@ -108,21 +110,23 @@ test('307 guest rows are derived once for a loaded response and afresh for edita
 });
 
 // A document with a window, whose timers run only when the test moves the clock.
-function typing(t,section,keep=card=>[0,81,297,1002].includes(card.source_id)){
+// `drawMs` gives the window a clock on which every redraw of the results takes that long.
+function typing(t,section,keep=card=>[0,81,297,1002].includes(card.source_id),{onChange=()=>{throw Error('Searching must not edit.');},drawMs=null}={}){
   const state=fixture041();state.bootstrap.capabilities.deck_compositions044=true;
   state.bootstrap.catalog.cards=state.bootstrap.catalog.cards.filter(keep);
   const chosen=state.entities.find(e=>e.entity_type==='deck');chosen.content.main=[];chosen.content.extra=[];
   state.entities=state.entities.filter(e=>e.entity_type!=='deck'||e===chosen);
   let now=0,serial=0;const timers=new Map(),document=new Document041(),root=document.createElement('main');document.body.append(root);
   document.defaultView={setTimeout:(run,delay)=>{timers.set(++serial,{run,at:now+delay});return serial;},clearTimeout:id=>timers.delete(id)};
-  const panels=createAuthoringPanels039({document,onChange(){throw Error('Searching must not edit.');},onError:error=>{throw error;}});
+  if(drawMs!==null){let reads=0;document.defaultView.performance={now:()=>reads++%2?now+m.drawMs:now};}
+  const m={drawMs},panels=createAuthoringPanels039({document,onChange,onError:error=>{throw error;}});
   panels.render(section,root,state);t.after(()=>panels.destroy());
   const search=field041(root,'카드 검색'),results=()=>root.querySelector('.au-catalog-results');let marker=results().children[0];
-  const m={root,panels,state,search,timers,
+  Object.assign(m,{root,panels,state,search,timers,
     names:()=>results().querySelectorAll('.au-card-tile').map(tile=>tile.querySelector('strong').textContent).sort(),
     advance(ms){now+=ms;for(const [id,timer] of [...timers])if(timer.at<=now){timers.delete(id);timer.run();}},
     type(value,event='input',isComposing=false){search.value=value;search.fire(event,{isComposing});},
-    redrawn(){const changed=results().children[0]!==marker;marker=results().children[0];return changed;}};
+    redrawn(){const changed=results().children[0]!==marker;marker=results().children[0];return changed;}});
   search.focus();return m;
 }
 const BLUE='푸른 눈의 백룡',FLAME='푸른 화염의 검사',RED='붉은 눈의 흑룡',TRAP='함정 속으로';
@@ -138,6 +142,18 @@ for(const section of ['cards','decks'])test(`307 ${section}: one redraw follows 
   m.type('푸른 눈','compositionend');m.search.fire('change');assert.equal(m.timers.size,0);m.advance(500);assert.equal(m.redrawn(),false);
   // A composition that ends on other text is searched like a key.
   m.search.fire('compositionstart');m.type('붉은','compositionend');m.advance(119);assert.equal(m.redrawn(),false);m.advance(1);assert.deepEqual(m.names(),[RED]);
+});
+
+for(const section of ['cards','decks'])test(`307 ${section}: results follow every key while a redraw keeps up with typing, and wait again once it does not`,t=>{
+  const m=typing(t,section,undefined,{drawMs:100});
+  m.search.fire('compositionstart');
+  for(const [text,names] of [['ㅍ',[]],['푸',[BLUE,FLAME]],['푸른 눈',[BLUE]]]){m.type(text,'input',true);assert.equal(m.timers.size,0);assert.equal(m.redrawn(),true,text);assert.deepEqual(m.names(),names);}
+  m.type('푸른 눈','compositionend');m.search.fire('change');m.search.fire('search');assert.equal(m.redrawn(),false,'The same text is not drawn twice.');
+  assert.equal(field041(m.root,'카드 검색'),m.search);assert.equal(m.root.ownerDocument.activeElement,m.search);
+  // One slow redraw is enough to go back to waiting, one quick redraw to follow the keys again.
+  m.drawMs=101;m.type('붉은');assert.deepEqual(m.names(),[RED]);m.redrawn();
+  m.type('함');m.advance(60);m.type('함정');m.advance(119);assert.equal(m.redrawn(),false);m.drawMs=20;m.advance(1);assert.deepEqual(m.names(),[TRAP]);m.redrawn();
+  m.type('푸른');assert.equal(m.timers.size,0);assert.deepEqual(m.names(),[BLUE,FLAME].sort());
 });
 
 test('307 Enter, clearing and filters never show results of an older search',t=>{
@@ -157,6 +173,28 @@ test('307 a page button pressed before the redraw opens the first page of the ne
   m.type('용');button041(m.root,'다음').click();
   assert.match(page(),/^1 \//);assert.notEqual(page().split(' / ')[1],all);assert.equal(m.timers.size,0);
   button041(m.root,'다음').click();assert.match(page(),/^2 \//);
+});
+
+// The results on screen are older than the search box until the redraw. The bulk buttons used to take that old list.
+for(const [label,size] of [['검색 결과 전체 선택',Infinity],['현재 페이지 선택',24]])for(const drawMs of [null,20])test(`307 ${label} pressed right after typing selects the cards of the text in the search box (${drawMs===null?'waiting':'quick'} redraw)`,t=>{
+  const writes=[],m=typing(t,'cards',()=>true,{drawMs,onChange:(...args)=>{writes.push(args);}}),cards=normalizeCatalog039(m.state);
+  const found=text=>sortCards091(cards.filter(card=>cardFiltersMatch091(card,{query:text},cardQueryTokens091(text))),'relevance',text).slice(0,size).map(card=>card.source_id);
+  const checks=()=>m.root.querySelectorAll('input').filter(node=>node.classList.contains('au-bulk-check170')),count=()=>Number(/^선택 (\d+)장/.exec(m.root.querySelector('.au-bulk-count170').textContent)[1]);
+  const press=text=>button041(m.root,text).click(),clear=()=>press('선택 해제');
+  press('여러 카드 편집');
+  for(const [text,composing] of [['푸른 눈의 백룡',false],['드래곤',true]])for(const delay of [0,80,119,120]){
+    m.type('전사');m.advance(120);clear();assert.equal(count(),0);
+    m.type(text,'input',composing);if(composing)m.type(text,'compositionend');
+    m.advance(delay);press(label);
+    const expected=found(text);assert.ok(expected.length>6&&expected.length<200);
+    assert.equal(count(),expected.length,`${text} after ${delay} ms`);
+    // Everything selected on this page is ticked, and the page is the first one of the new search.
+    assert.deepEqual(checks().map(node=>Number(node.getAttribute('data-bulk-id'))),expected.slice(0,24));assert.ok(checks().every(node=>node.checked));
+    assert.equal(m.timers.size,0);
+    // Only those cards are changed.
+    const rarity=field041(m.root,'바꿀 등급');rarity.value='N';rarity.fire('change');writes.length=0;press('선택한 카드에 적용');
+    assert.deepEqual(writes.map(args=>Number(args[1])).sort((a,b)=>a-b),expected.filter(id=>cards.find(card=>card.source_id===id).rarity!=='N').sort((a,b)=>a-b));assert.ok(writes.length);
+  }
 });
 
 test('307 card tiles keep category names, ids and unknown tags exactly as before',t=>{
@@ -191,9 +229,20 @@ test('307 one stylesheet holds the twelve sources in cascade order under a key m
   const links=[...page.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(match=>match[1]);
   assert.deepEqual(links,['assets/authoring/app.css?v='+createHash('sha256').update(css).digest('hex').slice(0,12)]);
   assert.ok(page.indexOf(links[0])<page.indexOf('<script type="module"'));
-  const order=[...read('scripts/build-authoring.mjs').match(/const stylesheets=\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(match=>match[1]);
-  assert.deepEqual(order,['039','066','067','068','071','083','091','170','203','276','276-encounter','276-compare'].map(name=>`authoring${name}.css`));
+  assert.deepEqual(STUDIO_STYLES,['039','066','067','068','071','083','091','170','203','276','276-encounter','276-compare'].map(name=>`authoring${name}.css`));
+  // A new studio stylesheet has to join the list: the build stops at one that is only a file.
+  const files=readdirSync(repo);assert.deepEqual(unlistedStudioStyles(files),[]);
+  assert.deepEqual(unlistedStudioStyles([...files,'studio307.css','authoring999-new.css','campaign999.css','studio307.js']),['authoring999-new.css','studio307.css']);
   // The old addresses only forward, and still load the first source by itself.
   for(const file of ['ai-decks','campaign164','card-packs','characters','expedition-content','native035','starters026'])assert.match(read(file+'.html'),/href="authoring039\.css/,file);
   execFileSync(process.execPath,[fileURLToPath(new URL('scripts/build-authoring.mjs',repo)),'--check'],{stdio:'pipe'});
+});
+
+test('307 a change to any source, script or test starts the automatic check, on main and in a pull request',()=>{
+  const workflow=readFileSync(new URL('.github/workflows/content-check.yml',repo),'utf8'),lists=[...workflow.matchAll(/^ +paths: \[(.+)\]$/gm)].map(match=>[...match[1].matchAll(/'([^']+)'/g)].map(item=>item[1]));
+  assert.equal(lists.length,2);assert.deepEqual(lists[0],lists[1]);
+  const patterns=lists[0].map(glob=>new RegExp('^'+glob.split('**').map(part=>part.split('*').map(text=>text.replace(/[.+?^${}()|[\]\\]/g,'\\$&')).join('[^/]*')).join('.*')+'$'));
+  const files=[...readdirSync(repo).filter(name=>/\.(?:js|css|html|json)$/.test(name)),...['scripts','tests','data','assets/authoring'].flatMap(folder=>readdirSync(new URL(folder+'/',repo),{withFileTypes:true}).filter(entry=>entry.isFile()).map(entry=>`${folder}/${entry.name}`))];
+  for(const file of ['packs.js','registry.js','data/card-packs.json','scripts/build-packs.mjs','scripts/trait-definitions.mjs'])assert.ok(files.includes(file),file);
+  assert.deepEqual(files.filter(file=>!patterns.some(pattern=>pattern.test(file))),[]);
 });

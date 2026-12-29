@@ -2,9 +2,9 @@ name: Check content authoring
 on:
   push:
     branches: [main]
-    paths: ['content-packs/**', 'mod-tools/**', 'data/**', 'tests/**', '*.js', '*.css', '*.html', 'package*.json', 'scripts/build-authoring.mjs', 'assets/authoring/**', 'assets/cloud/**', '.gitattributes', '.github/workflows/content-check.yml']
+    paths: ['content-packs/**', 'mod-tools/**', 'data/**', 'tests/**', '*.js', '*.css', '*.html', 'package*.json', 'scripts/**', 'assets/authoring/**', 'assets/cloud/**', '.gitattributes', '.github/workflows/content-check.yml']
   pull_request:
-    paths: ['content-packs/**', 'mod-tools/**', 'data/**', 'tests/**', '*.js', '*.css', '*.html', 'package*.json', 'scripts/build-authoring.mjs', 'assets/authoring/**', 'assets/cloud/**', '.gitattributes', '.github/workflows/content-check.yml']
+    paths: ['content-packs/**', 'mod-tools/**', 'data/**', 'tests/**', '*.js', '*.css', '*.html', 'package*.json', 'scripts/**', 'assets/authoring/**', 'assets/cloud/**', '.gitattributes', '.github/workflows/content-check.yml']
 permissions:
   contents: read
 jobs:
