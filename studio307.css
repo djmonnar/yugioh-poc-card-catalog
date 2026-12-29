@@ -2,10 +2,13 @@
 :root{--s307-touch:44px;--s307-battle:#c4705c;--s307-event:#6388c9;--s307-shop:#6cb096;--s307-rest:#94a3b0}
 
 /* One touch size. Whatever is pressed with a finger is at least this tall, whichever screen it is on. */
-:is(.au-app,.au-card-dialog) :is(
-  summary,select,.au-brand,.au-check,.au-flag170,.level-choice,.au-category-option054,
-  .au-history-actions170>a,.au-hint>a){min-height:var(--s307-touch)!important}
+:is(.au-app,.au-card-dialog) :is(summary,select,.au-brand,.au-history-actions170>a){min-height:var(--s307-touch)!important}
+@media(pointer:coarse),(max-width:900px){
+  :is(.au-app,.au-card-dialog) :is(.au-flag170,.level-choice,.au-category-option054){min-height:var(--s307-touch)!important}
+}
 :is(.au-app,.au-card-dialog) summary{display:list-item;align-content:center}
+/* A closed fold is its own button: the whole box is the target, not a line inside a padded box. */
+.au-app :is(.au-filter-details,.au-trait-editor,.au-deck-settings,.au-category-manager055,.au-category-group054):not([open]){padding-block:0}
 .au-app .au-history-actions170>a{display:inline-flex;align-items:center}
 .au-app .au-brand{align-content:center}
 .au-app .au-category-option054>input{margin-block:auto}
@@ -45,10 +48,22 @@
 .s307-map-total+.s307-map-row{border-top:0}
 .s307-map>.au-hint{margin:18px 0 0;word-break:keep-all}
 
+/* Two or three views of one list */
+.s307-segment{display:flex;gap:2px;padding:3px;border-radius:10px;background:#0a2132}
+.s307-segment>button{flex:1;display:flex;justify-content:center;align-items:baseline;gap:8px;padding:9px 16px;border-color:transparent;border-radius:8px;background:transparent;color:var(--au-muted);white-space:nowrap}
+.s307-segment>button[aria-pressed=true]{background:#1d425c;color:var(--au-text);font-weight:700}
+.s307-segment small{font-size:13px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--au-muted)}
+@media(max-width:700px){.s307-segment{flex:1 0 100%}}
+
+/* 덱 삭제 */
+.au-deck-delete-info153 .au-deck-delete-current307{color:var(--au-cyan)}
+
 /* 변경 이력: one saved revision, item by item */
+.au-app .au-history-list170>.au-history-item170:not(.au-panel){padding:16px 0;border-top:1px solid #213e53}
 .s307-saved{margin:12px 0 0;padding-left:14px;border-left:2px solid var(--au-line)}
 .s307-saved h4{margin:14px 0 6px;font-size:14px;color:var(--au-text)}
+.s307-saved h4>small{margin-left:8px;font-size:13px;font-weight:400;color:var(--au-muted)}
 .s307-saved h4:first-child{margin-top:0}
-.s307-saved dl{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px;line-height:1.6}
+.s307-saved dl{display:grid;grid-template-columns:fit-content(130px) minmax(0,1fr);gap:4px 16px;margin:0;font-size:14px;line-height:1.6}
 .s307-saved dt{color:var(--au-muted)}
 .s307-saved dd{margin:0;overflow-wrap:anywhere}
