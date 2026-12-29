@@ -81,7 +81,7 @@ test('307 the shop links open the card list and the relic list with only the sal
   assert.ok(m.root.querySelectorAll('.au-card-tile').length>0);
   await go(m,'shop');button041(m.root,'판매 유물 관리').click();await flush307();
   const sale=ids(seed,'relic').filter(id=>rowOf307(seed,'relic',id).content.shopEnabled),options=()=>[...field041(m.root,'유물 선택').children].map(option=>option.value);
-  assert.deepEqual(options(),sale);const scope=m.root.querySelector('.s307-segment');assert.equal(scope.children[1].getAttribute('aria-pressed'),'true');assert.match(scope.children[1].textContent,new RegExp(`상점 판매${sale.length}`));
+  assert.deepEqual(options(),sale);const scope=m.root.querySelectorAll('.s307-segment').find(node=>/상점 판매/.test(node.textContent));assert.equal(scope.children[1].getAttribute('aria-pressed'),'true');assert.match(scope.children[1].textContent,new RegExp(`상점 판매${sale.length}`));
   // Taking the open relic off sale keeps it open until another one is chosen.
   m.shell.drafts060.stage('relic',sale[0],{shopEnabled:false});await flush307();assert.equal(field041(m.root,'유물 선택').value,sale[0]);
   scope.children[0].click();await flush307();assert.equal(options().length,ids(seed,'relic').length);

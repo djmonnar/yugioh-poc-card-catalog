@@ -5,8 +5,8 @@ import {saveLabel039} from '../authoring039-shell.js';
 
 test('one card edited across four editors is described as one card and still remains unsaved',()=>{
  const summary={dirtyCount:4,items:['card_display','card_setting','card_limit','card_annotation'].map(type=>({type,id:'2588',dirty:true}))};
- assert.equal(draftLabel083(summary),'저장 전 변경 · 카드 1장');
- assert.equal(saveLabel039({bootstrap:{},phase:'ready',pending:0,canEdit:true,manualDrafts060:summary}),'저장 전 변경 · 카드 1장');
+ assert.equal(draftLabel083(summary),'저장 전 카드 1장');
+ assert.equal(saveLabel039({bootstrap:{},phase:'ready',pending:0,canEdit:true,manualDrafts060:summary}),'저장 전 카드 1장');
  assert.match(saveLabel039({bootstrap:{},phase:'saving',pending:1,manualDrafts060:summary}),/저장 중/);
 });
 

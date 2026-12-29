@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049,catalogAdditionMatches049,sortCatalogRegistered049} from '../authoring049-recent.js';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filters307,filter307} from './authoring041-test-dom.js';
 
 const expansion=JSON.parse(fs.readFileSync(new URL('../data/native-expansion049.json',import.meta.url),'utf8')).cards;
 function state049(){
@@ -51,23 +51,23 @@ for(const section of ['cards','decks'])test(`${section}: latest additions are on
   const m=mounted(t,{section}),all=button041(m.root,'전체 카드'),recent=button041(m.root,'최근 추가');
   assert.equal(all.getAttribute('aria-pressed'),'true');assert.equal(recent.getAttribute('aria-pressed'),'false');assert.equal(field041(m.root,'카드 정렬').value,'relevance');
   recent.click();assert.equal(all.getAttribute('aria-pressed'),'false');assert.equal(recent.getAttribute('aria-pressed'),'true');assert.equal(field041(m.root,'카드 정렬').value,'registered');
-  assert.equal(firstName(m),expectedNewest(m));assert.match(summary(m),/^75종 · 암흑계·젬나이트 추가 \(최근\) · 최근 등록순/);assert.equal(tiles(m).length,24);
+  assert.equal(firstName(m),expectedNewest(m));assert.match(summary(m),/^75종/);assert.equal(tiles(m).length,24);
   assert.equal(field041(m.root,'추가 묶음').selectedOptions[0].textContent,'암흑계·젬나이트 추가 (최근) · 75종');assert.equal(m.writes.length,0);
 });
 
 test('latest, previous and all addition batches share the same current catalog',t=>{
   const m=mounted(t);button041(m.root,'최근 추가').click();const batch=field041(m.root,'추가 묶음');
-  batch.value='Cards035';batch.fire('change');assert.match(summary(m),/^30종 · 사이버·앤틱 기어 추가/);assert.equal(firstName(m),normalizeCatalog039(m.state).find(c=>c.source_id===2419).name_ko);
-  batch.value='all';batch.fire('change');assert.match(summary(m),/^105종 · 추가 카드 전체/);assert.equal(firstName(m),expectedNewest(m));
+  batch.value='Cards035';batch.fire('change');assert.match(summary(m),/^30종/);assert.match(batch.selectedOptions[0].textContent,/^사이버·앤틱 기어 추가/);assert.equal(firstName(m),normalizeCatalog039(m.state).find(c=>c.source_id===2419).name_ko);
+  batch.value='all';batch.fire('change');assert.match(summary(m),/^105종/);assert.match(batch.selectedOptions[0].textContent,/^추가 카드 전체/);assert.equal(firstName(m),expectedNewest(m));
   button041(m.root,'전체 카드').click();assert.match(summary(m),/^1,531종/);assert.equal(batch.parentElement.hidden,true);assert.equal(field041(m.root,'카드 정렬').value,'relevance');assert.equal(m.writes.length,0);
 });
 
 test('search, category and type intersect the addition scope without replacing the Korean input',t=>{
-  const m=mounted(t);button041(m.root,'최근 추가').click();const category=field041(m.root,'테스트 추가'),type=field041(m.root,'종류');
-  category.checked=true;category.fire('change');type.value='일반 마법';type.fire('change');
+  const m=mounted(t);button041(m.root,'최근 추가').click();const category=field041(filters307(m),'테스트 추가');
+  category.checked=true;category.fire('change');filter307(m,'마법·함정 종류 일반 마법');
   m.search.focus();m.search.fire('compositionstart');m.search.value='융합';m.search.fire('input',{isComposing:true});
   assert.equal(field041(m.root,'카드 검색'),m.search);assert.equal(m.document.activeElement,m.search);assert.ok(tiles(m).length>0);assert.ok(tiles(m).every(tile=>tile.querySelector('.au-card-kind').textContent==='일반 마법'));
-  assert.match(summary(m),/암흑계·젬나이트 추가/);assert.ok(m.root.querySelector('.au-category-selected054').textContent.includes('테스트 추가'));assert.equal(m.writes.length,0);
+  assert.match(field041(m.root,'추가 묶음').selectedOptions[0].textContent,/암흑계·젬나이트 추가/);assert.ok(named041(m.root,'카테고리 테스트 추가 해제'));assert.equal(m.writes.length,0);
 });
 
 test('search clear preserves addition selection, and empty-result reset restores the normal whole-catalog view',t=>{
@@ -87,12 +87,12 @@ test('sorting and addition changes reset pagination while card dialogs still use
 test('deferred DB refresh discovers a future batch while retaining the selected actual batch and live search field',t=>{
   const m=mounted(t);button041(m.root,'최근 추가').click();m.search.focus();m.search.fire('compositionstart');
   const next=structuredClone(m.state),template=next.bootstrap.catalog.cards.at(-1);next.bootstrap.catalog.cards.push({...template,source_id:2500,sourceId:2500,internal_id:2500,web_slot:1532,slot:1532,art_key:'Cards050/2500',artKey:'Cards050/2500',identity_key:'d'.repeat(64),name:'다음 추가 카드'});
-  assert.equal(m.panels.render('cards',m.root,next),false);assert.equal(field041(m.root,'카드 검색'),m.search);assert.equal(m.document.activeElement,m.search);assert.match(summary(m),/^75종 · 암흑계·젬나이트 추가/);assert.equal(field041(m.root,'추가 묶음').value,'Cards049');assert.equal(firstName(m),expectedNewest(m));assert.equal(m.writes.length,0);
+  assert.equal(m.panels.render('cards',m.root,next),false);assert.equal(field041(m.root,'카드 검색'),m.search);assert.equal(m.document.activeElement,m.search);assert.match(summary(m),/^75종/);assert.equal(field041(m.root,'추가 묶음').value,'Cards049');assert.equal(firstName(m),expectedNewest(m));assert.equal(m.writes.length,0);
 });
 
 test('read-only viewers can combine recent additions with categories from that same public catalog',t=>{
   const state=state049();state.canEdit=false;state.entities=state.entities.filter(e=>e.entity_type!=='category');const m=mounted(t,{state});button041(m.root,'최근 추가').click();
-  const category=field041(m.root,'테스트 추가');assert.ok(category);category.checked=true;category.fire('change');assert.match(summary(m),/^75종/);assert.equal(m.writes.length,0);
+  const category=field041(filters307(m),'테스트 추가');assert.ok(category);category.checked=true;category.fire('change');assert.match(summary(m),/^75종/);assert.equal(m.writes.length,0);
 });
 
 test('a catalog with no expansion cards keeps normal browsing and honestly disables recent additions',t=>{

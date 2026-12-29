@@ -47,3 +47,8 @@ export function deckOption170(root,id){
   if(!find()){const search=field041(root,'편집할 덱 검색');if(search){search.value=id;search.fire('input');}}
   return find();
 }
+// 307 card filters: every condition is a button in one sheet, named "묶음 값"; what is on also stands on the page as "묶음 값 해제".
+export const named041=(root,label)=>root.querySelectorAll('button').find(node=>node.getAttribute('aria-label')===label);
+export function filters307(m){const root=m.root??m,sheet=()=>root.ownerDocument.querySelector('.s307-sheet');if(!sheet()?.open)root.querySelector('.s307-filter-open').click();return sheet();}
+export function filter307(m,label){const choice=named041(filters307(m),label);if(!choice)throw Error('No filter '+label);choice.click();return choice;}
+export const filterOn307=(m,label)=>named041(filters307(m),label)?.getAttribute('aria-pressed')==='true';

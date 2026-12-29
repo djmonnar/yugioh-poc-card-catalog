@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filter307,filterOn307} from './authoring041-test-dom.js';
 
 const BLUE='푸른 눈의 백룡',RED='붉은 눈의 흑룡',FLAME='푸른 화염의 검사',TRAP='함정 속으로';
 const all=[BLUE,RED,FLAME,TRAP];
@@ -52,14 +52,14 @@ test('compositionend commits its final search value and composing backspace expa
 });
 
 test('search clear returns focus and keeps the selected rarity filter during Korean composition',t=>{
-  const m=mounted(t),rarity=field041(m.root,'등급');rarity.value='SR';rarity.fire('change');
+  const m=mounted(t);filter307(m,'등급 SR');
   expectCards(m,[RED,FLAME,TRAP]);m.search.focus();m.search.fire('compositionstart');
   enter(m,'붉은',{isComposing:true});expectCards(m,[RED]);
   const clear=button041(m.root,'검색 지우기');assert.equal(clear.hidden,false);clear.click();
   // The DOM fixture does not clamp selection when a click handler clears value.
-  expectCards(m,[RED,FLAME,TRAP]);expectEditing(m,'',null);assert.equal(rarity.value,'');
-  assert.ok(button041(m.root,'SR 해제'),'The selected rarity remains visible as a removable selection.');
-  assert.equal(field041(m.root,'등급'),rarity,'Clearing a query must preserve the filter controls.');
+  expectCards(m,[RED,FLAME,TRAP]);expectEditing(m,'',null);
+  assert.ok(named041(m.root,'등급 SR 해제'),'The selected rarity remains visible as a removable selection.');
+  assert.equal(filterOn307(m,'등급 SR'),true,'Clearing a query must preserve the filter.');
 });
 
 test('native search clear and change fallback events refresh the same search input',t=>{

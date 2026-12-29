@@ -4,7 +4,7 @@ import {webcrypto,createHash} from 'node:crypto';
 import {AuthoringStore039,PROJECT039,IDENTITY039} from '../authoring039-store.js';
 import {mountAuthoringShell039} from '../authoring039-shell.js';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
-import {Document041,fixture041,field041,button041,deckOptions170,activeDeck170} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filter307,deckOptions170,activeDeck170} from './authoring041-test-dom.js';
 
 // The existing DOM boundary models ordinary browser events and node identity.
 // These tests do not claim to open an Android OS picker or emulate its events.
@@ -77,18 +77,18 @@ function preserve(m,node,label,options){
 }
 
 test('a focused select keeps its node and options across a real background publication refresh',async t=>{
-  const m=await mounted(t),select=control(m,'종류'),options=[...select.options];select.focus();
+  const m=await mounted(t),select=control(m,'카드 정렬'),options=[...select.options];select.focus();
   await m.refresh({deck_name:'갱신된 원격 덱 이름'});
-  preserve(m,select,'종류',options);
+  preserve(m,select,'카드 정렬',options);
   assert.equal(control(m,'덱 이름').value,m.deck.content.deck_name,'The active picker defers the body refresh.');
 });
 
 test('pointerup and click timers cannot replace a still-focused select before its change event',async t=>{
-  const m=await mounted(t),select=control(m,'등급'),options=[...select.options];
+  const m=await mounted(t),select=control(m,'카드 정렬'),options=[...select.options];
   select.fire('pointerdown');select.focus();await m.refresh({deck_name:'터치 중 원격 갱신'});
   select.fire('pointerup');select.fire('click');await pause(160);
-  preserve(m,select,'등급',options);
-  await m.refresh({deck_name:'목록을 고르는 중 추가 갱신'});preserve(m,select,'등급',options);
+  preserve(m,select,'카드 정렬',options);
+  await m.refresh({deck_name:'목록을 고르는 중 추가 갱신'});preserve(m,select,'카드 정렬',options);
 });
 
 test('the recent-addition picker retains its option subtree during deferred catalog refreshes',async t=>{
@@ -100,12 +100,12 @@ test('the recent-addition picker retains its option subtree during deferred cata
 
 test('a pending refresh from input A does not remove select B when focus moves between them',async t=>{
   const m=await mounted(t),input=control(m,'덱 이름');input.focus();
-  await m.refresh({lp_bonus:100});const select=control(m,'종족'),options=[...select.options];select.focus();await settle();
-  preserve(m,select,'종족',options);
+  await m.refresh({lp_bonus:100});const select=control(m,'카드 정렬'),options=[...select.options];select.focus();await settle();
+  preserve(m,select,'카드 정렬',options);
 });
 
 test('a pending refresh from select A does not remove text input B after focus changes',async t=>{
-  const m=await mounted(t),select=control(m,'속성');select.focus();await m.refresh({lp_bonus:100});
+  const m=await mounted(t),select=control(m,'카드 정렬');select.focus();await m.refresh({lp_bonus:100});
   const input=control(m,'덱 이름');input.focus();input.value='계속 입력하는 덱 이름';input.setSelectionRange(3,3);input.fire('input');await settle();
   preserve(m,input,'덱 이름');assert.equal(input.value,'계속 입력하는 덱 이름');assert.equal(input.selectionStart,3);
 });
@@ -120,19 +120,19 @@ test('a selected enum commits its dependent fields while focus remains on that s
 });
 
 test('changing a local filter applies it and releases the latest deferred body refresh',async t=>{
-  const m=await mounted(t),select=control(m,'등급');select.focus();await m.refresh({deck_name:'선택 완료 뒤 표시할 최신 덱'});
-  select.value='UR';select.fire('change');await settle();
-  assert.equal(control(m,'등급').value,'');assert.ok(m.root.querySelectorAll('button').some(b=>b.getAttribute('aria-label')==='등급 UR 해제'));assert.equal(control(m,'덱 이름').value,'선택 완료 뒤 표시할 최신 덱');
+  const m=await mounted(t),select=control(m,'카드 정렬');select.focus();await m.refresh({deck_name:'선택 완료 뒤 표시할 최신 덱'});
+  select.value='attack-desc';select.fire('change');await settle();assert.equal(control(m,'카드 정렬').value,'attack-desc');filter307(m,'등급 UR');
+  assert.ok(named041(m.root,'등급 UR 해제'));assert.equal(control(m,'덱 이름').value,'선택 완료 뒤 표시할 최신 덱');
   const cards=m.root.querySelector('.au-catalog-results').querySelectorAll('.au-rarity');assert.ok(cards.length);assert.ok(cards.every(card=>card.textContent==='UR'));
 });
 
 test('cancelling by blur applies only the newest pending refresh once without changing the selection',async t=>{
-  const m=await mounted(t),select=control(m,'종류'),value=select.value;select.focus();
+  const m=await mounted(t),select=control(m,'카드 정렬'),value=select.value;select.focus();
   const content=m.root.querySelector('.au-content'),replace=content.replaceChildren.bind(content);let bodyRenders=0;
   content.replaceChildren=(...nodes)=>{bodyRenders++;return replace(...nodes);};
   await m.refresh({deck_name:'이전 대기 갱신'});await m.refresh({deck_name:'최종 대기 갱신'});
   assert.equal(bodyRenders,0);select.blur();await settle();
-  assert.equal(bodyRenders,1);assert.equal(control(m,'덱 이름').value,'최종 대기 갱신');assert.equal(control(m,'종류').value,value);
+  assert.equal(bodyRenders,1);assert.equal(control(m,'덱 이름').value,'최종 대기 갱신');assert.equal(control(m,'카드 정렬').value,value);
   assert.equal(m.shell.drafts060.summary().dirtyCount,0);
 });
 
@@ -145,7 +145,7 @@ test('explicit deck navigation renders the chosen deck immediately instead of wa
 });
 
 test('explicit section navigation remains immediate while a focused picker has a deferred refresh',async t=>{
-  const m=await mounted(t),select=control(m,'종류');select.focus();await m.refresh({lp_bonus:100});
+  const m=await mounted(t),select=control(m,'카드 정렬');select.focus();await m.refresh({lp_bonus:100});
   m.shell.navigate('cards');assert.equal(select.isConnected,false);assert.equal(field041(m.root,'편집할 덱'),undefined);
   assert.equal(m.root.querySelector('h1').textContent,'카드 도감');
 });

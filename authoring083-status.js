@@ -9,7 +9,7 @@ export function draftLabel083(summary){
   const count=summary?.dirtyCount??0,cards=changedCards083(summary);
   if(!count)return '';
   const others=(summary?.items??[]).filter(item=>!cardKind083(item.type)&&item.dirty!==false).length;
-  return cards?`저장 전 변경 · 카드 ${cards}장${others?` · 다른 항목 ${others}개`:''}`:`저장 전 변경 ${count}개`;
+  return cards?`저장 전 카드 ${cards}장${others?` 외 ${others}개`:''}`:`저장 전 변경 ${count}개`;
 }
 
 function clock083(value){

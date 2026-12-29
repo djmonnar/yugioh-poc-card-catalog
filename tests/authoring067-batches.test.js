@@ -5,7 +5,7 @@ import {catalogAdditions049,catalogAdditionMatches049} from '../authoring049-rec
 import {additionThemes067,additionThemeMatches067} from '../authoring067-themes.js';
 import {ADDITION_BATCHES067} from '../authoring067-batch-data.js';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,filters307,filter307} from './authoring041-test-dom.js';
 
 const clone=structuredClone,manifest=version=>JSON.parse(fs.readFileSync(new URL(`../data/native-expansion${version}.json`,import.meta.url),'utf8')).cards;
 function fixture067(){
@@ -36,23 +36,23 @@ test('theme membership does not follow renamed cards, editable tags or reused id
 });
 
 for(const section of ['cards','decks'])test(`${section}: named previous batches and their theme shortcuts stay directly available`,t=>{
-  const m=mounted(t,{section});button041(m.root,'최근 추가').click();assert.equal(field041(m.root,'추가 묶음').value,'Cards053');assert.ok(field041(m.root,'추가 묶음').options.some(option=>option.value==='Cards049'&&option.textContent.includes('암흑계·젬나이트')));assert.ok(theme(m,'네프티스'));theme(m,'네프티스').click();assert.match(summary(m),/^14종.*네프티스/);assert.equal(tiles(m).length,14);
-  batch(m,'Cards049');assert.equal(theme(m,'all').getAttribute('aria-pressed'),'true');theme(m,'암흑계').click();assert.match(summary(m),/^29종.*암흑계/);assert.equal(tiles(m).length,24);assert.equal(m.writes.length,0);
+  const m=mounted(t,{section});button041(m.root,'최근 추가').click();assert.equal(field041(m.root,'추가 묶음').value,'Cards053');assert.ok(field041(m.root,'추가 묶음').options.some(option=>option.value==='Cards049'&&option.textContent.includes('암흑계·젬나이트')));assert.ok(theme(m,'네프티스'));theme(m,'네프티스').click();assert.match(summary(m),/^14종/);assert.equal(theme(m,'네프티스').getAttribute('aria-pressed'),'true');assert.equal(tiles(m).length,14);
+  batch(m,'Cards049');assert.equal(theme(m,'all').getAttribute('aria-pressed'),'true');theme(m,'암흑계').click();assert.match(summary(m),/^29종/);assert.equal(theme(m,'암흑계').getAttribute('aria-pressed'),'true');assert.equal(tiles(m).length,24);assert.equal(m.writes.length,0);
 });
 
 test('a new catalog batch cannot replace an unfinished selected batch, theme or Korean IME node',t=>{
   const m=mounted(t);button041(m.root,'최근 추가').click();batch(m,'Cards049');theme(m,'암흑계').click();const search=field041(m.root,'카드 검색');search.focus();search.fire('compositionstart');const next=clone(m.state);next.bootstrap.catalog.cards.push(futureCard(next));
-  assert.equal(m.panels.render('cards',m.root,next),false);assert.equal(field041(m.root,'카드 검색'),search);assert.equal(m.document.activeElement,search);assert.equal(field041(m.root,'추가 묶음').value,'Cards049');assert.equal(theme(m,'암흑계').getAttribute('aria-pressed'),'true');assert.match(summary(m),/^29종 · 암흑계·젬나이트 추가/);assert.ok(field041(m.root,'추가 묶음').options.some(option=>option.value==='Cards999'));assert.equal(m.writes.length,0);
+  assert.equal(m.panels.render('cards',m.root,next),false);assert.equal(field041(m.root,'카드 검색'),search);assert.equal(m.document.activeElement,search);assert.equal(field041(m.root,'추가 묶음').value,'Cards049');assert.equal(theme(m,'암흑계').getAttribute('aria-pressed'),'true');assert.match(summary(m),/^29종/);assert.ok(field041(m.root,'추가 묶음').options.some(option=>option.value==='Cards999'));assert.equal(m.writes.length,0);
 });
 
 test('the explicit recent action resolves to one actual batch rather than a moving latest alias',t=>{
   const m=mounted(t);button041(m.root,'최근 추가').click();const next=clone(m.state);next.bootstrap.catalog.cards.push(futureCard(next));m.panels.render('cards',m.root,next,{force:true});assert.equal(field041(m.root,'추가 묶음').value,'Cards053');assert.match(summary(m),/^51종/);
-  button041(m.root,'최근 추가').click();assert.equal(field041(m.root,'추가 묶음').value,'Cards999');assert.match(summary(m),/^1종 · 추가 묶음 999/);assert.ok(theme(m,'unclassified'));assert.equal(m.writes.length,0);
+  button041(m.root,'최근 추가').click();assert.equal(field041(m.root,'추가 묶음').value,'Cards999');assert.match(summary(m),/^1종/);assert.match(field041(m.root,'추가 묶음').selectedOptions[0].textContent,/^추가 묶음 999/);assert.ok(theme(m,'unclassified'));assert.equal(m.writes.length,0);
 });
 
 test('theme, text, card type and editable category filters intersect without changing any tag',t=>{
   const m=mounted(t),before=clone(m.state.entities.find(row=>row.entity_type==='card_annotation'&&row.entity_id==='2434'));button041(m.root,'최근 추가').click();batch(m,'Cards049');theme(m,'암흑계').click();const search=field041(m.root,'카드 검색');search.value='그라파';search.fire('input');assert.match(summary(m),/^2종/);
-  const category=field041(m.root,'내 검토 분류');category.checked=true;category.fire('change');const type=field041(m.root,'종류');type.value='효과 몬스터';type.fire('change');assert.match(summary(m),/^1종/);assert.ok(tiles(m)[0].textContent.includes('암흑계의 용신 그라파'));assert.deepEqual(m.state.entities.find(row=>row.entity_type==='card_annotation'&&row.entity_id==='2434'),before);assert.equal(m.writes.length,0);
+  const category=field041(filters307(m),'내 검토 분류');category.checked=true;category.fire('change');filter307(m,'몬스터 종류 효과 몬스터');assert.match(summary(m),/^1종/);assert.ok(tiles(m)[0].textContent.includes('암흑계의 용신 그라파'));assert.deepEqual(m.state.entities.find(row=>row.entity_type==='card_annotation'&&row.entity_id==='2434'),before);assert.equal(m.writes.length,0);
 });
 
 test('an owner or permission change reuses public batch membership while taking category text from the new state',t=>{

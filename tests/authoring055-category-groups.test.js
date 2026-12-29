@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {groupCategories054,createCategoryPicker054} from '../authoring054-categories.js';
 import {normalizeBootstrap039,AuthoringStore039,PROJECT039,IDENTITY039} from '../authoring039-store.js';
-import {Document041,field041,button041} from './authoring041-test-dom.js';
+import {Document041,field041,button041,filters307} from './authoring041-test-dom.js';
 import {createCategoryGroupManager055} from '../authoring055-category-groups.js';
 import {createAuthoringPanels039,normalizeCatalog039,entities039} from '../authoring039-panels.js';
 import {fixture041} from './authoring041-test-dom.js';
@@ -307,7 +307,7 @@ test('guest group-only projections retain public deck, starter and chapter data 
  const state=fixture041();state.canEdit=false;state.entities=[groupRow('category-group-unused',1,{name:'아직 미사용',categories:['미사용-카테고리'],archived:false})];state.bootstrap.category_groups055={schema:1,groups:clone(state.entities)};
  const all=entities039(state);assert.ok(all.some(row=>row.entity_type==='deck'));assert.ok(all.some(row=>row.entity_type==='chapter_role'));assert.ok(all.some(row=>row.entity_type==='starter_list'));
  const document=new Document041(),host=document.createElement('main');document.body.append(host);const writes=[],panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args)});t.after(()=>panels.destroy());panels.render('cards',host,state);
- assert.equal(boxes(host,'미사용-카테고리').length,1);choose(host,'미사용-카테고리',true);assert.equal(writes.length,0);assert.match(host.querySelector('.au-card-results-summary').textContent,/^0종/);assert.equal(normalizeCatalog039(state).length,state.bootstrap.catalog.cards.length);
+ const sheet=filters307(host);assert.equal(boxes(sheet,'미사용-카테고리').length,1);choose(sheet,'미사용-카테고리',true);assert.equal(writes.length,0);assert.match(host.querySelector('.au-card-results-summary').textContent,/^0종/);assert.equal(normalizeCatalog039(state).length,state.bootstrap.catalog.cards.length);
 });
 
 async function mountManagerStore(t,{rows=[]}={}){
