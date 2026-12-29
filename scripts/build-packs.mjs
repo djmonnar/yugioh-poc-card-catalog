@@ -13,6 +13,7 @@ export const KEY_DIGITS = 12;
 const FIRST_ART = 108;          // From this pack on the page derives a card's art path and aliases itself.
 const FIRST_LIMITS = 120;       // Copy limits printed for a card are pinned from this pack on.
 const FIRST_FILE_PIN = 126;     // From this pack on native_manifestNNN_sha256 is the hash of the data file itself.
+const FIRST_OFFICIAL = 212;     // From this pack on every card links its official text, except tokens and `unofficial` cards.
 const SHA = /^[a-f0-9]{64}$/;
 const number = n => String(n).padStart(3, '0');
 const need = (ok, message) => { if (!ok) throw new Error(message); };
@@ -61,6 +62,10 @@ export function packEntry(pack, manifestBytes, known = {codes: new Set(), keys: 
   for (const card of cards) { known.codes.add(card.code); known.keys.set(card.sourceId, card.identity_key); }
   const official = Object.entries(pack.official ?? {});
   need(official.every(([code, id]) => known.codes.has(Number(code)) && Number.isSafeInteger(id) && id > 0), `${at}: 등록되지 않은 카드의 공식 카드 번호가 있습니다.`);
+  if (pack.pack >= FIRST_OFFICIAL) {
+    const unlinked = cards.filter(card => !card.token && !pack.official?.[card.code]).map(card => card.code);
+    need(JSON.stringify(unlinked) === JSON.stringify(pack.unofficial ?? []), `${at}: 공식 카드 번호가 없는 카드는 unofficial에 적어야 합니다. ${unlinked.join(', ')}`);
+  }
 
   const speed = {}, normal = {}, aliases = {};
   for (const card of cards) {

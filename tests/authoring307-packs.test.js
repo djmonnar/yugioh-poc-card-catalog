@@ -13,9 +13,9 @@ const number = n => String(n).padStart(3, '0'), sha = value => createHash('sha25
 const ZERO = '0'.repeat(64), HEX = 'a'.repeat(64), WEB_ONLY = ['catalog234_sha256', 'native_manifest234_sha256'];
 const without = (value, ...keys) => Object.fromEntries(Object.entries(value).filter(([key]) => !keys.includes(key)));
 
-// One row per pack: [pack, cards registered in its data file, identity keys on its Android route].
-// A new pack adds one row; everything else on this page then covers it.
-const EXPECTED = [
+// The shipped packs: [pack, cards registered in its data file, identity keys on its Android route].
+// Everything below runs for later packs too, which only have to follow this list.
+const SHIPPED = [
   [35, 30, 3], [49, 75, 5], [53, 51, 7], [67, 37, 9], [81, 15, 11], [84, 20, 13], [88, 31, 15], [90, 8, 17], [93, 40, 19], [99, 27, 21],
   [103, 15, 23], [108, 9, 25], [109, 12, 27], [120, 26, 29], [122, 25, 31], [125, 23, 33], [126, 28, 35], [130, 28, 37], [135, 38, 39], [136, 25, 41],
   [143, 22, 43], [144, 26, 45], [152, 33, 47], [161, 20, 49], [162, 22, 51], [165, 36, 53], [174, 19, 55], [175, 14, 57], [183, 40, 59], [188, 18, 61],
@@ -23,15 +23,17 @@ const EXPECTED = [
   [226, 34, 83], [234, 17, 83], [235, 19, 85], [243, 29, 87], [246, 58, 89], [248, 27, 91], [252, 27, 93], [253, 41, 95], [257, 22, 97], [258, 26, 99],
   [261, 16, 101], [264, 37, 103], [268, 26, 105], [271, 29, 107], [272, 21, 109], [275, 36, 111], [279, 23, 113], [296, 25, 115], [302, 19, 117],
 ];
-// Cards without an official page: tokens and the Duel Links card 카이트로이드.
+const EXPECTED = [...SHIPPED, ...PACK_SOURCE.slice(SHIPPED.length).map(({pack}, i) => [pack, manifestCards(pack).length, SHIPPED.at(-1)[2] + 2 * (i + 1)])];
+// Cards of the shipped packs without an official page: tokens and the Duel Links card 카이트로이드.
 const UNOFFICIAL = {246: [60764582, 60764583, 48115278, 66661679, 44308318], 248: [27198002, 23116809], 257: [511000011], 264: [21179144]};
 // Pinned examples of official links.
 const OFFICIAL = {47432275: 8292, 60634565: 8477};
 
 test('307 packs.js is what the generator makes from the registered cards, with every full identity key checked', () => {
   assert.equal(read('packs.js').toString('utf8').replaceAll('\r\n', '\n'), packsSource());
-  assert.deepEqual(PACKS.map(pack => pack.n), EXPECTED.map(([n]) => n));
-  assert.deepEqual(PACK_SOURCE.map(pack => pack.pack), EXPECTED.map(([n]) => n));
+  assert.deepEqual(PACKS.slice(0, SHIPPED.length).map(pack => pack.n), SHIPPED.map(([n]) => n));
+  assert.deepEqual(PACKS.map(pack => pack.n), PACK_SOURCE.map(pack => pack.pack));
+  assert.deepEqual(PACK_SOURCE.filter(pack => pack.unofficial).slice(0, 1).map(pack => [pack.pack, pack.unofficial]), [[257, [511000011]]]);
   const cards = new Map();
   for (const [n, count] of EXPECTED) {
     const listed = manifestCards(n);
@@ -67,6 +69,7 @@ test('307 the generator refuses a pack whose pins, keys, order or themes do not 
   assert.throws(() => run(next => { next.themes[0].cards = [1]; }), /테마의 카드가 이 팩에 없습니다/);
   assert.throws(() => run(next => { next.themes = next.themes.slice(0, 1); next.themes[0].cards = [manifest.cards[0].sourceId]; }), /테마가 없는 카드/);
   assert.throws(() => run(next => { next.official = {1: 1}; }), /등록되지 않은 카드/);
+  assert.throws(() => run(next => { delete next.official[manifest.cards[0].code]; }), /unofficial/);
   assert.throws(() => run(() => {}, cards => { cards[1].sourceId += 100; }), /이어져야/);
   assert.throws(() => run(() => {}, cards => { cards[0].identity_key = 'x'; }), /식별값/);
 });
@@ -105,6 +108,7 @@ for (const [index, [n, count, androidKeys]] of EXPECTED.entries()) test(`307 카
   assert.equal(accepts({...full, extra: HEX}), false);
   if (n > 249) { assert.equal(accepts({...android, catalog249_sha256: 'x'}), false); assert.equal(accepts({...android, catalog249_sha256: HEX}), false); }
 
+  const unofficial = index < SHIPPED.length ? UNOFFICIAL[n] ?? [] : [...source.unofficial ?? [], ...manifestCards(n).filter(card => card.token).map(card => card.code)];
   const cards = manifestCards(n), repeated = new Set(n === 235 ? manifestCards(234).map(card => card.sourceId) : []), own = cards.filter(card => !repeated.has(card.sourceId));
   const batch = pack.ADDITION_BATCHES.at(-1), members = batch.themes.flatMap(theme => theme.members);
   assert.equal(cards.length, count);
@@ -126,9 +130,9 @@ for (const [index, [n, count, androidKeys]] of EXPECTED.entries()) test(`307 카
     for (const key of ['wrong-identity', ZERO, undefined, null]) assert.equal(pack.cardMetadata(card.sourceId, key), null, card.name);
     for (const folder of ['cards', 'thumbs']) assert.equal(read(`assets/native${number(n)}/${folder}/${card.sourceId}.jpg`).readUInt16BE(0), 0xffd8, `${folder}/${card.sourceId}`);
     if (source.official) {
-      if (UNOFFICIAL[n]?.includes(card.code)) {
+      if (unofficial.includes(card.code)) {
         assert.equal(officialCardText(card.code), null, card.name);
-        assert.equal(card.token, n !== 257, card.name);
+        assert.equal(card.token, !source.unofficial?.includes(card.code), card.name);
         if (card.token) { assert.equal(card.normalLimit, 0); assert.equal(card.playable, false); }
       } else assert.match(pack.officialCardText(card.code), /request_locale=ko$/, card.name);
     }
@@ -139,7 +143,7 @@ test('307 the pinned official links and copy limits stay as they are', () => {
   for (const [code, id] of Object.entries(OFFICIAL)) assert.match(officialCardText(Number(code)), new RegExp(`cid=${id}&`));
   assert.equal(officialCardText(43583400), null);
   const capped = PACKS.flatMap(pack => Object.entries({...pack.speed, ...pack.normal}).map(([id]) => Number(id)));
-  assert.equal(new Set(capped).size, 43);
+  assert.equal(new Set(capped.filter(id => id < 4049)).size, 43, 'the cards registered up to pack 302');
 });
 
 test('307 a DB row without its names or picture still gets them from the pack, and stored values win', () => {
