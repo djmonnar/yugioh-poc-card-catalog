@@ -101,16 +101,14 @@ test('307 the shop links open the card list and the relic list with only the sal
   assert.equal(m.writes.length,0);assert.equal(m.shell.drafts060.summary().dirtyCount,1);
 });
 
-test('307 덱 삭제 starts with the open deck ticked and still asks before deleting it',async t=>{
+test('307 덱 삭제 asks for the open deck alone, and says why a starting deck has to stay',async t=>{
   const seed=await seed307(),used=new Set(seed.rows.filter(row=>['chapter_role','starter_list'].includes(row.entity_type)).flatMap(row=>row.content.entries.map(entry=>entry.deck_id))),free=ids(seed,'deck').find(id=>!used.has(id)),starter=rowOf307(seed,'starter_list','main').content.entries[0].deck_id;
   assert.ok(free&&starter);
-  const m=await studio307(t,{seed,search:'?section=decks&deck='+free}),open=()=>m.document.querySelector('.au-deck-delete153');
-  named041(m.root,'덱 관리').click();button041(m.document,'덱 삭제').click();const first=open().querySelectorAll('.au-deck-delete-row153')[0];
-  assert.match(first.textContent,/편집 중인 덱/);assert.equal(first.querySelector('input').checked,true);assert.equal(open().querySelectorAll('input:checked').length,1);
-  button041(open(),'선택 확인').click();await flush307();assert.equal(m.writes.length,0);assert.match(open().querySelector('h2').textContent,/삭제할까요/);
-  button041(open(),'1개 삭제').click();await until307(()=>m.writes.length===1,'the deletion is sent');await flush307();
+  const m=await studio307(t,{seed,search:'?section=decks&deck='+free}),open=()=>m.document.querySelectorAll('.s307-sheet').find(node=>node.open&&node.dataset.sheet==='deck-delete');
+  named041(m.root,'덱 관리').click();button041(m.document,'덱 삭제').click();assert.equal(open().querySelector('h2').textContent,'덱 삭제');assert.equal(open().querySelectorAll('.s307-pick-row').length,1);assert.equal(open().querySelectorAll('input').length,0);
+  button041(open(),'그대로 두기').click();await flush307();assert.equal(open(),undefined);assert.equal(m.writes.length,0);
+  named041(m.root,'덱 관리').click();button041(m.document,'덱 삭제').click();button041(open(),'삭제').click();await until307(()=>m.writes.length===1,'the deletion is sent');await flush307();
   assert.deepEqual(m.writes[0].changes.map(row=>[row.entity_id,row.operation]),[[free,'delete']]);
   await m.shell.navigate('decks',starter);await flush307();named041(m.root,'덱 관리').click();button041(m.document,'덱 삭제').click();
-  const blocked=open().querySelectorAll('.au-deck-delete-row153')[0];assert.match(blocked.textContent,/편집 중인 덱.*삭제할 수 없음.*시작 덱 목록/);
-  assert.equal(blocked.querySelector('input').checked,false);assert.equal(button041(open(),'선택 확인').disabled,true);assert.equal(m.writes.length,1);
+  assert.match(open().textContent,/삭제할 수 없음.*시작 덱 목록/);assert.equal(button041(open(),'삭제').disabled,true);assert.equal(m.writes.length,1);
 });

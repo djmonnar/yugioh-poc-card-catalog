@@ -113,7 +113,7 @@ test('card dialog shows fusion materials and opens a related card in the same di
   link.fire('click',{button:0});
   assert.equal(dialog.open,true);assert.equal(dialog.dataset.source,'141');
   assert.deepEqual(groupKeys(dialog),['b']);assert.deepEqual(linkIds(dialog,'b'),[14]);
-  const back=button041(dialog,cards.find(row=>row.source_id===14).name_ko);
+  const back=dialog.querySelector('.au-card-back198');assert.equal(back.getAttribute('aria-label'),`이전 카드 ${cards.find(row=>row.source_id===14).name_ko}`);assert.equal(dialog.querySelector('h2').textContent,target.name_ko,'the strip names the card that is open');
   back.click();
   assert.equal(dialog.dataset.source,'14');
   assert.equal(dialog.querySelectorAll('.au-card-back198').length,0);

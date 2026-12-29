@@ -9,8 +9,11 @@ const n307=value=>Number(value??0).toLocaleString('ko-KR');
 const NAMES={characters:'캐릭터',relics:'유물',events:'이벤트',packs:'카드팩',shop:'상점',balance:'점수·보상'};
 const FORMS={
   shop:{type:'shop_rules',groups:[['진열',['regular_card_count','relic_count']],['다시 뽑기',['reroll_base','reroll_step']],['카드 묶음',['fusion_pair_enabled','ritual_pair_enabled']]],cards:'fixed_source_ids'},
-  balance:{type:'meta_score',groups:[['원정 점수',['floorScore','battleScore','eliteScore','bossScore','chapterClearScore','completionScore','scorePerPoint']],['카드팩',['packPrice','packCards']],['카드팩 등급 비율',['urWeight','srWeight','rWeight','nWeight'],100],['보유와 해금',['ownershipMode','unlockedTypeCopies']]]}
+  balance:{type:'meta_score',groups:[['원정 점수',['floorScore','battleScore','eliteScore','bossScore','chapterClearScore','completionScore','scorePerPoint']],['보유와 해금',['ownershipMode','unlockedTypeCopies']]]}
 };
+// What every pack costs and holds stands with the packs, though the DB keeps it in the same row as the scores.
+const PACK_RULES=[['가격과 매수',['packPrice','packCards']],['등급 비율',['urWeight','srWeight','rWeight','nWeight'],100]];
+export const PACK_RULE_FIELDS307=Object.freeze(PACK_RULES.flatMap(([,keys])=>keys));
 
 export function createItems307(kit){
   const {document:doc,el,button,field,list,sheet,traits,selected}=kit,rowsOf=type=>kit.entities().filter(row=>row.entity_type===type&&!row.deleted),live=(type,id)=>rowsOf(type).find(row=>row.entity_id===id)??null;
@@ -51,8 +54,8 @@ export function createItems307(kit){
     if(FORMS[section])return formPage(host,section);
     const type=ITEM_TYPES307[section],spec=LISTS[section],open=live(type,selected.get(section));if(!open)selected.delete(section);
     kit.heading(host,NAMES[section]);const split=el('div',null,'s307-split'),left=el('div',null,'s307-split-list');split.dataset.open=String(Boolean(open));split.append(left);host.append(split);
-    const rows=rowsOf(type).sort(byTitle).map(row=>({...spec.row(row),...(spec.cells?{cells:cells(row,spec.cells)}:{})})),add=section==='packs'&&kit.canEdit()?withIcon307(doc,button('',()=>{const id=`pack-${crypto.randomUUID()}`;return Promise.resolve(kit.create('meta_pack',id,{id,name:'새 카드팩',description:'',enabled:true,sourceIds:[]})).then(()=>kit.onNavigate('packs',id));},'s307-tool s307-new'),'plus','새 카드팩'):null;
-    list.render(left,{key:section,label:NAMES[section],rows,side:true,current:open?.entity_id,open:id=>kit.onNavigate(section,id),search:{label:`${NAMES[section]} 검색`,placeholder:spec.search},scopes:spec.scopes,choices:spec.choices,tools:[add],onScope:()=>kit.onPlace(section),empty:section==='packs'?'새 카드팩을 만들어 넣을 카드를 고르세요.':'편집할 자료를 불러오지 못했습니다. 연결을 확인해 주세요.'});
+    const rows=rowsOf(type).sort(byTitle).map(row=>({...spec.row(row),...(spec.cells?{cells:cells(row,spec.cells)}:{})})),create=()=>{const id=`pack-${crypto.randomUUID()}`;return Promise.resolve(kit.create('meta_pack',id,{id,name:'새 카드팩',description:'',enabled:true,sourceIds:[]})).then(()=>kit.onNavigate('packs',id));},making=section==='packs'&&kit.canEdit(),add=making?withIcon307(doc,button('',create,'s307-tool s307-new'),'plus','새 카드팩'):null;
+    list.render(left,{key:section,label:NAMES[section],rows,side:true,current:open?.entity_id,open:id=>kit.onNavigate(section,id),search:{label:`${NAMES[section]} 검색`,placeholder:spec.search},scopes:spec.scopes,choices:spec.choices,tools:[add],onScope:()=>kit.onPlace(section),above:section==='packs'?packRules():null,emptyTool:making?()=>button('새 카드팩',create,'au-primary'):null,empty:section==='packs'?'아직 카드팩이 없습니다.':'편집할 자료를 불러오지 못했습니다. 연결을 확인해 주세요.'});
     if(!open)return;
     const right=el('div',null,'s307-split-detail'),page=el('section',null,'s307-detail'),head=el('header',null,'s307-detail-head'),words=el('div',null,'s307-detail-words');page.setAttribute('aria-label',titleOf(open));right.append(page);split.append(right);
     head.append(withIcon307(doc,button('',()=>kit.onNavigate(section,{}),'s307-plain s307-back'),'back',`${NAMES[section]} 목록`));words.append(el('h2',titleOf(open)));head.append(words);page.append(head);
@@ -70,7 +73,7 @@ export function createItems307(kit){
     const path=input(row,'portrait',{schema});if(path){const more=el('details',null,'s307-fold');more.append(el('summary','그림 경로'),path);kit.bindFold(more,`character:${id}.path`);face.append(more);}
     traits.character(host,{value,latest:()=>live('character',id)?.content,change:fields=>put(row,fields),key:`character:${id}`,impact:profile=>kit.impact(id,profile)});
     const mine=kit.lineups().filter(item=>item.characterId===id);
-    if(mine.length){const box=el('section',null,'s307-block'),head=el('h3','이 캐릭터의 편성 ');head.append(el('small',`${mine.length}개`));box.append(head);list.render(box,{key:`character-lineups:${id}`,label:`${value.name} 편성`,rows:mine.map(item=>({...kit.lineupRow(item),title:kit.deckLabel(item.deckId),sub:null,face:null})),open:entry=>kit.onNavigate('chapters',{entry})});host.append(box);}
+    if(mine.length){const box=el('section',null,'s307-block'),head=el('h3','이 캐릭터의 편성 ');head.append(el('small',`${mine.length}개`));box.append(head);list.render(box,{key:`character-lineups:${id}`,label:`${value.name} 편성`,rows:mine.map(item=>({...kit.lineupRow(item,{by:'own'}),face:null})),open:entry=>kit.onNavigate('chapters',{entry})});host.append(box);}
   }
   function contentPage(host,row){
     const schema=kit.schema(row),texts=row.entity_type==='event'?['title','name','description','effect']:['name','description'];
@@ -81,10 +84,15 @@ export function createItems307(kit){
     const schema=kit.schema(row);for(const key of ['name','description','enabled']){const node=input(row,key,{schema});if(node)host.append(node);}cardSet(host,row,'sourceIds',schema);
     const remove=button('카드팩 삭제',()=>sheet.open({key:'pack-delete',title:`「${titleOf(row)}」 삭제`,render(body,foot){body.append(el('p','지금 바로 DB에서 지웁니다. 카드는 그대로 남습니다.'));foot.append(button('그대로 두기',()=>sheet.close()),button('삭제',async()=>{sheet.close();await kit.patch(live('meta_pack',row.entity_id)??row,{},'delete');return kit.onNavigate('packs',{});},'s307-danger'));}}),'s307-danger');remove.disabled=!kit.canEdit();host.append(remove);
   }
+  function groups(page,row,spec,schema){
+    for(const [name,keys,sum] of spec){const box=el('section',null,'s307-block');box.append(el('h3',name));const grid=pairs(box,row,keys,schema);if(!grid.children.length)continue;if(sum){const total=keys.reduce((n,key)=>n+(row.content[key]??0),0);box.append(el('p',`합계 ${total}%`,total===sum?'au-hint':'s307-warn'));}page.append(box);}
+  }
+  function packRules(){
+    const row=rowsOf('meta_score')[0];if(!row)return null;const fold=el('details',null,'s307-fold s307-pack-rules'),page=el('div',null,'s307-form');fold.append(el('summary','가격과 등급 비율'),page);kit.bindFold(fold,'packs.rules');groups(page,row,PACK_RULES,kit.schema(row));return page.children.length?fold:null;
+  }
   function formPage(host,section){
     const spec=FORMS[section],row=rowsOf(spec.type)[0];kit.heading(host,NAMES[section]);if(!row){host.append(el('p','편집할 자료를 불러오지 못했습니다. 연결을 확인해 주세요.','au-empty'));return;}
-    const schema=kit.schema(row),page=el('div',null,'s307-form'),known=new Set(spec.groups.flatMap(([,keys])=>keys));host.append(page);
-    for(const [name,keys,sum] of spec.groups){const box=el('section',null,'s307-block');box.append(el('h3',name));const grid=pairs(box,row,keys,schema);if(!grid.children.length)continue;if(sum){const total=keys.reduce((n,key)=>n+(row.content[key]??0),0);box.append(el('p',`합계 ${total}%`,total===sum?'au-hint':'s307-warn'));}page.append(box);}
+    const schema=kit.schema(row),page=el('div',null,'s307-form'),known=new Set([...spec.groups.flatMap(([,keys])=>keys),...(section==='balance'?PACK_RULE_FIELDS307:[])]);host.append(page);groups(page,row,spec.groups,schema);
     const rest=Object.entries(schema.properties).filter(([key,item])=>!known.has(key)&&key!==spec.cards&&item.type!=='object'&&item.type!=='array').map(([key])=>key);if(rest.length)pairs(page,row,rest,schema);
     if(spec.cards)cardSet(page,row,spec.cards,schema);
     if(section==='shop'){const links=el('div',null,'s307-tools');links.append(button('판매 카드 보기',()=>kit.openSaleCards()),button('판매 유물 보기',()=>{showSale();return kit.onNavigate('relics',{});}));page.append(links);}

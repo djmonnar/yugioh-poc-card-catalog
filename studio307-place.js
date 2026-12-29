@@ -18,6 +18,9 @@ export const targetPlace307=(section,target)=>target&&typeof target==='object'?t
 export const placeKey307=(section,place={})=>[section,...(SECTION_KEYS307[section]??[]).map(key=>place?.[key]??'')].join('\n');
 export const samePlace307=(section,a,b)=>placeKey307(section,a)===placeKey307(section,b);
 
+// Something of the section is open, not just its list.
+export const opened307=place=>Boolean(place?.deck||place?.item||place?.entry);
+
 export function createScroll307(win){
   const seen=new Map();
   return {

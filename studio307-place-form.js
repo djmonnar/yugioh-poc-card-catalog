@@ -5,7 +5,7 @@ import {withReason307} from './authoring041-decks.js?v=20261028-043';
 import {effectiveEncounter276} from './authoring276-encounter.js';
 import {personalSkills276} from './authoring276-studio.js';
 import {SETTINGS307,deckLineups307,emptiedZones307,enterZone307,fold307,leaveZones307,lineups307,setLineup307,unifyLineup307,weighLineup307,zones307} from './studio307-lineup.js';
-import {icon307} from './studio307-ui.js';
+import {icon307,withIcon307} from './studio307-ui.js';
 const n307=value=>value.toLocaleString('ko-KR');
 export const EXTRA_LP307=Object.freeze({type:'integer',minimum:0,maximum:8000,zeroOrMinimum:100});
 
@@ -87,17 +87,19 @@ export function createPlaceForm307(kit){
     }
     grid.append(field('추가 LP',value.lp_bonus??0,EXTRA_LP307,lp_bonus=>change({lp_bonus}),`${key}.lp`));
 
-    const skills=el('section',null,'s307-block'),head=el('h3','특성');skills.append(head);box.append(skills);
+    const skills=el('section',null,'s307-block'),head=el('div',null,'s307-block-head');head.append(el('h3','특성'));skills.append(head);box.append(skills);
     const shared=traitChoices068(value,characters);
     if(shared.choices.length>1)skills.append(field('공용 특성',shared.current,{type:'string',enum:shared.choices.map(row=>row.value),enumNames:shared.choices.map(row=>row.label)},id=>change(changeTrait068(id,now(entryId).characterId)),`${key}.shared`));
     traits.shown(skills,value,characters);
     traits.edit(skills,{rows:value.skills??[],onEdit:step=>change(own=>({skills:step(own.skills??[])})),key:`${key}.skills`,getRows:()=>now(entryId).encounter.skills??[]});
     traits.warning(skills,value.skills,lineup.deck?.content?.main);
+    // Adding a trait is what is done most; the rarer ways to change the set wait behind one button beside the heading.
     if(kit.canEdit()){
-      const tools=el('div',null,'s307-tools');skills.append(tools);
-      if(value.use_shared_skills&&!effectiveEncounter276(value,null,characters).shared?.missing)tools.append(button('이 편성만 따로 편집',()=>{const people=kit.characters(),form=kit.traitForm();return change(own=>own.use_shared_skills?personalSkills276(own,people,form):{});}));
-      if(lineup.character&&kit.characterRow(lineup.characterId))tools.append(button('공용 특성 편집',()=>openShared(lineup.characterId,value.use_shared_skills?value.shared_skill_profile_id??null:undefined)));
-      if(lineups307(entities,characters).some(row=>row.key!==lineup.key&&row.hasTraits&&!row.missing))tools.append(button('다른 편성에서 가져오기',()=>openCopy(entryId)));
+      const tools=[],offer=(label,run)=>tools.push([label,run]);
+      if(value.use_shared_skills&&!effectiveEncounter276(value,null,characters).shared?.missing)offer('이 편성만 따로 편집',()=>{sheet.close();const people=kit.characters(),form=kit.traitForm();return change(own=>own.use_shared_skills?personalSkills276(own,people,form):{});});
+      if(lineup.character&&kit.characterRow(lineup.characterId))offer('공용 특성 편집',()=>openShared(lineup.characterId,value.use_shared_skills?value.shared_skill_profile_id??null:undefined));
+      if(lineups307(entities,characters).some(row=>row.key!==lineup.key&&row.hasTraits&&!row.missing))offer('다른 편성에서 가져오기',()=>openCopy(entryId));
+      if(tools.length)head.append(withIcon307(doc,button('',()=>sheet.open({key:'trait-tools',title:'특성',render(body){const rows=el('div',null,'s307-stack');rows.append(...tools.map(([label,run])=>button(label,run)));body.append(rows);}}),'s307-plain'),'more','특성 더 보기'));
     }
 
     const more=el('details',null,'s307-fold s307-more-fold'),inside=el('div',null,'s307-pairs');more.append(el('summary','더 보기'),inside);kit.bindFold(more,`${key}.more`);box.append(more);

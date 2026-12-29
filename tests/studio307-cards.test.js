@@ -77,5 +77,5 @@ test('307 choosing ends when the place is left; a tap on a picture chooses inste
 test('307 a viewer sees the list without being able to change it',async t=>{
   const {createAuthoringPanels039}=await import('../authoring039-panels.js'),{Document041,fixture041}=await import('./authoring041-test-dom.js');
   const document=new Document041(),root=document.createElement('main'),writes=[],state=fixture041();state.canEdit=false;document.body.append(root);const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args),onError:error=>{throw error;}});t.after(()=>panels.destroy());panels.render('cards',root,state);
-  named041(root,'표로 보고 고치기').click();assert.equal(root.querySelectorAll('.s307-row').length,24);assert.ok(root.querySelectorAll('.s307-row').flatMap(node=>node.querySelectorAll('select,input')).filter(node=>!node.hidden).every(node=>node.disabled));assert.equal(named041(root,'여러 장 고르기').hidden,true);assert.equal(writes.length,0);
+  assert.equal(named041(root,'표로 보고 고치기'),undefined);named041(root,'표로 보기').click();assert.equal(root.querySelectorAll('.s307-row').length,24);assert.ok(root.querySelectorAll('.s307-row').flatMap(node=>node.querySelectorAll('select,input')).filter(node=>!node.hidden).every(node=>node.disabled));assert.equal(named041(root,'여러 장 고르기').hidden,true);assert.equal(writes.length,0);
 });

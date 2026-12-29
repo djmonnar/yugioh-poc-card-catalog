@@ -3,10 +3,11 @@
 import {icon307,withIcon307} from './studio307-ui.js';
 const fold=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,'');
 const n307=value=>value.toLocaleString('ko-KR');
-const PAGE=40;
+const PAGE=40,FIRST=14;
 
 // kit: document, el, button, memory (a Map that outlives a redraw), bind (keeps a field while Korean is composed)
-export function createList307({document:doc,el,button,memory,bind=()=>{}}){
+export function createList307({document:doc,el,button,memory,bind=()=>{},onRest=()=>{}}){
+  const rest=new Set();let arriving=false;
   function stateOf(key){const id=`list307:${key}`;if(!memory.has(id))memory.set(id,{query:'',scope:'',choices:{},limit:PAGE,top:0,picking:false,picked:new Set(),held:new Set()});return memory.get(id);}
   const image=(src,cls)=>{const img=el('img',null,cls);img.src=src;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.remove();return img;};
 
@@ -69,16 +70,26 @@ export function createList307({document:doc,el,button,memory,bind=()=>{}}){
       state.note='';if(on&&state.picked.size>=(spec.pick.max??Infinity)){state.note=`한 번에 ${spec.pick.max}개까지 고를 수 있습니다.`;}else if(on)state.picked.add(id);else state.picked.delete(id);
       const focus=doc.activeElement?.closest?.('.s307-item')?.dataset.id;draw();if(focus)[...list.children].find(node=>node.dataset.id===focus)?.querySelector('input')?.focus?.({preventScroll:true});
     }
+    let drawn=0;
     function draw(){
       const rows=matches(),shown=rows.slice(0,state.limit);clear.hidden=!state.query;
       strip.replaceChildren(...scopes.map(scope=>{const count=matches({scope:scope.key}).length,b=button(scope.label,()=>{state.scope=scope.key;restart();spec.onScope?.(scope.key);},'s307-choice');b.dataset.scope=scope.key;b.append(el('small',n307(count)));b.setAttribute('aria-pressed',String(scope.key===state.scope));return b;}));
       line.textContent=rows.length===spec.rows.length?'':rows.length?`${n307(rows.length)}개`:'';line.hidden=!line.textContent;
-      list.replaceChildren(...(rows.length?shown.map(item):[(()=>{const none=el('li',null,'s307-none');none.append(el('p',spec.rows.length?'조건에 맞는 항목이 없습니다.':spec.empty??'아직 항목이 없습니다.'));return none;})()]));
+      // On arriving at a section what fits on the screen comes with the tap; the rows below follow once that is painted.
+      const view=doc.defaultView,first=arriving&&view?.requestAnimationFrame&&shown.length>FIRST?FIRST:shown.length,mine=++drawn;
+      list.replaceChildren(...(rows.length?shown.slice(0,first).map(item):[(()=>{
+        const none=el('li',null,'s307-none'),lost=spec.rows.length>0;none.append(el('p',lost?'조건에 맞는 항목이 없습니다.':spec.empty??'아직 항목이 없습니다.'));
+        if(lost)none.append(button(state.query?'검색 지우기':'모두 보기',()=>{search.value='';state.query='';state.choices={};for(const select of find.querySelectorAll('select')){select.value='';select.onchange?.();}state.scope=scopes[0]?.key??'';restart();}));else if(spec.emptyTool)none.append(spec.emptyTool());return none;
+      })()]));
+      if(first<shown.length){const go=()=>{if(!rest.delete(go)||mine!==drawn||!list.isConnected)return;list.append(...shown.slice(first).map(item));if(spec.side&&state.top)root.scrollTop=state.top;onRest();};rest.add(go);view.requestAnimationFrame(()=>view.setTimeout(go,0));}
       more.hidden=shown.length>=rows.length;more.textContent=`${n307(Math.min(PAGE,rows.length-shown.length))}개 더 보기`;root.pick307?.setAttribute('aria-pressed',String(state.picking));root.dataset.picking=String(state.picking);bar?.update();
     }
     // An action may end after the screen was drawn again: the newest list shows its result.
     state.redraw=draw;draw();root.onscroll=()=>{state.top=root.scrollTop;};if(spec.side&&state.top)root.scrollTop=state.top;
     return {root,draw,state};
   }
-  return {render,stateOf};
+  return {render,stateOf,
+    // While run draws a section that was just navigated to, long lists may complete themselves a moment later;
+    // finish() completes them now, before the page is scrolled to a place further down.
+    arrive(run){arriving=true;try{return run();}finally{arriving=false;}},finish(){for(const go of [...rest])go();}};
 }

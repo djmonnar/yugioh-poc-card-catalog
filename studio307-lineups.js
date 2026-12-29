@@ -6,20 +6,21 @@ import {addLineups307,deckLineups307,fold307,leaveZones307,lineupOf307,lineupSea
 import {createPlaceForm307} from './studio307-place-form.js';
 import {icon307,withIcon307} from './studio307-ui.js';
 const n307=value=>value.toLocaleString('ko-KR'),ROLE_CHOICES=[['battle','일반'],['elite','엘리트'],['boss','보스']],PICK_MAX=60;
-const byName=(a,b)=>a.name.localeCompare(b.name,'ko')||a.key.localeCompare(b.key);
 
 export function createLineups307(kit){
   const {document:doc,el,button,field,list,sheet,traits,selected,memory}=kit,form=createPlaceForm307(kit);
-  const all=()=>kit.lineups();
+  const all=()=>kit.lineups(),byName=(a,b)=>a.name.localeCompare(b.name,'ko')||kit.deckTitle(a.deckId).localeCompare(kit.deckTitle(b.deckId),'ko')||a.key.localeCompare(b.key);
   const filterOf=()=>selected.get('chapters')??'';
   // The address of an opened 편성 is the filter its list had, and the row it was opened by.
   const placeOf=(row,zone=filterOf())=>({...(zone?{zone}:{}),entry:row.entryId});
 
-  function rowOf(lineup,{zone=null,deck=true}={}){
+  // The deck names a 편성 where its characters differ, the character where the deck is already open. Neither is said twice.
+  const beside=lineup=>[lineup.name,kit.deckMark(lineup.deckId)].filter(Boolean).join(', ');
+  function rowOf(lineup,{zone=null,by='deck'}={}){
     const shown=zone?lineup.rows.filter(row=>row.zone===zone.id):lineup.rows,encounter=shown[0].encounter,characters=kit.characters(),lines=traits.lines(encounter,characters),lp=zone?effectiveEncounter276(encounter,zone.row,characters).lp:null,counts=new Map();
     for(const row of lineup.rows)counts.set(row.zone,(counts.get(row.zone)??0)+1);
     const facts=[lp!=null?['LP',n307(lp)]:!zone&&encounter.lp_bonus?['추가 LP',n307(encounter.lp_bonus)]:null,lines.length?lines.join(', '):null];
-    return {id:lineup.rows[0].entryId,lineup,title:lineup.name,sub:deck?kit.deckLabel(lineup.deckId):null,face:kit.face(lineup.character),art:kit.cover(lineup.deck),icon:'person',facts,search:lineupSearch307(lineup,kit.deckTitle),
+    return {id:lineup.rows[0].entryId,lineup,title:by==='character'?lineup.name:kit.deckTitle(lineup.deckId),sub:by==='character'?null:by==='own'?kit.deckMark(lineup.deckId)||null:beside(lineup),face:kit.face(lineup.character),art:kit.cover(lineup.deck),icon:'person',facts,search:lineupSearch307(lineup,kit.deckTitle),
       uses:[...new Map(lineup.rows.map(row=>[row.zone,row.zoneRow])).values()].map(item=>counts.get(item.id)>1?`${item.name} ×${counts.get(item.id)}`:item.name),warn:lineup.missing||(lineup.differs.length?'구역마다 설정이 다릅니다':'')||kit.unready(lineup)};
   }
   // The address may name any row of a 편성; the list knows it by its first one.
@@ -29,9 +30,9 @@ export function createLineups307(kit){
     const box=el('section',null,'s307-detail');box.setAttribute('aria-label',`${lineup.name} 편성`);host.append(box);
     if(back||deckLink){
       const head=el('header',null,'s307-detail-head');if(back)head.append(back);const face=kit.face(lineup.character);if(face){const img=el('img',null,'s307-detail-face');img.src=face;img.alt='';img.onerror=()=>img.remove();head.append(img);}
-      const words=el('div',null,'s307-detail-words');words.append(el('h2',lineup.name));
-      if(deckLink){const link=button('',()=>kit.onNavigate('decks',{deck:lineup.deckId}),'s307-link'),cover=kit.cover(lineup.deck);if(cover){const img=el('img');img.src=cover;img.alt='';img.onerror=()=>img.remove();link.append(img);}link.append(el('span',kit.deckLabel(lineup.deckId)),icon307(doc,'next',18));link.disabled=!lineup.deck;link.setAttribute('aria-label',`${kit.deckTitle(lineup.deckId)} 덱 열기`);words.append(link);}
-      head.append(words);box.append(head);
+      const words=el('div',null,'s307-detail-words');words.append(el('h2',kit.deckTitle(lineup.deckId)),el('small',beside(lineup)));head.append(words);
+      if(deckLink){const link=button('',()=>kit.onNavigate('decks',{deck:lineup.deckId}),'s307-link');link.append(el('span','덱 열기'),icon307(doc,'next',18));link.disabled=!lineup.deck;link.setAttribute('aria-label',`${kit.deckTitle(lineup.deckId)} 덱 열기`);head.append(link);}
+      box.append(head);
     }
     form.render(box,lineup,{entryId,moved:pointAt});return box;
   }
@@ -132,7 +133,7 @@ export function createLineups307(kit){
     const mine=deckLineups307(all(),deck).sort(byName),id=`deck-lineup:${deck.entity_id}`,open=lineupOf307(mine,memory.get(id))??(mine.length===1?mine[0]:null);
     const add=kit.canEdit()?withIcon307(doc,button('',()=>openAdd({decks:[deck.entity_id]}),mine.length?'s307-quiet':'au-primary'),'plus','편성 추가'):null;
     if(!mine.length){const none=el('div',null,'s307-none');none.append(el('p','이 덱을 쓰는 상대가 아직 없습니다.'));if(add)none.append(add);host.append(none);return;}
-    if(mine.length>1)list.render(host,{key:`deck-lineups:${deck.entity_id}`,label:'이 덱의 편성',rows:mine.map(row=>rowOf(row,{deck:false})),current:open?.rows[0].entryId,open:entry=>{memory.set(id,entry);return kit.redraw();}});
+    if(mine.length>1)list.render(host,{key:`deck-lineups:${deck.entity_id}`,label:'이 덱의 편성',rows:mine.map(row=>rowOf(row,{by:'character'})),current:open?.rows[0].entryId,open:entry=>{memory.set(id,entry);return kit.redraw();}});
     if(open)form.render(host,open,{entryId:open.rows.some(row=>row.entryId===memory.get(id))?memory.get(id):open.rows[0].entryId,moved:row=>{if(row)memory.set(id,row.entryId);else memory.delete(id);}});
     if(add)host.append(add);
   }

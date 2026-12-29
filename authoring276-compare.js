@@ -1,4 +1,5 @@
 import {fieldLabel307,operationLabel307,paramLabel307,roleName307,typeLabel307} from './studio307-labels.js';
+import {withIcon307} from './studio307-ui.js';
 import {cardNamer307,contentTitle307,valueText307} from './studio307-values.js';
 
 const controls=new WeakMap();
@@ -132,9 +133,9 @@ export function renderCompare276(options){
   controls.set(host,view);
   const trigger=button('변경 비교',()=>{
     if(controls.get(host)!==view||view.dialog?.open)return;
-    const dialog=el('dialog',null,'au-compare-dialog276'),header=el('header'),content=el('div',null,'au-compare-content276');
+    const dialog=el('dialog',null,'s307-sheet au-compare-dialog276'),header=el('div',null,'s307-sheet-head'),content=el('div',null,'s307-sheet-body au-compare-content276');
     dialog.setAttribute('aria-label','저장 전 변경 비교');
-    const close=button('닫기',()=>dialog.close());
+    const close=withIcon307(host.ownerDocument,button('',()=>dialog.close(),'s307-plain'),'close','닫기');dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
     header.append(el('h2','저장 전 변경 비교'),close);
     content.tabIndex=0;
     dialog.append(header,content);
@@ -147,7 +148,7 @@ export function renderCompare276(options){
     });
     view.dialog=dialog;view.content=content;
     // (307) Throwing everything away sits next to the list of what would be lost.
-    if(options.onCancel){const foot=el('footer');foot.append(button('모두 취소',()=>{dialog.close();view.options.onCancel();}));dialog.append(foot);}
+    if(options.onCancel){const foot=el('div',null,'s307-sheet-foot');foot.append(button('모두 취소',()=>{dialog.close();view.options.onCancel();},'s307-danger'));dialog.append(foot);}
     draw(view);
     host.append(dialog);dialog.showModal();close.focus();
   },'au-compare-trigger276');

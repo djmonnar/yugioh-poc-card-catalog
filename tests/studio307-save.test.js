@@ -1,7 +1,6 @@
 // From the screen to one request: what a save takes, what stays when it fails, and what never leaves the browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {field041,button041,named041} from './authoring041-test-dom.js';
 import {copy,deck307,entry307,flush307,people307,studio307} from './studio307-save-kit.js';
 const KAIBA='character-kaiba',ALT='character-yugi-alt',ids=changes=>changes.map(row=>[row.entity_type,row.entity_id]),trio=(over={})=>({'1:battle':[entry307('t1',{weight:4,...over})],'2:boss':[entry307('t2',over)],'3:elite':[entry307('t3',over)]});
@@ -141,19 +140,21 @@ test('307 a new trait set, a new deck and the zones that use both go out in that
 });
 
 test('307 the shared traits opened from a 편성 change the character only, for everyone who is linked to them',async t=>{
-  const m=await studio307(t,{zones:{'1:battle':[entry307('one',{who:KAIBA,shared_skill_profile_id:'kaiba-one',use_shared_skills:true})]},search:'?section=chapters&entry=one'});await m.press('공용 특성 편집',m.form());const sheet=m.sheet();assert.match(sheet.textContent,/같은 이름 특성/);
+  const m=await studio307(t,{zones:{'1:battle':[entry307('one',{who:KAIBA,shared_skill_profile_id:'kaiba-one',use_shared_skills:true})]},search:'?section=chapters&entry=one'});named041(m.form(),'특성 더 보기').click();await flush307();await m.press('공용 특성 편집',m.sheet());const sheet=m.sheet();assert.match(sheet.textContent,/같은 이름 특성/);
   const lp=sheet.querySelectorAll('input').find(node=>node.value==='1200');assert.ok(lp);lp.focus();lp.value='1500';lp.fire('input');lp.blur();await flush307();assert.equal(m.drafts().dirtyCount,1);await m.save();await m.send();assert.deepEqual(ids(m.writes[0].changes),[['character',KAIBA]]);
   const sets=m.canonical('character',KAIBA).content.skill_profiles;assert.equal(sets[0].skills[0].value,1500);assert.equal(sets[1].skills[0].value,2400);assert.equal(m.entries('1:battle')[0].encounter.shared_skill_profile_id,'kaiba-one');
 });
 
 test('307 deleting goes to the DB at once and takes only the ticked deck; other drafts stay',async t=>{
-  const m=await studio307(t,{search:'?section=decks&deck=deck-a&part=name'});await m.type('덱 이름','편집 중 이름');named041(m.root,'덱 관리').click();await flush307();await m.press('덱 삭제',m.sheet());const dialog=m.document.querySelector('.au-deck-delete153');assert.ok(dialog?.open);
-  const rows=dialog.querySelectorAll('.au-deck-delete-row153'),own=rows.find(row=>row.textContent.includes('편집 중 이름')),tick=own.querySelector('input');assert.equal(rows[0],own);assert.equal(tick.checked,true);assert.equal(tick.disabled,false);assert.match(own.textContent,/저장 전 변경은 취소돼요/);
-  tick.checked=false;tick.fire('change');await m.press('검색 결과 선택',dialog);await m.press('선택 확인',dialog);await m.press('1개 삭제',dialog);await m.send();assert.deepEqual(m.writes[0].changes.map(row=>[row.entity_id,row.operation]),[['deck-b','delete']]);assert.equal(m.canonical('deck','deck-a').content.deck_name,'deck-a');assert.equal(m.drafts().dirtyCount,1);
+  const m=await studio307(t,{search:'?section=decks&deck=deck-a&part=name'});await m.type('덱 이름','편집 중 이름');await m.go('decks',{});named041(m.root,'덱 고르기').click();
+  for(const id of ['deck-a','deck-b']){const box=m.root.querySelectorAll('.s307-item').find(row=>row.dataset.id===id).querySelector('input');box.checked=true;box.fire('change');}
+  await m.press('삭제',m.root.querySelector('.s307-list-bulk'));const row=id=>m.sheet().querySelectorAll('li').find(node=>node.dataset.id===id),tick=()=>row('deck-a').querySelector('input');
+  assert.equal(m.sheet().querySelectorAll('.s307-pick-row').length,2,'only what was chosen is asked for');assert.equal(tick().checked,true);assert.match(row('deck-a').textContent,/편집 중 이름.*저장 전 변경은 취소됩니다/);assert.equal(button041(m.sheet(),'2개 삭제').disabled,false);assert.equal(m.writes.length,0);
+  tick().checked=false;tick().fire('change');await m.press('삭제',m.sheet());await m.send();assert.deepEqual(m.writes[0].changes.map(row=>[row.entity_id,row.operation]),[['deck-b','delete']]);assert.equal(m.canonical('deck','deck-a').content.deck_name,'deck-a');assert.equal(m.drafts().dirtyCount,1);
   await m.save();await m.send();assert.equal(m.canonical('deck','deck-a').content.deck_name,'편집 중 이름');
 });
 test('307 deleting a deck that has a draft cancels that draft',async t=>{
-  const m=await studio307(t,{search:'?section=decks&deck=deck-a&part=name'});await m.type('덱 이름','편집 중 이름');named041(m.root,'덱 관리').click();await flush307();await m.press('덱 삭제',m.sheet());const dialog=m.document.querySelector('.au-deck-delete153');await m.press('선택 확인',dialog);await m.press('1개 삭제',dialog);await m.send();
+  const m=await studio307(t,{search:'?section=decks&deck=deck-a&part=name'});await m.type('덱 이름','편집 중 이름');named041(m.root,'덱 관리').click();await flush307();await m.press('덱 삭제',m.sheet());assert.equal(m.sheet().dataset.sheet,'deck-delete');assert.match(m.sheet().textContent,/저장 전 변경은 취소됩니다/);assert.equal(m.writes.length,0);await m.press('삭제',m.sheet());await m.send();
   assert.deepEqual(m.writes.at(-1).changes.map(row=>[row.entity_id,row.operation]),[['deck-a','delete']]);assert.equal(m.canonical('deck','deck-a'),undefined);assert.equal(m.drafts().dirtyCount,0);
 });
 
@@ -162,13 +163,12 @@ test('307 a link to a deck survives being signed out, and a failed read is not c
   assert.match(m.root.textContent,/자료를 불러오지 못했습니다/);assert.doesNotMatch(m.root.textContent,/DB에 저장하지 못했습니다/);assert.equal(m.writes.length,0);
 });
 
-test('307 the tap on 저장 that ends typing is not lost: leaving the field neither replaces the button nor moves the bar at once',async t=>{
+test('307 the tap on 저장 that ends typing is not lost: leaving the field does not replace the button',async t=>{
   const m=await studio307(t,{zones:trio(),search:'?section=chapters&entry=t1'});await m.type('추가 LP',1600,{root:m.form()});
   const save=m.bar().querySelector('.au-primary'),words=[...save.children],field=field041(m.form(),'추가 LP');assert.equal(save.textContent,'변경 사항 저장');assert.equal(words.length,2);
   field.focus();await flush307();field.value='1700';field.fire('input');field.blur();await flush307();
   assert.equal(m.bar().querySelector('.au-primary'),save);assert.deepEqual([...save.children].map((node,i)=>node===words[i]),[true,true]);
   await m.save();await m.send();assert.equal(m.entries('1:battle')[0].encounter.lp_bonus,1700);assert.equal(save.textContent,'변경 사항 저장');
-  const css=await readFile(new URL('../studio307.css',import.meta.url),'utf8');assert.match(css,/\.s307-nav\{transition:visibility 0s \.25s!important\}/);assert.match(css,/\.s307-save\{transition:bottom 0s \.25s!important\}/);
 });
 
 const barText=m=>m.bar().querySelector('.s307-save-text').textContent;

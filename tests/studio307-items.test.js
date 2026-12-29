@@ -52,7 +52,7 @@ test('307 typing a whole name puts that item first, before items that only conta
 test('307 one press turns the card limit on and makes the deck a starter; a deck that breaks the limit only gets the limit',async t=>{
   for(const broken of [false,true]){
     const state=fixture041(),list=state.entities.find(item=>item.entity_type==='starter_list'),entry=list.content.entries[0],deck=state.entities.find(item=>item.entity_type==='deck'&&item.entity_id===entry.deck_id),before=list.content.entries.length-1;list.content.entries=list.content.entries.filter(row=>row!==entry);deck.content.banlist_enabled=false;
-    const ui=panels307(t,state,'decks',{deck:deck.entity_id,part:'starter'},{apply:true}),on=()=>field041(ui.root,'시작 덱으로 쓰기');assert.equal(on().checked,false);assert.equal(on().disabled,true);
+    const ui=panels307(t,state,'decks',{deck:deck.entity_id,part:'starter'},{apply:true}),on=()=>field041(ui.root,'시작 덱으로 쓰기');assert.equal(on(),undefined,'no switch that cannot be switched');
     if(broken)deck.content.main=[{...deck.content.main[0],count:4},...deck.content.main.slice(1)];
     button041(ui.root,'카드 제한을 켜고 시작 덱으로 쓰기').click();await settle();await settle();
     assert.deepEqual(ui.writes[0],['deck',deck.entity_id,{banlist_enabled:true},{operation:'patch'}]);assert.equal(ui.writes.length,broken?1:2);

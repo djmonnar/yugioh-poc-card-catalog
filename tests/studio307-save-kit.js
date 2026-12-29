@@ -23,9 +23,9 @@ export const people307=[
 export const encounter307=(who='character-yugi',over={})=>{const person=people307.find(item=>item.id===who);return {name:person.profile.name,deck_name:'표시 덱',profile_id:person.profile_id,art_key:person.art_key,banlist_enabled:false,lp_bonus:0,opening_draw_bonus:0,skills:[],shared_character_id:who,shared_skill_profile_id:null,use_shared_skills:false,...copy(over)};};
 export const entry307=(id,{deck='deck-a',who,weight=1,...over}={})=>({entry_id:id,deck_id:deck,weight,encounter:encounter307(who,over)});
 
-// zones: {'1:battle':[entry307(...)]}; change(rows): last say on the rows of the DB.
-export async function studio307(t,{zones={},decks=[deck307(),deck307('deck-b',2)],change=()=>{},search='?section=chapters',guest=false}={}){
-  const capabilities=JSON.parse(fs.readFileSync(new URL('./fixtures/authoring-capabilities066.json',import.meta.url),'utf8'));capabilities.deck_compositions044=true;
+// zones: {'1:battle':[entry307(...)]}; change(rows): last say on the rows of the DB; able(capabilities): what the DB offers.
+export async function studio307(t,{zones={},decks=[deck307(),deck307('deck-b',2)],change=()=>{},able=()=>{},search='?section=chapters',guest=false}={}){
+  const capabilities=JSON.parse(fs.readFileSync(new URL('./fixtures/authoring-capabilities066.json',import.meta.url),'utf8'));capabilities.deck_compositions044=true;able(capabilities);
   const rows=[...decks,...ZONES307.map(id=>{const [chapter,role]=id.split(':');return row307('chapter_role',id,{chapter:Number(chapter),role,lp_bonus:0,entries:zones[id]??[]});}),...people307.map(item=>row307('character',item.id,{...item.profile,portrait:''}))];change(rows);
   const remote={rows,revision:1,writes:[],commits:0,requests:new Map(),rejectOnce:null,offlineOnce:false},memory=new Memory307(),bank=new Memory307();
   const payload=JSON.stringify({catalog:cards307,deck_rules035:{rows:[]},opponents:{opponents:[],chapters:[]},starters:{starters:[]},content022:{relics:[],events:[]},meta017:{},characters:people307,shop_rules:{}});

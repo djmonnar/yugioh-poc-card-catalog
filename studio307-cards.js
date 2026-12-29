@@ -199,14 +199,14 @@ export function createCardsScreen307(kit){
     if(!deck){
       const tools=el('div',null,'s307-scope-tools'),looks=el('div',null,'s307-segment s307-looks');looks.setAttribute('role','group');looks.setAttribute('aria-label','보는 방식');
       choosing=withIcon307(doc,button('',()=>{if(picked.on)endPicking();else picked.on=true;display();},'s307-tool s307-pick'),'select','고르기');choosing.setAttribute('aria-label','여러 장 고르기');
-      grid=withIcon307(doc,button('',()=>{setView('grid');display();}),'grid','그림으로 보기');list=withIcon307(doc,button('',()=>{setView('list');display();}),'list','표로 보고 고치기');looks.append(grid,list);tools.append(choosing,looks);scope.append(tools);
+      grid=withIcon307(doc,button('',()=>{setView('grid');display();}),'grid','그림으로 보기');list=withIcon307(doc,button('',()=>{setView('list');display();}),'list',kit.canEdit()?'표로 보고 고치기':'표로 보기');looks.append(grid,list);tools.append(choosing,looks);scope.append(tools);
     }
     const batch=el('label',null,'s307-batch'),batchSelect=el('select');batchSelect.setAttribute('aria-label','추가 묶음');batchSelect.dataset.editKey=`${key}.batch`;batchSelect.onchange=()=>{state.addition=batchSelect.value;state.additionTheme='all';change();};batch.append(batchSelect);
     const themes=el('div',null,'au-addition-themes067 s307-strip');themes.setAttribute('role','group');themes.setAttribute('aria-label','추가 카드 분류');
     const chips=el('div',null,'s307-chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','적용한 필터');
     const results=el('section',null,'au-catalog-results s307-results');results.setAttribute('aria-label','카드 검색 결과');
     const line=el('div',null,'s307-results-line'),summary=el('p',null,'au-card-results-summary'),turner=el('nav',null,'s307-pager');summary.setAttribute('role','status');turner.setAttribute('aria-label','카드 페이지');line.append(...(deck?[modes]:[]),summary,turner);
-    const note=el('p',null,'au-hint au-recent-error170'),columns=el('div',null,'s307-rows-head'),body=el('div'),foot=el('div',null,'s307-results-foot');columns.setAttribute('aria-hidden','true');columns.append(...['','','카드',...CARD_VALUES307.map(spec=>spec.label),'카테고리'].map(word=>el('span',word)));results.append(line,note,columns,body,foot);
+    const note=el('p',null,'au-hint au-recent-error170'),columns=el('div',null,'s307-rows-head'),body=el('div'),foot=el('div',null,'s307-results-foot');columns.setAttribute('aria-hidden','true');columns.append(...['','','카드',...CARD_VALUES307,'카테고리'].map(word=>{const cell=el('span',word.label??word);if(word.short)cell.dataset.short=word.short;return cell;}));results.append(line,note,columns,body,foot);
     host.append(find,...(deck?[]:[scope]),batch,themes,chips);const bulk=deck?null:createBulk();if(bulk)host.append(bulk.node);host.append(results);
 
     const flagOff=flag=>{if(flag==='recent'){recent.delete(state.recent170??'latest');state.recent170=null;}};
@@ -254,8 +254,8 @@ export function createCardsScreen307(kit){
       summary.replaceChildren(el('span',`${n307(rows.length)}종`));if(history)summary.append(el('small',history.loading?'변경 기록 불러오는 중…':history.result?.ok?`${history.result.title??'최근 기록'} 기준${history.result.partial?', 일부 카드만':''}`:''));
       note.hidden=!history||history.loading||history.result?.ok===true;note.replaceChildren();if(!note.hidden)note.append(el('span',`${history.result?.message??'변경 기록을 불러오지 못했습니다.'} ‘최근 변경’ 조건은 적용하지 않았습니다.`),button('다시 시도',()=>{recent.delete(state.recent170??'latest');display();},'au-text-button'));
       pagers(pages);
-      columns.hidden=!rows.length||Boolean(deck)||viewMode()!=='list';
-      if(!rows.length){nodes.clear();body.className='au-empty';body.replaceChildren(el('p',recently?'추가된 카드 중 조건에 맞는 카드가 없습니다.':'조건에 맞는 카드가 없습니다.'),button('필터 초기화',reset));}
+      columns.hidden=!rows.length||Boolean(deck)||viewMode()!=='list';results.dataset.picking=String(!deck&&picked.on);
+      if(!rows.length){nodes.clear();body.className='au-empty';body.replaceChildren(el('p',recently?'추가된 카드 중 조건에 맞는 카드가 없습니다.':'조건에 맞는 카드가 없습니다.'),button(state.query&&!active.length&&!recently?'검색 지우기':'필터 초기화',reset));}
       else{
         const table=!deck&&viewMode()==='list',cls=deck?'s307-pool-rows':table?'s307-rows':'au-card-grid';if(body.className!==cls){nodes.clear();body.className=cls;body.replaceChildren();}
         const liveDeck=deck?kit.liveDeck(deck):null,kept=new Map();

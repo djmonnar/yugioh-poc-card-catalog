@@ -9,7 +9,7 @@ import {GRAVE_RECOVER259,GRAVE_RECOVER_TYPES259,traitKindOffered259} from './aut
 import {traitFieldLabel196,traitDefault196} from './authoring196-traits.js';
 import {traitLabel203,traitValues203,traitLines203,sharedTraitSource203} from './authoring203-trait-summary.js';
 import {traitGroup276} from './authoring276-studio.js';
-import {withIcon307} from './studio307-ui.js';
+import {icon307,withIcon307} from './studio307-ui.js';
 const clone=structuredClone,fold=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,''),help307=kind=>COUNTER_TRAIT_HELP253[kind.kind]??traitHelp184(kind);
 const LISTED=new Set(['start_grave','start_deck']);
 
@@ -41,7 +41,7 @@ export function createTraits307(kit){
     let query='',group='';
     sheet.open({key:'trait-add',title:'특성 추가',render(body){
       const find=el('div',null,'s307-find-box s307-sheet-find'),search=el('input'),groups=el('div',null,'s307-choices'),list=el('div',null,'s307-kinds'),names=[...new Set(kinds.map(traitGroup276))];
-      search.type='search';search.placeholder='이름이나 효과로 찾기';search.setAttribute('aria-label','특성 이름 또는 효과 검색');search.dataset.editKey='trait-add.search';search.value=query;kit.bind(search);find.append(search);
+      search.type='search';search.placeholder='이름이나 효과로 찾기';search.setAttribute('aria-label','특성 이름 또는 효과 검색');search.dataset.editKey='trait-add.search';search.value=query;kit.bind(search);find.append(icon307(doc,'search',20),search);
       const draw=()=>{
         const q=fold(query);groups.replaceChildren(...['',...names].map(name=>{const b=button(name||'전체',()=>{group=name;draw();},'s307-choice');b.setAttribute('aria-pressed',String(group===name));return b;}));
         const rows=kinds.filter(kind=>(!group||traitGroup276(kind)===group)&&(!q||fold(`${kind.label} ${kind.description??''} ${help307(kind)}`).includes(q)));

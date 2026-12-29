@@ -19,11 +19,11 @@ export function createCardWindow307(kit){
   const {document:doc,el,button,field,fold}=kit;
   function heading(card,{back,onBack,onClose}){
     const bar=el('div',null,'s307-card-bar'),head=el('div',null,'au-card-heading'),words=el('div',null,'s307-card-words'),line=el('p',null,'s307-facts'),facts=cardFacts307(card);
-    if(back){const previous=button(back.name_ko,onBack,'s307-plain au-card-back198');withIcon307(doc,previous,'back',back.name_ko);previous.setAttribute('aria-label',`이전 카드 ${back.name_ko}`);bar.append(previous);}
-    const close=button('닫기',onClose,'s307-plain au-dialog-close');withIcon307(doc,close,'close','닫기');bar.append(close);
+    if(back)bar.append(withIcon307(doc,button('',onBack,'s307-plain au-card-back198'),'back',`이전 카드 ${back.name_ko}`));
+    bar.append(el('h2',card.name_ko));const close=button('닫기',onClose,'s307-plain au-dialog-close');withIcon307(doc,close,'close','닫기');bar.append(close);
     // The front is shown in full; a tap makes it large enough to read.
     const art=button('',()=>{const large=art.getAttribute('aria-pressed')!=='true';art.setAttribute('aria-pressed',String(large));head.dataset.large=String(large);},'s307-card-front');art.setAttribute('aria-label','카드 그림 크게 보기');art.setAttribute('aria-pressed','false');art.append(kit.picture(card,{full:true}));
-    for(const part of facts.line)line.append(el('span',part));words.append(el('h2',card.name_ko),line);
+    for(const part of facts.line)line.append(el('span',part));words.append(line);
     if(facts.values.length){const values=el('p',null,'s307-facts');for(const [label,value] of facts.values){const item=el('span',`${label} `);item.append(el('b',value));values.append(item);}words.append(values);}
     if(!kit.canEdit()){const state=kit.limitBadges(card,{includeUnrestricted:true});state.prepend(el('span',card.rarity,'au-rarity'));words.append(state);const labels=kit.categoryLabels(card);if(labels)words.append(labels);}
     head.append(art,words);return [bar,head];

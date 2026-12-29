@@ -23,7 +23,7 @@ import {draftScope068} from './authoring068-scope.js?v=20261103-071';
 import {createTyped307,issueKeys307} from './studio307-check.js';
 import {portraitUrl081} from './authoring081-assets.js?v=20261105-082';
 import {sortCards091} from './authoring091-search.js?v=20261106-091';
-import {deckDeletionChanges153,deckDeletionPlan174,deckDeletionSteps174,openDeckDeletion153} from './authoring153-deck-delete.js';
+import {deckDeletionChanges153,deckDeletionPlan174,deckDeletionSteps174,openDeckDeletion307} from './authoring153-deck-delete.js';
 import {cardDeckUsages172,deckHref172} from './authoring172-card-decks.js';import {cardRelations198,cardHref198} from './authoring198-card-relations.js';import {CATALOG_PARAMS170,thumbnailUrl170} from './authoring170-catalog.js';
 import {createHistoryScreen307} from './studio307-history.js';
 
@@ -127,7 +127,6 @@ export function formSchema039(state,entity){
 }
 
 export function createAuthoringPanels039({document:doc=globalThis.document,onChange,onNavigate=()=>{},onError=()=>{},onUpload=null,onRecoveryRead=null,onSaveDrafts060=null,onResolveDrafts060=null,getLatestState068=null,onStageMany071=null,onDeleteDecks153=null,onCancelDrafts174=null,onPlace307=()=>{},onEditingChange=()=>{},history170=null,historyDb171=null,catalogUrl170=null,onGroup170=run=>run(),onDownload170=null,typed307=createTyped307(),saved307=null,onReverse307=null,onOpenItem307=()=>{}}={}){
-  let deckDeletionDialog153=null;
   // Bulk selection and image/recent-change lookups live for this panel instance only.
   let relationTrail198=[];
   const missingImages170=new Set();
@@ -411,26 +410,26 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     if(!deck)return '';if(checkerCards307!==currentCards){checkerCards307=currentCards;checker307=deckChecker041(currentCards);}
     const ready=checker307({...deck,content:{...deck.content,...encounter}},{requireLimits:false});return ready.ready?'':ready.message;
   }
-  const list307=createList307({document:doc,el,button,memory:filters,bind:bind307});
+  const list307=createList307({document:doc,el,button,memory:filters,bind:bind307,onRest:()=>mark307(issues307)});
   const traits307=createTraits307({document:doc,el,button,field,sheet:traitSheet307,onError,bind:bind307,bindFold:bindFoldState,keep:(key,open)=>filters.set(key,open),owner:()=>currentState.user?.id??'',canEdit:canEdit307,chooseCard,cards:()=>currentCards,cardName:id=>cardById307(id)?.name_ko??null,form:()=>currentState.bootstrap?.capabilities?.trait_form});
   const kit307={document:doc,el,button,field,list:list307,traits:traits307,sheet:sheet307,selected,memory:filters,onError,onNavigate,bind:bind307,bindFold:bindFoldState,chooseCard,picture,limitBadges,heading:title,download:(name,text)=>{if(typeof onDownload170!=='function')throw Error('이 화면에서는 파일을 내려받을 수 없습니다.');return onDownload170(name,text);},
     version:()=>currentState,state:()=>currentState,owner:()=>stateNow307().user?.id??'',canEdit:canEdit307,canWrite:()=>canEdit307()&&currentState.phase!=='error'&&!currentState.error,canDelete:()=>canEdit307()&&Boolean(onDeleteDecks153)&&!currentState.pending&&!currentState.manualDrafts060?.saving,
     entities:()=>entities039(stateNow307()),canonical:()=>stateNow307().canonicalEntities068??stateNow307().bootstrap?.authoring?.entities??[],characters:characters307,lineups:lineupRows307,unready:unready307,cards:()=>currentCards,cardById:cardById307,isExtra:nativeExtra039,thumb:card=>thumbnailUrl170(card.image)??card.image,face:character=>character?.profile?.portrait?portraitUrl081(character.profile.portrait):'',
     traitForm:()=>currentState.bootstrap?.capabilities?.trait_form,schema:row=>formSchema039(currentState,row),characterRow:id=>liveRow307('character',id),impact:(id,profile)=>lineupRows307().filter(item=>item.rows.some(({encounter})=>encounter.use_shared_skills&&encounter.shared_character_id===id&&(encounter.shared_skill_profile_id??null)===(profile??null))).length,
     stage(changes){if(!canEdit307())throw Error('편집 계정으로 로그인해 주세요.');if(stateNow307().user?.id!==currentState.user?.id)throw Error('로그인 계정이 바뀌었습니다. 항목을 다시 골라 주세요.');if(onStageMany071)return onStageMany071(changes);return Promise.all(changes.map(row=>onChange(row.type,row.id,row.fields,{operation:row.operation??'patch'})));},
-    write:(type,id,fields,operation='patch')=>{if(!canEdit307())throw Error('편집 계정으로 로그인해 주세요.');return onChange(type,id,fields,{operation});},create:(type,id,fields)=>onChange(type,id,fields,{operation:'create'}),patch,
+    group:run=>onGroup170(run),write:(type,id,fields,operation='patch')=>{if(!canEdit307())throw Error('편집 계정으로 로그인해 주세요.');return onChange(type,id,fields,{operation});},create:(type,id,fields)=>onChange(type,id,fields,{operation:'create'}),patch,
     patchCharacter:(id,fields)=>{const row=liveRow307('character',id);if(!row)throw Error('캐릭터 자료를 다시 확인해 주세요.');return patch(row,fields);},patchZone:(id,fields)=>onChange('chapter_role',id,fields,{operation:'patch'}),zoneLp:()=>formSchema039(currentState,{entity_type:'chapter_role'}).properties.lp_bonus??{type:'integer',minimum:-3000,maximum:50000},
     onPlace:section=>onPlace307(section,{chosen:true}),redraw:()=>render(currentState.section,currentRoot,latestState068(),{force:true}),
-    cover:deck=>decks307.cover(deck),deckTitle:id=>decks307.title(id),deckLabel:id=>decks307.label(id),deckRows:()=>decks307.rows(),cardsKey:deck=>deckCards307(deck.content),changeDeckCard:changeDeckCard039,quantity:deckQuantity046,cardFacts:deckMonsterStats,openCard:card=>openCard(card),cardPool:(host,deck)=>cards307.render(host,{deck}),
+    cover:deck=>decks307.cover(deck),deckTitle:id=>decks307.title(id),deckLabel:id=>decks307.label(id),deckMark:id=>decks307.mark(id),deckRows:()=>decks307.rows(),cardsKey:deck=>deckCards307(deck.content),changeDeckCard:changeDeckCard039,quantity:deckQuantity046,cardFacts:deckMonsterStats,openCard:card=>openCard(card),cardPool:(host,deck)=>cards307.render(host,{deck}),
     hasDeckField:name=>Boolean(capability307('deck')?.fields?.[name]),starterMax:()=>capability307('starter_list')?.fields?.entries?.max??100,starterCap:()=>currentState.bootstrap?.capabilities?.starter_loadout??null,relics:()=>entities039(stateNow307()).filter(row=>row.entity_type==='relic').map(({entity_id,content})=>({id:content.id??entity_id,name:content.name??entity_id,description:content.description?.trim()??'',enabled:content.enabled!==false})),
-    lineupsInDeck:(host,deck)=>lineups307Screen.inDeck(host,deck),addLineups:ids=>lineups307Screen.openAdd({decks:ids}),lineupRow:item=>lineups307Screen.rowOf(item),showInDeck:(deck,entry)=>lineups307Screen.showInDeck(deck,entry),openDeletion:openDeletion307,
+    lineupsInDeck:(host,deck)=>lineups307Screen.inDeck(host,deck),addLineups:ids=>lineups307Screen.openAdd({decks:ids}),lineupRow:(item,options)=>lineups307Screen.rowOf(item,options),showInDeck:(deck,entry)=>lineups307Screen.showInDeck(deck,entry),openDeletion:openDeletion307,
     upload:onUpload,openSaleCards(){cards307.open({status:['stock']});return onNavigate('cards',null,{top:true});}};
   const lineups307Screen=createLineups307(kit307),decks307=createDecks307(kit307),items307=createItems307(kit307);
   // Deleting is the one change that goes to the DB at once: the dialog says what leaves with the deck and asks again.
   function openDeletion307(ids,rows){
-    const deletionRows=state=>[...(state.canonicalEntities068??[]),...entities039(state)],snapshot=latestState068(),owner=snapshot.user?.id,trigger=doc.activeElement;
+    const deletionRows=state=>[...(state.canonicalEntities068??[]),...entities039(state)],snapshot=latestState068(),owner=snapshot.user?.id;
     if(!onDeleteDecks153||!snapshot.canEdit||!owner)throw Error('편집 계정으로 로그인해 주세요.');if(snapshot.pending||snapshot.manualDrafts060?.saving)throw Error('진행 중인 저장이 끝난 뒤 삭제해 주세요.');
-    deckDeletionDialog153=openDeckDeletion153({document:doc,el,button,rows,trigger,preselect:ids,
+    openDeckDeletion307(sheet307,{el,button,rows:rows.filter(row=>ids.includes(row.id)),
       getBlocks:()=>{const live=latestState068();return deckDeletionPlan174(deletionRows(live),live.manualDrafts060?.items);},
       onDelete:choices=>{
         const live=latestState068();if(!live.canEdit||live.user?.id!==owner)throw Error('로그인 계정이 바뀌었습니다. 덱을 다시 선택해 주세요.');
@@ -461,10 +460,10 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     else items307.screen(host,section);
     return null;
   }
-  const PLACE_SHEETS307=new Set(['shared-traits','copy-traits','zone-empty','zone-last','lineup-add','lineup-zones','lineup-settings','starter-add','starter-relics','deck-menu','pack-delete']);
-  function render(section,root,state,{force=false}={}){
+  const PLACE_SHEETS307=new Set(['shared-traits','copy-traits','zone-empty','zone-last','lineup-add','lineup-zones','lineup-settings','starter-add','starter-relics','deck-menu','pack-delete','trait-tools','deck-delete']);
+  function render(section,root,state,{force=false,arriving=false}={}){
+    if(arriving)return list307.arrive(()=>render(section,root,state,{force}));
     const previousRoot=currentRoot,previous=currentState,edit=quantityEdit276,sameOwner=previous?.user?.id===state.user?.id,priorCards=currentCards;quantityEdit276=null;
-    if(deckDeletionDialog153?.open&&(section!=='decks'||!state.canEdit||!sameOwner))deckDeletionDialog153.close();
     currentRoot=root;currentState={...state,section};currentCards=normalizeCatalog039(state);refreshCardSave307();
     const samePanel=previousRoot===root&&previous?.section===section&&previous?.canEdit===state.canEdit&&sameOwner;
     if(!samePanel){if(PLACE_SHEETS307.has(sheet307.key))sheet307.close();traitSheet307.close();}
@@ -525,6 +524,9 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       if(!target)return false;for(let parent=target;parent&&parent!==root;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
       const block=target.closest('.au-field')??target;if(!target.matches('input,select,textarea'))target.setAttribute('tabindex','-1');target.focus?.({preventScroll:true});block.scrollIntoView?.({block:'center',behavior:'instant'});return true;
     },
-    mark307,
+    mark307,finishLists307:()=>list307.finish(),
+    // The wrong field may already be in view: in a list cell, or on the page that is open.
+    showIssue307(issue){const target=issueFields307(issue)[0];if(!target)return false;for(let parent=target;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;target.focus?.({preventScroll:true});(target.closest('.au-field')??target).scrollIntoView?.({block:'center',behavior:'instant'});return true;},
+    closeSheets307({card=false}={}){sheet307.close();traitSheet307.close();if(card&&dialog?.open)dialog.close();},
     destroy(){editing041.dispose();dialog?.remove();sheet307.destroy();traitSheet307.destroy();}};
 }
