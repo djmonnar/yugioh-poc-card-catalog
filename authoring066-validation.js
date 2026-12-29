@@ -3,12 +3,12 @@ import {auraValid199} from './authoring199-traits.js';
 import {destructionRewardValid211} from './authoring211-traits.js';
 import {counterTypeValid253} from './authoring253-counter-traits.js';
 import {GRAVE_RECOVER_TYPES259,traitKindOffered259} from './authoring259-grave-recover.js';
+import {validateMapDraft052,MAP_FIELDS052} from './authoring052-map.js?v=20261030-052';
+import {fieldLabel307,paramLabel307,withParticle307} from './studio307-labels.js';
 import {cardMetadata302} from './authoring302-catalog.js?v=synchro-warrior302-a3613b5b414f';
 // Local preflight explains known server contracts. The server remains authoritative.
 const own=(value,key)=>Object.prototype.hasOwnProperty.call(value??{},key);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
-const labels={name:'이름',title:'제목',management_title:'관리용 제목',portrait:'캐릭터 이미지',description:'설명',effect:'선택 결과 설명',tags:'카테고리',links:'관련 카드',skills:'특성',skill_profiles:'특성 묶음',params:'효과 수치',fixed_source_ids:'항상 진열할 카드',regular_card_count:'일반 카드 진열 수',sourceIds:'수록 카드',urWeight:'UR 확률',srWeight:'SR 확률',rWeight:'R 확률',nWeight:'N 확률'};
-export const authoringFieldNames066=Object.freeze(labels);
 export function completeEventText066(content,fields){return content?.effect==null&&!own(fields,'effect')?{...fields,effect:''}:fields;}
 export function validateAuthoringChange066(snapshot,type,id,fields,{operation='patch'}={}){
   const capabilities=snapshot.bootstrap?.capabilities,definition=capabilities?.entities?.[type];
@@ -18,22 +18,27 @@ export function validateAuthoringChange066(snapshot,type,id,fields,{operation='p
   if(definition.operations)check(definition.operations.includes(operation),[],'이 항목에서 지원하는 저장 작업을 확인해 주세요.');
   if(operation==='delete')return;
   const entities=snapshot.entities??snapshot.bootstrap?.authoring?.entities??[],row=entities.find(row=>row.entity_type===type&&row.entity_id===id),content={...(row?.content??{}),...fields};
+  if(type==='map_rules'){
+    // The four cell shares must fill a whole map; the whole set is judged together, never one number at a time.
+    const result=validateMapDraft052(content),broken=Object.keys(result.errors);
+    check(result.valid,broken.length?broken:MAP_FIELDS052.slice(0,4).map(({key})=>key),result.message);return;
+  }
   const defs=definition.fields??{},length=value=>Array.from(value).length;
   for(const [key,spec] of Object.entries(defs)){
     if(!own(content,key))continue;
-    const value=content[key],label=labels[key]??spec.label??key;
+    const value=content[key],label=fieldLabel307(key,type),object307=withParticle307(label,'을/를');
     if(['text','multiline'].includes(spec.type)){
-      check(typeof value==='string',[key],`${label}을 글자로 입력해 주세요.`);
+      check(typeof value==='string',[key],`${object307} 글자로 입력해 주세요.`);
       const minimum=(type==='deck'||type==='meta_pack')&&['name','deck_name'].includes(key)?0:spec.min??0,maximum=type==='character'&&key==='portrait'?Math.min(spec.max??1000,1000):spec.max;
-      check(length(value)>=minimum,[key],`${label}을 입력해 주세요.`);
-      if(maximum!=null)check(length(value)<=maximum,[key],`${label}은 ${maximum}자 이내로 입력해 주세요.`);
+      check(length(value)>=minimum,[key],`${object307} 입력해 주세요.`);
+      if(maximum!=null)check(length(value)<=maximum,[key],`${withParticle307(label,'은/는')} ${maximum}자 이내로 입력해 주세요.`);
     }
     if(spec.type==='integer'||spec.type==='nullable_integer'&&value!==null)check(Number.isSafeInteger(value)&&(spec.min==null||value>=spec.min)&&(spec.max==null||value<=spec.max),[key],`${label}의 허용 범위 ${spec.min??'최솟값'}~${spec.max??'최댓값'}을 확인해 주세요.`);
-    if(spec.type==='boolean')check(typeof value==='boolean',[key],`${label}을 다시 선택해 주세요.`);
-    if(spec.type==='enum')check(spec.values?.includes(value),[key],`${label}을 목록에서 다시 선택해 주세요.`);
+    if(spec.type==='boolean')check(typeof value==='boolean',[key],`${object307} 다시 선택해 주세요.`);
+    if(spec.type==='enum')check(spec.values?.includes(value),[key],`${object307} 목록에서 다시 선택해 주세요.`);
     if(spec.type==='bounded_parameters'){
       const forms=capabilities.form?.[type==='relic'?'relics':'events']??[],bounds=forms.find(form=>form.id===id)?.bounds;
-      if(bounds)for(const [parameter,bound] of Object.entries(bounds))check(Number.isSafeInteger(value?.[parameter])&&value[parameter]>=bound.min&&value[parameter]<=bound.max,[key],`${label}의 입력 범위는 ${bound.min}~${bound.max}입니다. 각 수치를 확인해 주세요.`);
+      if(bounds)for(const [parameter,bound] of Object.entries(bounds))check(Number.isSafeInteger(value?.[parameter])&&value[parameter]>=bound.min&&value[parameter]<=bound.max,[key],`${paramLabel307(parameter,id)}의 입력 범위는 ${bound.min}~${bound.max}입니다.`);
     }
   }
   if(type==='card_display')check(typeof content.name==='string'&&content.name.trim().length>0,['name'],'카드 이름을 입력해 주세요.');

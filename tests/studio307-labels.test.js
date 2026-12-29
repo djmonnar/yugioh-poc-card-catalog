@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {TYPE_LABELS307,OPERATION_LABELS307,ROLE_LABELS307,fieldKnown307,fieldLabel307,paramKnown307,paramLabel307,typeLabel307,withParticle307} from '../studio307-labels.js';
+import {validateAuthoringChange066} from '../authoring066-validation.js';
+import {describeDbHistoryRow171,savedChanges307} from '../authoring170-history.js';
+import {stateText307} from '../studio307-values.js';
+import {studio307,seed307,flush307,bar307} from './studio307-harness.js';
+import {button041,field041} from './authoring041-test-dom.js';
+
+// Numbers the live DB gained after the capability fixture was frozen (relic lp_thrift203, event hot_spring193).
+const LATER_PARAMS=['percent','minimum'];
+const hangul=/[가-힣]/;
+// A key that could leak: everything the DB calls a field, an effect number, an item type, a trait or a chapter role.
+function rawKeys(seed){
+  const keys=new Set([...Object.keys(TYPE_LABELS307),...Object.keys(OPERATION_LABELS307),...Object.keys(ROLE_LABELS307),...LATER_PARAMS]);
+  const collect=value=>{if(Array.isArray(value))value.forEach(collect);else if(value&&typeof value==='object')for(const [key,entry] of Object.entries(value)){keys.add(key);collect(entry);}};
+  for(const definition of Object.values(seed.capabilities.entities))for(const key of Object.keys(definition.fields??{}))keys.add(key);
+  for(const group of ['relics','events'])for(const item of seed.capabilities.form[group])for(const key of Object.keys(item.bounds))keys.add(key);
+  for(const kind of seed.capabilities.trait_form.kinds){keys.add(kind.kind);for(const key of Object.keys(kind.fields??{}))keys.add(key);}
+  for(const row of seed.rows)if(!row.entity_type.startsWith('card_'))collect(row.content);
+  for(const type of ['card_display','card_setting','card_annotation','card_limit'])collect(seed.rows.find(row=>row.entity_type===type).content);
+  return keys;
+}
+function visibleText(node,out=[]){
+  if(node.hidden)return out;
+  if(node._text)out.push(node._text);
+  for(const name of ['aria-label'])if(node.attributes?.[name])out.push(node.attributes[name]);
+  for(const name of ['placeholder','title','alt'])if(typeof node[name]==='string'&&node[name])out.push(node[name]);
+  for(const child of node.children)visibleText(child,out);
+  return out;
+}
+function assertKorean(node,keys,where){
+  const found=[];
+  for(const text of Array.isArray(node)?node:visibleText(node))for(const word of text.match(/[A-Za-z][A-Za-z0-9_]*/g)??[])if(keys.has(word)||/[a-z]_[a-z0-9]/i.test(word))found.push(`${word} <- ${text.slice(0,60)}`);
+  assert.deepEqual([...new Set(found)],[],`${where}: raw field names are visible`);
+}
+async function audited(){
+  const seed=await seed307(seed=>{
+    for(const row of seed.rows)if(['relic','event'].includes(row.entity_type)){
+      Object.assign(row.content,{name:'시험 항목',title:'시험 항목'});if(row.entity_type==='relic')delete row.content.title;
+    }
+    const relic=seed.capabilities.form.relics[0],event=seed.capabilities.form.events[0];
+    relic.bounds.minimum={min:0,max:100};event.bounds.percent={min:0,max:100};
+    for(const [type,form,key] of [['relic',relic,'minimum'],['event',event,'percent']])seed.rows.find(row=>row.entity_type===type&&row.entity_id===form.id).content.params[key]=1;
+  });
+  return {seed,keys:rawKeys(seed)};
+}
+
+test('every field, effect number and item type the DB can send has its own Korean name',async()=>{
+  const {seed}=await audited(),missing=[];
+  for(const [type,definition] of Object.entries(seed.capabilities.entities)){
+    if(!TYPE_LABELS307[type])missing.push(type);
+    for(const key of Object.keys(definition.fields??{}))if(!fieldKnown307(key,type))missing.push(`${type}.${key}`);
+  }
+  for(const row of seed.rows)for(const key of Object.keys(row.content))if(!fieldKnown307(key,row.entity_type))missing.push(`${row.entity_type}.${key}`);
+  for(const group of ['relics','events'])for(const item of seed.capabilities.form[group])for(const key of Object.keys(item.bounds))if(!paramKnown307(key))missing.push(`${item.id}.${key}`);
+  for(const key of LATER_PARAMS)if(!paramKnown307(key))missing.push(key);
+  assert.deepEqual([...new Set(missing)],[]);
+  for(const label of [...Object.values(TYPE_LABELS307),...LATER_PARAMS.map(key=>paramLabel307(key))])assert.match(label,hangul);
+  // A field added later is still never shown by its key.
+  for(const label of [fieldLabel307('brand_new_field'),paramLabel307('brand_new_param'),typeLabel307('brand_new_type')]){assert.match(label,hangul);assert.doesNotMatch(label,/brand/);}
+});
+
+test('no screen of the editor shows a raw field name',async t=>{
+  const {seed,keys}=await audited(),m=await studio307(t,{seed});
+  for(const section of ['decks','chapters','map','starters','characters','shop','packs','balance','recovery']){
+    m.shell.navigate(section);await flush307();
+    for(const fold of m.root.querySelectorAll('details')){fold.open=true;fold.fire('toggle',{bubbles:false});}
+    assertKorean(m.root,keys,section);
+  }
+  for(const [section,type,picker] of [['relics','relic','유물 선택'],['events','event','이벤트 선택']]){
+    m.shell.navigate(section);await flush307();
+    const ids=seed.rows.filter(row=>row.entity_type===type).map(row=>row.entity_id);assert.ok(ids.length>20);
+    for(const id of ids){const select=field041(m.root,picker);select.value=id;select.fire('change');await flush307();assert.equal(field041(m.root,picker).value,id);assertKorean(m.root,keys,`${section} ${id}`);}
+  }
+  m.shell.navigate('cards');await flush307();assertKorean(m.root,keys,'cards');
+  m.root.querySelectorAll('button').find(node=>/카드 정보$/.test(node.getAttribute('aria-label')??'')).click();await flush307();
+  const dialog=m.document.querySelector('.au-card-dialog');assert.ok(dialog.open);
+  for(const label of ['일반 제한','스피드 제한'])assert.ok(field041(dialog,label),label);
+  assertKorean(dialog,keys,'card information');
+});
+
+test('the save bar, the comparison and a refused save name the edited fields in Korean',async t=>{
+  const {seed,keys}=await audited(),m=await studio307(t,{seed,search:'?section=relics'}),relic=seed.capabilities.form.relics[0];
+  const drafts=m.shell.drafts060,card=String(seed.catalog.find(card=>card.rarity==='N'&&card.normal_limit===3&&!card.token&&card.playable).source_id);
+  drafts.stage('relic',relic.id,{price:123,params:{...Object.fromEntries(Object.keys(relic.bounds).map(key=>[key,2]))}});
+  drafts.stage('card_setting',card,{rarity:'UR'});drafts.stage('card_limit',card,{normal_limit:1,speed_limit:2});
+  drafts.stage('meta_score','main',{urWeight:6});await flush307();
+  button041(bar307(m),'변경 비교').click();await flush307();
+  const text=bar307(m).textContent;for(const word of ['가격','등급','일반 제한','스피드 제한','UR 확률'])assert.match(text,new RegExp(word));
+  assertKorean(bar307(m),keys,'comparison');
+  button041(bar307(m),'닫기').click();button041(bar307(m),'변경 사항 저장').click();await flush307();await flush307();
+  const notice=m.root.querySelector('.au-notice');assert.match(notice.textContent,/UR 확률/);assertKorean(notice,keys,'refused save');
+});
+
+test('the change log names items and fields, for every field of every item type',async()=>{
+  const {seed,keys}=await audited(),text=stateText307({entities:seed.rows,bootstrap:{characters:seed.characters,capabilities:seed.capabilities}},{cards:()=>seed.catalog.map(card=>({...card,name_ko:card.name,slot:card.web_slot}))});
+  const samples=new Map();for(const row of seed.rows)if(!samples.has(row.entity_type)||row.entity_type==='deck'||row.entity_type==='chapter_role')samples.set(`${row.entity_type}:${row.entity_id}`,row);
+  const items=[...samples.values()].slice(0,80).map(row=>({entity_type:row.entity_type,entity_id:row.entity_id,operation:'patch',fields:Object.keys(row.content)}));
+  for(const item of items)assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[item]},{text}).lines,keys,item.entity_type);
+  assertKorean(describeDbHistoryRow171({revision:9,kind:'management-additive-websync161',items:[]}).lines,keys,'management');
+  assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[{entity_type:'deck',entity_id:'deck-gone',operation:'delete',fields:['deck_name']}]},{text}).lines,keys,'deleted deck');
+  const saved=savedChanges307({changes:items.map(item=>({...item,fields:samples.get(`${item.entity_type}:${item.entity_id}`).content}))},text);
+  for(const change of saved)assertKorean([change.title,...change.rows.flatMap(([label,value])=>['설명','영문 이름','아이콘','종류','관리 번호'].includes(label)?[label]:[label,value])],keys,change.title);
+});
+
+test('validation messages use the same names and read naturally',()=>{
+  const snapshot={entities:[{entity_type:'shop_rules',entity_id:'main',content:{relic_count:3}}],bootstrap:{capabilities:{entities:{shop_rules:{fields:{relic_count:{type:'integer',min:0,max:6}}},relic:{fields:{name:{type:'text',min:1,max:5}}}}}}};
+  assert.throws(()=>validateAuthoringChange066(snapshot,'shop_rules','main',{relic_count:9,fixed_source_ids:[],regular_card_count:1}),/유물 진열 수의 허용 범위 0~6을/);
+  assert.throws(()=>validateAuthoringChange066({...snapshot,entities:[{entity_type:'relic',entity_id:'a',content:{name:'가'}}]},'relic','a',{name:''}),/이름을 입력해 주세요/);
+  assert.equal(withParticle307('유물 진열 수','을/를'),'유물 진열 수를');assert.equal(withParticle307('UR 확률 (%)','은/는'),'UR 확률 (%)은');
+});

@@ -1,8 +1,9 @@
 import {encounterPreview276} from './authoring276-encounter.js?v=20261212-276';
 // A short roster and one selected encounter editor share the canonical draft.
+import {ROLE_LABELS307} from './studio307-labels.js';
 import {placementId095,selectedPlacements095,excludePlacements095} from './authoring095-chapter-selection.js?v=20261107-095';
 export function renderChapters066({host,getState,entities,cards,characters,deckOptions,readiness,el,button,field,patch,onNavigate,onSaveDrafts,manualSaveControl,status,encounterDefaults,encounterForm,selected,filters,rerender,onBulkAssign,traitText=null}){
-  const clone=structuredClone,state=getState(),all=entities(state),decks=all.filter(row=>row.entity_type==='deck'),roles=all.filter(row=>row.entity_type==='chapter_role'),roleNames={battle:'일반 전투',elite:'엘리트',boss:'보스'};
+  const clone=structuredClone,state=getState(),all=entities(state),decks=all.filter(row=>row.entity_type==='deck'),roles=all.filter(row=>row.entity_type==='chapter_role'),roleNames=ROLE_LABELS307;
   host.classList.add('au-chapters066');host.append(el('h1','장별 적 편성'),el('p','체크한 상대는 한꺼번에 제외하고, 이름을 누르면 개별 설정을 엽니다.','au-lead'));
   if(onBulkAssign)host.append(button('여러 구역에 배치',()=>onBulkAssign(),'au-bulk-open071'));
   if(!roles.some(row=>row.entity_id===selected.get('chapters')))selected.set('chapters',roles[0]?.entity_id);

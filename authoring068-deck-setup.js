@@ -1,11 +1,11 @@
 // Decks own card composition. Each chapter-role entry owns its opponent setup.
+import {ROLE_LABELS307,roleName307} from './studio307-labels.js';
 import {deckPlacementSelection101,planDeckExclusions101} from './authoring101-deck-placements.js?v=20261110-101';
 import {paintSnapshot276,encounterPreview276,placementCopies276,extraDestinations276} from './authoring276-encounter.js?v=20261212-276';
 const copy=structuredClone;
 const roles068=['battle','elite','boss'];
-const roleNames068={battle:'일반 전투',elite:'엘리트',boss:'보스'};
 const owner068=state=>state.user?.id??(state.canEdit?'editor':'public');
-const roleLabel068=row=>`${row.content.chapter}장 · ${roleNames068[row.content.role]??row.content.role}`;
+const roleLabel068=row=>roleName307(row.content);
 const entryKey068=(roleId,entryId)=>JSON.stringify([roleId,entryId]);
 const normalize068=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,'');
 
@@ -44,7 +44,7 @@ function paintDeckSetup068({host,getState,entities,getCharacters,deckId,el,butto
   info.append(el('h2','게임 배치'),summary);heading.append(info,toggle);root.append(heading,el('p','카드 구성은 공유하고, 상대와 특성은 배치마다 따로 정합니다.','au-hint au-setup-purpose068'));
   const chapterSummary=el('div',null,'au-setup-chapters101');chapterSummary.setAttribute('aria-label','이 덱의 장별 배치');
   for(const chapter of [...new Set(list.map(row=>row.role.content.chapter))]){
-    const counts=roles068.map(kind=>{const count=list.filter(row=>row.role.content.chapter===chapter&&row.role.content.role===kind).length;return count?`${roleNames068[kind]} ${count}곳`:null;}).filter(Boolean);
+    const counts=roles068.map(kind=>{const count=list.filter(row=>row.role.content.chapter===chapter&&row.role.content.role===kind).length;return count?`${ROLE_LABELS307[kind]} ${count}곳`:null;}).filter(Boolean);
     chapterSummary.append(el('p',`${chapter}장 · ${counts.join(' · ')}`));
   }
   if(!list.length)chapterSummary.append(el('p','장별 적 편성에 아직 배치되지 않은 덱입니다.','au-hint'));
@@ -191,7 +191,7 @@ function paintDeckSetup068({host,getState,entities,getCharacters,deckId,el,butto
     const session=ui.add,addKey=`${memoryKey}.add.${session.entryId}`,role=latestRole(session.roleId),editor=el('section',null,'au-setup-editor068'),title=el('h3','새 배치 설정');editor.dataset.mode='add';editor.dataset.entryId=session.entryId;editor.append(title,el('p','장과 전투 종류를 고르고 상대를 설정하세요. 같은 덱을 여러 곳에 배치할 수 있습니다.','au-hint'));
     const destinations=el('div',null,'au-setup-destination068'),chapter=role?.content.chapter??1,currentRole=role?.content.role??'battle';
     const choose=(chapter,kind)=>{writable();if(session.staged)throw Error('배치를 추가하고 있습니다. 완료 후 목록에서 수정해 주세요.');const target=availableRoles.find(row=>row.content.chapter===chapter&&row.content.role===kind);if(!target)throw Error('이 구역의 편성 자료가 없습니다. 연결을 확인해 주세요.');session.roleId=target.entity_id;session.extra276=session.extra276?.filter(x=>x.roleId!==session.roleId);persist();paint(false);};
-    destinations.append(field('배치할 장',chapter,{type:'integer',enum:[1,2,3],enumNames:['1장','2장','3장']},value=>choose(value,currentRole),`${addKey}.chapter`),field('전투 종류',currentRole,{type:'string',enum:roles068,enumNames:roles068.map(role=>roleNames068[role])},value=>choose(chapter,value),`${addKey}.role`));editor.append(destinations);
+    destinations.append(field('배치할 장',chapter,{type:'integer',enum:[1,2,3],enumNames:['1장','2장','3장']},value=>choose(value,currentRole),`${addKey}.chapter`),field('전투 종류',currentRole,{type:'string',enum:roles068,enumNames:roles068.map(role=>ROLE_LABELS307[role])},value=>choose(chapter,value),`${addKey}.role`));editor.append(destinations);
     if((role?.content.entries??[]).length>=100)editor.append(el('p','이 구역은 100명이 모두 찼습니다. 다른 장이나 전투 종류를 선택해 주세요.','au-setup-warning068'));
     const stage=button('이 배치 추가',addSession,'au-primary');
     if(initial.canEdit&&stageMany&&availableRoles.length>1)editor.append(extraDestinations276({el,session,deckId,roles:availableRoles,stage,writable,persist}));

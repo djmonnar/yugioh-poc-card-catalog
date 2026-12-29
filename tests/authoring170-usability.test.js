@@ -10,7 +10,8 @@ import {createAuthoringPanels039,changeDeckCard039,normalizeCatalog039,AUTHORING
 import {pageNumber170,writeCatalogParams170,readCatalogParams170,thumbnailUrl170,createCardProblems170,cardFlagsMatch170,bulkCardPatches170,selectRange170} from '../authoring170-catalog.js';
 import {parseCommits170,cardIdsFromFiles170,cardIdsFromSummary170,createHistorySource170} from '../authoring170-history.js';
 import {createDraftBackup170,createUndoStack170,BACKUP_PREFIX170} from '../authoring170-drafts.js';
-import {conflictRows170,formatConflictValue170} from '../authoring170-conflict.js';
+import {conflictRows170} from '../authoring170-conflict.js';
+import {stateText307} from '../studio307-values.js';
 import {deckExport170,deckImport170,gameStatus170,deckFileName170} from '../authoring170-decks.js';
 import {localPreview170,createPreviewClient170,PREVIEW_USER170} from '../authoring170-preview.js';
 import {previewSeed170} from '../scripts/preview170-seed.mjs';
@@ -210,10 +211,10 @@ test('170 되돌리기 and Ctrl+Z undo one unsaved step; 변경 취소 still dis
 
 // 6. Conflict comparison
 test('170 conflict rows format card lists, booleans and text side by side',()=>{
-  const index=new Map(cards.map(card=>[card.source_id,{...card,name_ko:card.name}]));
-  const rows=conflictRows170({fields:['main','stock','deck_name'],labels:{main:'메인 덱',stock:'상점 판매',deck_name:'덱 이름'},cards:index,mine:{main:[{source_id:1,count:2},{source_id:2,count:1}],stock:true,deck_name:'내 이름'},db:{main:[{source_id:1,count:2},{source_id:3,count:1}],stock:false,deck_name:''}});
-  assert.deepEqual(rows.map(row=>[row.label,row.mine,row.db]),[['메인 덱','시험 카드 1 ×2, 시험 카드 2','시험 카드 1 ×2, 시험 카드 3'],['상점 판매','예','아니요'],['덱 이름','내 이름','(비어 있음)']]);
-  assert.deepEqual(rows[0].diff,{onlyMine:['시험 카드 2'],onlyDb:['시험 카드 3']});assert.equal(formatConflictValue170(null),'기본값');assert.equal(formatConflictValue170(undefined),'값 없음');
+  const text=stateText307({entities:[]},{cards:()=>cards.map(card=>({...card,name_ko:card.name}))});
+  const rows=conflictRows170({fields:['main','stock','deck_name'],text,mine:{main:[{source_id:1,count:2},{source_id:2,count:1}],stock:true,deck_name:'내 이름'},db:{main:[{source_id:1,count:2},{source_id:3,count:1}],stock:false,deck_name:''}});
+  assert.deepEqual(rows.map(row=>[row.label,row.mine,row.db]),[['메인 덱','시험 카드 1 ×2, 시험 카드 2','시험 카드 1 ×2, 시험 카드 3'],['상점 판매','예','아니요'],['덱 이름','내 이름','없음']]);
+  assert.deepEqual(rows[0].diff,{onlyMine:['시험 카드 2'],onlyDb:['시험 카드 3']});assert.deepEqual(conflictRows170({type:'card_limit',fields:['normal_limit','speed_limit'],mine:{normal_limit:null,speed_limit:-1},db:{normal_limit:0,speed_limit:2},text}).map(row=>[row.label,row.mine,row.db]),[['일반 제한','기본값','금지'],['스피드 제한','제한 없음','2장']]);
 });
 test('170 a draft conflict shows my value and the DB value before 내 수정 유지 / DB 내용 사용',async t=>{
   const m=await harness(t),search=field041(m.root,'카드 검색');search.value='시험 카드 4';search.fire('input');m.root.querySelectorAll('button').find(node=>node.getAttribute('aria-label')==='시험 카드 4 카드 정보').click();await flush();

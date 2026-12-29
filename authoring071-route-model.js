@@ -1,8 +1,9 @@
 // Only explicit target deltas enter the existing chapter-role draft graph.
 import {characterChoice068} from './authoring068-character.js?v=20261102-068';
+import {roleName307} from './studio307-labels.js';
 const copy=structuredClone,need=(ok,message)=>{if(!ok)throw Error(message);};
 export const routeKey071=(roleId,entryId)=>JSON.stringify([roleId,entryId]);
-export const routeLabel071=role=>role?`${role.content.chapter}장 · ${{battle:'일반 전투',elite:'엘리트',boss:'보스'}[role.content.role]??role.content.role}`:'연결된 구역 확인 필요';
+export const routeLabel071=role=>role?roleName307(role.content):'연결된 구역 확인 필요';
 export function applyCommonRoutes071(targets,fields){
   need(fields&&typeof fields==='object'&&!Array.isArray(fields),'공통으로 적용할 설정을 확인해 주세요.');
   return targets.map(target=>({...copy(target),encounter:{...copy(target.encounter??{}),...copy(fields)}}));

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {AuthoringStore039} from '../authoring039-store.js';
-import {describeDbHistoryRow171,renderDbHistory171} from '../authoring170-history.js';
+import {describeDbHistoryRow171,renderDbHistory171,savedChanges307} from '../authoring170-history.js';
+import {stateText307} from '../studio307-values.js';
 import {Document041,button041} from './authoring041-test-dom.js';
 
 const flush=()=>new Promise(resolve=>setTimeout(resolve,0));
@@ -10,17 +11,30 @@ const studioRow={revision:876,created_at:'2026-11-18T14:53:45Z',actor:'editor@ex
   {entity_type:'deck',entity_id:'deck-b',operation:'patch',fields:['main']},
   {entity_type:'relic',entity_id:'restoring_ankh',operation:'patch',fields:['description','params']}]};
 
+const text=stateText307({entities:[
+  {entity_type:'deck',entity_id:'deck-a',content:{deck_name:'용의 숨결',management_title:''}},
+  {entity_type:'deck',entity_id:'deck-b',content:{deck_name:'기계 군단',management_title:'기계 군단 보스용'}},
+  {entity_type:'relic',entity_id:'restoring_ankh',content:{name:'재생의 앙크'}}]},{cards:()=>Array.from({length:8},(_,i)=>({source_id:i,name_ko:`시험 카드 ${i}`}))});
+
 test('a studio save lists who changed which items and fields', () => {
-  const info=describeDbHistoryRow171(studioRow);
+  const info=describeDbHistoryRow171(studioRow,{text});
   assert.equal(info.revision,876);
   assert.equal(info.title,'개정 876');
   assert.equal(info.who,'editor@example.invalid');
-  assert.deepEqual(info.lines,['덱 수정 2개 · deck-a, deck-b · main, name','유물 수정 1개 · restoring_ankh · description, params']);
+  assert.deepEqual(info.lines,['덱 수정 2개 · 용의 숨결, 기계 군단 보스용 · 메인 덱, 이름','유물 수정 · 재생의 앙크 · 설명, 효과 수치']);
   const management=describeDbHistoryRow171({revision:877,actor:null,kind:'management-additive-websync161',items:[]});
   assert.equal(management.who,'작성자 기록 없음');
-  assert.deepEqual(management.lines,['관리 반영 · management-additive-websync161']);
-  const many=describeDbHistoryRow171({revision:5,kind:'studio',items:Array.from({length:8},(_,i)=>({entity_type:'card_display',entity_id:String(i),operation:'patch',fields:['name']}))});
-  assert.deepEqual(many.lines,['카드 표시 수정 8개 · 0, 1, 2, 3, 4, 5 외 2개 · name']);
+  assert.deepEqual(management.lines,['관리 작업으로 반영']);
+  const many=describeDbHistoryRow171({revision:5,kind:'studio',items:Array.from({length:8},(_,i)=>({entity_type:'card_display',entity_id:String(i),operation:'patch',fields:['name']}))},{text});
+  assert.deepEqual(many.lines,['카드 정보 수정 8개 · 시험 카드 0, 시험 카드 1, 시험 카드 2, 시험 카드 3, 시험 카드 4, 시험 카드 5 외 2개 · 이름']);
+});
+test('one saved revision reads as Korean fields and values, never as stored JSON', () => {
+  const saved=savedChanges307({changes:[
+    {entity_type:'deck',entity_id:'deck-a',operation:'patch',fields:{main:[{source_id:1,identity_key:'k',count:2},{source_id:2,identity_key:'k',count:1}],banlist_enabled:true}},
+    {entity_type:'relic',entity_id:'restoring_ankh',operation:'patch',fields:{params:{lp:500}}}]},text);
+  assert.deepEqual(saved,[
+    {title:'덱 · 용의 숨결 · 수정',rows:[['메인 덱','시험 카드 1 ×2, 시험 카드 2'],['카드 제한 적용','예']]},
+    {title:'유물 · 재생의 앙크 · 수정',rows:[['효과 수치','LP 500']]}]);
 });
 
 test('the store reads the editor-only history functions and refuses without an editor login', async () => {

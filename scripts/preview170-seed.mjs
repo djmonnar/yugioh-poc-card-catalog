@@ -93,6 +93,10 @@ export async function previewSeed170(root){
     if(forms&&!forms.some(item=>item.id===relic.id))forms.push({id:relic.id,name:relic.name,bounds});
   }
   rows.push(row('shop_rules','main',schema.shopRules));
+  // (307) The single-row settings and one pack, so every section of the editor opens with something to edit.
+  rows.push(row('map_rules','main',{schema:1,battle_percent:55,event_percent:20,shop_percent:15,rest_percent:10,elite_percent:24}));
+  rows.push(row('meta_score','main',{floorScore:10,battleScore:20,eliteScore:40,bossScore:100,chapterClearScore:150,completionScore:300,scorePerPoint:100,packPrice:10,packCards:5,urWeight:5,srWeight:15,rWeight:30,nWeight:50,ownershipMode:0,unlockedTypeCopies:3}));
+  rows.push(row('meta_pack','preview-pack-1',{id:'preview-pack-1',name:'미리보기 카드팩',description:'미리보기 설명',enabled:true,sourceIds:pool.slice(0,12).map(card=>card.source_id)}),row('meta_pack','preview-pack-2',{id:'preview-pack-2',name:'미리보기 카드팩 2',description:'미리보기 설명',enabled:false,sourceIds:pool.slice(12,20).map(card=>card.source_id)}));
   for(const character of characters)rows.push(row('character',character.id,{...character.profile}));
   const payload={catalog,deck_rules035:{rows:[]},opponents:{opponents:[],chapters:[]},starters:{starters:[]},content022:{relics:rows.filter(item=>item.entity_type==='relic').map(item=>item.content),events:rows.filter(item=>item.entity_type==='event').map(item=>item.content)},characters,meta017:{config:{},packs:[]},shop_rules:schema.shopRules};
   return {id:`preview170-${catalog.length}-${rows.length}`,revision:1,capabilities,catalog,characters,rows,payload};

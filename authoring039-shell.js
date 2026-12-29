@@ -2,25 +2,21 @@ import {renderCompare276} from './authoring276-compare.js';
 import {AUTHORING_SECTIONS039,createAuthoringPanels039,entities039,normalizeCatalog039} from './authoring039-panels.js?v=20261110-101';
 import {createAuthoringDrafts060} from './authoring060-drafts.js?v=20261103-071';
 import {completeCharacterTraits065} from './authoring065-errors.js?v=20261101-065';
-import {authoringFieldNames066,validateAuthoringChange066} from './authoring066-validation.js?v=20261101-066';
+import {validateAuthoringChange066} from './authoring066-validation.js?v=20261101-066';
 import {draftScope068} from './authoring068-scope.js?v=20261103-071';
 import {draftLabel083,syncDetail083} from './authoring083-status.js?v=20261105-083';
-import {deckManagementTitle041} from './authoring041-decks.js?v=20261028-043';
+import {fieldLabel307,roleName307,typeLabel307} from './studio307-labels.js';
+import {contentTitle307,stateText307} from './studio307-values.js';
 import {editableControl041} from './authoring041-editing.js?v=20261031-060';
 import {CATALOG_PARAMS170,readCatalogParams170,writeCatalogParams170} from './authoring170-catalog.js';
 import {conflictRows170,renderConflictTable170} from './authoring170-conflict.js';
 import {createUndoStack170} from './authoring170-drafts.js';
 
 const MANUAL_KINDS060=['card_display','card_setting','card_annotation','card_limit','deck','chapter_role','starter_list','character','relic','event','shop_rules','meta_pack','meta_score'];
-const TYPE_NAMES060={card_display:'카드 정보',card_setting:'카드 등급·보상',card_annotation:'카드 카테고리·관련 카드',card_limit:'카드 제한',category:'카테고리',category_group:'카테고리 묶음',category_group_order:'묶음 순서',deck:'덱',chapter_role:'장별 적 편성',starter_list:'시작 덱',character:'캐릭터',relic:'유물',event:'이벤트',shop_rules:'상점',map_rules:'맵 분포',meta_pack:'카드팩',meta_score:'점수·보상',recovery_archive:'이전 자료'};
-const FIELD_NAMES060={name:'이름',deck_name:'덱 이름',name_english:'영문 이름',description:'설명',rarity:'등급',stock:'상점 판매',draw_enabled:'전투 보상',tags:'카테고리',links:'관련 카드',normal_limit:'일반 제한',speed_limit:'스피드 제한',main:'메인 덱',extra:'엑스트라 덱',banlist_enabled:'카드 제한 적용',entries:'편성',skills:'특성',profile:'프로필',lp_bonus:'추가 LP',opening_draw_bonus:'시작 패',categories:'포함 카테고리',group_ids:'묶음 순서'};
-Object.assign(FIELD_NAMES060,{portrait:'캐릭터 이미지',skill_profiles:'특성 묶음',shared_character_id:'공용 특성 연결',shared_skill_profile_id:'공용 특성 묶음'});
-Object.assign(FIELD_NAMES060,authoringFieldNames066);
 export function writeSubject060(snapshot,{type,id,fields=[]}={}){
-  const row=(snapshot.entities??[]).find(e=>e.entity_type===type&&e.entity_id===id),content=row?.content;
-  const card=type?.startsWith('card_')?normalizeCatalog039(snapshot).find(c=>String(c.source_id)===String(id)):null;
-  const name=type==='chapter_role'&&content?`${content.chapter}장 · ${{battle:'일반 전투',elite:'엘리트',boss:'보스'}[content.role]??content.role}`:type==='deck'&&content?deckManagementTitle041(content):card?.name_ko??content?.name??content?.profile?.name;
-  return {title:[TYPE_NAMES060[type]??'편집 항목',typeof name==='string'?name:''].filter(Boolean).join(' · '),fields:[...new Set(fields.map(f=>FIELD_NAMES060[f]??'편집 내용'))].join(', ')};
+  const row=(snapshot.entities??[]).find(e=>e.entity_type===type&&e.entity_id===id),card=type?.startsWith('card_')?normalizeCatalog039(snapshot).find(c=>String(c.source_id)===String(id)):null;
+  const name=type?.startsWith('card_')?card?.name_ko:type==='chapter_role'?row?roleName307(row.content,id):'':contentTitle307(row?.content,type);
+  return {title:[typeLabel307(type),name].filter(Boolean).join(' · '),fields:[...new Set(fields.map(key=>fieldLabel307(key,type)))].join(', ')};
 }
 
 export function route039(url){const parsed=url instanceof URL?url:new URL(url,'https://example.invalid/'),section=parsed.searchParams.get('section');return {section:AUTHORING_SECTIONS039.some(([key])=>key===section)?section:'cards',deck:parsed.searchParams.get('deck'),card:/^#card-(\d+)$/.exec(parsed.hash)?.[1]??null};}
@@ -45,6 +41,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     try{return store.patchTogether068(changes);}
     catch(error){if(error.authoringIssue066){localIssue066={...error.authoringIssue066,owner:state.user?.id??null};queueMicrotask(()=>{if(!destroyed060)render(latestSnapshot060);});}throw error;}
   }
+  const valueText307=()=>stateText307(state,{cards:()=>normalizeCatalog039(state)});
   function renderNotice066(){
     const local=state.error?null:localIssue066;
     if(!state.error&&!local)return;
@@ -62,7 +59,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     notice.append(el('strong',state.phase==='conflict'?'DB 내용과 저장 대기분이 다릅니다.':local?'저장 전에 확인할 항목이 있습니다.':invalid?'변경 내용을 저장하지 못했습니다.':!head&&!state.pending?'자료를 불러오지 못했습니다.':'DB에 저장하지 못했습니다.'));
     if(head){const changes=head.batch068?head.changes??[]:[{type:head.entityType,id:head.entityId,fields:head.validation?.fields??head.conflict?.fields?.filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field)??head.fields??[]}];for(const change of changes){const subject=writeSubject060(state,{type:change.type??change.entityType,id:change.id??change.entityId,fields:Array.isArray(change.fields)?change.fields:Object.keys(change.fields??{})});notice.append(el('p',subject.title+(subject.fields?` · ${subject.fields}`:''),'au-write-subject060'));}if(head.batch068)notice.append(el('p','덱과 출현 설정을 함께 저장하지 못했습니다. 아래 항목 전체가 초안으로 유지됩니다.','au-hint'));}
     notice.append(el('p',head?.validation?.message??state.error?.message??state.error));
-    if(state.phase==='conflict'&&head?.conflict&&!head.batch068){const fields=(head.conflict.fields??[]).filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field);const mine=(latestSnapshot060.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{},db=(latestSnapshot060.bootstrap?.authoring?.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{};if(fields.length)notice.append(renderConflictTable170(doc,conflictRows170({fields,mine,db,labels:FIELD_NAMES060,cards:head.entityType.startsWith('card_')||head.entityType==='deck'?normalizeCatalog039(state):[]}),{caption:head.conflict.currentMissing?'DB에서 이 항목이 사라졌습니다':'저장 대기분과 현재 DB 비교'}));}
+    if(state.phase==='conflict'&&head?.conflict&&!head.batch068){const fields=(head.conflict.fields??[]).filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field);const mine=(latestSnapshot060.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{},db=(latestSnapshot060.bootstrap?.authoring?.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{};if(fields.length)notice.append(renderConflictTable170(doc,conflictRows170({type:head.entityType,id:head.entityId,fields,mine,db,text:valueText307()}),{caption:head.conflict.currentMissing?'DB에서 이 항목이 사라졌습니다':'저장 대기분과 현재 DB 비교'}));}
     if(invalid&&head){
       notice.append(button('수정할 항목 열기',()=>openWrite065(head)));
       if(!local&&drafts060&&head.rejected&&(head.batch068?store.getRejectedBatch068&&store.releaseRejectedBatch068:manualSet060.has(head.entityType)&&['patch','create'].includes(head.operation)&&store.getRejected065&&store.releaseRejected065))notice.append(button('초안으로 돌려 수정',recoverWrite065,'au-primary'));
@@ -189,12 +186,12 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     saveAll060.textContent=summary.saving&&!rejected?'저장 확인 중…':'변경 사항 저장';saveAll060.disabled=!state.canEdit||summary.saving||!summary.dirtyCount&&!hasLocal||Boolean(summary.blockedReason);cancelAll060.disabled=summary.saving||Boolean(summary.submittedCount)||!summary.dirtyCount&&!hasLocal;saveBar060.setAttribute('aria-busy',String(summary.saving&&!rejected));
     saveAll060.setAttribute('aria-keyshortcuts','Control+S Meta+S');saveAll060.title='변경 사항 저장 (Ctrl+S / ⌘S)';
     draftMessage060.textContent=summary.storageError||(rejected?'저장이 거절됐습니다. 상단 안내에서 항목을 열거나 초안으로 돌려 수정해 주세요.':summary.error||(summary.saving?'보낸 내용을 확인하고 있습니다.':summary.blockedReason||(hasLocal?(localDeckSetup068?.scope071?'설정 중인 여러 구역의 변경을 덱과 함께 저장합니다.':'설정 중인 새 배치를 덱과 함께 저장합니다.'):summary.dirtyCount?`${draftLabel083(summary)} · 저장하면 반영됩니다.`:'저장할 변경이 없습니다.')));
-    renderCompare276({host:compareHost276,el,button,state,summary,base:latestSnapshot060.entities??latestSnapshot060.bootstrap?.authoring?.entities??[],cards:()=>normalizeCatalog039(state),hasLocal,typeNames:TYPE_NAMES060,fieldNames:FIELD_NAMES060});
+    renderCompare276({host:compareHost276,el,button,state,summary,base:latestSnapshot060.entities??latestSnapshot060.bootstrap?.authoring?.entities??[],cards:()=>normalizeCatalog039(state),hasLocal});
     renderSync083();
     const undoReady170=!summary.saving&&undo170.available((type,id)=>drafts060.canUndo(type,id));undoButton170.disabled=!state.canEdit||!undoReady170;undoButton170.title=undoReady170?'마지막 변경 1단계를 되돌립니다 (Ctrl+Z / ⌘Z). 저장한 내용은 바뀌지 않습니다.':'되돌릴 저장 전 변경이 없습니다.';undoButton170.setAttribute('aria-keyshortcuts','Control+Z Meta+Z');
-    draftConflicts060.replaceChildren();const conflicted170=summary.items.filter(item=>item.conflicts?.length),canonical170=conflicted170.length?new Map((latestSnapshot060.bootstrap?.authoring?.entities??[]).map(row=>[`${row.entity_type}\n${row.entity_id}`,row])):null,cards170=conflicted170.some(item=>item.type.startsWith('card_')||item.type==='deck')?normalizeCatalog039(state):[];
+    draftConflicts060.replaceChildren();const conflicted170=summary.items.filter(item=>item.conflicts?.length),canonical170=conflicted170.length?new Map((latestSnapshot060.bootstrap?.authoring?.entities??[]).map(row=>[`${row.entity_type}\n${row.entity_id}`,row])):null,text=conflicted170.length?valueText307():null;
     for(const item of conflicted170){
-      const subject=writeSubject060(state,{type:item.type,id:item.id,fields:item.conflicts}),line=el('div',null,'au-manual-conflict060'),table=renderConflictTable170(doc,conflictRows170({fields:item.conflicts,mine:item.fields,db:canonical170.get(`${item.type}\n${item.id}`)?.content??{},labels:FIELD_NAMES060,cards:cards170}));line.append(el('p',`${subject.title} · ${subject.fields}의 DB 내용이 달라졌습니다. 아래에서 두 값을 비교한 뒤 고르세요.`),table,button('내 수정 유지',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'local'})),button('DB 내용 사용',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'remote'})));draftConflicts060.append(line);
+      const subject=writeSubject060(state,{type:item.type,id:item.id,fields:item.conflicts}),line=el('div',null,'au-manual-conflict060'),table=renderConflictTable170(doc,conflictRows170({type:item.type,id:item.id,fields:item.conflicts,mine:item.fields,db:canonical170.get(`${item.type}\n${item.id}`)?.content??{},text}));line.append(el('p',`${subject.title} · ${subject.fields}의 DB 내용이 달라졌습니다. 아래에서 두 값을 비교한 뒤 고르세요.`),table,button('내 수정 유지',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'local'})),button('DB 내용 사용',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'remote'})));draftConflicts060.append(line);
     }
   }
   function focusSection(){view.focus?.({preventScroll:true});win.scrollTo?.({top:0,left:0,behavior:'instant'});}

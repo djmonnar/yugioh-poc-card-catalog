@@ -1,6 +1,6 @@
+import {ROLE_LABELS307 as roleName} from './studio307-labels.js';
 const MAX_DECKS = 32;
 const normalized = value => value.normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,'');
-const roleName = {battle:'일반 전투',elite:'엘리트',boss:'보스'};
 
 export function deckDeletionBlocks153(rows,drafts=[]){
   const blocks=new Map();
