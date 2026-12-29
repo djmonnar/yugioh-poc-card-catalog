@@ -246,7 +246,7 @@ test('170 the deck editor shows 게임 미반영 for a saved deck the game canno
 
 // 8. Header and section list
 test('170 the header uses a neutral studio label and the history section is listed',async t=>{
-  const m=await harness(t);const brand=m.root.querySelector('.au-brand');assert.equal(brand.querySelector('small').textContent,'원정 제작소');assert.equal(brand.href,'index.html');
+  const m=await harness(t);const brand=m.root.querySelector('.au-brand');assert.equal(brand.textContent,'원정 제작소');assert.equal(brand.href,'index.html');
   assert.ok(AUTHORING_SECTIONS039.some(([key,label])=>key==='history'&&label==='변경 이력'));
 });
 

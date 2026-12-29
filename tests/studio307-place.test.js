@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readPlace307,writePlace307,targetPlace307,samePlace307} from '../studio307-place.js';
+import {navGroup307} from '../studio307-nav.js';
 import {studio307,seed307,flush307,until307,rowOf307} from './studio307-harness.js';
 import {button041,field041} from './authoring041-test-dom.js';
 
 const place=m=>Object.fromEntries(new URL(m.window.location.href).searchParams);
-const menu=(m,section)=>m.root.querySelector('.au-navigation').children.find(node=>node.dataset.section===section);
+const menu=(m,section)=>{const nav=m.root.querySelector('.au-navigation'),sub=nav.querySelectorAll('button').find(node=>node.dataset.section===section);return sub??nav.querySelectorAll('button').find(node=>node.dataset.group===navGroup307(section).key);};
 async function go(m,section){menu(m,section).click();await flush307();}
 async function choose(m,label,value){const select=field041(m.root,label);select.value=value;select.fire('change');await flush307();}
 const ids=(seed,type)=>seed.rows.filter(row=>row.entity_type===type).map(row=>row.entity_id);

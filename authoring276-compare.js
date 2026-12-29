@@ -148,9 +148,11 @@ export function renderCompare276(options){
       if(view.dialog===dialog){view.dialog=null;view.content=null;if(!host.hidden)trigger.focus();}
     });
     view.dialog=dialog;view.content=content;
+    // (307) Throwing everything away sits next to the list of what would be lost.
+    if(options.onCancel){const foot=el('footer');foot.append(button('모두 취소',()=>{dialog.close();view.options.onCancel();}));dialog.append(foot);}
     draw(view);
     host.append(dialog);dialog.showModal();close.focus();
   },'au-compare-trigger276');
-  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.setAttribute('aria-haspopup','dialog');options.icon?.(trigger);
   host.append(trigger);
 }

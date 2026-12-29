@@ -234,7 +234,7 @@ test('category rename waits for an explicit save through deletions, Korean input
  const document=new Document041(),root=document.createElement('main'),state=fixture041(),writes=[];
  document.body.append(root);state.entities.push(categoryRow(fromRename));
  const panels=createAuthoringPanels039({document,onChange:(...args)=>{writes.push(args);}});t.after(()=>panels.destroy());
- panels.render('cards',root,state);
+ panels.render('categories',root,state);
  const name=root.querySelectorAll('input').find(input=>input.dataset.editKey===`category.${fromRename}.name`);
  const save=root.querySelector(`[aria-label="${fromRename} 이름 저장"]`);
  name.focus();name.value='-리크루터';name.fire('input',{inputType:'deleteContentBackward'});

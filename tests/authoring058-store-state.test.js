@@ -22,7 +22,7 @@ async function groupHarness(t,{initialMembers=[A],initialRevision=50,groupVersio
  }};
  const store=new AuthoringStore039({client,storage:null,events:{},crypto:webcrypto,debounceMs:100000,idleRefreshMs:100000,pollMs:0});await store.start();
  const document=new Document041(),root=document.createElement('main');document.body.append(root);
- const window={location:{href:'https://example.test/index.html?section=cards'},history:{pushState(){}},addEventListener(){},removeEventListener(){},setTimeout,clearTimeout,scrollTo(){}};
+ const window={location:{href:'https://example.test/index.html?section=categories'},history:{pushState(){}},addEventListener(){},removeEventListener(){},setTimeout,clearTimeout,scrollTo(){}};
  const shell=mountAuthoringShell039({root,store,document,window});t.after(()=>{shell.destroy();store.stop();});
  const select=field041(root,'편집할 카테고리 묶음');select.value=remote.group.entity_id;select.fire('change');return {store,remote,document,root,shell};
 }

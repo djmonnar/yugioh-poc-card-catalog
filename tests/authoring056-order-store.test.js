@@ -58,15 +58,15 @@ test('shell refreshes a group form for a transport-only rejection instead of lea
  const doc=new Document041(),root=doc.createElement('main');doc.body.append(root);let state=fixture041(),listener;
  state.user={id:'shell-editor'};state.entities.push(group(ids[0],'첫 묶음'));state.bootstrap.capabilities.entities.category_group={operations:['create','patch']};
  const store={snapshot:()=>clone(state),subscribe(fn){listener=fn;fn(clone(state));return()=>{};},patch(type,id,fields){const row=state.entities.find(row=>row.entity_type===type&&row.entity_id===id);row.content={...row.content,...fields};row.pending=true;state.pending=1;state.phase='pending';state.writeState={entityType:type,entityId:id,operation:'patch',phase:'pending',rejected:false,uncertain:false};listener(clone(state));return new Promise(()=>{});}};
- const win={location:{href:'https://example.test/index.html?section=cards'},history:{pushState(){}},addEventListener(){},removeEventListener(){},setTimeout,clearTimeout,scrollTo(){}};
- const shell=mountAuthoringShell039({root,store,document:doc,window:win});t.after(()=>shell.destroy());assert.equal(root.querySelector('.au-brand').querySelector('small').textContent,'원정 제작소');
+ const win={location:{href:'https://example.test/index.html?section=categories'},history:{pushState(){}},addEventListener(){},removeEventListener(){},setTimeout,clearTimeout,scrollTo(){}};
+ const shell=mountAuthoringShell039({root,store,document:doc,window:win});t.after(()=>shell.destroy());assert.equal(root.querySelector('.au-brand').textContent,'원정 제작소');
  root.querySelector('.au-category-manager055').open=true;root.querySelector('.au-category-manager055').fire('toggle');let choice=field041(root,'편집할 카테고리 묶음');choice.value=ids[0];choice.fire('change');const name=field041(root,'묶음 이름');name.value='새 이름';name.fire('input');button041(root,'변경 사항 저장').click();
  assert.equal(field041(root,'묶음 이름').disabled,true);state.phase='invalid';state.error='서버가 저장을 거부했습니다.';state.writeState={...state.writeState,phase:'invalid',rejected:true};listener(clone(state));assert.equal(field041(root,'묶음 이름').disabled,false);assert.ok(root.textContent.includes(state.error));
 });
 test('an immediate editor-account change reloads an identical shared snapshot and clears the previous unsaved group name',t=>{
  const doc=new Document041(),root=doc.createElement('main');doc.body.append(root);let state=fixture041(),listener;state.user={id:'editor-a'};state.bootstrap.capabilities.entities.category_group={operations:['create','patch']};
  const store={snapshot:()=>clone(state),subscribe(fn){listener=fn;fn(clone(state));return()=>{};},patch(){throw Error('A draft must not be saved');}};
- const win={location:{href:'https://example.test/index.html?section=cards'},history:{pushState(){}},addEventListener(){},removeEventListener(){},setTimeout,clearTimeout,scrollTo(){}};
+ const win={location:{href:'https://example.test/index.html?section=categories'},history:{pushState(){}},addEventListener(){},removeEventListener(){},setTimeout,clearTimeout,scrollTo(){}};
  const shell=mountAuthoringShell039({root,store,document:doc,window:win});t.after(()=>shell.destroy());const manager=root.querySelector('.au-category-manager055');manager.open=true;manager.fire('toggle');const name=field041(root,'묶음 이름');name.focus();name.value='이전 계정의 미저장 초안';name.fire('input');
  const next=clone(state);listener({...clone(state),user:{id:'editor-b'},bootstrap:null,entities:[],canEdit:false,phase:'loading'});state={...next,user:{id:'editor-b'}};listener(clone(state));
  assert.ok(root.querySelector('.au-category-manager055'),'The new ready snapshot must replace the temporary loading view');assert.equal(field041(root,'묶음 이름').value,'');assert.ok(!root.textContent.includes('이전 계정의 미저장 초안'));
