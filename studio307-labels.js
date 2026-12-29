@@ -6,7 +6,7 @@ const own=(table,key)=>typeof key==='string'&&Object.prototype.hasOwnProperty.ca
 export const TYPE_LABELS307=Object.freeze({
   card_display:'카드 정보',card_setting:'카드 등급·보상',card_annotation:'카드 카테고리·관련 카드',card_limit:'카드 제한',
   category:'카테고리',category_group:'카테고리 묶음',category_group_order:'묶음 순서',
-  deck:'덱',chapter_role:'장별 적 편성',starter_list:'시작 덱',map_rules:'맵 분포',
+  deck:'덱',chapter_role:'장별 편성',starter_list:'시작 덱',map_rules:'맵 분포',
   character:'캐릭터',relic:'유물',event:'이벤트',shop_rules:'상점',meta_pack:'카드팩',meta_score:'점수·보상',
   recovery_archive:'이전 자료'
 });
@@ -44,6 +44,7 @@ const FIELD_LABELS307=Object.freeze({
 // The same key means something narrower on these items.
 const TYPE_FIELDS307=Object.freeze({
   character:{skills:'기본 특성',skill_profiles:'전투별 특성 묶음'},
+  event:{name:'효과 요약'},
   chapter_role:{lp_bonus:'구역 추가 LP'}
 });
 // Effect numbers of relics and events (content.params).
@@ -72,7 +73,7 @@ export function sectionLabel307(section,label){return own(SECTION_LABELS307,sect
 export function operationLabel307(operation){return own(OPERATION_LABELS307,operation)?OPERATION_LABELS307[operation]:'변경';}
 export function roleLabel307(role){return own(ROLE_LABELS307,role)?ROLE_LABELS307[role]:'전투';}
 // "2장 · 엘리트" from a chapter row's content, or from its id ("2:elite") when the row is gone.
-export function roleName307(content,id=''){const [chapter,role]=content?[content.chapter,content.role]:String(id).split(':');return chapter?`${chapter}장 · ${roleLabel307(role)}`:'';}
+export function roleName307(content,id=''){const [chapter,role]=content?[content.chapter,content.role]:String(id).split(':');return chapter?`${chapter}장 ${roleLabel307(role)}`:'';}
 export function fieldKnown307(key,type=null){return own(TYPE_FIELDS307[type]??{},key)||own(FIELD_LABELS307,key);}
 export function fieldLabel307(key,type=null){
   const narrow=TYPE_FIELDS307[type];

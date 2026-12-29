@@ -68,10 +68,12 @@ test('no screen of the editor shows a raw field name',async t=>{
     for(const fold of m.root.querySelectorAll('details')){fold.open=true;fold.fire('toggle',{bubbles:false});}
     assertKorean(m.root,keys,section);
   }
-  for(const [section,type,picker] of [['relics','relic','유물 선택'],['events','event','이벤트 선택']]){
-    m.shell.navigate(section);await flush307();
-    const ids=seed.rows.filter(row=>row.entity_type===type).map(row=>row.entity_id);assert.ok(ids.length>20);
-    for(const id of ids){const select=field041(m.root,picker);select.value=id;select.fire('change');await flush307();assert.equal(field041(m.root,picker).value,id);assertKorean(m.root,keys,`${section} ${id}`);}
+  const placed=seed.rows.find(row=>row.entity_type==='chapter_role'&&row.content.entries.length),starter=seed.rows.find(row=>row.entity_type==='starter_list').content.entries[0].deck_id,used=placed.content.entries[0];
+  for(const place of [{deck:used.deck_id},{deck:used.deck_id,part:'place'},{deck:starter,part:'starter'},{deck:starter,part:'name'}]){m.shell.navigate('decks',place);await flush307();assertKorean(m.root,keys,`deck ${place.part??'cards'}`);}
+  m.shell.navigate('chapters',{zone:placed.entity_id,entry:used.entry_id});await flush307();assert.ok(m.root.querySelector('.s307-place'));for(const fold of m.root.querySelectorAll('details')){fold.open=true;fold.fire('toggle',{bubbles:false});}assertKorean(m.root,keys,'placement form');
+  for(const [section,type] of [['relics','relic'],['events','event'],['characters','character'],['packs','meta_pack']]){
+    const ids=seed.rows.filter(row=>row.entity_type===type).map(row=>row.entity_id);if(type==='relic'||type==='event')assert.ok(ids.length>20);
+    for(const id of ids){m.shell.navigate(section,{item:id});await flush307();assert.equal(m.root.querySelectorAll('.s307-item-open').find(node=>node.dataset.id===id)?.getAttribute('aria-current')??'true','true');assert.ok(m.root.querySelector('.s307-detail'),id);assertKorean(m.root,keys,`${section} ${id}`);}
   }
   m.shell.navigate('cards');await flush307();assertKorean(m.root,keys,'cards');
   m.root.querySelectorAll('button').find(node=>/카드 정보$/.test(node.getAttribute('aria-label')??'')).click();await flush307();
@@ -97,9 +99,9 @@ test('the change log names items and fields, for every field of every item type'
   const {seed,keys}=await audited(),text=stateText307({entities:seed.rows,bootstrap:{characters:seed.characters,capabilities:seed.capabilities}},{cards:()=>seed.catalog.map(card=>({...card,name_ko:card.name,slot:card.web_slot}))});
   const samples=new Map();for(const row of seed.rows)if(!samples.has(row.entity_type)||row.entity_type==='deck'||row.entity_type==='chapter_role')samples.set(`${row.entity_type}:${row.entity_id}`,row);
   const items=[...samples.values()].slice(0,80).map(row=>({entity_type:row.entity_type,entity_id:row.entity_id,operation:'patch',fields:Object.keys(row.content)}));
-  for(const item of items)assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[item]},{text}).lines,keys,item.entity_type);
-  assertKorean(describeDbHistoryRow171({revision:9,kind:'management-additive-websync161',items:[]}).lines,keys,'management');
-  assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[{entity_type:'deck',entity_id:'deck-gone',operation:'delete',fields:['deck_name']}]},{text}).lines,keys,'deleted deck');
+  for(const item of items)assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[item]},{text}).lines.flat(),keys,item.entity_type);
+  assertKorean(describeDbHistoryRow171({revision:9,kind:'management-additive-websync161',items:[]}).lines.flat(),keys,'management');
+  assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[{entity_type:'deck',entity_id:'deck-gone',operation:'delete',fields:['deck_name']}]},{text}).lines.flat(),keys,'deleted deck');
   const saved=savedChanges307({changes:items.map(item=>({...item,fields:samples.get(`${item.entity_type}:${item.entity_id}`).content}))},text);
   for(const change of saved)assertKorean([change.title,change.kind,...change.rows.flatMap(([label,value])=>['설명','영문 이름','아이콘','종류','관리 번호'].includes(label)?[label]:[label,value])],keys,change.title);
 });

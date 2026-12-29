@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {AuthoringStore039,PROJECT039,IDENTITY039} from '../authoring039-store.js';
 import {mountAuthoringShell039,saveLabel039,writeSubject060} from '../authoring039-shell.js';
-import {Document041,field041,button041,deckOption170} from './authoring041-test-dom.js';
+import {Document041,field041,button041} from './authoring041-test-dom.js';
 
 const copy=value=>structuredClone(value),hash=text=>createHash('sha256').update(text).digest('hex');
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
@@ -44,7 +44,7 @@ async function harness(t,{section='decks',draftStorage=new DraftStorage060()}={}
  const store=new AuthoringStore039({client,storage:new DraftStorage060(),crypto:webcrypto,events:{},debounceMs:2,idleRefreshMs:100000,pollMs:0});await store.start();
  const document=new Document041(),root=document.createElement('main');document.body.append(root);
  const events083=new Map();
- const window={location:{href:`https://example.test/index.html?section=${section}`},history:{pushState(_state,_title,url){window.location.href=new URL(url,window.location.href).href;}},addEventListener(name,fn){if(!events083.has(name))events083.set(name,new Set());events083.get(name).add(fn);},removeEventListener(name,fn){events083.get(name)?.delete(fn);},fire083(name,event){for(const fn of events083.get(name)??[])fn(event);},setTimeout(fn,ms){const timer=setTimeout(fn,ms);timer.unref?.();return timer;},clearTimeout,scrollTo(){}};
+ const window={location:{href:`https://example.test/index.html?section=${section}${section==='decks'?'&deck=a&part=name':''}`},history:{pushState(_state,_title,url){window.location.href=new URL(url,window.location.href).href;}},addEventListener(name,fn){if(!events083.has(name))events083.set(name,new Set());events083.get(name).add(fn);},removeEventListener(name,fn){events083.get(name)?.delete(fn);},fire083(name,event){for(const fn of events083.get(name)??[])fn(event);},setTimeout(fn,ms){const timer=setTimeout(fn,ms);timer.unref?.();return timer;},clearTimeout,scrollTo(){}};
  let shell;
  const mount=()=>shell=mountAuthoringShell039({root,store,manualSave:true,draftStorage,document,window});mount();
  t.after(async()=>{shell?.destroy();store.stop();for(const release of remote.gates.splice(0))release();await flush();});
@@ -53,15 +53,16 @@ async function harness(t,{section='decks',draftStorage=new DraftStorage060()}={}
 async function input(root,label,value,event='input'){
  const target=field041(root,label);assert.ok(target,`Missing control: ${label}`);target.focus();target.value=String(value);target.fire(event);target.blur();await flush();
 }
-async function chooseDeck(m,id){const option=deckOption170(m.root,id);assert.ok(option,`Missing deck option: ${id}`);option.click();await flush();}
+async function chooseDeck(m,deck,part='name'){m.shell.navigate('decks',{deck,part});await flush();}
 function saveButton(m){const bar=m.root.querySelector('.au-manual-save060');return button041(bar,'변경 사항 저장')??button041(bar,'저장 확인 중…');}
 function infoButton(root,name){return root.querySelectorAll('button').find(button=>button.getAttribute('aria-label')===`${name} 카드 정보`);}
-function quantityButton(m,name,verb){return m.root.querySelector('.au-deck-owned').querySelectorAll('button').find(button=>button.getAttribute('aria-label')===`${name} ${verb}`);}
+function quantityButton(m,name,verb){return m.root.querySelector('.s307-now').querySelectorAll('button').find(button=>button.getAttribute('aria-label')===`${name} ${verb}`);}
 async function openCard(m,name){m.shell.navigate('cards');await flush();const button=infoButton(m.root,name);assert.ok(button,'Card information button is visible');button.click();await flush();return m.document.querySelector('.au-card-dialog');}
 
 test('typing and card count changes stay local until one atomic header save covers the edited decks',async t=>{
  const m=await harness(t);
  for(const name of ['수','수정','수정한 덱'])await input(m.root,'덱 이름',name);
+ await chooseDeck(m,'a','cards');
  quantityButton(m,cards[0].name,'추가').click();await flush();quantityButton(m,cards[0].name,'추가').click();await flush();quantityButton(m,cards[0].name,'빼기').click();await flush();
  await chooseDeck(m,'b');await input(m.root,'덱 이름','두 번째 덱 초안');
  await new Promise(resolve=>setTimeout(resolve,15));
@@ -83,11 +84,11 @@ test('repeated Save clicks while an acknowledgement is pending create only one r
 });
 
 test('drafts survive deck and section navigation and a shell remount without becoming writes',async t=>{
- const m=await harness(t);await input(m.root,'덱 이름','첫 덱 보관');quantityButton(m,cards[0].name,'추가').click();await flush();
+ const m=await harness(t);await input(m.root,'덱 이름','첫 덱 보관');await chooseDeck(m,'a','cards');quantityButton(m,cards[0].name,'추가').click();await flush();
  await chooseDeck(m,'b');await input(m.root,'덱 이름','둘째 덱 보관');m.shell.navigate('cards');await flush();m.remount();await flush();
  assert.equal(m.remote.writes.length,0);assert.equal(m.shell.drafts060.summary().dirtyCount,2);
- m.shell.navigate('decks','a');await flush();assert.equal(field041(m.root,'덱 이름').value,'첫 덱 보관');assert.match(m.root.querySelector('.au-deck-owned').textContent,/메인 · 2/);
- m.shell.navigate('decks','b');await flush();assert.equal(field041(m.root,'덱 이름').value,'둘째 덱 보관');
+ await chooseDeck(m,'a');assert.equal(field041(m.root,'덱 이름').value,'첫 덱 보관');await chooseDeck(m,'a','cards');assert.match(m.root.querySelector('.s307-now-sum').textContent,/메인 2/);
+ await chooseDeck(m,'b');assert.equal(field041(m.root,'덱 이름').value,'둘째 덱 보관');
  assert.equal(m.remote.writes.length,0);assert.equal(m.canonical('deck','a').content.deck_name,'검증 덱 a');assert.ok([...m.draftStorage.values.keys()].every(key=>key.startsWith('poc-authoring060-drafts:')));
 });
 

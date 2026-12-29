@@ -5,7 +5,7 @@ import {catalogAdditions049,catalogAdditionMatches049} from '../authoring049-rec
 import {additionThemes067,additionThemeMatches067} from '../authoring067-themes.js';
 import {ADDITION_BATCHES067} from '../authoring067-batch-data.js';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
-import {Document041,fixture041,field041,button041,filters307,filter307} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,filters307,filter307,poolCards307,poolDeck307} from './authoring041-test-dom.js';
 
 const clone=structuredClone,manifest=version=>JSON.parse(fs.readFileSync(new URL(`../data/native-expansion${version}.json`,import.meta.url),'utf8')).cards;
 function fixture067(){
@@ -14,9 +14,9 @@ function fixture067(){
   state.entities.push({entity_type:'category',entity_id:'my-review',version:1,state:'saved',issues:[],content:{name:'내 검토 분류'}},{entity_type:'card_annotation',entity_id:'2434',version:1,state:'saved',issues:[],content:{tags:['내 검토 분류'],links:[]}});return state;
 }
 function mounted(t,{section='cards',state=fixture067()}={}){
-  const document=new Document041(),root=document.createElement('main'),writes=[],errors=[];document.body.append(root);const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args),onError:error=>errors.push(error.message)});panels.render(section,root,state);t.after(()=>panels.destroy());return {document,root,panels,state,writes,errors,section};
+  const document=new Document041(),root=document.createElement('main'),writes=[],errors=[];document.body.append(root);const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args),onError:error=>errors.push(error.message)});poolDeck307(panels,section,state);panels.render(section,root,state);t.after(()=>panels.destroy());return {document,root,panels,state,writes,errors,section};
 }
-const summary=m=>m.root.querySelector('.au-card-results-summary').textContent,tiles=m=>m.root.querySelector('.au-catalog-results').querySelectorAll('.au-card-tile');
+const summary=m=>m.root.querySelector('.au-card-results-summary').textContent,tiles=m=>poolCards307(m.root);
 const theme=(m,key)=>m.root.querySelector('.au-addition-themes067').querySelectorAll('button').find(button=>button.dataset.theme===key);
 function batch(m,key){const select=field041(m.root,'추가 묶음');select.value=key;select.fire('change');return select;}
 function futureCard(state){const original=state.bootstrap.catalog.cards.at(-1);return {...original,source_id:9000,sourceId:9000,internal_id:9000,web_slot:9999,slot:9999,identity_key:'f'.repeat(64),art_key:'Cards999/9000',artKey:'Cards999/9000',name:'미래 합성 추가 카드'};}

@@ -23,11 +23,14 @@ const ICONS307={
   next:['M9.5 5.5L16 12l-6.5 6.5'],
   plus:['M12 5v14','M5 12h14'],
   edit:['M5 19l.8-3.6L15.7 5.5a1.7 1.7 0 0 1 2.4 0l.4.4a1.7 1.7 0 0 1 0 2.4L8.6 18.2z','M13.6 7.6l2.8 2.8'],
+  star:['M12 4.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z'],
+  more:['M6 12h.01','M12 12h.01','M18 12h.01'],
+  import:['M12 4.5v10','M8 10.8l4 4 4-4','M5 16.5v2a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-2'],
   grip:['M9 6.5h.01','M15 6.5h.01','M9 12h.01','M15 12h.01','M9 17.5h.01','M15 17.5h.01']
 };
 const node=(doc,tag)=>doc.createElementNS?doc.createElementNS(SVG,tag):doc.createElement(tag);
 export function icon307(doc,name,size=24){
-  const svg=node(doc,'svg');for(const [key,value] of Object.entries({viewBox:'0 0 24 24',width:size,height:size,fill:'none',stroke:'currentColor','stroke-width':name==='grip'?2.6:1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false',class:'s307-icon'}))svg.setAttribute(key,String(value));
+  const svg=node(doc,'svg');for(const [key,value] of Object.entries({viewBox:'0 0 24 24',width:size,height:size,fill:'none',stroke:'currentColor','stroke-width':name==='grip'||name==='more'?2.6:1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false',class:'s307-icon'}))svg.setAttribute(key,String(value));
   for(const d of ICONS307[name]??[]){const path=node(doc,'path');path.setAttribute('d',d);svg.append(path);}
   return svg;
 }

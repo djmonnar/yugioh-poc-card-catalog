@@ -74,10 +74,10 @@ export function deckDeletionSteps174(choices,rows,drafts=[]){
   return {draftKeys,poolPatches};
 }
 
-// (307) preselect: the deck that was open when 덱 삭제 was pressed. It comes first and already ticked; pressing
+// (307) preselect: the deck that was open, or the ones chosen in the list, when 덱 삭제 was pressed. They come first and already ticked; pressing
 // 선택 확인 and 삭제 is still required. A deck that cannot be deleted stays unticked and says why.
 export function openDeckDeletion153({document:doc,el,button,rows:source,getBlocks,onDelete,trigger,preselect=null}){
-  const current=source.find(row=>row.id===preselect),rows=current?[current,...source.filter(row=>row!==current)]:source;
+  const wanted=new Set([preselect??[]].flat()),asked=source.filter(row=>wanted.has(row.id)),current=asked.length===1?asked[0]:null,rows=[...asked,...source.filter(row=>!wanted.has(row.id))];
   const picked=new Set(),dialog=el('dialog',null,'au-deck-delete153'),body=el('div',null,'au-deck-delete-body153');
   const title=el('h2','덱 삭제'),search=el('input'),list=el('div',null,'au-deck-delete-list153'),notice=el('p',null,'au-field-error');
   const choices=el('div',null,'au-deck-delete-tools153'),count=el('p',null,'au-hint'),actions=el('div',null,'au-deck-delete-actions153');
@@ -96,7 +96,7 @@ export function openDeckDeletion153({document:doc,el,button,rows:source,getBlock
   });
   // getBlocks는 id -> 막는 이유 Set(153) 또는 id -> {hard, fix}(174)를 돌려준다. 막는 이유가 있을 때만 체크를 막는다.
   const planOf=(blocks,id)=>{const value=blocks.get(id);return value instanceof Set?{hard:value,fix:new Set()}:value??{hard:new Set(),fix:new Set()};};
-  if(current&&!planOf(getBlocks(),current.id).hard.size)picked.add(current.id);
+  {const blocks=getBlocks();for(const row of asked)if(picked.size<MAX_DECKS&&!planOf(blocks,row.id).hard.size)picked.add(row.id);}
   function matches(){const query=normalized(search.value);return rows.filter(row=>!query||row.search.includes(query));}
   // 한꺼번에 고르기는 아무것도 함께 바뀌지 않는 덱만. 편성에서 빠지거나 초안이 취소되는 덱은 하나씩 직접 고른다.
   function available(){const blocks=getBlocks();return matches().filter(row=>{const p=planOf(blocks,row.id);return !p.hard.size&&!p.fix.size;});}
@@ -111,14 +111,14 @@ export function openDeckDeletion153({document:doc,el,button,rows:source,getBlock
     submit.disabled=picked.size===0;
     const blocks=getBlocks(),shown=review?rows.filter(row=>picked.has(row.id)):matches();
     const withFixes=[...picked].some(id=>planOf(blocks,id).fix.size);
-    count.textContent=review?(withFixes?'편성에서 먼저 빼고 삭제합니다. 삭제하면 웹 덱 목록에서 사라집니다.':'삭제하면 웹 덱 목록에서 사라집니다.'):`${picked.size}개 선택 · 한 번에 최대 ${MAX_DECKS}개`;
+    count.textContent=review?(withFixes?'편성에서 먼저 빼고 삭제합니다. 삭제하면 웹 덱 목록에서 사라집니다.':'삭제하면 웹 덱 목록에서 사라집니다.'):`${picked.size}개 선택, 한 번에 최대 ${MAX_DECKS}개`;
     for(const [index,row] of shown.entries()){
       const {hard,fix}=planOf(blocks,row.id),selected=picked.has(row.id);
       const line=el(review?'div':'label',null,'au-deck-delete-row153'),info=el('span',null,'au-deck-delete-info153');
       info.append(el('strong',row.title));if(row===current&&!review)info.append(el('small','편집 중인 덱','au-deck-delete-current307'));
       if(row.detail)info.append(el('small',row.detail));
-      if(hard.size)info.append(el('small',`삭제할 수 없음 · ${[...hard].join(' · ')}`,'au-deck-delete-hard174'));
-      else if(fix.size)info.append(el('small',`삭제하면 · ${[...fix].join(' · ')}`,'au-deck-delete-fix174'));
+      if(hard.size)info.append(el('small',`삭제할 수 없음: ${[...hard].join(', ')}`,'au-deck-delete-hard174'));
+      else if(fix.size)info.append(el('small',`삭제하면 ${[...fix].join(', ')}`,'au-deck-delete-fix174'));
       if(!review){
         const check=el('input');check.type='checkbox';check.checked=selected;
         check.disabled=Boolean(hard.size)||!selected&&picked.size===MAX_DECKS;
@@ -148,6 +148,6 @@ export function openDeckDeletion153({document:doc,el,button,rows:source,getBlock
   choices.append(all,clear);actions.append(close,back,submit);
   body.append(title,search,choices,list,count,notice,actions);dialog.append(body);doc.body.append(dialog);
   dialog.onclose=()=>{dialog.remove();trigger?.focus?.();};
-  paint(false);dialog.showModal();(current?submit.disabled?close:submit:search).focus?.();
+  paint(false);dialog.showModal();(asked.length?submit.disabled?close:submit:search).focus?.();
   return dialog;
 }

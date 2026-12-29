@@ -12,7 +12,7 @@ import {contentTitle307,stateText307} from './studio307-values.js';
 import {createScroll307,readPlace307,samePlace307,targetPlace307,writePlace307} from './studio307-place.js';
 import {createNav307} from './studio307-nav.js';
 import {createSearch307} from './studio307-search.js';
-import {icon307,withIcon307} from './studio307-ui.js';
+import {withIcon307} from './studio307-ui.js';
 import {preferences276} from './authoring276-studio.js';
 import {editableControl041} from './authoring041-editing.js?v=20261031-060';
 import {CATALOG_PARAMS170,readCatalogParams170,writeCatalogParams170} from './authoring170-catalog.js';
@@ -23,7 +23,7 @@ const MANUAL_KINDS060=['card_display','card_setting','card_annotation','card_lim
 export function writeSubject060(snapshot,{type,id,fields=[]}={}){
   const row=(snapshot.entities??[]).find(e=>e.entity_type===type&&e.entity_id===id),card=type?.startsWith('card_')?normalizeCatalog039(snapshot).find(c=>String(c.source_id)===String(id)):null;
   const name=type?.startsWith('card_')?card?.name_ko:type==='chapter_role'?row?roleName307(row.content,id):'':contentTitle307(row?.content,type);
-  return {title:[typeLabel307(type),name].filter(Boolean).join(' · '),fields:[...new Set(fields.map(key=>fieldLabel307(key,type)))].join(', ')};
+  return {title:[typeLabel307(type),name].filter(Boolean).join(' '),fields:[...new Set(fields.map(key=>fieldLabel307(key,type)))].join(', ')};
 }
 
 export function route039(url){const parsed=url instanceof URL?url:new URL(url,'https://example.invalid/'),section=parsed.searchParams.get('section');return {section:AUTHORING_SECTIONS039.some(([key])=>key===section)?section:'cards',deck:parsed.searchParams.get('deck'),card:/^#card-(\d+)$/.exec(parsed.hash)?.[1]??null};}
@@ -38,7 +38,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   let lastFrozenEntities276=null;
   // (307) place307 is what the address says is open. wanted307 waits for rows the current account cannot see yet.
   const scroll307=createScroll307(win);let place307=readPlace307(new URL(win.location.href),route039(win.location.href).section),wanted307=place307;
-  let state=readView039(),route=route039(win.location.href),toastTimer,lastCardHash='',lastContentSignature='',lastReadOnlyCatalog=null,observedDraftSnapshot=null,forceRenderNext=true,destroyed060=false,draftRenderQueued060=false,latestSnapshot060=state,localIssue066=null,localDeckSetup068=null,reloadBusy083=false;
+  let state=readView039(),route=route039(win.location.href),toastTimer,lastCardHash='',lastContentSignature='',lastReadOnlyCatalog=null,observedDraftSnapshot=null,forceRenderNext=true,destroyed060=false,draftRenderQueued060=false,latestSnapshot060=state,localIssue066=null,reloadBusy083=false;
   // A save the editor refuses itself: name the item in the notice and leave the draft as it is.
   function refused307(error){
     if(error.authoringIssue066){error.noticed307=true;localIssue066={...error.authoringIssue066,owner:state.user?.id??null};queueMicrotask(()=>{if(!destroyed060)render(latestSnapshot060);});}
@@ -66,7 +66,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
       return;
     }
     notice.append(el('strong',state.phase==='conflict'?'DB 내용과 저장 대기분이 다릅니다.':local?'저장 전에 확인할 항목이 있습니다.':invalid?'변경 내용을 저장하지 못했습니다.':!head&&!state.pending?'자료를 불러오지 못했습니다.':'DB에 저장하지 못했습니다.'));
-    if(head){const changes=head.batch068?head.changes??[]:[{type:head.entityType,id:head.entityId,fields:head.validation?.fields??head.conflict?.fields?.filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field)??head.fields??[]}];for(const change of changes){const subject=writeSubject060(state,{type:change.type??change.entityType,id:change.id??change.entityId,fields:Array.isArray(change.fields)?change.fields:Object.keys(change.fields??{})});notice.append(el('p',subject.title+(subject.fields?` · ${subject.fields}`:''),'au-write-subject060'));}if(head.batch068)notice.append(el('p','덱과 출현 설정을 함께 저장하지 못했습니다. 아래 항목 전체가 초안으로 유지됩니다.','au-hint'));}
+    if(head){const changes=head.batch068?head.changes??[]:[{type:head.entityType,id:head.entityId,fields:head.validation?.fields??head.conflict?.fields?.filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field)??head.fields??[]}];for(const change of changes){const subject=writeSubject060(state,{type:change.type??change.entityType,id:change.id??change.entityId,fields:Array.isArray(change.fields)?change.fields:Object.keys(change.fields??{})});notice.append(el('p',subject.title+(subject.fields?` (${subject.fields})`:''),'au-write-subject060'));}if(head.batch068)notice.append(el('p','덱과 출현 설정을 함께 저장하지 못했습니다. 아래 항목 전체가 초안으로 유지됩니다.','au-hint'));}
     notice.append(el('p',head?.validation?.message??state.error?.message??state.error));
     if(state.phase==='conflict'&&head?.conflict&&!head.batch068){const fields=(head.conflict.fields??[]).filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field);const mine=(latestSnapshot060.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{},db=(latestSnapshot060.bootstrap?.authoring?.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{};if(fields.length)notice.append(renderConflictTable170(doc,conflictRows170({type:head.entityType,id:head.entityId,fields,mine,db,text:valueText307()}),{caption:head.conflict.currentMissing?'DB에서 이 항목이 사라졌습니다':'저장 대기분과 현재 DB 비교'}));}
     if(invalid&&head){
@@ -81,7 +81,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   // One line: what is saved, search over everything, and a menu that a desktop shows opened out.
   const syncText083=el('span',null,'au-sync-detail083'),reload083=button('새로 불러오기',reloadLatest083,'au-reload083');
   reload083.title='최신 저장 내용을 확인합니다. 편집 중인 변경은 유지됩니다.';
-  const authButton=button('로그인',()=>{closeMenu307();return state.user?prepareNavigation068(()=>store.logout()):login.showModal();},'au-auth');
+  const authButton=button('로그인',()=>{closeMenu307();return state.user?store.logout():login.showModal();},'au-auth');
   const search307=createSearch307({document:doc,getEntities:()=>entities039(state),getCards:()=>normalizeCatalog039(state),recentDecks:()=>preferences276(doc,state.user?.id).recent,onError:notify,
     onOpen:(kind,id,row)=>{if(kind==='card'){panels.openCard(row.card);return;}return navigate({deck:'decks',character:'characters',relic:'relics',event:'events',zone:'chapters'}[kind],kind==='zone'?{zone:id}:id);},
     onAllCards:query=>{panels.openCatalog307({query});return navigate('cards',null,{top:true});}});
@@ -90,9 +90,9 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   withIcon307(doc,searchButton307,'search');searchButton307.setAttribute('aria-keyshortcuts','Control+K Meta+K');withIcon307(doc,menuButton307,'menu');closeMenu307();
   const records307=[['history','변경 이력'],['recovery','이전 자료']].map(([key,label])=>{const b=button(label,()=>{closeMenu307();return navigate(key);},'s307-menu-record');b.dataset.section=key;return b;});
   menuPanel307.append(syncText083,reload083,...records307);menu307.append(menuButton307,menuPanel307);header.append(brand,saveStatus,searchButton307,authButton,menu307);
-  const saveBar060=el('section',null,'au-manual-save060'),draftMessage060=el('p',null,'au-manual-message060'),draftActions060=el('div',null,'au-manual-actions060'),saveAll060=button('변경 사항 저장',()=>saveDrafts060(),'au-primary'),undoButton170=button('되돌리기',()=>undoLast170()),cancelAll060=button('변경 취소',()=>{panels.cancelLocalSetup068();return drafts060?.cancel();}),draftConflicts060=el('div',null,'au-manual-conflicts060');saveBar060.setAttribute('aria-label','제작소 저장');draftMessage060.setAttribute('role','status');withIcon307(doc,undoButton170,'undo');cancelAll060.classList.add('s307-cancel-all');draftActions060.append(saveAll060,undoButton170,cancelAll060);saveBar060.append(draftMessage060,draftActions060,draftConflicts060);saveBar060.hidden=true;if(manualSave)shell.append(saveBar060);shell.classList.toggle('au-manual-mode060',manualSave);
+  const saveBar060=el('section',null,'au-manual-save060'),draftMessage060=el('p',null,'au-manual-message060'),draftActions060=el('div',null,'au-manual-actions060'),saveAll060=button('변경 사항 저장',()=>saveDrafts060(),'au-primary'),undoButton170=button('되돌리기',()=>undoLast170()),cancelAll060=button('변경 취소',()=>drafts060?.cancel()),draftConflicts060=el('div',null,'au-manual-conflicts060');saveBar060.setAttribute('aria-label','제작소 저장');draftMessage060.setAttribute('role','status');withIcon307(doc,undoButton170,'undo');cancelAll060.classList.add('s307-cancel-all');draftActions060.append(saveAll060,undoButton170,cancelAll060);saveBar060.append(draftMessage060,draftActions060,draftConflicts060);saveBar060.hidden=true;if(manualSave)shell.append(saveBar060);shell.classList.toggle('au-manual-mode060',manualSave);
   const compareHost276=el('div',null,'au-compare276');draftActions060.append(compareHost276);
-  const layout=el('div',null,'au-layout'),nav307=createNav307({document:doc,el,button,navigate:section=>navigate(section)});const view=el('main',null,'au-main');view.id='authoring-main';view.setAttribute('tabindex','-1');const notice=el('section',null,'au-notice');notice.setAttribute('role','status');const content=el('div',null,'au-content');view.append(notice,content);layout.append(nav307.bar,nav307.tabs,view);const restore170=el('section',null,'au-restore170');restore170.hidden=true;restore170.setAttribute('aria-label','보관한 초안 복원');
+  const layout=el('div',null,'au-layout'),nav307=createNav307({document:doc,el,button,navigate:section=>navigate(section,section===route.section?panels.listPlace307(section):null)});const view=el('main',null,'au-main');view.id='authoring-main';view.setAttribute('tabindex','-1');const notice=el('section',null,'au-notice');notice.setAttribute('role','status');const content=el('div',null,'au-content');view.append(notice,content);layout.append(nav307.bar,nav307.tabs,view);const restore170=el('section',null,'au-restore170');restore170.hidden=true;restore170.setAttribute('aria-label','보관한 초안 복원');
   const previewBanner170=preview170?el('p','로컬 미리보기입니다. 실제 DB와 연결되지 않습니다.','au-preview170'):null;
   shell.append(header,...(previewBanner170?[previewBanner170]:[]),restore170,layout);root.replaceChildren(shell);
   const login=el('dialog',null,'au-login');login.setAttribute('aria-label','편집 계정 로그인');const form=el('form'),email=el('input');email.type='email';email.autocomplete='email';email.required=true;email.placeholder='편집 계정 이메일';email.setAttribute('aria-label','편집 계정 이메일');const loginStatus=el('p',null,'au-hint'),send=el('button','로그인 메일 받기','au-primary');send.type='submit';form.append(el('h2','편집 계정 로그인'),el('p',manualSave?'편집한 뒤 저장 버튼을 누르면 같은 DB에 반영됩니다.':'로그인하면 모든 편집 내용이 같은 DB에 자동 저장됩니다.'),email,send,loginStatus,button('닫기',()=>login.close(),'au-text-button'));login.append(form);doc.body.append(login);form.onsubmit=async e=>{e.preventDefault();if(!email.reportValidity())return;send.disabled=true;try{await store.login(email.value.trim());loginStatus.textContent='이메일의 로그인 링크를 열어 주세요. 같은 제작 화면으로 돌아옵니다.';}catch(e){loginStatus.textContent=e.message;}finally{send.disabled=false;}};
@@ -145,8 +145,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   }
   async function saveDrafts060(scope={}){
     if(!drafts060)return;
-    await panels.prepareSave068(scope);
-    const fieldsByKey=new Map(),keys=withCategories307(draftScope068({scope,items:drafts060.summary().items,state:latestState068(),canonical:readView039(),fieldsByKey}),drafts060.summary().items);
+    const items=drafts060.summary().items,keys=withCategories307(draftScope068({scope,items}),items);
     // The map shares must add up to 100% before anything is sent, so a wrong total never leaves a half-saved set.
     for(const {type,id} of keys)if(type==='map_rules'){
       const live=latestState068(),content=live.entities.find(row=>row.entity_type===type&&row.entity_id===id)?.content??{};
@@ -155,8 +154,8 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     const atomic=keys.filter(row=>['deck','chapter_role','character'].includes(row.type)),other=keys.filter(row=>!atomic.includes(row));
     // A linked character, a new deck and its placements share one CAS, one
     // project revision and one projection rebuild. Never commit half a link.
-    if(atomic.some(row=>row.type!=='character')||fieldsByKey.size){
-      const result=await drafts060.saveTogether068({keys:atomic,fieldsByKey});if(result.success!==true||!other.length)return result;
+    if(atomic.some(row=>row.type!=='character')){
+      const result=await drafts060.saveTogether068({keys:atomic});if(result.success!==true||!other.length)return result;
     }else return drafts060.saveAll({keys});
     return drafts060.saveAll({keys:other});
   }
@@ -190,7 +189,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     if(!head)return;
     const type=head.entityType,id=head.entityId,fields=head.validation?.fields??head.fields??[],section=type.startsWith('card_')?'cards':({deck:'decks',chapter_role:'chapters',starter_list:'starters',character:'characters',relic:'relics',event:'events',shop_rules:'shop',map_rules:'map',meta_pack:'packs',meta_score:'balance',category:'categories',category_group:'categories',category_group_order:'categories'})[type];
     if(!section)return;
-    panels.selectEntity065(section,id,head.entryId);navigate(section,type==='deck'?id:null,{top:true});
+    panels.selectEntity065(section,id,head.entryId,fields);navigate(section,null,{top:true});
     if(type.startsWith('card_')){const card=normalizeCatalog039(state).find(card=>String(card.source_id)===String(id));if(card)panels.openCard(card);}
     panels.revealFields065(type,id,fields);
   }
@@ -207,24 +206,26 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     openWrite065({entityType:record.type,entityId:record.id,fields:Object.keys(record.fields)});
   }
   function renderDraftBar060(){
-    if(!drafts060)return;const summary=drafts060.summary(),hasLocal=localDeckSetup068?.hasLocal===true,idleChapter066=!hasLocal&&!summary.dirtyCount&&!summary.saving&&!summary.submittedCount&&!state.pending&&!state.error&&!localIssue066&&!summary.storageError&&!summary.error&&!summary.blockedReason;saveBar060.hidden=!state.canEdit||idleChapter066;shell.classList.toggle('au-chapter-idle066',idleChapter066);
+    if(!drafts060)return;const summary=drafts060.summary(),idleChapter066=!summary.dirtyCount&&!summary.saving&&!summary.submittedCount&&!state.pending&&!state.error&&!localIssue066&&!summary.storageError&&!summary.error&&!summary.blockedReason;saveBar060.hidden=!state.canEdit||idleChapter066;shell.classList.toggle('au-chapter-idle066',idleChapter066);
     const rejected=state.phase==='invalid'&&state.writeState?.rejected===true;
-    if(hasLocal&&!summary.saving&&!state.pending&&!state.error&&!localIssue066){saveStatus.textContent=localDeckSetup068?.scope071?'저장 전 여러 구역 설정':'저장 전 새 배치';saveStatus.dataset.state='draft';}else{saveStatus.textContent=saveLabel039({...state,manualDrafts060:summary});saveStatus.dataset.state=state.error||localIssue066?'error':state.pending?'saving':summary.dirtyCount?'draft':'saved';}
-    // A phone shows the last word only; the button is still called 변경 사항 저장.
-    if(summary.saving&&!rejected)saveAll060.textContent='저장 확인 중…';else saveAll060.replaceChildren(el('span','변경 사항 ','s307-long'),el('span','저장'));saveAll060.disabled=!state.canEdit||summary.saving||!summary.dirtyCount&&!hasLocal||Boolean(summary.blockedReason);cancelAll060.disabled=summary.saving||Boolean(summary.submittedCount)||!summary.dirtyCount&&!hasLocal;saveBar060.setAttribute('aria-busy',String(summary.saving&&!rejected));
+    saveStatus.textContent=saveLabel039({...state,manualDrafts060:summary});saveStatus.dataset.state=state.error||localIssue066?'error':state.pending?'saving':summary.dirtyCount?'draft':'saved';
+    // A phone shows the last word only; the button is still called 변경 사항 저장. The words are replaced only when they change:
+    // leaving a field redraws this bar, and a tap whose first target is taken away never becomes a click.
+    const word=summary.saving&&!rejected?'saving':'save';
+    if(saveAll060.dataset.word!==word){saveAll060.dataset.word=word;if(word==='saving')saveAll060.textContent='저장 확인 중…';else saveAll060.replaceChildren(el('span','변경 사항 ','s307-long'),el('span','저장'));}
+    saveAll060.disabled=!state.canEdit||summary.saving||!summary.dirtyCount||Boolean(summary.blockedReason);cancelAll060.disabled=summary.saving||Boolean(summary.submittedCount)||!summary.dirtyCount;saveBar060.setAttribute('aria-busy',String(summary.saving&&!rejected));
     saveAll060.setAttribute('aria-keyshortcuts','Control+S Meta+S');saveAll060.title='변경 사항 저장 (Ctrl+S / ⌘S)';
-    draftMessage060.textContent=summary.storageError||(rejected?'저장이 거절됐습니다. 상단 안내에서 항목을 열거나 초안으로 돌려 수정해 주세요.':summary.error||(summary.saving?'보낸 내용을 확인하고 있습니다.':summary.blockedReason||(hasLocal?(localDeckSetup068?.scope071?'설정 중인 여러 구역의 변경을 덱과 함께 저장합니다.':'설정 중인 새 배치를 덱과 함께 저장합니다.'):summary.dirtyCount?draftLabel083(summary):'저장할 변경이 없습니다.')));
-    renderCompare276({host:compareHost276,el,button,state,summary,base:latestSnapshot060.entities??latestSnapshot060.bootstrap?.authoring?.entities??[],cards:()=>normalizeCatalog039(state),hasLocal,icon:trigger=>withIcon307(doc,trigger,'compare'),onCancel:()=>cancelAll060.click()});
+    draftMessage060.textContent=summary.storageError||(rejected?'저장이 거절됐습니다. 상단 안내에서 항목을 열거나 초안으로 돌려 수정해 주세요.':summary.error||(summary.saving?'보낸 내용을 확인하고 있습니다.':summary.blockedReason||(summary.dirtyCount?draftLabel083(summary):'저장할 변경이 없습니다.')));
+    renderCompare276({host:compareHost276,el,button,state,summary,base:latestSnapshot060.entities??latestSnapshot060.bootstrap?.authoring?.entities??[],cards:()=>normalizeCatalog039(state),icon:trigger=>withIcon307(doc,trigger,'compare'),onCancel:()=>cancelAll060.click()});
     renderSync083();
     const undoReady170=!summary.saving&&undo170.available((type,id)=>drafts060.canUndo(type,id));undoButton170.disabled=!state.canEdit||!undoReady170;undoButton170.title=undoReady170?'마지막 변경 1단계를 되돌립니다 (Ctrl+Z / ⌘Z). 저장한 내용은 바뀌지 않습니다.':'되돌릴 저장 전 변경이 없습니다.';undoButton170.setAttribute('aria-keyshortcuts','Control+Z Meta+Z');
     draftConflicts060.replaceChildren();const conflicted170=summary.items.filter(item=>item.conflicts?.length),canonical170=conflicted170.length?new Map((latestSnapshot060.bootstrap?.authoring?.entities??[]).map(row=>[`${row.entity_type}\n${row.entity_id}`,row])):null,text=conflicted170.length?valueText307():null;
     for(const item of conflicted170){
-      const subject=writeSubject060(state,{type:item.type,id:item.id,fields:item.conflicts}),line=el('div',null,'au-manual-conflict060'),table=renderConflictTable170(doc,conflictRows170({type:item.type,id:item.id,fields:item.conflicts,mine:item.fields,db:canonical170.get(`${item.type}\n${item.id}`)?.content??{},text}));line.append(el('p',`${subject.title} · ${subject.fields}의 DB 내용이 달라졌습니다. 아래에서 두 값을 비교한 뒤 고르세요.`),table,button('내 수정 유지',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'local'})),button('DB 내용 사용',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'remote'})));draftConflicts060.append(line);
+      const subject=writeSubject060(state,{type:item.type,id:item.id,fields:item.conflicts}),line=el('div',null,'au-manual-conflict060'),table=renderConflictTable170(doc,conflictRows170({type:item.type,id:item.id,fields:item.conflicts,mine:item.fields,db:canonical170.get(`${item.type}\n${item.id}`)?.content??{},text}));line.append(el('p',`${subject.title} (${subject.fields})의 DB 내용이 달라졌습니다. 아래에서 두 값을 비교한 뒤 고르세요.`),table,button('내 수정 유지',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'local'})),button('DB 내용 사용',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'remote'})));draftConflicts060.append(line);
     }
   }
 
-  function prepareNavigation068(next){if(!localDeckSetup068?.hasLocal)return next();const owner=state.user?.id,previousDeck=localDeckSetup068.deckId,failed=error=>{panels.selectDeck(previousDeck);notify(error);};try{return Promise.resolve(panels.prepareSave068()).then(()=>{if(state.user?.id===owner)return next();}).catch(failed);}catch(error){failed(error);}}
-  function navigate(section,target=null,{top=false}={}){return prepareNavigation068(()=>{
+  function navigate(section,target=null,{top=false}={}){
     const url=new URL(win.location.href),same=section===route.section,wanted=targetPlace307(section,target),next=wanted??panels.place307(section);
     scroll307.remember(route.section,place307);
     url.searchParams.set('section',section);writePlace307(url,section,next);if(section!=='cards')for(const key of CATALOG_PARAMS170)url.searchParams.delete(key);url.hash='';
@@ -232,7 +233,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     route=route039(url);place307=next;wanted307=wanted;lastContentSignature='';forceRenderNext=true;render(readView039());
     // A link opens its target at the top. The menu returns to where the section was left; pressing it again goes up.
     view.focus?.({preventScroll:true});if(wanted||top||same)scroll307.top();else scroll307.show(section,place307,{section:true});
-  });}
+  }
   // The open item, zone or placement changed inside a section: keep the address in step without a new history entry.
   function showPlace307(section,{chosen=false}={}){
     if(section!==route.section)return;if(chosen)wanted307=null;if(wanted307)return;
@@ -240,7 +241,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     place307=next;const url=writePlace307(new URL(win.location.href),section,next);win.history.replaceState?.(win.history.state??null,'',url.pathname+url.search+url.hash);
   }
   const historyDb171=typeof store.loadHistory039==='function'?{list:before=>store.loadHistory039({before}),detail:revision=>store.loadHistoryRevision039(revision)}:null;
-  const panels=createAuthoringPanels039({document:doc,history170,historyDb171,catalogUrl170,onGroup170:run=>undo170.group(run),onDownload170:download170,getLatestState068:latestState068,onStageMany071:stageMany071,onDeleteDecks153:changes=>{const request=saveBatch068(changes);store.flushPending083?.();return request;},onCancelDrafts174:drafts060?keys=>drafts060.cancel({keys}):null,onPrepareDeckSetup068:setup=>{localDeckSetup068=setup;renderDraftBar060();},onSaveDrafts060:manualSave?saveDrafts060:null,onResolveDrafts060:manualSave?(scope,choice)=>drafts060.resolveConflicts({keys:drafts060.summary().items.filter(item=>item.id===String(scope.id)&&(!scope.types||scope.types.includes(item.type))).map(item=>({type:item.type,id:item.id})),choice}):null,onChange:change060,onNavigate:navigate,onPlace307:showPlace307,onError:notify,onEditingChange:editing=>{shell.classList.toggle('au-editing',editing);renderDraftBar060();},onUpload:uploadAsset??(store.uploadAsset?file=>store.uploadAsset(file):null),onRecoveryRead:async id=>{const row=await store.readRecovery(id),url=win.URL.createObjectURL(new Blob([row.raw_json],{type:'application/json;charset=utf-8'})),link=el('a');link.href=url;link.download=`이전자료_${row.source_key.replace(/[^A-Za-z0-9_-]/g,'_')}.json`;link.click();win.setTimeout(()=>win.URL.revokeObjectURL(url),10000);}});
+  const panels=createAuthoringPanels039({document:doc,history170,historyDb171,catalogUrl170,onGroup170:run=>undo170.group(run),onDownload170:download170,getLatestState068:latestState068,onStageMany071:stageMany071,onDeleteDecks153:changes=>{const request=saveBatch068(changes);store.flushPending083?.();return request;},onCancelDrafts174:drafts060?keys=>drafts060.cancel({keys}):null,onSaveDrafts060:manualSave?saveDrafts060:null,onResolveDrafts060:manualSave?(scope,choice)=>drafts060.resolveConflicts({keys:drafts060.summary().items.filter(item=>item.id===String(scope.id)&&(!scope.types||scope.types.includes(item.type))).map(item=>({type:item.type,id:item.id})),choice}):null,onChange:change060,onNavigate:navigate,onPlace307:showPlace307,onError:notify,onEditingChange:editing=>{shell.classList.toggle('au-editing',editing);renderDraftBar060();},onUpload:uploadAsset??(store.uploadAsset?file=>store.uploadAsset(file):null),onRecoveryRead:async id=>{const row=await store.readRecovery(id),url=win.URL.createObjectURL(new Blob([row.raw_json],{type:'application/json;charset=utf-8'})),link=el('a');link.href=url;link.download=`이전자료_${row.source_key.replace(/[^A-Za-z0-9_-]/g,'_')}.json`;link.click();win.setTimeout(()=>win.URL.revokeObjectURL(url),10000);}});
   function render(snapshot){if((state.user?.id??null)!==(snapshot.user?.id??null)){toast.hidden=true;toast.textContent='';win.clearTimeout(toastTimer);}latestSnapshot060=snapshot;if(localIssue066&&localIssue066.owner!==(snapshot.user?.id??null))localIssue066=null;if(drafts060){if(!snapshot.gamePayload||!Object.isFrozen(snapshot.gamePayload)||observedDraftSnapshot!==snapshot){drafts060.observe(snapshot);observedDraftSnapshot=snapshot;}state={...drafts060.overlay(snapshot,{shareUntouched:true}),manualSave060:true,manualDrafts060:drafts060.summary(),canonicalEntities068:snapshot.entities??snapshot.bootstrap?.authoring?.entities??[]};}else state=snapshot;if(localIssue066&&manualSet060.has(localIssue066.entityType)&&!state.manualDrafts060?.items.some(item=>item.type===localIssue066.entityType&&item.id===localIssue066.entityId))localIssue066=null;state={...state,localValidation066:localIssue066};saveStatus.textContent=saveLabel039(state);saveStatus.dataset.state=state.error||localIssue066?'error':state.pending?'saving':state.manualDrafts060?.dirtyCount?'draft':'saved';authButton.textContent=state.user?'로그아웃':'로그인';authButton.title=state.user?.email??'편집 계정으로 로그인';notice.replaceChildren();notice.hidden=true;renderDraftBar060();renderRestore170();
     renderSync083();renderNotice066();
     nav307.sync(route.section);shell.dataset.section=route.section;for(const b of records307)b.setAttribute('aria-current',b.dataset.section===route.section?'page':'false');
@@ -252,19 +253,10 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     content.setAttribute('aria-busy','false');
     // Public snapshots omit private deck rows. Keep a direct link intact across login.
     if(route.section==='decks'&&!state.canEdit&&!entities039(state).some(row=>row.entity_type==='deck'&&!row.deleted)){
-      content.replaceChildren(el('h2','덱 만들기'),el('p',state.user?'덱을 보려면 편집 권한이 있는 계정으로 로그인해 주세요.':'로그인하면 기존 덱과 연결된 캐릭터, 특성, 배치를 확인할 수 있습니다.','au-empty'));
+      content.replaceChildren(el('h1','덱'),el('p',state.user?'덱을 보려면 편집 권한이 있는 계정으로 로그인해 주세요.':'로그인하면 기존 덱과 연결된 캐릭터, 특성, 배치를 확인할 수 있습니다.','au-empty'));
       return;
     }
     if(!state.canEdit){notice.hidden=false;notice.append(el('p','저장된 자료를 보고 있습니다. 편집하려면 로그인해 주세요.'));}
-    if(route.section==='decks'&&route.deck){
-      if(entities039(state).some(row=>row.entity_type==='deck'&&row.entity_id===route.deck&&!row.deleted))panels.selectDeck(route.deck);
-      else{
-        const url=new URL(win.location.href);
-        url.searchParams.delete('deck');
-        win.history.replaceState?.(null,'',url.pathname+url.search+url.hash);
-        route={...route,deck:null};
-      }
-    }
     if(wanted307&&(panels.openPlace307(route.section,wanted307,state)||state.canEdit))wanted307=null;
     const catalog=state.bootstrap.catalog??state.gamePayload?.catalog??state.bootstrap.game?.catalog;
     const readOnlyCatalog=catalog&&Object.isFrozen(catalog)?catalog:null;
@@ -274,16 +266,16 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     if(lastFrozenEntities276!==frozenRows||signature!==lastContentSignature||readOnlyCatalog!==lastReadOnlyCatalog){lastFrozenEntities276=frozenRows;lastContentSignature=signature;lastReadOnlyCatalog=readOnlyCatalog;panels.render(route.section,content,state,{force:forceRenderNext});forceRenderNext=false;}
     if(route.card&&lastCardHash!==route.card){const card=normalizeCatalog039(state).find(c=>String(c.slot??c.legacy_slot)===route.card);if(card){lastCardHash=route.card;panels.openCard(card);}}
   }
-  const unsubscribe=store.subscribe(render,{readOnlyGame:true,readOnlyEntities:true});const pop=()=>prepareNavigation068(()=>{
+  const unsubscribe=store.subscribe(render,{readOnlyGame:true,readOnlyEntities:true});const pop=()=>{
     const from=route.section,left=place307,url=new URL(win.location.href);scroll307.remember(from,left);
     route=route039(url);place307=readPlace307(url,route.section);wanted307=place307;const moved=route.section!==from||!samePlace307(from,left,place307);
     if(route.section==='cards')panels.restoreCatalog170(catalogUrl170.read());lastContentSignature='';forceRenderNext=true;render(readView039());
     if(route.section!==from)view.focus?.({preventScroll:true});if(moved)scroll307.show(route.section,place307);
-  });
+  };
   // The browser restores a position before the DB rows are drawn; the editor puts the page back itself.
   const restoration307=win.history?.scrollRestoration;if(restoration307)win.history.scrollRestoration='manual';
   win.addEventListener('popstate',pop);win.addEventListener('hashchange',pop);
-  const beforeUnload060=event=>{if(drafts060?.summary().dirtyCount||localDeckSetup068?.hasLocal){event.preventDefault?.();event.returnValue='';}};if(manualSave)win.addEventListener('beforeunload',beforeUnload060);
+  const beforeUnload060=event=>{if(drafts060?.summary().dirtyCount){event.preventDefault?.();event.returnValue='';}};if(manualSave)win.addEventListener('beforeunload',beforeUnload060);
   const saveShortcut083=event=>{if(!manualSave||event.isComposing||event.altKey||!(event.ctrlKey||event.metaKey)||String(event.key).toLowerCase()!=='s')return;event.preventDefault?.();if(state.canEdit&&!saveAll060.disabled)Promise.resolve(saveDrafts060()).catch(notify);};
   if(manualSave)win.addEventListener('keydown',saveShortcut083);
   const undoShortcut170=event=>{if(!manualSave||event.isComposing||event.altKey||event.shiftKey||!(event.ctrlKey||event.metaKey)||String(event.key).toLowerCase()!=='z')return;const target=event.target??doc.activeElement;if(editableControl041(target)||target?.isContentEditable===true)return;event.preventDefault?.();if(state.canEdit&&!undoButton170.disabled)try{undoLast170();}catch(error){notify(error);}};

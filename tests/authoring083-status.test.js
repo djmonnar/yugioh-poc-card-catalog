@@ -13,6 +13,6 @@ test('one card edited across four editors is described as one card and still rem
 test('read confirmation cannot invent a save timestamp and checking does not replace a prior confirmed save',()=>{
  assert.equal(syncDetail083({}),'');
  assert.doesNotMatch(syncDetail083({sync083:{checkedAt:Date.now()}}),/최근 저장/);
- assert.match(syncDetail083({sync083:{checking:true,checkedAt:Date.now(),savedAt:Date.now()}}),/^최신 내용 확인 중… · 최근 저장/);
+ assert.match(syncDetail083({sync083:{checking:true,checkedAt:Date.now(),savedAt:Date.now()}}),/^최신 내용 확인 중…, 최근 저장/);
  assert.equal(syncDetail083({sync083:{checkedAt:NaN,savedAt:Infinity}}),'');
 });

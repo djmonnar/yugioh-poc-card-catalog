@@ -1,5 +1,4 @@
-import {routeLabel071} from './authoring071-route-model.js?v=20261103-071';
-import {fieldLabel307,operationLabel307,paramLabel307,typeLabel307} from './studio307-labels.js';
+import {fieldLabel307,operationLabel307,paramLabel307,roleName307,typeLabel307} from './studio307-labels.js';
 import {cardNamer307,contentTitle307,valueText307} from './studio307-values.js';
 
 const controls=new WeakMap();
@@ -42,18 +41,18 @@ export function compareRows276({base=[],state={},summary,cards}){
       if(k.startsWith('chapter_role\n'))for(const entry of list(value.entries)){
         const e=entry.encounter;
         if(type==='deck'?entry.deck_id===id:e?.use_shared_skills&&e.shared_character_id===id&&changed.has(e.shared_skill_profile_id??null))
-          targets.push(routeLabel071({content:value})+' · '+(type==='deck'?e?.name||next.deckName(id):next.deckName(entry.deck_id)));
+          targets.push(roleName307(value)+' '+(type==='deck'?e?.name||next.deckName(id):next.deckName(entry.deck_id)));
       }
       if(type==='deck'&&k.startsWith('starter_list\n'))for(const entry of list(value.entries))
-        if(entry.deck_id===id)targets.push('시작 덱 · '+entry.name);
+        if(entry.deck_id===id)targets.push('시작 덱 '+entry.name);
     }
     return targets.length?'연결된 편성 '+targets.length+'곳\n'+targets.slice(0,4).join('\n')+(targets.length>4?' 외 '+(targets.length-4)+'곳':''):'';
   }
   return items.map(item=>{
     const {type,id}=item,k=key(type,id),from=before.get(k)??{},to=after.get(k)??{},changes=[];
-    const name=type==='chapter_role'?routeLabel071({content:after.get(k)??from}):type.startsWith('card_')?next.card(id):contentTitle307(to,type)||contentTitle307(from,type);
+    const name=type==='chapter_role'?roleName307(after.get(k)??from,id):type.startsWith('card_')?next.card(id):contentTitle307(to,type)||contentTitle307(from,type);
     const action=['delete','create'].includes(item.operation)?operationLabel307(item.operation):'';
-    const heading=[typeLabel307(type),name,action].filter(Boolean).join(' · ');
+    const heading=[typeLabel307(type),name,action].filter(Boolean).join(' ');
     const field=prop=>fieldLabel307(prop,type);
     function line(label,previous,current){changes.push({label,previous,current});}
     const keys=item.operation==='delete'?Object.keys(from):Object.keys(item.fields??to);
@@ -65,7 +64,7 @@ export function compareRows276({base=[],state={},summary,cards}){
         const counts=rows=>new Map(list(rows).map(row=>[row.source_id,row.count]));
         const left=counts(a),right=counts(b);
         for(const id of new Set([...left.keys(),...right.keys()])){
-          if(left.get(id)!==right.get(id))line(field(prop)+' · '+next.card(id),(left.get(id)??0)+'장',(right.get(id)??0)+'장');
+          if(left.get(id)!==right.get(id))line(field(prop)+' '+next.card(id),(left.get(id)??0)+'장',(right.get(id)??0)+'장');
         }
         if(start===changes.length)line(field(prop)+' 순서',[...left.keys()].map(old.card).join(', ')||'없음',[...right.keys()].map(next.card).join(', ')||'없음');
       }else if(prop==='skill_profiles'||prop==='entries'&&['chapter_role','starter_list'].includes(type)){
@@ -93,10 +92,9 @@ export function compareRows276({base=[],state={},summary,cards}){
 }
 
 function draw(view){
-  const {el,hasLocal}=view.options,sections=compareRows276(view.options);
+  const {el}=view.options,sections=compareRows276(view.options);
   const position=view.content.scrollTop;
   view.content.replaceChildren();
-  if(hasLocal)view.content.append(el('p','편집 중인 배치는 배치 설정에서 확인해 주세요. 아래에는 초안으로 등록한 변경만 표시됩니다.'));
   for(const {heading,changes,related,conflict} of sections){
     const section=el('section');
     section.append(el('h3',heading));

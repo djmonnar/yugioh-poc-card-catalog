@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
 import {AuthoringStore039} from '../authoring039-store.js';
 import {createPreviewClient170} from '../authoring170-preview.js';
-import {deckOptions041,deckReadiness041} from '../authoring041-decks.js';
+import {deckChecker041,deckReadiness041} from '../authoring041-decks.js';
 import {createAuthoringCache256} from '../authoring256-cache.js';
 
 const render={readOnlyGame:true,readOnlyEntities:true};
@@ -50,23 +50,21 @@ test('read-only editor projections reuse frozen data and isolate pending edits a
   assert.equal(store.snapshot(render).canEdit,false);
 });
 
-test('one deck list shares card indexes, recomputes changed alias limits and keeps duplicate labels distinct',()=>{
+test('one deck list shares card indexes and recomputes changed alias limits',()=>{
   const cards=Array.from({length:20},(_,id)=>({source_id:id+1,identity_key:'card'+id,code:id+101,deck_limit:3}));
   const main=cards.map(({source_id,identity_key})=>({source_id,identity_key,count:1}));
   cards[1].alias=cards[0].code;
   const decks=Array.from({length:25},(_,i)=>deck('d'+i,{main,skills:[{kind:'skill',value:i%2}]}));
   let scans=0;
   const observed=new Proxy(cards,{get(array,key){if(key===Symbol.iterator)scans++;return Reflect.get(array,key);}});
-  const rows=deckOptions041(decks,{cards:observed});
+  const read=()=>{const check=deckChecker041(observed);return decks.map(check);};
+  assert.ok(read().every(ready=>ready.ready));
   assert.equal(scans,1);
-  assert.equal(rows.length,decks.length);
-  assert.equal(new Set(rows.map(row=>row.variant)).size,2);
-  assert.ok(rows.every(row=>row.readiness.ready));
   cards[1].deck_limit=1;
-  const after=deckOptions041(decks,{cards:observed});
+  const after=read();
   assert.equal(scans,2);
-  assert.ok(after.every(row=>!row.readiness.ready));
-  for(const row of after)assert.deepEqual(row.readiness,deckReadiness041(row.entity,cards));
+  assert.ok(after.every(ready=>!ready.ready));
+  for(const [index,ready] of after.entries())assert.deepEqual(ready,deckReadiness041(decks[index],cards));
 });
 
 test('an acknowledged revision goes straight to an authorized parts request',async t=>{

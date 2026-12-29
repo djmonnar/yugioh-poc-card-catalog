@@ -1,5 +1,5 @@
 import {sharedTraitSource203} from './authoring203-trait-summary.js';
-import {planEnemyRoutes071,routeLabel071} from './authoring071-route-model.js?v=20261103-071';
+import {roleName307} from './studio307-labels.js';
 
 export function studioIndex276(entities,characters){
   const decks=new Map(), roles=[],usage=new Map(),shared=new Map(),missing=[],starters=new Set();
@@ -12,7 +12,7 @@ export function studioIndex276(entities,characters){
   const profiles=new Set(characters.map(c=>c.profile_id));
   for(const role of roles)for(const entry of role.content.entries??[]){
     const id=entry.deck_id, enc=entry.encounter??{}, source=sharedTraitSource203(enc,characters);
-    const name=enc.name||decks.get(id)?.content.deck_name||id, label=routeLabel071(role)+' · '+name;
+    const name=enc.name||decks.get(id)?.content.deck_name||id, label=roleName307(role.content)+' '+name;
     if(!usage.has(id))usage.set(id,[]);
     const reason=!decks.has(id)?'덱 연결 없음':source?.missing||
       (characters.length&&enc.profile_id&&!profiles.has(enc.profile_id)?'캐릭터 확인 필요':'');
@@ -58,25 +58,6 @@ export function personalSkills276(enc,characters,form){
   return {...fields,skills:[...out.values()]};
 }
 
-export function planBulk276(entities,ids,roleId,fields,makeEncounter,makeId){
-  const role=entities.find(r=>!r.deleted&&r.entity_type==='chapter_role'&&r.entity_id===roleId);
-  if(!role||!ids.length)throw Error('구역과 덱을 선택해 주세요.');
-  let live=role,created=0,updated=0;
-  for(const deckId of new Set(ids)){
-    const deck=entities.find(r=>!r.deleted&&r.entity_type==='deck'&&r.entity_id===deckId);
-    if(!deck)throw Error('선택한 덱을 다시 확인해 주세요.');
-    const rows=live.content.entries.filter(e=>e.deck_id===deckId);
-    const targets=rows.length?rows.map(e=>({roleId,entryId:e.entry_id,encounter:fields})):
-      [{roleId,entryId:makeId(),create:true,encounter:{...makeEncounter(deck),...fields}}];
-    const plan=planEnemyRoutes071({entities:entities.map(e=>e===role?live:e),deckId,targets});
-    if(plan.changes.length){
-      live={...live,content:{...live.content,...plan.changes[0].fields}};
-      if(rows.length)updated+=rows.length;else created++;
-    }
-  }
-  return {created,updated,changes:live===role?[]:[{type:'chapter_role',id:roleId,fields:{entries:live.content.entries}}]};
-}
-
 export function duplicateRoutes276(index,sourceId,newId,newName,withSkills,makeId){
   const changes=[];
   for(const role of index.roles){
@@ -90,7 +71,7 @@ export function duplicateRoutes276(index,sourceId,newId,newName,withSkills,makeI
       copies.push(copy);
     }
     if(!copies.length)continue;
-    if(original.length+copies.length>100)throw Error(routeLabel071(role)+'에 배치할 자리가 부족합니다.');
+    if(original.length+copies.length>100)throw Error(roleName307(role.content)+'에 배치할 자리가 부족합니다.');
     changes.push({type:'chapter_role',id:role.entity_id,fields:{entries:[...original,...copies]}});
   }
   return changes;

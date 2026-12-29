@@ -104,6 +104,12 @@ export function historyDate170(value){
   return new Date(time).toLocaleString('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 }
 
+// What changed leads the line; which ones and which fields follow it.
+function historyLine307(el,[what,...facts]){
+  const line=el('li');line.append(el('b',what));for(const fact of facts)if(fact)line.append(el('span',fact));
+  return line;
+}
+
 // Panel rendering is self-contained so a store refresh never re-fetches.
 export function renderHistoryPanel170({host,doc,el,button,source,onShowCards=null,db=null,text=()=>valueText307()}){
   host.append(el('h1','변경 이력'),el('p','웹 DB의 공개 게임 자료를 한 시간마다 기록한 내용입니다. 읽기 전용이며 DB를 바꾸지 않습니다.','au-lead'));
@@ -116,13 +122,13 @@ export function renderHistoryPanel170({host,doc,el,button,source,onShowCards=nul
   function draw(result){
     list.replaceChildren();
     if(!result?.ok){status.textContent=`${result?.message??'변경 기록을 불러오지 못했습니다.'} 제작소 편집에는 영향이 없습니다.`;return;}
-    status.textContent=`${result.stale?`${result.message} 이전에 받은 기록을 보여 줍니다. · `:''}최근 기록 ${result.commits.length.toLocaleString('ko-KR')}개`;
+    status.textContent=`${result.stale?`${result.message} 이전에 받은 기록을 보여 줍니다. `:''}최근 기록 ${result.commits.length.toLocaleString('ko-KR')}개`;
     if(!result.commits.length){list.append(el('p','아직 기록이 없습니다.','au-empty'));return;}
     for(const commit of result.commits){
       const item=el('article',null,'au-panel au-history-item170'),head=el('div',null,'au-history-head170');head.append(el('h2',commit.title));
-      const when=historyDate170(commit.date);if(when)head.append(el('small',`${when} · ${commit.short}`));item.append(head);
+      const when=historyDate170(commit.date);if(when)head.append(el('small',when));item.append(head);
       const sections=commit.sections.filter(row=>row.section!=='revision'&&!(row.label===row.section&&/^game(\/|$)/.test(row.section)));
-      if(sections.length){const ul=el('ul',null,'au-history-sections170');for(const row of sections)ul.append(el('li',`${sectionLabel307(row.section,row.label)} · ${row.parts.map(part=>`${part.kind} ${part.count.toLocaleString('ko-KR')}`).join(', ')}`));item.append(ul);}
+      if(sections.length){const ul=el('ul',null,'au-history-sections170');for(const row of sections)ul.append(historyLine307(el,[sectionLabel307(row.section,row.label),row.parts.map(part=>`${part.kind} ${part.count.toLocaleString('ko-KR')}`).join(', ')]));item.append(ul);}
       else item.append(el('p','개정 번호와 공통 설정만 바뀌었습니다.','au-hint'));
       const actions=el('div',null,'au-history-actions170');
       if(commit.url){const link=el('a','커밋 보기');link.href=commit.url;link.target='_blank';link.rel='noopener noreferrer';actions.append(link);}
@@ -150,9 +156,9 @@ export function describeDbHistoryRow171(row,{text=valueText307()}={}){
     for(const item of items){const key=`${item?.entity_type}|${item?.operation}`,group=groups.get(key)??{type:item?.entity_type,operation:item?.operation,ids:[],fields:new Set()};group.ids.push(String(item?.entity_id??''));for(const field of Array.isArray(item?.fields)?item.fields:[])group.fields.add(fieldLabel307(String(field),item?.entity_type));groups.set(key,group);}
     for(const group of groups.values()){
       const names=[...new Set(group.ids.map(id=>text.name(group.type,id)).filter(Boolean))],shown=names.slice(0,6).join(', ')+(names.length>6?` 외 ${(names.length-6).toLocaleString('ko-KR')}개`:'');
-      lines.push([`${typeLabel307(group.type)} ${operationLabel307(group.operation)}${group.ids.length>1?` ${group.ids.length.toLocaleString('ko-KR')}개`:''}`,shown,[...group.fields].join(', ')].filter(Boolean).join(' · '));
+      lines.push([`${typeLabel307(group.type)} ${operationLabel307(group.operation)}${group.ids.length>1?` ${group.ids.length.toLocaleString('ko-KR')}개`:''}`,shown,[...group.fields].join(', ')]);
     }
-  } else lines.push('관리 작업으로 반영');
+  } else lines.push(['관리 작업으로 반영']);
   return {revision:Number.isSafeInteger(revision)?revision:null,title:Number.isSafeInteger(revision)?`개정 ${revision.toLocaleString('ko-KR')}`:'개정 번호 없음',when:historyDate170(row?.created_at),who,lines};
 }
 // One saved revision, item by item: what it was and which value each field got.
@@ -173,8 +179,8 @@ export function renderDbHistory171({host,el,button,db,pageSize=50,text=()=>value
   let oldest=null,count=0;
   function drawRow(row,writer){
     const info=describeDbHistoryRow171(row,{text:writer}),item=el('article',null,'au-history-item170'),head=el('div',null,'au-history-head170');
-    head.append(el('h3',info.title),el('small',[info.when,info.who].filter(Boolean).join(' · ')));item.append(head);
-    const ul=el('ul',null,'au-history-sections170');for(const line of info.lines)ul.append(el('li',line));item.append(ul);
+    head.append(el('h3',info.title),el('small',[info.when,info.who].filter(Boolean).join(', ')));item.append(head);
+    const ul=el('ul',null,'au-history-sections170');for(const line of info.lines)ul.append(historyLine307(el,line));item.append(ul);
     if(info.revision!==null&&db.detail){
       const saved=el('div',null,'s307-saved');saved.hidden=true;
       const toggle=button('저장 내용 보기',async()=>{

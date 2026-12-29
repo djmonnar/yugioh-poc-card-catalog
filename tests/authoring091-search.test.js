@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {CARD_SORTS091,sortCards091,cardFiltersMatch091,cardQueryMatches091,cardQueryTokens091} from '../authoring091-search.js';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
-import {Document041,fixture041,field041,button041,named041,filters307,filter307} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filters307,filter307,poolCards307,poolDeck307} from './authoring041-test-dom.js';
 
 function current(){const state=fixture041();for(const v of ['049','053','067','081','084','088','090'])state.bootstrap.catalog.cards.push(...JSON.parse(fs.readFileSync(new URL('../data/native-expansion'+v+'.json',import.meta.url),'utf8')).cards.map(c=>({...c,source_id:c.sourceId,web_slot:c.slot,native_type:c.type,type_name:c.typeName,stock:true,draw_enabled:true})));return state;}
 const rows=normalizeCatalog039(current());
-function mounted(t,section,state=current()){const before=JSON.stringify(state),document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);const panel=createAuthoringPanels039({document,onChange:(...a)=>writes.push(a),onError:e=>{throw e;}});panel.render(section,root,state);t.after(()=>panel.destroy());return{state,before,document,root,writes};}
+function mounted(t,section,state=current()){const before=JSON.stringify(state),document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);const panel=createAuthoringPanels039({document,onChange:(...a)=>writes.push(a),onError:e=>{throw e;}});poolDeck307(panel,section,state);panel.render(section,root,state);t.after(()=>panel.destroy());return{state,before,document,root,writes};}
 function choose(m,label,value){const control=field041(m.root,label);assert(control,label);control.value=value;control.fire('change');return control;}
-const names=m=>m.root.querySelector('.au-catalog-results').querySelectorAll('.au-card-tile').map(tile=>tile.querySelector('strong').textContent);
+const names=m=>poolCards307(m.root).map(tile=>tile.querySelector('strong').textContent);
 const monster=c=>Boolean(c.native_type&1);
 test('091 actual1693 cards: all10 sorts preserve identity and put missing stats last in both directions',()=>{
  assert.equal(rows.length,1693);const before=JSON.stringify(rows);

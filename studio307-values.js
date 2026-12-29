@@ -73,7 +73,7 @@ export function valueText307({find=()=>null,characters=[],cardName=()=>null,defi
   function placement(entry,role){
     if(!entry)return '미배치';
     const encounter=entry.encounter??{},{label,stats,effective}=encounterPreview276(encounter,{content:role},people),source=sharedTraitSource203(encounter,people);
-    return [deckName(entry.deck_id),label===encounter.name?label:[encounter.name,label].filter(Boolean).join(' · '),stats,entry.weight!=null?`${fieldLabel307('weight')} ${number(entry.weight)}`:'',
+    return [deckName(entry.deck_id),label===encounter.name?label:[encounter.name,label].filter(Boolean).join(' '),stats,entry.weight!=null?`${fieldLabel307('weight')} ${number(entry.weight)}`:'',
       source?.missing||source?.profileName,skills(effective.skills)].filter(Boolean).join('\n');
   }
   function starter(entry){

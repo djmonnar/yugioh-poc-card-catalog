@@ -36,7 +36,7 @@ test('307 a place reopens on the tab it was left on, and pressing it again goes 
 });
 
 test('307 the header menu opens the records and closes again; leaving by the menu keeps drafts',async t=>{
-  const m=await studio307(t,{search:'?section=characters'}),menu=m.root.querySelector('.s307-menu'),toggle=m.root.querySelector('.s307-menu-toggle');
+  const seed=await seed307(),m=await studio307(t,{seed,search:'?section=characters&item='+seed.rows.find(row=>row.entity_type==='character').entity_id}),menu=m.root.querySelector('.s307-menu'),toggle=m.root.querySelector('.s307-menu-toggle');
   const name=field041(m.root,'이름');name.value='이름 초안';name.fire('input');await flush307();assert.equal(bar307(m).hidden,false);
   toggle.click();assert.equal(menu.dataset.open,'true');assert.equal(toggle.getAttribute('aria-expanded'),'true');
   m.document.body.fire('pointerdown');assert.equal(menu.dataset.open,'false');

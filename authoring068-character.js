@@ -11,10 +11,10 @@ export function traitChoices068(value,characters){
   if(character){
     const base=character.profile?.skills??[],profiles=character.profile?.skill_profiles??[],counts=new Map();
     for(const profile of profiles)counts.set(profile.name,(counts.get(profile.name)??0)+1);
-    if(base.length||current===token(character.id))choices.push({value:token(character.id),label:`기본 특성 · ${base.length}개`});
-    const seen=new Map();for(const p of profiles){const n=(seen.get(p.name)??0)+1;seen.set(p.name,n);choices.push({value:token(character.id,p.profile_id),label:`${p.name}${counts.get(p.name)>1?` (${n})`:''} · ${(p.skills??[]).length}개`});}
+    if(base.length||current===token(character.id))choices.push({value:token(character.id),label:`기본 특성 (${base.length}개)`});
+    const seen=new Map();for(const p of profiles){const n=(seen.get(p.name)??0)+1;seen.set(p.name,n);choices.push({value:token(character.id,p.profile_id),label:`${p.name}${counts.get(p.name)>1?` ${n}`:''} (${(p.skills??[]).length}개)`});}
   }
-  if(current&&!choices.some(c=>c.value===current)){const linked=characters.find(c=>c.id===value.shared_character_id),profile=linked?.profile?.skill_profiles?.find(p=>p.profile_id===value.shared_skill_profile_id);choices.push({value:current,label:`현재 연결 유지 · ${linked?.profile?.name??'기존 캐릭터'} · ${profile?.name??'기본 특성'}`});}
+  if(current&&!choices.some(c=>c.value===current)){const linked=characters.find(c=>c.id===value.shared_character_id),profile=linked?.profile?.skill_profiles?.find(p=>p.profile_id===value.shared_skill_profile_id);choices.push({value:current,label:`지금 연결 (${linked?.profile?.name??'기존 캐릭터'} ${profile?.name??'기본 특성'})`});}
   return {choices,current,character};
 }
 export function changeTrait068(value,characterId=null){

@@ -18,7 +18,7 @@ test('character selection preserves distinct character identities sharing one pr
 
 test('optional traits expose actual profiles and disambiguate duplicate display names',()=>{
  const value={profile_id:'leon',use_shared_skills:false};const result=traitChoices068(value,characters);
- assert.deepEqual(result.choices.map(row=>row.label),['사용 안 함','황야 (1) · 1개','황야 (2) · 1개']);
+ assert.deepEqual(result.choices.map(row=>row.label),['사용 안 함','황야 1 (1개)','황야 2 (1개)']);
  assert.deepEqual(changeTrait068(result.choices[2].value),{shared_character_id:'leon',shared_skill_profile_id:'two',use_shared_skills:true});
  assert.deepEqual(changeTrait068(''),{shared_character_id:null,shared_skill_profile_id:null,use_shared_skills:false});
  assert.equal(traitChoices068({profile_id:'yugi',use_shared_skills:false},characters).choices.length,1);
@@ -26,15 +26,15 @@ test('optional traits expose actual profiles and disambiguate duplicate display 
 
 test('viewing an intentional cross-character trait link preserves its exact reference',()=>{
  const value={profile_id:'yugi',shared_character_id:'leon',shared_skill_profile_id:'two',use_shared_skills:true},before=structuredClone(value),result=traitChoices068(value,characters);
- assert.equal(result.choices.at(-1).label,'현재 연결 유지 · 레온 · 황야');
+ assert.equal(result.choices.at(-1).label,'지금 연결 (레온 황야)');
  assert.deepEqual(changeTrait068(result.current),{shared_character_id:'leon',shared_skill_profile_id:'two',use_shared_skills:true});assert.deepEqual(value,before);
 });
 
 const item=(type,id,content={})=>({type,id,content}),entity=(entity_type,entity_id,content)=>({entity_type,entity_id,content});
-test('deck save includes removals, every dirty destination and new deck dependencies while leaving unrelated drafts',()=>{
- const items=[item('deck','selected'),item('chapter_role','1:battle',{entries:[]}),item('chapter_role','2:boss',{entries:[{deck_id:'selected'},{deck_id:'new-deck'},{deck_id:'other'}]}),{...item('deck','new-deck'),operation:'create'},item('deck','other'),item('character','leon')];
- const canonical={entities:[entity('chapter_role','1:battle',{entries:[{deck_id:'selected'}]})]};
- assert.deepEqual(draftScope068({scope:{deckSetup068:'selected'},items,canonical}),items.slice(0,4).map(({type,id})=>({type,id})));
+test('a save takes every draft; one that names a thing takes also the new deck and the character it leans on',()=>{
+ const linked={encounter:{shared_character_id:'leon',shared_skill_profile_id:'one',use_shared_skills:true}},items=[item('character','leon'),item('character','yugi-a'),{...item('deck','new-deck'),operation:'create'},item('deck','other'),item('chapter_role','2:boss',{entries:[{deck_id:'new-deck',...linked},{deck_id:'other',encounter:{shared_character_id:'yugi-a',shared_skill_profile_id:null,use_shared_skills:false}}]})];
+ assert.deepEqual(draftScope068({items}),items.map(({type,id})=>({type,id})));
+ assert.deepEqual(draftScope068({scope:{id:'2:boss',types:['chapter_role']},items}).map(row=>row.id),['leon','new-deck','2:boss'],'a character that only gives its picture stays out');
 });
 
 test('chapter Save automatically includes its unsaved referenced deck without changing other scopes',()=>{

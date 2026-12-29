@@ -21,12 +21,12 @@ test('a studio save lists who changed which items and fields', () => {
   assert.equal(info.revision,876);
   assert.equal(info.title,'개정 876');
   assert.equal(info.who,'editor@example.invalid');
-  assert.deepEqual(info.lines,['덱 수정 2개 · 용의 숨결, 기계 군단 보스용 · 메인 덱, 이름','유물 수정 · 재생의 앙크 · 설명, 효과 수치']);
+  assert.deepEqual(info.lines,[['덱 수정 2개','용의 숨결, 기계 군단 보스용','메인 덱, 이름'],['유물 수정','재생의 앙크','설명, 효과 수치']]);
   const management=describeDbHistoryRow171({revision:877,actor:null,kind:'management-additive-websync161',items:[]});
   assert.equal(management.who,'작성자 기록 없음');
-  assert.deepEqual(management.lines,['관리 작업으로 반영']);
+  assert.deepEqual(management.lines,[['관리 작업으로 반영']]);
   const many=describeDbHistoryRow171({revision:5,kind:'studio',items:Array.from({length:8},(_,i)=>({entity_type:'card_display',entity_id:String(i),operation:'patch',fields:['name']}))},{text});
-  assert.deepEqual(many.lines,['카드 정보 수정 8개 · 시험 카드 0, 시험 카드 1, 시험 카드 2, 시험 카드 3, 시험 카드 4, 시험 카드 5 외 2개 · 이름']);
+  assert.deepEqual(many.lines,[['카드 정보 수정 8개','시험 카드 0, 시험 카드 1, 시험 카드 2, 시험 카드 3, 시험 카드 4, 시험 카드 5 외 2개','이름']]);
 });
 test('one saved revision reads as Korean fields and values, never as stored JSON', () => {
   const saved=savedChanges307({changes:[

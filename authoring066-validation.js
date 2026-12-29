@@ -139,8 +139,9 @@ export function validateAuthoringChange066(snapshot,type,id,fields,{operation='p
     check(Array.isArray(config.traits)&&config.traits.every(trait=>object(trait)&&trait.kind!=='lp_bonus'),keys,'시작 특성의 종류를 확인해 주세요.');
     validateSkills(config.traits,true,keys,true);
   }
+  if(type==='chapter_role'){const numbers=(content.entries??[]).map(entry=>entry.entry_id).filter(Boolean);check(new Set(numbers).size===numbers.length,['entries'],'같은 번호의 배치가 중복되어 있습니다. 구역 자료를 확인해 주세요.');}
   if(type==='chapter_role')for(const entry of content.entries??[])if(entry.encounter){
     try{validateSkills(entry.encounter.skills??[],false,['entries']);}
-    catch(error){if(error.authoringIssue066){error.message=`${entry.encounter.name||'편성된 상대'} · ${error.message}`;error.authoringIssue066={...error.authoringIssue066,entryId:entry.entry_id,message:error.message};}throw error;}
+    catch(error){if(error.authoringIssue066){error.message=`${entry.encounter.name||'편성된 상대'}: ${error.message}`;error.authoringIssue066={...error.authoringIssue066,entryId:entry.entry_id,message:error.message};}throw error;}
   }
 }

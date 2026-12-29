@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049,catalogAdditionMatches049,sortCatalogRegistered049} from '../authoring049-recent.js';
-import {Document041,fixture041,field041,button041,named041,filters307,filter307} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filters307,filter307,poolCards307,poolDeck307} from './authoring041-test-dom.js';
 
 const expansion=JSON.parse(fs.readFileSync(new URL('../data/native-expansion049.json',import.meta.url),'utf8')).cards;
 function state049(){
@@ -16,10 +16,10 @@ function state049(){
 }
 function mounted(t,{section='cards',state=state049()}={}){
   const document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);
-  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args),onError:error=>{throw error;}});panels.render(section,root,state);t.after(()=>panels.destroy());
+  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args),onError:error=>{throw error;}});poolDeck307(panels,section,state);panels.render(section,root,state);t.after(()=>panels.destroy());
   return {document,root,state,panels,writes,section,search:field041(root,'카드 검색')};
 }
-const tiles=m=>m.root.querySelector('.au-catalog-results').querySelectorAll('.au-card-tile');
+const tiles=m=>poolCards307(m.root);
 const firstName=m=>tiles(m)[0]?.querySelector('strong').textContent;
 const summary=m=>m.root.querySelector('.au-card-results-summary').textContent;
 const expectedNewest=m=>sortCatalogRegistered049(normalizeCatalog039(m.state))[0].name_ko;
@@ -52,7 +52,7 @@ for(const section of ['cards','decks'])test(`${section}: latest additions are on
   assert.equal(all.getAttribute('aria-pressed'),'true');assert.equal(recent.getAttribute('aria-pressed'),'false');assert.equal(field041(m.root,'카드 정렬').value,'relevance');
   recent.click();assert.equal(all.getAttribute('aria-pressed'),'false');assert.equal(recent.getAttribute('aria-pressed'),'true');assert.equal(field041(m.root,'카드 정렬').value,'registered');
   assert.equal(firstName(m),expectedNewest(m));assert.match(summary(m),/^75종/);assert.equal(tiles(m).length,24);
-  assert.equal(field041(m.root,'추가 묶음').selectedOptions[0].textContent,'암흑계·젬나이트 추가 (최근) · 75종');assert.equal(m.writes.length,0);
+  assert.equal(field041(m.root,'추가 묶음').selectedOptions[0].textContent,'암흑계·젬나이트 추가 (최근), 75종');assert.equal(m.writes.length,0);
 });
 
 test('latest, previous and all addition batches share the same current catalog',t=>{

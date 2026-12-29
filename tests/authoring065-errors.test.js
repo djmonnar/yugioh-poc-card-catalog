@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {AuthoringStore039,PROJECT039,IDENTITY039} from '../authoring039-store.js';
 import {mountAuthoringShell039} from '../authoring039-shell.js';
-import {Document041,field041,button041,openCharacterTraits041} from './authoring041-test-dom.js';
+import {Document041,field041,button041} from './authoring041-test-dom.js';
+import {addTrait307} from './studio307-kit.js';
 
 // Synthetic editor, content and RPC only. No session, drafts or DB from a user.
 const copy=structuredClone,hash=value=>createHash('sha256').update(value).digest('hex');
@@ -53,6 +54,7 @@ async function reject(m,fields={name:''},error={message:'unified039_validation',
 async function input(m,label,value){const control=field041(m.root,label);assert.ok(control,`Missing ${label}`);control.focus();control.value=String(value);control.fire('input');control.blur();await flush();}
 const footer=m=>m.root.querySelector('.au-manual-save060');
 const save=m=>button041(footer(m),'변경 사항 저장');
+const addTrait=(m,at=0)=>addTrait307({root:m.root,sheet:()=>m.document.querySelectorAll('.s307-sheet').filter(node=>node.open).at(-1)},'lp_bonus',m.root,at);
 
 test('a rejected character write reports its fields and a recoverable error instead of waiting for completion',async t=>{
  const m=await harness(t);await reject(m,{skills:[{kind:'lp_bonus',value:9000}]});
@@ -65,7 +67,7 @@ test('a rejected character write reports its fields and a recoverable error inst
 
 test('the error action opens the affected character even when another editing section is active',async t=>{
  const m=await harness(t);await reject(m,{name:''});button041(m.root.querySelector('.au-notice'),'수정할 항목 열기').click();await flush();
- assert.equal(new URL(m.window.location.href).searchParams.get('section'),'characters');assert.equal(field041(m.root,'캐릭터 선택').value,'weevil');
+ assert.equal(new URL(m.window.location.href).searchParams.get('section'),'characters');assert.equal(new URL(m.window.location.href).searchParams.get('item'),'weevil');assert.equal(m.root.querySelector('.s307-detail').getAttribute('aria-label'),'이름 없는 캐릭터');
  assert.equal(field041(m.root,'이름').value,'');assert.equal(m.remote.writes.length,1);assert.equal(m.remote.revision,1);
 });
 
@@ -94,7 +96,7 @@ test('returning a rejected request to a draft keeps input until a later explicit
  await until(()=>!m.shell.drafts060.summary().saving,'Rejected request no longer counts as an in-flight save');
  assert.equal(m.store.queue.length,0);assert.equal(m.store.phase,'ready');assert.equal(m.remote.writes.length,1);assert.equal(m.remote.revision,1);
  const draft=m.shell.drafts060.summary().items.find(item=>item.type==='character'&&item.id==='weevil');assert.ok(draft);assert.equal(draft.content.name,'');assert.equal(m.shell.drafts060.summary().dirtyCount,1);
- assert.equal(new URL(m.window.location.href).searchParams.get('section'),'characters');assert.equal(field041(m.root,'캐릭터 선택').value,'weevil');
+ assert.equal(new URL(m.window.location.href).searchParams.get('section'),'characters');assert.equal(new URL(m.window.location.href).searchParams.get('item'),'weevil');assert.equal(m.root.querySelector('.s307-detail').getAttribute('aria-label'),'이름 없는 캐릭터');
  await input(m,'이름','수정한 사마준');assert.equal(m.remote.writes.length,1);assert.equal(m.canonical('character','weevil').content.name,'검증 사마준');
  assert.equal(save(m).disabled,false);save(m).click();await flush();await m.store.drain();await until(()=>!m.shell.drafts060.summary().saving,'Corrected save completes');await flush();
  assert.equal(m.remote.writes.length,2);assert.equal(m.canonical('character','weevil').content.name,'수정한 사마준');assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(m.store.queue.length,0);
@@ -123,7 +125,7 @@ test('recovering an old one-sided legacy skill request adds its missing companio
 });
 
 test('a rejection of a manual Save can return to a draft and retain newer local edits',async t=>{
- const m=await harness(t,{section:'characters'});const picker=field041(m.root,'캐릭터 선택');picker.value='weevil';picker.fire('change');await flush();
+ const m=await harness(t,{section:'characters'});m.shell.navigate('characters',{item:'weevil'});await flush();
  await input(m,'이름','처음 보낸 이름');m.remote.rejectOnce={message:'unified039_validation',details:'unknown_validation'};save(m).click();await flush();await m.store.drain();await flush();
  assert.equal(m.store.phase,'invalid');assert.equal(m.shell.drafts060.summary().submittedCount,1);
  await input(m,'이름','보낸 뒤 고친 이름');button041(m.root.querySelector('.au-notice'),'초안으로 돌려 수정').click();await flush();
@@ -159,9 +161,8 @@ test('an uncertain network result never offers draft conversion or changes its r
 });
 
 test('editing a legacy character skill includes its missing companion profile array in one explicit save',async t=>{
- const m=await harness(t,{section:'characters',missingSkills:true});const picker=field041(m.root,'캐릭터 선택');picker.value='weevil';picker.fire('change');await flush();
- openCharacterTraits041(m.root);
- button041(m.root,'특성 추가').click();await flush();assert.equal(m.remote.writes.length,0);
+ const m=await harness(t,{section:'characters',missingSkills:true});m.shell.navigate('characters',{item:'weevil'});await flush();
+ await addTrait(m);await flush();assert.equal(m.remote.writes.length,0);
  const draft=m.shell.drafts060.summary().items.find(item=>item.id==='weevil');assert.ok(draft);assert.deepEqual(draft.fields.skill_profiles,[]);assert.deepEqual(draft.fields.skills,[{kind:'lp_bonus',value:100}]);
  save(m).click();await flush();await m.store.drain();await until(()=>!m.shell.drafts060.summary().saving,'Legacy skills save completes');
  assert.equal(m.remote.writes.length,1);const fields=m.remote.writes[0].changes[0].fields;assert.deepEqual(fields.skill_profiles,[]);assert.deepEqual(fields.skills,[{kind:'lp_bonus',value:100}]);
@@ -169,11 +170,10 @@ test('editing a legacy character skill includes its missing companion profile ar
 });
 
 test('editing a legacy character profile includes missing base skills and preserves existing profiles on later changes',async t=>{
- const m=await harness(t,{section:'characters',missingSkills:true});const picker=field041(m.root,'캐릭터 선택');picker.value='weevil';picker.fire('change');await flush();
- openCharacterTraits041(m.root);
+ const m=await harness(t,{section:'characters',missingSkills:true});m.shell.navigate('characters',{item:'weevil'});await flush();
  button041(m.root,'특성 묶음 추가').click();await flush();const draft=m.shell.drafts060.summary().items.find(item=>item.id==='weevil');assert.ok(draft);assert.deepEqual(draft.fields.skills,[]);assert.equal(draft.fields.skill_profiles.length,1);
  const profileId=draft.fields.skill_profiles[0].profile_id;save(m).click();await flush();await m.store.drain();await until(()=>!m.shell.drafts060.summary().saving,'Legacy profile save completes');await flush();
  assert.equal(m.remote.writes.length,1);assert.deepEqual(m.remote.writes[0].changes[0].fields.skills,[]);assert.equal(m.canonical('character','weevil').content.skill_profiles[0].profile_id,profileId);
- button041(m.root,'특성 추가').click();await flush();save(m).click();await flush();await m.store.drain();await until(()=>!m.shell.drafts060.summary().saving,'Subsequent skill save completes');
+ await addTrait(m);await flush();save(m).click();await flush();await m.store.drain();await until(()=>!m.shell.drafts060.summary().saving,'Subsequent skill save completes');
  assert.equal(m.remote.writes.length,2);assert.equal(m.canonical('character','weevil').content.skill_profiles[0].profile_id,profileId);assert.equal(m.canonical('character','weevil').content.skill_profiles.length,1);
 });

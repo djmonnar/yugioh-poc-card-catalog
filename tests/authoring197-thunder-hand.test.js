@@ -19,11 +19,12 @@ import {TRAIT_KINDS196} from '../authoring196-traits.js';
 import {TRAIT_KINDS184, traitKindOffered184, traitHelp184} from '../authoring184-traits.js';
 import {thumbnailUrl170} from '../authoring170-catalog.js';
 import {normalizeBootstrap039, PROJECT039} from '../authoring039-store.js';
-import {changeDeckCard039, createAuthoringPanels039, normalizeCatalog039} from '../authoring039-panels.js';
+import {changeDeckCard039, normalizeCatalog039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
-import {Document041, fixture041, field041, button041} from './authoring041-test-dom.js';
+import {fixture041} from './authoring041-test-dom.js';
+import {opponent307, panels307, offers307, addTrait307, adders307, trait307, help307} from './studio307-kit.js';
 import {routeCandidates} from '../scripts/web-db-history.mjs';
 
 const pack=JSON.parse(readFileSync(new URL('../data/native-expansion197.json',import.meta.url),'utf8'));
@@ -159,18 +160,6 @@ function withTraitsBefore197(state){state.bootstrap.capabilities.trait_form.kind
 function character(state,skills=[],skill_profiles=[]){
   state.entities.push({entity_type:'character',entity_id:CHAR,version:3,state:'saved',issues:[],content:{name:'특성 확인 캐릭터',portrait:'',skills,skill_profiles}});
 }
-function mounted(t,state,section,id){
-  const document=new Document041(),root=document.createElement('main'),writes=[],errors=[];document.body.append(root);
-  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(structuredClone(args)),onError:error=>errors.push(error)});
-  panels.selectEntity065(section,id);if(section==='decks')panels.selectDeck(id);panels.render(section,root,state);t.after(()=>panels.destroy());
-  if(section==='characters')for(const selector of ['.au-character-traits','.au-character-trait-profile'])for(const disclosure of root.querySelectorAll(selector)){disclosure.open=true;disclosure.fire('toggle',{bubbles:false});}
-  return {root,writes,errors,panels};
-}
-const open=disclosure=>{disclosure.open=true;disclosure.fire('toggle',{bubbles:false});};
-const tick=()=>new Promise(resolve=>setImmediate(resolve));
-const addSelects=root=>root.querySelectorAll('select').filter(node=>node.getAttribute('aria-label')==='추가할 특성');
-const optionKinds=select=>select.options.map(option=>option.value);
-const addButtonFor=select=>select.parentNode.querySelectorAll('button').find(node=>node.textContent==='특성 추가');
 const compiledKinds=state=>state.bootstrap.capabilities.trait_form.kinds.filter(row=>traitKindOffered184(row,false)).map(row=>row.kind);
 
 test('197 trait module: recover traits with Korean labels and help, and the character and starter kind lists',()=>{
@@ -232,46 +221,32 @@ test('197 validation: decks as before, characters take the shared kinds the data
     {entries:[{...first,start_loadout:{lp:4000,gold:0,relic_ids:[],traits:[{kind:'fusion_recover'}]}}]}),/현재 지원하지 않는 특성|원정 시작 설정/);
 });
 
-test('197 deck editor: the add list is every compiled kind as before, with 융합회수 and 의식회수 and their help; adding one writes the typed row',async t=>{
-  const state=withTraits197(fixture041()),deck=state.entities.find(e=>e.entity_type==='deck');deck.content.skills=[];
-  const before=JSON.stringify(state),ui=mounted(t,state,'decks',deck.entity_id),selects=addSelects(ui.root);
-  assert.equal(selects.length,1);const select=selects[0];
-  assert.deepEqual(optionKinds(select),compiledKinds(state),'the deck list follows the compiled flag (shared flags do not matter)');
-  assert.deepEqual(optionKinds(select).slice(-2),TRAIT_KIND_IDS197);
-  assert.deepEqual(select.options.slice(-2).map(option=>option.textContent),['융합회수','의식회수']);
-  select.value='ritual_recover';select.fire('change');
-  const help=ui.root.querySelectorAll('p').filter(node=>node.className.includes('au-trait-help184'));
-  assert(help.some(node=>!node.hidden&&node.textContent===TRAIT_KINDS197[1].help),'help of the selected kind');
-  button041(ui.root,'특성 추가').click();await tick();
+test('197 opponent editor: the add list is every compiled kind, with 융합회수 and 의식회수 and their help; adding one writes the typed row to that opponent only',async t=>{
+  const state=withTraits197(fixture041()),ui=opponent307(t,state),{kinds,close}=offers307(ui);
+  assert.deepEqual(kinds.map(row=>row.kind),compiledKinds(state),'the list follows the compiled flag (shared flags do not matter)');
+  assert.deepEqual(kinds.slice(-2).map(row=>[row.kind,row.label,row.help]),TRAIT_KINDS197.map((row,i)=>[TRAIT_KIND_IDS197[i],['융합회수','의식회수'][i],row.help]));
+  close();await addTrait307(ui,'ritual_recover');
   assert.equal(ui.writes.length,1);const [type,id,fields]=ui.writes[0];
-  assert.equal(type,'deck');assert.equal(id,deck.entity_id);assert.deepEqual(fields,{skills:[typed('ritual_recover')]});
+  assert.deepEqual(ui.written().skills,[typed('ritual_recover')]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  assert.equal(JSON.stringify(state),before);assert.deepEqual(ui.errors,[]);
+  assert.equal(JSON.stringify(state),ui.before);assert.deepEqual(ui.errors,[]);
 });
 
-test('197 deck editor: a saved recover trait shows its label and help with no number field',t=>{
-  const state=withTraits197(fixture041()),deck=state.entities.find(e=>e.entity_type==='deck');deck.content.skills=[typed('fusion_recover')];
-  const ui=mounted(t,state,'decks',deck.entity_id);
-  const legend=ui.root.querySelectorAll('legend').find(node=>node.textContent==='융합회수');
-  assert(legend,'legend');
-  const box=legend.parentNode;
-  assert(box.querySelectorAll('p').some(node=>node.className.includes('au-trait-help184')&&node.textContent===TRAIT_KINDS197[0].help));
-  assert.equal(box.querySelectorAll('input').length,0,'no value, threshold or card field');
+test('197 opponent editor: a saved recover trait shows its label and help with no number field',t=>{
+  const state=withTraits197(fixture041()),ui=opponent307(t,state,{encounter:{skills:[typed('fusion_recover')]}}),row=trait307(ui.root,'융합회수');
+  assert(row);assert.equal(help307(row),TRAIT_KINDS197[0].help);
+  assert.equal(row.querySelectorAll('input').length,0,'no value, threshold or card field');
   assert.deepEqual(ui.errors,[]);
 });
 
 test('197 starter editor offers exactly the starter kinds (not the 184 kinds or union_power the database marks shared) and writes the kind-only shape',async t=>{
   const state=withTraits197(fixture041());state.bootstrap.capabilities.starter_loadout={lp_max:1000000,gold_max:1000000,relics_max:70};
   const starters=state.entities.find(row=>row.entity_type==='starter_list'),first=starters.content.entries[0],others=structuredClone(starters.content.entries.slice(1));
-  const ui=mounted(t,state,'starters',starters.entity_id);
-  const config=()=>ui.root.querySelector('.au-starter-loadout');
-  open(config());
-  const select=field041(config(),'추가할 특성');
-  assert.deepEqual(optionKinds(select),[...STARTER_KINDS197]);
-  for(const kind of ['lp_bonus','union_power','ouija_board','effect_damage_null','reflect_damage_null','first_damage_null'])assert(!optionKinds(select).includes(kind),kind);
-  select.value='fusion_recover';select.fire('change');
-  assert(config().querySelectorAll('p').some(node=>node.className.includes('au-trait-help184')&&!node.hidden&&node.textContent===TRAIT_KINDS197[0].help));
-  button041(config(),'특성 추가').click();await tick();
+  const ui=panels307(t,state,'decks',{deck:first.deck_id,part:'starter'}),{kinds,close}=offers307(ui);
+  assert.deepEqual(kinds.map(row=>row.kind),[...STARTER_KINDS197]);
+  for(const kind of ['lp_bonus','union_power','ouija_board','effect_damage_null','reflect_damage_null','first_damage_null'])assert(!kinds.some(row=>row.kind===kind),kind);
+  assert.equal(kinds.find(row=>row.kind==='fusion_recover').help,TRAIT_KINDS197[0].help);
+  close();await addTrait307(ui,'fusion_recover');
   const [type,id,fields]=ui.writes.at(-1);
   assert.deepEqual([type,id],['starter_list',starters.entity_id]);
   assert.deepEqual(fields.entries.find(row=>row.starter_id===first.starter_id).start_loadout,{lp:4000,gold:0,traits:[{kind:'fusion_recover'}],relic_ids:[]});
@@ -282,15 +257,12 @@ test('197 starter editor offers exactly the starter kinds (not the 184 kinds or 
 
 test('197 character shared traits offer the 184 kinds, union_power and the recover traits once the database marks them shared',async t=>{
   const state=withTraits197(fixture041());character(state,[{kind:'heal_once',value:800}],[{profile_id:'p197',name:'묶음',skills:[]}]);
-  const ui=mounted(t,state,'characters',CHAR),selects=addSelects(ui.root);
-  assert.equal(selects.length,2,'the base list and the profile list');
-  const sharedKinds=state.bootstrap.capabilities.trait_form.kinds.filter(row=>row.shared!==false).map(row=>row.kind);
-  assert.deepEqual(optionKinds(selects[0]),sharedKinds.filter(kind=>kind!=='heal_once'));
-  assert.deepEqual(optionKinds(selects[1]),sharedKinds);
-  for(const select of selects)for(const kind of CHARACTER_KINDS197)assert(optionKinds(select).includes(kind),kind);
+  const ui=panels307(t,state,'characters',{item:CHAR});assert.equal(adders307(ui.root).length,2,'the base list and the profile list');
+  const sharedKinds=state.bootstrap.capabilities.trait_form.kinds.filter(row=>row.shared!==false).map(row=>row.kind),lists=[0,1].map(at=>{const {kinds,close}=offers307(ui,ui.root,at);close();return kinds.map(row=>row.kind);});
+  assert.deepEqual(lists,[sharedKinds.filter(kind=>kind!=='heal_once'),sharedKinds]);
+  for(const list of lists)for(const kind of CHARACTER_KINDS197)assert(list.includes(kind),kind);
   // 기본 특성에 유니온의 힘을 더하면 {kind,value:300}(제작소 기본값)으로 쓴다.
-  selects[0].value='union_power';selects[0].fire('change');
-  addButtonFor(selects[0]).click();await tick();
+  await addTrait307(ui,'union_power',ui.root,0);
   const [type,id,fields]=ui.writes.at(-1);
   assert.deepEqual([type,id],['character',CHAR]);
   assert.deepEqual(fields.skills,[{kind:'heal_once',value:800},{kind:'union_power',value:300}]);
@@ -300,17 +272,14 @@ test('197 character shared traits offer the 184 kinds, union_power and the recov
 
 test('197 character shared traits: a saved 위저보드 in a profile has no field and union_power keeps its ATK/DEF value field',async t=>{
   const state=withTraits197(fixture041());character(state,[{kind:'union_power',value:500},{kind:'fusion_recover'}],[{profile_id:'p197',name:'묶음',skills:[{kind:'ouija_board'}]}]);
-  const ui=mounted(t,state,'characters',CHAR);
-  const legends=ui.root.querySelectorAll('legend').map(node=>node.textContent);
-  for(const label of ['유니온의 힘','융합회수','위저보드 (다크 네크로피어)'])assert(legends.includes(label),label);
+  const ui=panels307(t,state,'characters',{item:CHAR});
+  for(const label of ['유니온의 힘','융합회수','위저보드 (다크 네크로피어)'])assert(trait307(ui.root,label),label);
   const caption=ui.root.querySelectorAll('span').filter(node=>node.textContent==='공격력·수비력 상승');
   assert.equal(caption.length,1);
   assert.equal(caption[0].parentNode.querySelectorAll('input')[0].value,'500');
-  const ouija=ui.root.querySelectorAll('legend').find(node=>node.textContent==='위저보드 (다크 네크로피어)').parentNode;
-  assert.equal(ouija.querySelectorAll('input').length,0);
+  assert.equal(trait307(ui.root,'위저보드 (다크 네크로피어)').querySelectorAll('input').length,0);
   // 특성 묶음에 의식회수를 더하면 {kind}만 쓴다.
-  const profileSelect=addSelects(ui.root).at(-1);profileSelect.value='ritual_recover';profileSelect.fire('change');
-  addButtonFor(profileSelect).click();await tick();
+  await addTrait307(ui,'ritual_recover',ui.root,1);
   const [,,fields]=ui.writes.at(-1);
   assert.deepEqual(fields.skill_profiles,[{profile_id:'p197',name:'묶음',skills:[{kind:'ouija_board'},{kind:'ritual_recover'}]}]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,'character',CHAR,fields));
@@ -319,58 +288,18 @@ test('197 character shared traits: a saved 위저보드 in a profile has no fiel
 
 test('197 character shared traits before the database migration (shared:false) offer none of the new kinds',t=>{
   const state=withTraitsBefore197(fixture041());character(state,[{kind:'heal_once',value:800}],[{profile_id:'p197',name:'묶음',skills:[]}]);
-  const ui=mounted(t,state,'characters',CHAR),selects=addSelects(ui.root);
-  assert(selects.length>=1,'character trait add lists');
-  for(const select of selects)for(const kind of CHARACTER_KINDS197)assert(!optionKinds(select).includes(kind),'shared list offers '+kind);
+  const ui=panels307(t,state,'characters',{item:CHAR});assert.equal(adders307(ui.root).length,2);
+  for(const at of [0,1]){const {kinds,close}=offers307(ui,ui.root,at);for(const kind of CHARACTER_KINDS197)assert(!kinds.some(row=>row.kind===kind),'shared list offers '+kind);close();}
   assert.deepEqual(ui.errors,[]);
 });
 
-// 운영은 장별 편성의 상대(deck_compositions044)에 특성을 저장한다: 상대 편집 창도 회수 특성을 보이고 typed 모양으로 그 상대에만 쓴다.
-function encounterFixture197(){
-  const state=withTraits197(fixture041());state.bootstrap.capabilities.deck_compositions044=true;
-  const source=state.entities.find(row=>row.entity_type==='deck'&&row.content.main.reduce((n,r)=>n+r.count,0)===20),deck=structuredClone(source);
-  deck.entity_id='shared-deck';deck.content={...deck.content,name:'공유 덱',deck_name:'공유 덱',profile_id:'yugi',art_key:'CharacterPresentation012/images/yugi/start',banlist_enabled:false,lp_bonus:0,opening_draw_bonus:0,skills:[],shared_character_id:null,shared_skill_profile_id:null,use_shared_skills:false};
-  const encounter={...structuredClone(source.content),name:'회수 상대',deck_name:'회수 상대',lp_bonus:0,banlist_enabled:false,skills:[],shared_character_id:null,shared_skill_profile_id:null,use_shared_skills:false};delete encounter.main;delete encounter.extra;
-  const role={entity_type:'chapter_role',entity_id:'1:battle',version:1,state:'saved',issues:[],content:{chapter:1,role:'battle',lp_bonus:0,entries:[{entry_id:'enc-recover',deck_id:deck.entity_id,weight:1,encounter},{entry_id:'enc-other',deck_id:deck.entity_id,weight:1,encounter:structuredClone(encounter)}]}};
-  const starter={entity_type:'starter_list',entity_id:'main',version:1,state:'saved',issues:[],content:{entries:[{starter_id:'lineage-original',name:'시작 덱',deck_id:deck.entity_id}]}};
-  state.entities=state.entities.filter(row=>!['deck','chapter_role','starter_list'].includes(row.entity_type));state.entities.push(deck,role,starter);
-  return {state,role};
-}
-function mountChapters(t,state){
-  const doc=new Document041(),root=doc.createElement('main'),changes=[],errors=[];doc.body.append(root);
-  const panels=createAuthoringPanels039({document:doc,onChange:(...args)=>{changes.push(structuredClone(args));return Promise.resolve();},onError:e=>errors.push(e.message),onNavigate:()=>{}});t.after(()=>panels.destroy());
-  panels.render('chapters',root,state);root.querySelectorAll('.au-entry-pick066')[0].click();
-  return {root,changes,errors,editor:root.querySelector('.au-encounter-editor066')};
-}
-
-test('197 chapter encounter editor offers the compiled kinds as before and writes the typed recover trait on that encounter only',async t=>{
-  const {state}=encounterFixture197(),{changes,errors,editor}=mountChapters(t,state);
-  assert(editor,'encounter editor');
-  const selects=addSelects(editor);assert(selects.length>=1);
-  for(const select of selects){assert.deepEqual(optionKinds(select),compiledKinds(state));for(const kind of TRAIT_KIND_IDS197)assert(optionKinds(select).includes(kind));}
-  const select=selects.at(-1);select.value='fusion_recover';select.fire('change');
-  assert(editor.querySelectorAll('p').some(node=>node.className.includes('au-trait-help184')&&!node.hidden&&node.textContent===TRAIT_KINDS197[0].help));
-  const add=editor.querySelectorAll('button').filter(node=>node.textContent==='특성 추가').at(-1);add.click();await new Promise(resolve=>setTimeout(resolve,0));
-  assert.equal(changes.length,1);const [type,id,fields]=changes[0];
-  assert.equal(type,'chapter_role');assert.equal(id,'1:battle');
-  assert.deepEqual(fields.entries[0].encounter.skills,[typed('fusion_recover')]);
-  assert.deepEqual(fields.entries[1].encounter.skills,[]);
-  assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  assert.deepEqual(errors,[]);
-});
-
-test('197 encounter bound to a character: the shared trait preview names 위저보드, 유니온의 힘 (+ATK/DEF, not a card count) and 융합회수',t=>{
-  const {state,role}=encounterFixture197();
-  const yugi=state.bootstrap.characters.find(row=>row.id==='fixture-character-yugi');
+test('197 opponent with a linked character: the shared traits name 위저보드, 유니온의 힘 (+ATK/DEF, not a card count) and 융합회수',t=>{
+  const state=withTraits197(fixture041()),yugi=state.bootstrap.characters.find(row=>row.id==='fixture-character-yugi');
   yugi.profile={...yugi.profile,skills:[{kind:'ouija_board'},{kind:'union_power',value:1200},{kind:'fusion_recover'}],skill_profiles:[]};
-  role.content.entries[0].encounter={...role.content.entries[0].encounter,shared_character_id:yugi.id,shared_skill_profile_id:null,use_shared_skills:true};
-  const {errors,editor}=mountChapters(t,state);
-  const preview=editor.querySelector('.au-shared-traits-preview');
-  assert(preview,'shared trait preview');
-  const items=preview.querySelectorAll('li').map(node=>node.textContent);
-  assert.deepEqual(items,['위저보드 (다크 네크로피어)','유니온의 힘 · 공격력·수비력 +1,200','융합회수']);
-  assert(!preview.textContent.includes('1200장'));
-  assert.deepEqual(errors,[]);
+  const ui=opponent307(t,state,{encounter:{shared_character_id:yugi.id,use_shared_skills:true}}),shown=ui.root.querySelector('.s307-shared');
+  assert.deepEqual(shown.querySelectorAll('li').map(node=>node.children.map(part=>part.textContent)),[['위저보드 (다크 네크로피어)'],['유니온의 힘','공격력·수비력 +1,200'],['융합회수']]);
+  assert(!shown.textContent.includes('1200장'));
+  assert.deepEqual(ui.errors,[]);
 });
 
 test('the hourly web DB history finds the 197 route before the frozen 196 and 188 routes',()=>{

@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import {webcrypto,createHash} from 'node:crypto';
 import {AuthoringStore039,PROJECT039,IDENTITY039} from '../authoring039-store.js';
 import {AuthoringDrafts060} from '../authoring060-drafts.js';
-import {planEnemyRoutes071,applyCommonRoutes071,effectiveLp071} from '../authoring071-route-model.js';
+import {planRows307} from '../studio307-lineup.js';
+import {effectiveEncounter276} from '../authoring276-encounter.js';
 
 // Synthetic fixtures only. These tests never contact the database or parse a player save.
 const copy=structuredClone,hash=x=>createHash('sha256').update(x).digest('hex');
@@ -77,7 +78,7 @@ async function setup(t,{remote=null,storeStorage=new Memory071(),draftStorage=ne
   return {store,drafts,remote,storeStorage,draftStorage,client,overlay,canonical,edit,unsubscribe};
 }
 const editTargets=()=>[{roleId:'1:battle',entryId:'a-1',create:false,encounter:{lp_bonus:1200}},{roleId:'2:elite',entryId:'a-3',create:false,encounter:{lp_bonus:1700}}];
-const plan=(m,targets=editTargets())=>planEnemyRoutes071({entities:m.overlay(),deckId:'deck-a',targets});
+const plan=(m,targets=editTargets())=>({changes:planRows307(m.overlay(),targets.map(({roleId,entryId,create,weight,encounter})=>({zone:roleId,entry:entryId,deck:'deck-a',...(create?{create,weight,encounter}:{set:encounter})})))});
 function stage(m,planned,extra=[]){
   const changes=[...planned.changes,...extra];m.drafts.stageTogether071(changes);
   return changes.map(({type,id})=>({type,id}));
@@ -97,7 +98,7 @@ test('071 explicit common LP changes only selected encounters, preserving mixed 
   const m=await setup(t),originalTargets=editTargets().map(({encounter,...x})=>({...x,encounter:{}})),original=copy(originalTargets);
   const latest=copy(m.canonical('chapter_role','1:battle').content.entries);latest[1].encounter.opening_draw_bonus=3;latest.push(entry('remote-new','deck-b',{weight:19}));
   m.edit('chapter_role','1:battle',{entries:latest});await m.store.refresh(true);
-  const before=copy(m.remote.rows),selected=applyCommonRoutes071(originalTargets,{lp_bonus:2200});assert.deepEqual(originalTargets,original);
+  const before=copy(m.remote.rows),selected=originalTargets.map(target=>({...target,encounter:{lp_bonus:2200}}));assert.deepEqual(originalTargets,original);
   const planned=plan(m,selected),keys=stage(m,planned),saving=m.drafts.saveTogether068({keys});await settle(m,saving);
   for(const [roleId,id] of [['1:battle','a-1'],['2:elite','a-3']]){
     const old=before.find(r=>r.entity_id===roleId).content.entries.find(e=>e.entry_id===id),actual=m.canonical('chapter_role',roleId).content.entries.find(e=>e.entry_id===id);
@@ -160,9 +161,9 @@ test('071 a partial ACK cannot clear only one role or lose either draft',async t
 
 test('071 HP preview uses official shared value rules and never writes a pool-wide bonus',async t=>{
   const m=await setup(t),role=m.canonical('chapter_role','2:elite'),current=copy(role.content.entries[0].encounter);
-  assert.deepEqual(effectiveLp071(current,role,characters),{base:4000,additional:1800,region:1400,total:7200,inherited:true});
-  const explicit={...current,lp_bonus:900};assert.equal(effectiveLp071(explicit,role,characters).total,6300);
-  const disabled={...current,use_shared_skills:false};assert.equal(effectiveLp071(disabled,role,characters).total,5400);
+  const total=value=>effectiveEncounter276(value,role,characters).lp;
+  assert.equal(total(current),4000+1800+1400,'the linked trait set counts, not the character base');
+  assert.equal(total({...current,lp_bonus:900}),6300);assert.equal(total({...current,use_shared_skills:false}),5400);
   const planned=plan(m,[{roleId:'2:elite',entryId:'a-3',create:false,encounter:{lp_bonus:900}}]);assert.deepEqual(Object.keys(planned.changes[0].fields),['entries']);assert.equal(role.content.lp_bonus,1400);
 });
 

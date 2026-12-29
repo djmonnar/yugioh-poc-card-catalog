@@ -15,12 +15,13 @@ import {stateText307} from '../studio307-values.js';
 import {deckExport170,deckImport170,gameStatus170,deckFileName170} from '../authoring170-decks.js';
 import {localPreview170,createPreviewClient170,PREVIEW_USER170} from '../authoring170-preview.js';
 import {previewSeed170} from '../scripts/preview170-seed.mjs';
-import {Document041,fixture041,field041,button041,named041,filter307,filterOn307,deckOptions170,activeDeck170,deckOption170} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filter307,filterOn307} from './authoring041-test-dom.js';
 
 const repo=fileURLToPath(new URL('../',import.meta.url));
 const copy=structuredClone,hash=value=>createHash('sha256').update(value).digest('hex');
 const tick=()=>new Promise(resolve=>setImmediate(resolve)),flush=async()=>{for(let n=0;n<4;n++)await tick();};
 class Mem170{constructor(){this.map=new Map();}get length(){return this.map.size;}key(i){return [...this.map.keys()][i]??null;}getItem(k){return this.map.has(k)?this.map.get(k):null;}setItem(k,v){this.map.set(k,String(v));}removeItem(k){this.map.delete(k);}}
+const deckRow=(root,id)=>root.querySelectorAll('.s307-item').find(node=>node.dataset.id===id);
 const inputs=(root,prefix)=>root.querySelectorAll('input').filter(node=>node.getAttribute('aria-label')?.startsWith(prefix));
 
 // ---------- small synthetic project served by the local preview client ----------
@@ -166,16 +167,16 @@ test('170 draft backups mirror the tab copy and are offered only from closed or 
   a.storage.setItem('poc-authoring060-drafts:editor',text);a.storage.removeItem('poc-authoring060-drafts:editor');assert.equal([...local.map.keys()].filter(key=>key.startsWith(BACKUP_PREFIX170)).length,0);
 });
 test('170 a closed tab restores its drafts only after the editor chooses to, and nothing is sent',async t=>{
-  const local=new Mem170(),first=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a',local});
+  const local=new Mem170(),first=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name',local});
   const name=field041(first.root,'덱 이름');name.value='닫기 전 이름';name.fire('input');await flush();
   assert.equal(first.shell.drafts060.summary().dirtyCount,1);first.backup.markClosed();first.shell.destroy();
-  const second=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a',local});
+  const second=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name',local});
   const prompt=second.root.querySelector('.au-restore170');assert.equal(prompt.hidden,false);assert.match(prompt.textContent,/저장하지 않은 변경이 이 기기에 남아 있습니다.*항목 1개/);
   assert.equal(second.shell.drafts060.summary().dirtyCount,0,'Nothing is restored before the choice.');
   button041(prompt,'초안 복원').click();await flush();
   assert.equal(second.shell.drafts060.summary().dirtyCount,1);assert.equal(field041(second.root,'덱 이름').value,'닫기 전 이름');assert.equal(second.root.querySelector('.au-restore170').hidden,true);
   assert.equal(first.writes.length+second.writes.length,0,'Restoring never creates a DB request.');
-  const third=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a',local});
+  const third=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name',local});
   assert.equal(third.root.querySelector('.au-restore170').hidden,true,'The restored copy now belongs to the live tab.');
 });
 test('170 an unconfirmed request from a closed tab comes back as an editable draft',async t=>{
@@ -196,7 +197,7 @@ test('170 the undo stack groups steps and skips drafts that were saved or cancel
   live.set('deck:a',0);assert.equal(stack.available(can),false,'A saved draft is not rewound.');
 });
 test('170 되돌리기 and Ctrl+Z undo one unsaved step; 변경 취소 still discards everything',async t=>{
-  const m=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a'}),undoButton=()=>button041(m.root.querySelector('.au-manual-save060'),'되돌리기');
+  const m=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name'}),undoButton=()=>button041(m.root.querySelector('.au-manual-save060'),'되돌리기');
   assert.equal(undoButton().disabled,true);
   let name=field041(m.root,'덱 이름');name.value='첫 번째';name.fire('input');await flush();name=field041(m.root,'덱 이름');name.value='두 번째';name.fire('input');await flush();
   assert.equal(undoButton().disabled,false);undoButton().click();await flush();
@@ -232,16 +233,17 @@ test('170 deck badges separate DB saves from what the game serves',()=>{
   assert.equal(gameStatus170(base,{state,usages:[{}]}).kind,'live');
   assert.equal(gameStatus170({...base,version:6},{state,usages:[{}]}).kind,'waiting');
   assert.equal(gameStatus170(base,{state,usages:[]}).kind,'unused');
-  const short=gameStatus170({...base,content:{...base.content,main:base.content.main.slice(0,12)}},{state,usages:[{}]});assert.equal(short.kind,'stale');assert.match(short.detail,/마지막 정상 버전.*메인 12\/20장/);
+  const short=gameStatus170({...base,content:{...base.content,main:base.content.main.slice(0,12)}},{state,usages:[{}]});assert.equal(short.kind,'stale');assert.match(short.detail,/마지막 정상 버전.*메인 12장, 20장 필요/);
   assert.equal(gameStatus170({...base,content:{...base.content,deck_name:' '}},{state,usages:[{}]}).kind,'stale');
   assert.equal(gameStatus170({...base,localDraft060:true},{state}),null);assert.equal(gameStatus170(base,{state:{canEdit:false}}),null);
 });
-test('170 the deck editor shows 게임 미반영 for a saved deck the game cannot use yet',t=>{
+test('170 the deck says when the game keeps an older version of it, and the list marks it for a check',t=>{
   const state=fixture041(),short=state.entities.find(row=>row.entity_id==='fixture-deck-000');short.content.main=short.content.main.slice(0,12);
-  const m=panelsHarness(t,{state,section:'decks'});m.panels.selectDeck('fixture-deck-000');m.render(state,'decks');
-  const status=m.root.querySelector('.au-entity-status');assert.equal(status.dataset.gameStatus,'stale');assert.match(status.textContent,/DB에 저장됨.*게임 미반영/);
-  m.panels.selectDeck('fixture-deck-129');m.render(state,'decks');assert.equal(m.root.querySelector('.au-entity-status').dataset.gameStatus,'unused');
-  m.panels.selectDeck('fixture-deck-001');m.render(state,'decks');assert.equal(m.root.querySelector('.au-entity-status').dataset.gameStatus,'live');
+  const m=panelsHarness(t,{state,section:'decks'}),note=id=>{m.panels.openPlace307('decks',{deck:id},state);m.render(state,'decks');return m.root.querySelector('.s307-deck-head').querySelector('small');};
+  assert.equal(deckRow(m.root,'fixture-deck-000').querySelector('.s307-warn').textContent,'메인 덱 12장, 20~30장 필요');
+  let line=note('fixture-deck-000');assert.match(line.textContent,/DB에는 저장됐지만 게임은 마지막 정상 버전.*메인 12장, 20장 필요/);assert.equal(line.className,'s307-warn');
+  line=note('fixture-deck-129');assert.equal(line.textContent,'쓰는 곳 없음');assert.equal(line.className,'');
+  line=note('fixture-deck-001');assert.equal(line.hidden,true,'a deck the game uses needs no words');
 });
 
 // 8. Header and section list
@@ -304,11 +306,14 @@ test('170 a bulk edit stages drafts through the shell and one 되돌리기 rever
 });
 
 // 11. Deck list, export and import
-test('170 the deck list searches every deck and shows how many match',t=>{
-  const m=panelsHarness(t,{section:'decks'});assert.match(m.root.querySelector('.au-deck-count170').textContent,/^130개 중 130개 · 40개 표시$/);assert.equal(deckOptions170(m.root).length,40);
-  button041(m.root,'덱 더 보기').click();assert.equal(deckOptions170(m.root).length,80);
-  const search=field041(m.root,'편집할 덱 검색');search.value='fixture-deck-120';search.fire('input');assert.equal(deckOptions170(m.root).length,1);const option=deckOption170(m.root,'fixture-deck-120');assert.ok(option);option.click();assert.deepEqual(m.navigations.at(-1),['decks','fixture-deck-120']);
-  m.render(m.state,'decks');assert.equal(activeDeck170(m.root),'fixture-deck-120');assert.match(m.root.querySelector('.au-deck-current170').textContent,/^편집 중 · /);
+test('170 the deck list searches every deck and shows how many match',async t=>{
+  const m=panelsHarness(t,{section:'decks'}),rows=()=>m.root.querySelectorAll('.s307-item-open'),count=()=>m.root.querySelector('.s307-list-count').textContent;
+  assert.equal(m.root.querySelectorAll('button').find(node=>node.dataset.scope==='').textContent,'전체130');assert.equal(rows().length,40);
+  m.root.querySelector('.s307-more').click();assert.equal(rows().length,80);
+  const search=field041(m.root,'덱 검색');search.value='fixture-deck-120';search.fire('input');assert.equal(rows().length,1);assert.equal(count(),'1개');
+  deckRow(m.root,'fixture-deck-120').querySelector('.s307-item-open').click();assert.deepEqual([m.navigations.at(-1)[0],{...m.navigations.at(-1)[1]}],['decks',{deck:'fixture-deck-120'}]);
+  m.panels.openPlace307('decks',{deck:'fixture-deck-120'},m.state);m.render(m.state,'decks');assert.equal(m.root.querySelectorAll('h1').length,1);assert.match(m.root.querySelector('h1').textContent,/121/);
+  m.panels.openPlace307('decks',{},m.state);m.render(m.state,'decks');assert.equal(field041(m.root,'덱 검색').value,'fixture-deck-120','coming back keeps the search');
 });
 test('170 deck files export the composition and import through the editor deck rule',async t=>{
   const state=fixture041(),list=normalizeCatalog039(state),deck=state.entities.find(row=>row.entity_id==='fixture-deck-003');
@@ -322,16 +327,17 @@ test('170 deck files export the composition and import through the editor deck r
   const big=copy(file);big.deck.main=list.filter(card=>!card.special&&card.playable!==false&&!(card.native_type&(0x40|0x2000|0x800000|0x4000000))&&card.deck_limit>=3).slice(0,31).map(card=>({source_id:card.source_id,identity_key:card.identity_key,count:1}));
   assert.throws(()=>deckImport170(JSON.stringify(big),{cards:list,changeDeckCard:changeDeckCard039}),/30장/);
   assert.throws(()=>deckImport170('{"kind":"other"}',{cards:list,changeDeckCard:changeDeckCard039}),/내보낸 덱 파일이 아닙니다/);
-  const m=panelsHarness(t,{state,section:'decks'});m.panels.selectDeck('fixture-deck-003');m.render(state,'decks');button041(m.root,'덱 파일 내보내기').click();
+  const m=panelsHarness(t,{state,section:'decks'});m.panels.openPlace307('decks',{deck:'fixture-deck-003'},state);m.render(state,'decks');named041(m.root,'덱 관리').click();button041(m.document,'덱 파일 내보내기').click();
+  m.panels.openPlace307('decks',{},state);m.render(state,'decks');
   assert.equal(m.downloads.length,1);assert.equal(JSON.parse(m.downloads[0].text).source_deck_id,'fixture-deck-003');
   const input=m.root.querySelectorAll('input').find(node=>node.getAttribute('aria-label')==='덱 파일 선택');input.files=[{size:1000,text:async()=>JSON.stringify(file)}];input.onchange();await flush();
-  const created=m.writes.find(args=>args[0]==='deck'&&args[3]?.operation==='create');assert.ok(created,'Import stages a new deck through the normal create path.');assert.deepEqual(created[2].main,deck.content.main);assert.match(m.navigations.at(-1)[1],/^deck-/);
+  const created=m.writes.find(args=>args[0]==='deck'&&args[3]?.operation==='create');assert.ok(created,'Import stages a new deck through the normal create path.');assert.deepEqual(created[2].main,deck.content.main);assert.match(m.navigations.at(-1)[1].deck,/^deck-/);
 });
 
 // 12. History panel
 test('170 the 변경 이력 panel lists public history commits with links and fails soft',async t=>{
   const history=fakeHistory(),m=panelsHarness(t,{history,section:'history'});await flush();
-  const item=m.root.querySelector('.au-history-item170');assert.match(item.textContent,/웹 DB 개정 9.*카드 · 변경 2/);
+  const item=m.root.querySelector('.au-history-item170');assert.match(item.textContent,/웹 DB 개정 9.*카드변경 2/);
   const links=item.querySelectorAll('a');assert.deepEqual(links.map(a=>a.textContent),['커밋 보기','이전 기록과 비교']);assert.equal(links[1].href,`https://github.com/x/y/compare/${'b'.repeat(40)}...${'a'.repeat(40)}`);assert.ok(links.every(a=>a.rel.includes('noopener')));
   button041(item,'바뀐 카드 보기').click();assert.equal(m.navigations.at(-1)[0],'cards');
   m.render(m.state,'cards');assert.ok(named041(m.root,'최근 변경 해제'));await flush();assert.deepEqual(history.calls.at(-1),`changed:${'a'.repeat(40)}`);

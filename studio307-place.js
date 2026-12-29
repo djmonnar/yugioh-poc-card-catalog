@@ -1,6 +1,6 @@
 // Where the editor is, beyond its section: which deck, item or zone is open. It is written in the address so a
 // reload, a link or the back button returns to the same place, and it keys the remembered scroll position.
-const SECTION_KEYS307={decks:['deck'],packs:['item'],characters:['item'],relics:['item'],events:['item'],chapters:['zone','entry']};
+const SECTION_KEYS307={decks:['deck','part'],packs:['item'],characters:['item'],relics:['item'],events:['item'],chapters:['zone','entry']};
 const ALL_KEYS307=[...new Set(Object.values(SECTION_KEYS307).flat())];
 export const ITEM_TYPES307={packs:'meta_pack',characters:'character',relics:'relic',events:'event'};
 

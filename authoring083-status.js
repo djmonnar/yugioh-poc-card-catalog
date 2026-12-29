@@ -22,5 +22,5 @@ export function syncDetail083(snapshot){
   if(sync.checking)parts.push('최신 내용 확인 중…');
   else if(clock083(sync.checkedAt))parts.push(`최근 확인 ${clock083(sync.checkedAt)}`);
   if(clock083(sync.savedAt))parts.push(`최근 저장 ${clock083(sync.savedAt)}`);
-  return parts.join(' · ');
+  return parts.join(', ');
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
-import {Document041,fixture041,field041,button041,named041,filter307,filterOn307} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filter307,filterOn307,poolCards307,poolDeck307} from './authoring041-test-dom.js';
 
 const BLUE='푸른 눈의 백룡',RED='붉은 눈의 흑룡',FLAME='푸른 화염의 검사',TRAP='함정 속으로';
 const all=[BLUE,RED,FLAME,TRAP];
@@ -14,12 +14,12 @@ function mounted(t,section='decks'){
   state.entities=state.entities.filter(row=>row.entity_type!=='deck'||row===deck);
   const document=new Document041(),root=document.createElement('main');document.body.append(root);const changes=[];
   const panels=createAuthoringPanels039({document,onChange:(...args)=>changes.push(args),onError:error=>{throw error;}});
-  panels.render(section,root,state);t.after(()=>panels.destroy());
+  poolDeck307(panels,section,state);panels.render(section,root,state);t.after(()=>panels.destroy());
   return {document,root,state,panels,changes,search:field041(root,'카드 검색'),section};
 }
 function expectCards(m,expected){
   const results=m.root.querySelector('.au-catalog-results');
-  const names=results.querySelectorAll('.au-card-tile').map(tile=>tile.querySelector('strong').textContent);
+  const names=poolCards307(m.root).map(tile=>tile.querySelector('strong').textContent);
   assert.deepEqual(names.sort(),[...expected].sort());
   assert.match(results.querySelector('[role="status"]').textContent,new RegExp(`^${expected.length}종`));
 }

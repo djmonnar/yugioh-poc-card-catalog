@@ -11,7 +11,7 @@ export function reflow307(value){
 }
 export function cardFacts307(card){
   const monster=/몬스터/.test(card.type??''),known=value=>value!=null&&value!=='';
-  return {line:[card.type,known(card.level)&&monster?`레벨 ${card.level}`:'',card.attribute,card.race].filter(known),
+  return {line:[card.type,...(monster?[known(card.level)?`레벨 ${card.level}`:'',card.attribute,card.race]:[])].filter(known),
     values:monster&&known(card.atk)?[['공격력',card.atk],['수비력',card.def]].filter(([,value])=>known(value)):[]};
 }
 

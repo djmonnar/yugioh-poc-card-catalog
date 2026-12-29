@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash, webcrypto} from 'node:crypto';
 import {AuthoringStore039, PROJECT039, IDENTITY039} from '../authoring039-store.js';
-import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {mountAuthoringShell039} from '../authoring039-shell.js';
 import {createPreviewClient170} from '../authoring170-preview.js';
 import {TRAIT_KINDS199, AURA_DEFAULT199} from '../authoring199-traits.js';
-import {traitLine203, traitLines203, traitValues203, encounterTraitText203, sharedTraitSource203} from '../authoring203-trait-summary.js';
+import {traitLine203, traitLines203, traitValues203, sharedTraitSource203} from '../authoring203-trait-summary.js';
 import {Document041, fixture041, field041, button041} from './authoring041-test-dom.js';
+import {panels307, opponent307, traitPlace307, offers307, addTrait307, traits307, traitName307} from './studio307-kit.js';
 
 // (203) 대표님 2026-11-25 제작소 요청: 시작 덱 확인이 너무 길다, 특성 칸이 늘 열려 있다, "공용 특성" 대신 실제 특성 이름과 값,
 // 캐릭터 탭에서 특성을 눌러도 적용이 안 되거나 화면이 넘어간다, Supabase 전송량.
@@ -25,13 +25,13 @@ test('203 a trait line names the trait and its values in both stored shapes',()=
   const options={definitions:definitions(state),cardName:id=>names.get(id)??null},[blue,elf]=cards;
   assert.equal(traitLine203(typed('heal_once',{value:1000}),options),'LP 회복 1회 (1,000 LP)');
   assert.equal(traitLine203({kind:'heal_once',value:2000},options),'LP 회복 1회 (2,000 LP)');
-  assert.equal(traitLine203(typed('draw_once',{value:2,threshold:2000}),options),'위기 드로우 1회 (2장 · LP 2,000 이하)');
+  assert.equal(traitLine203(typed('draw_once',{value:2,threshold:2000}),options),'위기 드로우 1회 (2장, LP 2,000 이하)');
   assert.equal(traitLine203(typed('start_hand',{sourceId:blue.source_id}),options),`시작 패에 카드 추가 (${blue.name})`);
   assert.equal(traitLine203({kind:'start_hand',card:cardRef(blue)},options),`시작 패에 카드 추가 (${blue.name})`);
-  assert.equal(traitLine203({kind:'start_monster',card:cardRef(blue),position:'set'},options),`시작 몬스터 배치 (${blue.name} · 뒷면 수비)`);
-  assert.equal(traitLine203(typed('start_monster',{sourceId:blue.source_id,position:4}),options),`시작 몬스터 배치 (${blue.name} · 수비 표시)`);
-  assert.equal(traitLine203({kind:'start_grave',entries:[{card:cardRef(blue),count:2},{card:cardRef(elf),count:1}]},options),`시작 묘지 (${blue.name} 2장, ${elf.name} 1장 · 합계 3장)`);
-  assert.equal(traitLine203({kind:'stat_aura',aura:{...AURA_DEFAULT199,attributes:16,atk:300}},options),'공격력·수비력 조정 (조건) (빛 · 공격력 +300)');
+  assert.equal(traitLine203({kind:'start_monster',card:cardRef(blue),position:'set'},options),`시작 몬스터 배치 (${blue.name}, 뒷면 수비)`);
+  assert.equal(traitLine203(typed('start_monster',{sourceId:blue.source_id,position:4}),options),`시작 몬스터 배치 (${blue.name}, 수비 표시)`);
+  assert.equal(traitLine203({kind:'start_grave',entries:[{card:cardRef(blue),count:2},{card:cardRef(elf),count:1}]},options),`시작 묘지 (${blue.name} 2장, ${elf.name} 1장, 합계 3장)`);
+  assert.equal(traitLine203({kind:'stat_aura',aura:{...AURA_DEFAULT199,attributes:16,atk:300}},options),'공격력·수비력 조정 (조건) (빛, 공격력 +300)');
   assert.equal(traitLine203({kind:'opening_reload'},options),'리로드');
   // A kind the database list no longer offers still shows its known name and stored value, never "공용 특성".
   assert.equal(traitLine203({kind:'fusion_recover'},{...options,definitions:[]}),'융합회수');
@@ -40,18 +40,22 @@ test('203 a trait line names the trait and its values in both stored shapes',()=
   assert.deepEqual(traitValues203({kind:'start_hand',card:{internal_id:999999,name_ko:'저장된 이름'}},options),['저장된 이름']);
 });
 
-test('203 a deck or encounter bound to a character names the shared traits it uses instead of "공용 특성 사용"',()=>{
+test('203 an opponent bound to a character names the shared traits it uses, in the list and in its form',t=>{
   const state=fixture041(),kaiba=state.bootstrap.characters.find(row=>row.profile_id==='kaiba');
   kaiba.profile={...kaiba.profile,skills:[{kind:'heal_once',value:1000}],skill_profiles:[{profile_id:'boss',name:'보스 특성',skills:[{kind:'draw_once',value:2,threshold:2000}]}]};
-  const options={characters:state.bootstrap.characters,definitions:definitions(state)};
-  assert.equal(encounterTraitText203({use_shared_skills:true,shared_character_id:kaiba.id,shared_skill_profile_id:null,skills:[]},options),'공용 테스트 카이바 · 기본 특성: LP 회복 1회 (1,000 LP)');
-  assert.equal(encounterTraitText203({use_shared_skills:true,shared_character_id:kaiba.id,shared_skill_profile_id:'boss',skills:[typed('heal_once',{value:500})]},options),
-    '공용 테스트 카이바 · 보스 특성: 위기 드로우 1회 (2장 · LP 2,000 이하) · 직접: LP 회복 1회 (500 LP)');
-  assert.equal(encounterTraitText203({use_shared_skills:false,skills:[typed('heal_once',{value:500})]},options),'특성: LP 회복 1회 (500 LP)');
-  assert.equal(encounterTraitText203({use_shared_skills:false,skills:[]},options),'특성 없음');
-  assert.equal(encounterTraitText203({use_shared_skills:true,shared_character_id:'gone',skills:[]},options),'공용 특성 (연결한 캐릭터를 찾을 수 없음)');
+  const bound={name:'테스트 카이바',profile_id:'kaiba',use_shared_skills:true,shared_character_id:kaiba.id};
+  const seen=encounter=>{const ui=opponent307(t,state,{encounter});state.entities=fixture041().entities;return {row:ui.root.querySelectorAll('.s307-item-open').find(item=>item.getAttribute('aria-current')==='true').querySelector('.s307-item-facts')?.children.at(-1).textContent,shown:ui.root.querySelector('.s307-shared')?.textContent,own:traits307(ui.root).map(traitName307),ui};};
+  let now=seen({...bound,skills:[]});
+  assert.equal(now.row,'LP 회복 1회 (1,000 LP)');assert.equal(now.shown,'LP 회복 1회1,000 LP');assert.deepEqual(now.own,[]);
+  now=seen({...bound,shared_skill_profile_id:'boss',skills:[typed('heal_once',{value:500})]});
+  assert.equal(now.row,'위기 드로우 1회 (2장, LP 2,000 이하), LP 회복 1회 (500 LP)');assert.deepEqual(now.own,['LP 회복 1회']);
+  // The opponent's own value of the same trait wins, and the form says so.
+  now=seen({...bound,skills:[typed('heal_once',{value:500})]});
+  assert.equal(now.row,'LP 회복 1회 (500 LP)');assert.match(now.shown,/이 편성의 설정이 우선/);
+  now=seen({...bound,shared_character_id:'gone',skills:[]});
+  assert.match(now.shown,/공용 특성을 다시 골라 주세요/);
   assert.equal(sharedTraitSource203({use_shared_skills:true,shared_character_id:kaiba.id,shared_skill_profile_id:'gone'},state.bootstrap.characters).missing,'연결한 특성 묶음을 찾을 수 없음');
-  assert.deepEqual(traitLines203(null),[]);
+  assert.deepEqual(traitLines203(null),[]);assert.deepEqual(now.ui.errors,[]);
 });
 
 // ---------- starter list ----------
@@ -63,121 +67,66 @@ function starterState(){
   first.start_loadout={lp:8000,gold:300,relic_ids:['relic-sight'],traits:[{kind:'heal_once',value:2000},{kind:'start_hand',card:cardRef(blue)}]};
   return {state,starters,first,blue};
 }
-function mounted(t,state,section,id,{rerender=false}={}){
-  const document=new Document041(),root=document.createElement('main'),writes=[],errors=[];document.body.append(root);
-  let panels;
-  // rerender: apply each change to the state and render again, like the shell does after a draft change.
-  const onChange=(type,entityId,fields)=>{writes.push(copy([type,entityId,fields]));if(rerender){const row=state.entities.find(item=>item.entity_type===type&&item.entity_id===entityId);row.content={...row.content,...copy(fields)};row.version++;panels.render(section,root,state);}return Promise.resolve({staged:true});};
-  panels=createAuthoringPanels039({document,onChange,onError:error=>errors.push(error)});
-  panels.selectEntity065(section,id);panels.render(section,root,state);t.after(()=>panels.destroy());
-  return {document,root,writes,errors,panels};
-}
+const character203=(state,skills)=>state.entities.push({entity_type:'character',entity_id:'char203',version:1,state:'saved',issues:[],content:{name:'특성 확인',portrait:'',skills,skill_profiles:[]}});
 
-test('203 each starter is one folded row whose summary shows LP, gold, start relics and traits by name and value',t=>{
-  const {state,starters,first,blue}=starterState(),ui=mounted(t,state,'starters',starters.entity_id);
-  const rows=ui.root.querySelectorAll('.au-starter-row');
+test('203 each starter is one row that shows its name, LP, gold, start relics and traits, and opens the deck it starts',t=>{
+  const {state,starters,first,blue}=starterState(),went=[],ui=panels307(t,state,'starters',{},{onNavigate:(...args)=>went.push(args)}),rows=ui.root.querySelectorAll('.s307-item-open'),facts=row=>row.querySelector('.s307-item-facts').children.map(node=>node.textContent);
   assert.equal(rows.length,starters.content.entries.length);
-  assert(rows.every(row=>row.tagName==='DETAILS'&&row.open===false),'every starter starts folded');
-  const head=rows[0].querySelector('summary');
-  assert.equal(head.querySelector('h3').textContent,first.name);
-  assert.match(head.textContent,/메인 \d+장 · EX \d+장 · 8,000 LP · 300 G/);
-  assert.equal(head.querySelector('.au-starter-relics203').textContent,'유물 1개 · 간파의 눈');
-  assert.equal(head.querySelector('.au-starter-trait-line203').textContent,`특성 2개 · LP 회복 1회 (2,000 LP) · 시작 패에 카드 추가 (${blue.name})`);
-  assert.doesNotMatch(rows.map(row=>row.querySelector('summary').textContent).join('\n'),/공용 특성/);
-  // A starter without settings shows only its deck size and the default 4,000 LP · 0 G.
-  assert.match(rows[1].querySelector('summary').textContent,/4,000 LP · 0 G/);assert.equal(rows[1].querySelector('.au-starter-trait-line203'),null);
-  // The open state survives a re-render (a save, a background refresh).
-  open(rows[0]);ui.panels.render('starters',ui.root,state,{force:true});
-  assert.equal(ui.root.querySelectorAll('.au-starter-row')[0].open,true);
+  assert.equal(rows[0].querySelector('strong').textContent,first.name);
+  assert.deepEqual(facts(rows[0]),['LP 8,000','골드 300',`간파의 눈, LP 회복 1회 (2,000 LP), 시작 패에 카드 추가 (${blue.name})`]);
+  assert.deepEqual(facts(rows[1]),['LP 4,000','골드 0'],'a starter without settings has the default LP and gold');
+  assert.equal(ui.root.querySelectorAll('input').filter(node=>node.type!=='search').length,0,'no settings are laid open in the list');
+  rows[0].click();
+  assert.deepEqual(went.map(([section,id])=>[section,id]),[['decks',{deck:first.deck_id,part:'starter'}]]);
   assert.deepEqual(ui.errors,[]);
 });
 
-test('203 the starter trait section folds; each trait is a folded "이름 · 값" row and a just-added trait opens',async t=>{
-  const {state,starters,first,blue}=starterState(),ui=mounted(t,state,'starters',starters.entity_id,{rerender:true});
-  const config=()=>ui.root.querySelector('.au-starter-loadout');
-  assert.match(config().querySelector('summary').textContent,/8,000 LP · 300 G · 유물 1개 · 특성 2개/);
-  open(config());
-  const section=()=>config().querySelector('.au-starter-traits203');
-  assert.equal(section().tagName,'DETAILS');assert.equal(section().open,false,'the trait section starts folded');
-  assert.equal(section().querySelector('summary').textContent,`시작 특성 · 2개LP 회복 1회 (2,000 LP) · 시작 패에 카드 추가 (${blue.name})`);
-  const rows=()=>section().querySelectorAll('.au-trait-row203');
-  const head=row=>row.querySelector('summary');
-  assert.deepEqual(rows().map(row=>[row.open,head(row).querySelector('strong').textContent,head(row).querySelector('span')?.textContent]),
-    [[false,'LP 회복 1회','2,000 LP'],[false,'시작 패에 카드 추가',blue.name]]);
-  // The editor still lives under each folded row (fieldset + legend), so nothing is lost.
-  assert.equal(rows()[0].querySelector('legend').textContent,'LP 회복 1회');assert.ok(field041(rows()[0],'LP 수치'));
-  open(section());open(rows()[1]);
-  const select=field041(config(),'추가할 특성');select.value='opening_reload';select.fire('change');button041(config(),'특성 추가').click();await tick();
+test('203 each start trait is a folded name and value; a just-added trait opens and the others stay as they were',async t=>{
+  const {state,first,blue}=starterState(),ui=panels307(t,state,'decks',{deck:first.deck_id,part:'starter'},{apply:true}),rows=()=>traits307(ui.root),head=row=>row.querySelector('summary').children.map(node=>node.textContent);
+  assert.deepEqual(rows().map(row=>[row.open,...head(row)]),[[false,'LP 회복 1회','2,000 LP'],[false,'시작 패에 카드 추가',blue.name]]);
+  assert.ok(field041(rows()[0],'LP 수치'),'the editor still lives under each folded row');
+  open(rows()[1]);await addTrait307(ui,'opening_reload');
   assert.deepEqual(ui.writes.at(-1)[2].entries.find(row=>row.starter_id===first.starter_id).start_loadout.traits.map(row=>row.kind),['heal_once','start_hand','opening_reload']);
-  assert.equal(section().open,true,'the section stays open after the change');
-  assert.deepEqual(rows().map(row=>[head(row).querySelector('strong').textContent,row.open]),[['LP 회복 1회',false],['시작 패에 카드 추가',true],['리로드',true]]);
+  assert.deepEqual(rows().map(row=>[traitName307(row),row.open]),[['LP 회복 1회',false],['시작 패에 카드 추가',true],['리로드',true]]);
   assert.deepEqual(ui.errors,[]);
 });
 
 test('203 character trait editors fold every trait to one line with its values',t=>{
-  const state=withKinds199(fixture041()),[blue]=state.bootstrap.catalog.cards;
-  state.entities.push({entity_type:'character',entity_id:'char203',version:1,state:'saved',issues:[],content:{name:'접기 확인',portrait:'',skills:[{kind:'heal_once',value:800},{kind:'start_hand',card:cardRef(blue)}],skill_profiles:[]}});
-  const ui=mounted(t,state,'characters','char203');open(ui.root.querySelector('.au-character-traits'));
-  const rows=ui.root.querySelector('.au-character-traits').querySelectorAll('.au-trait-row203');
+  const state=withKinds199(fixture041()),[blue]=state.bootstrap.catalog.cards;character203(state,[{kind:'heal_once',value:800},{kind:'start_hand',card:cardRef(blue)}]);
+  const rows=traits307(panels307(t,state,'characters',{item:'char203'}).root);
   assert.deepEqual(rows.map(row=>row.querySelector('summary').textContent),['LP 회복 1회800 LP',`시작 패에 카드 추가${blue.name}`]);
   assert(rows.every(row=>row.open===false));
 });
 
 // ---------- 캐릭터 탭 특성 선택 (bug 4) ----------
-// Safari (iPhone·Mac) and Firefox keep focus on a select after a choice and do not move it to a tapped button.
-// The fake DOM's fire('click') models that: the button is clicked while the select keeps focus.
-test('203 choosing a trait kind and pressing 특성 추가 shows the new trait at once while the select keeps focus',async t=>{
-  const state=fixture041();
-  state.entities.push({entity_type:'character',entity_id:'char203',version:1,state:'saved',issues:[],content:{name:'선택 확인',portrait:'',skills:[{kind:'heal_once',value:800}],skill_profiles:[]}});
-  const ui=mounted(t,state,'characters','char203',{rerender:true});open(ui.root.querySelector('.au-character-traits'));
-  const traits=()=>ui.root.querySelector('.au-character-traits'),select=field041(traits(),'추가할 특성');
-  select.focus();select.value='draw_once';select.fire('change');
-  // The owner looks at the choice before tapping: the select's own commit window has closed.
-  await new Promise(resolve=>setTimeout(resolve,20));
-  assert.equal(ui.document.activeElement,select);
-  traits().querySelectorAll('button').find(node=>node.textContent==='특성 추가').fire('click');
-  assert.deepEqual(ui.writes.at(-1)[2].skills.map(row=>row.kind),['heal_once','draw_once']);
-  assert.deepEqual(traits().querySelectorAll('legend').map(node=>node.textContent),['LP 회복 1회','위기 드로우 1회'],'shown without waiting for the next tap');
-  assert.equal(traits().querySelectorAll('.au-trait-row203').at(-1).open,true,'the new trait opens for editing');
-  assert.equal(select.isConnected,false,'the used select is replaced; nothing stays pending');
+// Safari (iPhone·Mac) and Firefox do not move focus to a tapped button.
+// The fake DOM's fire('click') models that: the button is clicked while the search box keeps focus.
+test('203 choosing a trait shows it at once even while the search of the list keeps focus',async t=>{
+  const state=fixture041();character203(state,[{kind:'heal_once',value:800}]);
+  const ui=panels307(t,state,'characters',{item:'char203'},{apply:true}),{sheet,kinds}=offers307(ui),search=sheet.querySelector('input');
+  search.focus();search.value='드로우';search.fire('input');await new Promise(resolve=>setTimeout(resolve,20));
+  sheet.querySelectorAll('.s307-kind').find(node=>node.dataset.trait==='draw_once').fire('click');await tick();await tick();
+  assert(kinds.length);assert.deepEqual(ui.writes.at(-1)[2].skills.map(row=>row.kind),['heal_once','draw_once']);
+  assert.deepEqual(traits307(ui.root).map(traitName307),['LP 회복 1회','위기 드로우 1회'],'shown without waiting for the next tap');
+  assert.equal(traits307(ui.root).at(-1).open,true,'the new trait opens for editing');
+  assert.equal(ui.sheet(),null,'the list of kinds is gone');
   assert.deepEqual(ui.errors,[]);
 });
 
 test('203 picking a card in a trait card search applies at once and releases the search box',t=>{
-  const state=fixture041(),[blue,elf]=state.bootstrap.catalog.cards;
-  state.entities.push({entity_type:'character',entity_id:'char203',version:1,state:'saved',issues:[],content:{name:'카드 확인',portrait:'',skills:[{kind:'start_hand',card:cardRef(blue)}],skill_profiles:[]}});
-  const ui=mounted(t,state,'characters','char203',{rerender:true});open(ui.root.querySelector('.au-character-traits'));
-  const row=()=>ui.root.querySelector('.au-character-traits').querySelector('.au-trait-row203'),search=row().querySelector('.au-card-picker').querySelector('input');
+  const state=fixture041(),[blue,elf]=state.bootstrap.catalog.cards,ui=traitPlace307(t,state,'character',{skills:[{kind:'start_hand',card:cardRef(blue)}]}),row=()=>traits307(ui.root)[0],search=row().querySelector('.au-card-picker').querySelector('input');
   search.focus();search.value=elf.name;search.fire('input');
   row().querySelectorAll('button').find(node=>node.textContent===elf.name).fire('click');
-  assert.equal(ui.writes.at(-1)[2].skills[0].card.internal_id,elf.source_id);
-  assert(row().querySelectorAll('p').some(node=>node.textContent===`선택한 카드: ${elf.name}`),'the chosen card shows at once');
+  assert.equal(ui.skills()[0].card.internal_id,elf.source_id);
+  assert.equal(row().querySelector('.s307-chosen').querySelector('b').textContent,elf.name,'the chosen card shows at once');
   assert.equal(row().querySelector('summary').querySelector('span').textContent,elf.name);
   assert.notEqual(ui.document.activeElement,search);
 });
 
-test('203 a background refresh still waits for a focused select, and a search box still keeps its node while results are tapped',t=>{
-  const state=fixture041();
-  state.entities.push({entity_type:'character',entity_id:'char203',version:1,state:'saved',issues:[],content:{name:'대기 확인',portrait:'',skills:[{kind:'heal_once',value:800}],skill_profiles:[]}});
-  const ui=mounted(t,state,'characters','char203');open(ui.root.querySelector('.au-character-traits'));
-  const select=field041(ui.root,'추가할 특성');select.focus();
-  assert.equal(ui.panels.render('characters',ui.root,state),false,'no click: the refresh waits for the picker');
+test('203 a background refresh waits for a focused select',t=>{
+  const state=fixture041(),ui=traitPlace307(t,state,'opponent'),select=field041(ui.root,'캐릭터');select.focus();
+  assert.equal(ui.panels.render('chapters',ui.root,state),false,'no click: the refresh waits for the picker');
   assert.equal(select.isConnected,true);
-});
-
-// ---------- placement rows ----------
-test('203 deck placements name the traits each opponent uses instead of "공용 특성 사용"',t=>{
-  const state=fixture041();state.bootstrap.capabilities.deck_compositions044=true;
-  const kaiba=state.bootstrap.characters.find(row=>row.profile_id==='kaiba');kaiba.profile={...kaiba.profile,skills:[{kind:'heal_once',value:1000}],skill_profiles:[]};
-  const deck=state.entities.find(row=>row.entity_type==='deck'),role=state.entities.find(row=>row.entity_type==='chapter_role'&&row.entity_id==='1:battle');
-  const encounter={name:'공용 상대',deck_name:'공용 상대',profile_id:'kaiba',art_key:'CharacterPresentation012/images/kaiba/start',banlist_enabled:false,lp_bonus:0,opening_draw_bonus:0,skills:[typed('heal_once',{value:500})],shared_character_id:kaiba.id,shared_skill_profile_id:null,use_shared_skills:true};
-  role.content.entries=[{entry_id:'enc203',deck_id:deck.entity_id,weight:1,encounter}];
-  const ui=mounted(t,state,'decks',deck.entity_id);ui.panels.selectDeck(deck.entity_id);ui.panels.render('decks',ui.root,state,{force:true});
-  button041(ui.root,'배치 설정').click();
-  const placement=ui.root.querySelector('.au-setup-placement068');
-  assert.ok(placement,'the placement list');
-  assert.equal(placement.querySelector('small').textContent,'테스트 카이바 · 공용 테스트 카이바 · 기본 특성: LP 회복 1회 (1,000 LP) · 직접: LP 회복 1회 (500 LP)');
-  assert.deepEqual(ui.errors,[]);
 });
 
 // ---------- Supabase 전송량: 제작소 확인 횟수 ----------

@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {studioIndex276,duplicateRoutes276,personalSkills276,planBulk276,preferences276,traitGroup276} from '../authoring276-studio.js';
+import {studioIndex276,duplicateRoutes276,personalSkills276,preferences276,traitGroup276} from '../authoring276-studio.js';
 import {effectiveEncounter276} from '../authoring276-encounter.js';
+import {lineups307,planRows307} from '../studio307-lineup.js';
 const chars=[{id:'a',profile_id:'a',profile:{name:'공유',skills:[{kind:'lp_bonus',value:500},{kind:'opening_draw',value:1},
   {kind:'start_field',card:{internal_id:42},position:'defense'},{kind:'heal_once',value:500},
   {kind:'start_grave',entries:[{card:{internal_id:5},count:2}]}]}}];
@@ -45,14 +46,12 @@ test('276 copying a deck makes new independent enemy IDs without touching starte
   }
   assert.equal(next,4);assert.deepEqual(rows,copy);
 });
-test('276 bulk editing modifies only requested fields of the selected roles, validates before staging and keeps originals',()=>{
-  const copy=structuredClone(rows),bulk=planBulk276(rows,['1','3','3'],'elite',{lp_bonus:800},()=>enc,()=>'new');
-  assert.equal(bulk.changes.length,1);assert.equal(bulk.created,1);assert.equal(bulk.updated,1);
-  const items=bulk.changes[0].fields.entries;
-  assert.equal(items[0].encounter.lp_bonus,800);assert.equal(items[0].entry_id,'a1');
-  assert.deepEqual(items[1],rows[4].content.entries[1]);assert.equal(items[2].entry_id,'new');
-  assert.throws(()=>planBulk276(rows,['1'],'elite',{lp_bonus:40}));
-  assert.deepEqual(rows,copy);
+test('276 bulk editing modifies only requested fields of the chosen 편성, validates before staging and keeps originals',()=>{
+  const real=structuredClone(rows);real[1].content.main=[{source_id:1,count:1}];real[0].content.main=[{source_id:2,count:1}];const copy=structuredClone(real),[first]=lineups307(real,chars),edits=set=>first.rows.map(row=>({zone:row.zone,entry:row.entryId,deck:row.deckId,set}));
+  assert.deepEqual(first.rows.map(row=>row.entryId),['a0','a1']);const changes=planRows307(real,edits({lp_bonus:800}));assert.equal(changes.length,2);
+  const items=changes[1].fields.entries;assert.equal(items[0].encounter.lp_bonus,800);assert.equal(items[0].entry_id,'a1');assert.equal(items[0].weight,7);
+  assert.deepEqual({...items[0].encounter,lp_bonus:0},enc);assert.deepEqual(items[1],real[4].content.entries[1]);
+  assert.throws(()=>planRows307(real,edits({lp_bonus:40})),/추가 LP/);assert.deepEqual(real,copy);
 });
 test('276 local recent/favorite decks are account scoped and trait groups remain searchable',()=>{
   const store=new Map(),doc={defaultView:{localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}}};

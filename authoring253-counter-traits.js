@@ -21,5 +21,5 @@ export function counterTypeValid253(value){return Number.isSafeInteger(value)&&O
 export function counterTraitValues253(row){
   if(!Object.hasOwn(COUNTER_TRAIT_LABELS253,row?.kind))return null;
   const name=counterTypeValid253(row.value)?COUNTER_TYPES253[row.value]:'카운터 종류 미선택';
-  return [name,row.kind===COUNTER_GAIN253?`내 ${row.threshold}턴마다 축적 선택`:'전투당 1번 · 2배'];
+  return [name,row.kind===COUNTER_GAIN253?`내 ${row.threshold}턴마다 축적 선택`:'전투당 1번, 2배'];
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deckDeletionBlocks153,deckDeletionChanges153,deckDeletionPlan174,deckDeletionSteps174,openDeckDeletion153} from '../authoring153-deck-delete.js';
-import {Document041,button041,field041,fixture041} from './authoring041-test-dom.js';
+import {Document041,button041,field041,fixture041,named041} from './authoring041-test-dom.js';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
 
 const deck=(id,title,version=1)=>({entity_type:'deck',entity_id:id,version,content:{name:title,deck_name:title}});
@@ -49,21 +49,25 @@ test('checkbox search preserves selections and deletion requires explicit confir
   assert.equal(dialog.open,false);
 });
 
-test('Deck Builder exposes deletion beside the normal deck controls',()=>{
+const pickRow=(root,id)=>{const box=root.querySelectorAll('.s307-item').find(row=>row.dataset.id===id).querySelector('input');box.checked=true;box.fire('change');};
+test('decks chosen in the list and the deck that is open are both asked for by name, first and already ticked',()=>{
   const doc=new Document041(),root=doc.createElement('main'),state=fixture041(),writes=[];
-  state.user={id:'editor'};
+  state.user={id:'editor'};state.entities.find(row=>row.entity_type==='starter_list').content.entries=[];
   doc.body.append(root);
   const panels=createAuthoringPanels039({document:doc,onChange:()=>{},onDeleteDecks153:rows=>writes.push(rows)});
   panels.render('decks',root,state);
-  const entry=button041(root,'덱 삭제');
-  assert.ok(entry.closest('.au-deck-files276'));
-  assert.equal(entry.closest('.au-toolbar').contains(button041(root,'새 덱')),false);
-  entry.click();
-  assert.equal(doc.querySelector('.au-deck-delete153').open,true);
+  const ids=state.entities.filter(row=>row.entity_type==='deck').slice(20,22).map(row=>row.entity_id),ticked=()=>doc.querySelector('.au-deck-delete153').querySelectorAll('.au-deck-delete-row153').filter(row=>row.querySelector('input').checked).length;
+  assert.equal(button041(root,'삭제').closest('.s307-list-bulk').hidden,true,'nothing to delete until decks are chosen');
+  named041(root,'덱 고르기').click();const search=field041(root,'덱 검색');
+  for(const [at,id] of ids.entries()){search.value=id;search.fire('input');pickRow(root,ids[at]);}
+  button041(root,'삭제').click();
+  assert.equal(doc.querySelector('.au-deck-delete153').open,true);assert.equal(ticked(),2);
   panels.render('decks',root,{...state,canEdit:false,user:null});
-  assert.equal(doc.querySelector('.au-deck-delete153'),null);
-  assert.equal(button041(root,'덱 삭제').disabled,true);
-  assert.equal(writes.length,0);
+  assert.equal(doc.querySelector('.au-deck-delete153'),null,'signing out closes it');
+  assert.equal(named041(root,'덱 고르기'),undefined);
+  panels.openPlace307('decks',{deck:ids[0]},state);panels.render('decks',root,state);
+  named041(root,'덱 관리').click();button041(doc,'덱 삭제').click();
+  assert.equal(ticked(),1);assert.equal(writes.length,0,'nothing is deleted before it is confirmed');
 });
 
 // (174) 대표님 제보 2026-11-20: 편성에 들어 있거나 저장 전 변경이 있는 덱도 창에서 바로 지울 수 있어야 한다.
@@ -103,8 +107,8 @@ test('fixable decks are checkable and the review says the pool goes first',()=>{
   const [first,second]=dialog.querySelectorAll('.au-deck-delete-row153').map(row=>row.querySelector('input'));
   assert.equal(first.disabled,false);
   assert.equal(second.disabled,true);
-  assert.match(dialog.textContent,/삭제하면 · 1장 일반 전투 편성에서 빠져요/);
-  assert.match(dialog.textContent,/삭제할 수 없음 · 1장 보스의 유일한 상대예요/);
+  assert.match(dialog.textContent,/삭제하면 1장 일반 전투 편성에서 빠져요/);
+  assert.match(dialog.textContent,/삭제할 수 없음: 1장 보스의 유일한 상대예요/);
   first.checked=true;first.fire('change');
   button041(dialog,'선택 확인').click();
   assert.match(dialog.textContent,/편성에서 먼저 빼고 삭제합니다/);
@@ -125,19 +129,17 @@ test('Deck Builder removes the deck from its pools, waits for that save, then de
     return Promise.resolve({ok:true});
   };
   const panels=createAuthoringPanels039({document:doc,onChange:()=>{},onDeleteDecks153});
-  panels.render('decks',root,state);
-  button041(root,'덱 삭제').click();
-  const dialog=doc.querySelector('.au-deck-delete153'),search=field041(dialog,'삭제할 덱 검색');
+  panels.openPlace307('decks',{deck:target.entity_id},state);panels.render('decks',root,state);
+  named041(root,'덱 관리').click();button041(doc,'덱 삭제').click();
+  const dialog=doc.querySelector('.au-deck-delete153');
   const label=dialog.querySelectorAll('.au-deck-delete-row153').find(row=>row.textContent.includes('일반 전투 편성에서 빠져요'));
   assert.ok(label,'a pooled deck is offered with what happens to its pools');
-  const check=label.querySelector('input');assert.equal(check.disabled,false);
-  check.checked=true;check.fire('change');
+  const check=label.querySelector('input');assert.equal(check.disabled,false);assert.equal(check.checked,true,'the open deck is already ticked');
   button041(dialog,'선택 확인').click();
   button041(dialog,'1개 삭제').click();
   await new Promise(resolve=>setTimeout(resolve,0));
   assert.equal(writes.length,2);
   assert.ok(writes[0].every(entry=>entry.startsWith('patch:chapter_role:')));
   assert.equal(writes[1].length,1);
-  assert.match(writes[1][0],/^delete:deck:/);
-  void search;
+  assert.equal(writes[1][0],`delete:deck:${target.entity_id}`);
 });
