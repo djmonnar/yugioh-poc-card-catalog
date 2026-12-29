@@ -5,6 +5,7 @@ import {completeCharacterTraits065} from './authoring065-errors.js?v=20261101-06
 import {completeMapPatch307} from './authoring052-map.js?v=20261030-052';
 import {validateAuthoringChange066} from './authoring066-validation.js?v=20261101-066';
 import {draftScope068} from './authoring068-scope.js?v=20261103-071';
+import {categoryWrite307,saveRank307,withCategories307} from './studio307-categories.js';
 import {draftLabel083,syncDetail083} from './authoring083-status.js?v=20261105-083';
 import {fieldLabel307,roleName307,typeLabel307} from './studio307-labels.js';
 import {contentTitle307,stateText307} from './studio307-values.js';
@@ -18,7 +19,7 @@ import {CATALOG_PARAMS170,readCatalogParams170,writeCatalogParams170} from './au
 import {conflictRows170,renderConflictTable170} from './authoring170-conflict.js';
 import {createUndoStack170} from './authoring170-drafts.js';
 
-const MANUAL_KINDS060=['card_display','card_setting','card_annotation','card_limit','deck','chapter_role','starter_list','character','relic','event','shop_rules','map_rules','meta_pack','meta_score'];
+const MANUAL_KINDS060=['card_display','card_setting','card_annotation','card_limit','category','category_group','category_group_order','deck','chapter_role','starter_list','character','relic','event','shop_rules','map_rules','meta_pack','meta_score'];
 export function writeSubject060(snapshot,{type,id,fields=[]}={}){
   const row=(snapshot.entities??[]).find(e=>e.entity_type===type&&e.entity_id===id),card=type?.startsWith('card_')?normalizeCatalog039(snapshot).find(c=>String(c.source_id)===String(id)):null;
   const name=type?.startsWith('card_')?card?.name_ko:type==='chapter_role'?row?roleName307(row.content,id):'':contentTitle307(row?.content,type);
@@ -45,6 +46,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   }
   function savePatch066(type,id,fields,options){
     if(type==='map_rules')fields=completeMapPatch307((readView039().entities??[]).find(row=>row.entity_type===type&&row.entity_id===id)?.content,fields);
+    if(type==='category'||type==='category_group_order')({fields,options}=categoryWrite307(type,fields,options,{groups:(readView039().entities??[]).filter(row=>row.entity_type==='category_group').map(row=>row.entity_id)}));
     try{return store.patch(type,id,fields,options);}catch(error){return refused307(error);}
   }
   function saveBatch068(changes){try{return store.patchTogether068(changes);}catch(error){return refused307(error);}}
@@ -69,11 +71,11 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     if(state.phase==='conflict'&&head?.conflict&&!head.batch068){const fields=(head.conflict.fields??[]).filter(field=>field.changedSinceBase&&!field.alreadyDesired).map(field=>field.field);const mine=(latestSnapshot060.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{},db=(latestSnapshot060.bootstrap?.authoring?.entities??[]).find(row=>row.entity_type===head.entityType&&row.entity_id===head.entityId)?.content??{};if(fields.length)notice.append(renderConflictTable170(doc,conflictRows170({type:head.entityType,id:head.entityId,fields,mine,db,text:valueText307()}),{caption:head.conflict.currentMissing?'DB에서 이 항목이 사라졌습니다':'저장 대기분과 현재 DB 비교'}));}
     if(invalid&&head){
       notice.append(button('수정할 항목 열기',()=>openWrite065(head)));
-      if(!local&&drafts060&&head.rejected&&(head.batch068?store.getRejectedBatch068&&store.releaseRejectedBatch068:manualSet060.has(head.entityType)&&['patch','create'].includes(head.operation)&&store.getRejected065&&store.releaseRejected065))notice.append(button('초안으로 돌려 수정',recoverWrite065,'au-primary'));
+      if(!local&&drafts060&&head.rejected&&(head.batch068?store.getRejectedBatch068&&store.releaseRejectedBatch068:manualSet060.has(head.entityType)&&(['patch','create'].includes(head.operation)||head.entityType==='category')&&store.getRejected065&&store.releaseRejected065))notice.append(button('초안으로 돌려 수정',recoverWrite065,'au-primary'));
     }else if(state.phase!=='conflict')notice.append(button('다시 연결',()=>store.retry()));
     if(state.phase==='conflict'&&store.resolveConflict)notice.append(button('DB 내용 사용',()=>store.resolveConflict('remote')),button('내 수정 적용',()=>store.resolveConflict('retry')));
   }
-  const manualSet060=new Set(manualKinds),drafts060=manualSave?createAuthoringDrafts060({storage:draftStorage,allowedKinds:manualKinds,onSave:(...args)=>{const result=savePatch066(...args);store.flushPending083?.();return result;},onSaveBatch:(...args)=>{const result=saveBatch068(...args);store.flushPending083?.();return result;},onChange:()=>{if(destroyed060||draftRenderQueued060)return;draftRenderQueued060=true;queueMicrotask(()=>{draftRenderQueued060=false;if(!destroyed060)render(latestSnapshot060);});}}):null;
+  const manualSet060=new Set(manualKinds),drafts060=manualSave?createAuthoringDrafts060({storage:draftStorage,allowedKinds:manualKinds,saveRank:saveRank307,onSave:(...args)=>{const result=savePatch066(...args);store.flushPending083?.();return result;},onSaveBatch:(...args)=>{const result=saveBatch068(...args);store.flushPending083?.();return result;},onChange:()=>{if(destroyed060||draftRenderQueued060)return;draftRenderQueued060=true;queueMicrotask(()=>{draftRenderQueued060=false;if(!destroyed060)render(latestSnapshot060);});}}):null;
   const shell=el('div',null,'au-app'),header=el('header',null,'au-top'),brand=el('a',null,'au-brand');brand.href='index.html';const icon=el('img');icon.src='assets/icon.svg';icon.alt='';icon.width=35;icon.height=43;brand.append(icon,el('span','원정 제작소'));brand.setAttribute('aria-label','원정 제작소 처음 화면');
   const saveStatus=el('span',null,'au-save-status');saveStatus.setAttribute('role','status');saveStatus.setAttribute('aria-live','polite');
   // One line: what is saved, search over everything, and a menu that a desktop shows opened out.
@@ -144,7 +146,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   async function saveDrafts060(scope={}){
     if(!drafts060)return;
     await panels.prepareSave068(scope);
-    const fieldsByKey=new Map(),keys=draftScope068({scope,items:drafts060.summary().items,state:latestState068(),canonical:readView039(),fieldsByKey});
+    const fieldsByKey=new Map(),keys=withCategories307(draftScope068({scope,items:drafts060.summary().items,state:latestState068(),canonical:readView039(),fieldsByKey}),drafts060.summary().items);
     // The map shares must add up to 100% before anything is sent, so a wrong total never leaves a half-saved set.
     for(const {type,id} of keys)if(type==='map_rules'){
       const live=latestState068(),content=live.entities.find(row=>row.entity_type===type&&row.entity_id===id)?.content??{};
@@ -199,6 +201,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
       const row=state.entities?.find(row=>row.entity_type===record.type&&row.entity_id===record.id);
       record.fields=completeCharacterTraits065(row?.content??record.baseContent,record.fields);
     }
+    if(record.type==='category'&&record.operation==='delete')Object.assign(record,{operation:'patch',fields:{archived:true}});
     // Persist the recoverable input before releasing a certified non-write.
     drafts060.recoverRejected065(record);store.releaseRejected065({type:record.type,id:record.id});
     openWrite065({entityType:record.type,entityId:record.id,fields:Object.keys(record.fields)});
@@ -237,7 +240,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     place307=next;const url=writePlace307(new URL(win.location.href),section,next);win.history.replaceState?.(win.history.state??null,'',url.pathname+url.search+url.hash);
   }
   const historyDb171=typeof store.loadHistory039==='function'?{list:before=>store.loadHistory039({before}),detail:revision=>store.loadHistoryRevision039(revision)}:null;
-  const panels=createAuthoringPanels039({document:doc,history170,historyDb171,catalogUrl170,onGroup170:run=>undo170.group(run),onDownload170:download170,getLatestState068:latestState068,onStageMany071:stageMany071,onDeleteDecks153:changes=>{const request=saveBatch068(changes);store.flushPending083?.();return request;},onCancelDrafts174:drafts060?keys=>drafts060.cancel({keys}):null,onPrepareDeckSetup068:setup=>{localDeckSetup068=setup;renderDraftBar060();},onRetryWrite:()=>store.retry(),onSaveDrafts060:manualSave?saveDrafts060:null,onResolveDrafts060:manualSave?(scope,choice)=>drafts060.resolveConflicts({keys:drafts060.summary().items.filter(item=>item.id===String(scope.id)&&(!scope.types||scope.types.includes(item.type))).map(item=>({type:item.type,id:item.id})),choice}):null,onChange:change060,onNavigate:navigate,onPlace307:showPlace307,onError:notify,onEditingChange:editing=>{shell.classList.toggle('au-editing',editing);renderDraftBar060();},onUpload:uploadAsset??(store.uploadAsset?file=>store.uploadAsset(file):null),onRecoveryRead:async id=>{const row=await store.readRecovery(id),url=win.URL.createObjectURL(new Blob([row.raw_json],{type:'application/json;charset=utf-8'})),link=el('a');link.href=url;link.download=`이전자료_${row.source_key.replace(/[^A-Za-z0-9_-]/g,'_')}.json`;link.click();win.setTimeout(()=>win.URL.revokeObjectURL(url),10000);}});
+  const panels=createAuthoringPanels039({document:doc,history170,historyDb171,catalogUrl170,onGroup170:run=>undo170.group(run),onDownload170:download170,getLatestState068:latestState068,onStageMany071:stageMany071,onDeleteDecks153:changes=>{const request=saveBatch068(changes);store.flushPending083?.();return request;},onCancelDrafts174:drafts060?keys=>drafts060.cancel({keys}):null,onPrepareDeckSetup068:setup=>{localDeckSetup068=setup;renderDraftBar060();},onSaveDrafts060:manualSave?saveDrafts060:null,onResolveDrafts060:manualSave?(scope,choice)=>drafts060.resolveConflicts({keys:drafts060.summary().items.filter(item=>item.id===String(scope.id)&&(!scope.types||scope.types.includes(item.type))).map(item=>({type:item.type,id:item.id})),choice}):null,onChange:change060,onNavigate:navigate,onPlace307:showPlace307,onError:notify,onEditingChange:editing=>{shell.classList.toggle('au-editing',editing);renderDraftBar060();},onUpload:uploadAsset??(store.uploadAsset?file=>store.uploadAsset(file):null),onRecoveryRead:async id=>{const row=await store.readRecovery(id),url=win.URL.createObjectURL(new Blob([row.raw_json],{type:'application/json;charset=utf-8'})),link=el('a');link.href=url;link.download=`이전자료_${row.source_key.replace(/[^A-Za-z0-9_-]/g,'_')}.json`;link.click();win.setTimeout(()=>win.URL.revokeObjectURL(url),10000);}});
   function render(snapshot){if((state.user?.id??null)!==(snapshot.user?.id??null)){toast.hidden=true;toast.textContent='';win.clearTimeout(toastTimer);}latestSnapshot060=snapshot;if(localIssue066&&localIssue066.owner!==(snapshot.user?.id??null))localIssue066=null;if(drafts060){if(!snapshot.gamePayload||!Object.isFrozen(snapshot.gamePayload)||observedDraftSnapshot!==snapshot){drafts060.observe(snapshot);observedDraftSnapshot=snapshot;}state={...drafts060.overlay(snapshot,{shareUntouched:true}),manualSave060:true,manualDrafts060:drafts060.summary(),canonicalEntities068:snapshot.entities??snapshot.bootstrap?.authoring?.entities??[]};}else state=snapshot;if(localIssue066&&manualSet060.has(localIssue066.entityType)&&!state.manualDrafts060?.items.some(item=>item.type===localIssue066.entityType&&item.id===localIssue066.entityId))localIssue066=null;state={...state,localValidation066:localIssue066};saveStatus.textContent=saveLabel039(state);saveStatus.dataset.state=state.error||localIssue066?'error':state.pending?'saving':state.manualDrafts060?.dirtyCount?'draft':'saved';authButton.textContent=state.user?'로그아웃':'로그인';authButton.title=state.user?.email??'편집 계정으로 로그인';notice.replaceChildren();notice.hidden=true;renderDraftBar060();renderRestore170();
     renderSync083();renderNotice066();
     nav307.sync(route.section);shell.dataset.section=route.section;for(const b of records307)b.setAttribute('aria-current',b.dataset.section===route.section?'page':'false');

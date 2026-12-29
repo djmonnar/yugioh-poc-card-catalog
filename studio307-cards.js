@@ -264,7 +264,7 @@ export function createCardsScreen307(kit){
     // Another place asks for a list of cards; it is applied now, or on the next visit.
     open(partial){const next={...catalogDefaults307(),...partial},state=states.get('cards');if(state)Object.assign(state,next);else pending=next;},
     forgetRecent:sha=>recent.delete(sha),
-    leave(section){if(section!=='cards')endPicking();if(sheet.key&&(section!=='cards'&&section!=='decks'||sheet.key==='bulk-tags'))sheet.close();},
+    leave(section){if(section!=='cards')endPicking();if(sheet.key==='bulk-tags'||sheet.key?.startsWith('filter:')&&section!=='cards'&&section!=='decks')sheet.close();},
     clear(){mounts=new Map();states.clear();}
   };
 }

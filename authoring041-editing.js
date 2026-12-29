@@ -85,6 +85,7 @@ export function createEditingGuard041({document:doc,getRoots,onEditingChange=()=
       control.addEventListener('compositionstart',compositionStart);control.addEventListener('compositionend',compositionEnd);
     },
     isComposing:control=>composing.has(control),
+    isPressing:()=>pointerDown,
     isSelecting:()=>Boolean(pointerDown&&pointerSelect||active()?.tagName==='SELECT'),
     refreshSignal:signal,
     dispose(){disposed=true;pending=null;committingSelect=null;acting=false;cancel(timer);cancel(commitTimer);cancel(actingTimer);for(const off of listeners)off();if(editing)onEditingChange(false);}

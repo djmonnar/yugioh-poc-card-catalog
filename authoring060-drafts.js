@@ -25,11 +25,11 @@ function copyField(target,key,source){if(own(source,key))target[key]=clone(sourc
 export const draftKey060=(type,id)=>JSON.stringify([type,id]);
 
 export class AuthoringDrafts060 {
-  constructor({onSave,onSaveBatch=null,onChange=()=>{},storage=null,allowedKinds=['deck'],storagePrefix='poc-authoring060-drafts',maxItems=500,maxBytes=2000000}={}){
+  constructor({onSave,onSaveBatch=null,onChange=()=>{},storage=null,allowedKinds=['deck'],saveRank=()=>0,storagePrefix='poc-authoring060-drafts',maxItems=500,maxBytes=2000000}={}){
     need(typeof onSave==='function','초안을 저장할 연결이 필요합니다.');need(typeof onChange==='function','초안 변경 연결을 확인해 주세요.');
     need(onSaveBatch===null||typeof onSaveBatch==='function','함께 저장할 연결을 확인해 주세요.');
     this.allowedKinds=new Set(allowedKinds);need(this.allowedKinds.size>0&&[...this.allowedKinds].every(kindValid),'초안 종류를 확인해 주세요.');
-    need(typeof storagePrefix==='string'&&/^[A-Za-z0-9:_.-]{1,100}$/.test(storagePrefix),'초안 보관 키를 확인해 주세요.');
+    this.saveRank=saveRank;need(typeof storagePrefix==='string'&&/^[A-Za-z0-9:_.-]{1,100}$/.test(storagePrefix),'초안 보관 키를 확인해 주세요.');
     need(Number.isSafeInteger(maxItems)&&maxItems>0&&maxItems<=1000&&Number.isSafeInteger(maxBytes)&&maxBytes>=1024&&maxBytes<=8000000,'초안 보관 한도를 확인해 주세요.');
     Object.assign(this,{onSave,onSaveBatch,onChange,storage,storagePrefix,maxItems,maxBytes});this.owner=null;this.state=null;this.banks=new Map();
   }
@@ -200,6 +200,8 @@ export class AuthoringDrafts060 {
     const selected=this._keys(keys,bank);if(!selected.length)return Promise.resolve({saved:0,alreadyCurrent:0});need(!this._blocked(bank),this._blocked(bank));
     const plans=[];let alreadyCurrent=0;
     for(const key of selected){const record=bank.records.get(key);this._clean(bank,record);if(!bank.records.has(key)){alreadyCurrent++;continue;}const row=this._row(bank,record),structural=this._structural(bank,record,row);need(!structural,structural);const conflicts=this._conflicts(record,row);need(!conflicts.length,'DB에서 같은 필드가 바뀌었습니다. 초안을 유지할지 DB 내용을 사용할지 선택해 주세요.');plans.push({key,record,fields:clone(record.fields),operation:record.operation});}
+    // What others refer to goes first; the sort is stable, so equal ranks keep the order they were edited in.
+    plans.sort((a,b)=>this.saveRank(a.record)-this.saveRank(b.record));
     this._persist();if(!plans.length){this._emit();return Promise.resolve({saved:0,alreadyCurrent});}
     const owner=this.owner;let leaveOwner;const left=new Promise(resolve=>leaveOwner=()=>resolve({ownerChanged:true})),task={leaveOwner,promise:null};bank.task=task;bank.error=null;
     task.promise=Promise.resolve().then(async()=>{

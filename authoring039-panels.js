@@ -11,7 +11,7 @@ import {createCardWindow307} from './studio307-card.js';
 import {createCardsScreen307} from './studio307-cards.js';
 import {ITEM_TYPES307} from './studio307-place.js';
 import {createCategoryPicker054} from './authoring054-categories.js?v=20261031-060';
-import {createCategoryGroupManager055} from './authoring055-category-groups.js?v=20261031-060';
+import {createCategoriesScreen307} from './studio307-categories.js';
 import {completeCharacterTraits065} from './authoring065-errors.js?v=20261101-065';
 import {completeEventText066} from './authoring066-validation.js?v=20261101-066';
 import {ROLE_LABELS307,enumLabels307,fieldLabel307,paramLabel307} from './studio307-labels.js';
@@ -138,7 +138,7 @@ export function formSchema039(state,entity){
   return {type:'object',properties};
 }
 
-export function createAuthoringPanels039({document:doc=globalThis.document,onChange,onNavigate=()=>{},onError=()=>{},onUpload=null,onRecoveryRead=null,onRetryWrite=null,onSaveDrafts060=null,onResolveDrafts060=null,getLatestState068=null,onPrepareDeckSetup068=()=>{},onStageMany071=null,onDeleteDecks153=null,onCancelDrafts174=null,onPlace307=()=>{},onEditingChange=()=>{},history170=null,historyDb171=null,catalogUrl170=null,onGroup170=run=>run(),onDownload170=null}={}){
+export function createAuthoringPanels039({document:doc=globalThis.document,onChange,onNavigate=()=>{},onError=()=>{},onUpload=null,onRecoveryRead=null,onSaveDrafts060=null,onResolveDrafts060=null,getLatestState068=null,onPrepareDeckSetup068=()=>{},onStageMany071=null,onDeleteDecks153=null,onCancelDrafts174=null,onPlace307=()=>{},onEditingChange=()=>{},history170=null,historyDb171=null,catalogUrl170=null,onGroup170=run=>run(),onDownload170=null}={}){
   let deckDeletionDialog153,deckImport170Notice=null;
   // Bulk selection and image/recent-change lookups live for this panel instance only.
   let relationTrail198=[];
@@ -147,7 +147,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   let quantityRefresh276=null,quantityEdit276=null;
   // The card screen and the deck builder's card pool are one module; it reaches the panel only through these.
   const sheet307=createSheet307({document:doc,onError});
-  let categoryIndexState307=null,categoryIndex307=null,baseRulesState307=null,baseRules307=null;
+  let categoryCountState307=null,categoryCount307=null,categoryIndexState307=null,categoryIndex307=null,baseRulesState307=null,baseRules307=null;
   const cards307=createCardsScreen307({document:doc,el,button,sheet:sheet307,onError,history:history170,missingImages:missingImages170,
     cards:()=>currentCards,entities:()=>entities039(currentState),canEdit:()=>currentState?.canEdit===true,writeState:()=>currentState.writeState,localIssue:()=>currentState.localValidation066,
     readUrl:()=>catalogUrl170?.read?.(),writeUrl:state=>catalogUrl170?.write?.(state),redraw:()=>refreshCatalog041?.(),openCard:card=>openCard(card),picture,limitBadges,quantity:deckQuantity046,
@@ -159,7 +159,15 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     picker:categoryPicker054,pickerMemory:key=>{if(!categoryStates054.has(key))categoryStates054.set(key,{});return categoryStates054.get(key);},
     latest:card=>currentCards.find(item=>item.source_id===card.source_id),linked:reference=>currentCards.find(item=>item.slot===reference.slot&&item.identity_key===reference.identity_key),
     maxTags:()=>currentState.bootstrap?.capabilities?.entities?.card_annotation?.fields?.tags?.max??12,maxLinks:()=>currentState.bootstrap?.capabilities?.entities?.card_annotation?.fields?.links?.max??20});
-  const categoryEditor056={owner:null,open:false,archivedOpen:false,name:'',renames:new Map()};
+  const canDo307=type=>currentState?.canEdit===true&&currentState.bootstrap?.capabilities?.entities?.[type]?.operations?.includes('patch')===true,manualItem307=(type,id)=>currentState?.manualDrafts060?.items?.find(item=>item.type===type&&item.id===id);
+  const categories307=createCategoriesScreen307({document:doc,el,button,field,sheet:sheet307,onError,bind:control=>editing041.bind(control),busy:node=>editing041.isPressing()||Boolean(node&&editing041.isComposing(node)),newId:()=>`category-group-${globalThis.crypto.randomUUID()}`,
+    owner:()=>currentState.user?.id??(currentState.canEdit?'editor':'public'),canEdit:()=>currentState?.canEdit===true,canGroup:()=>canDo307('category_group'),canOrder:()=>canDo307('category_group_order')&&Boolean(categoryGroupOrder056()),
+    groups:()=>entities039(currentState).filter(row=>row.entity_type==='category_group'&&!row.deleted),order:categoryGroupOrder056,counts:categoryCounts307,stored:row=>storedCategory307(row.name),
+    categories:()=>{const rows=categoryEntities212();return (rows.length||currentState.canEdit?rows.map(row=>({id:row.entity_id,name:row.content.name,archived:row.content.archived===true,draft:row.localDraft060===true,created:manualItem307('category',row.entity_id)?.operation==='create'})):categories().map(({name})=>({id:name,name})));},
+    nameLimit:()=>formSchema039(currentState,{entity_type:'category'}).properties.name?.maxLength??40,created:(type,id)=>manualItem307(type,id)?.operation==='create',drafted:(type,id)=>Boolean(manualItem307(type,id)),
+    stage:(type,id,fields,operation='patch')=>onChange(type,id,fields,{operation}),group:run=>onGroup170(run),cancel:keys=>onCancelDrafts174?.(keys),
+    untag:name=>{for(const row of entities039(currentState))if(row.entity_type==='card_annotation'&&row.localDraft060&&row.content.tags?.includes(name))onChange('card_annotation',row.entity_id,{tags:row.content.tags.filter(tag=>tag!==name)},{operation:'patch'});},
+    openCards:name=>{cards307.open({tags:[name]});return onNavigate('cards',null,{top:true});}});
   // A metadata ACK may rebuild this surface while its category editor is far
   // down the page. Capture the current position at render time, after the IME
   // guard has released it, rather than at the earlier network request.
@@ -169,8 +177,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     return [...nodes].filter(node=>typeof node.scrollTop==='number'||typeof node.scrollLeft==='number').map(node=>({node,top:node.scrollTop??0,left:node.scrollLeft??0}));
   }
   function restoreScroll056(rows){for(const {node,top,left} of rows)if(node.isConnected!==false){node.scrollTop=top;node.scrollLeft=left;}}
-  const invalidFields041=new Map(),editing041=createEditingGuard041({document:doc,getRoots:()=>[currentRoot,dialog?.open?dialog:null].filter(Boolean),onEditingChange});
-  const categoryManager055=createCategoryGroupManager055({document:doc,getState:()=>({groups:entities039(currentState).filter(row=>row.entity_type==='category_group'),order:categoryGroupOrder056(),categories:categoryEntities212().map(row=>({...row.content})),canEdit:currentState.canEdit===true,canWrite:currentState.bootstrap?.capabilities?.entities?.category_group?.operations?.includes('patch')===true,canOrderWrite:currentState.bootstrap?.capabilities?.entities?.category_group_order?.operations?.includes('patch')===true,owner:currentState.user?.id??(currentState.canEdit?'editor':'public'),phase:currentState.phase,error:currentState.error,writeState:currentState.writeState}),onSave:(...args)=>onChange(...args),onRetry:onRetryWrite,onError,bindControl:control=>editing041.bind(control)});
+  const invalidFields041=new Map(),editing041=createEditingGuard041({document:doc,getRoots:()=>[currentRoot,dialog?.open?dialog:null,sheet307.key?sheet307.root:null].filter(Boolean),onEditingChange});
   function mapPanel307(host){
     const find=rows=>(rows??[]).find(row=>row.entity_type==='map_rules'&&row.entity_id==='main'&&!row.deleted),live=find(entities039(currentState)),stored=find(currentState.bootstrap?.authoring?.entities)??(live?.pending||live?.localDraft060?null:live);
     title(host,'맵 분포');
@@ -202,7 +209,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   function patch(entity,fields,operation='patch'){if(!currentState.canEdit)throw Error('편집 계정으로 로그인해 주세요.');if(entity.entity_type==='character'&&operation!=='delete')fields=completeCharacterTraits065(entity.content,fields);if(entity.entity_type==='event'&&operation!=='delete')fields=completeEventText066(entities039(currentState).find(row=>row.entity_type==='event'&&row.entity_id===entity.entity_id)?.content??entity.content,fields);return onChange(entity.entity_type,entity.entity_id,fields,{operation});}
   function limitBadges(card,{includeUnrestricted=false}={}){const box=el('div',null,'au-limit-badges');for(const badge of cardLimitBadges044(card,{includeUnrestricted,cards:currentCards})){const item=el('span',badge.label,`au-limit-badge au-limit-${badge.kind}`);item.title=badge.title;item.dataset.rule=badge.rule;box.append(item);}return box;}
   function cardEntity(type,card){return entities039(currentState).find(e=>e.entity_type===type&&sourceId039(e.content)===sourceId039(card))??{entity_type:type,entity_id:String(sourceId039(card)),version:0,content:{source_id:sourceId039(card),identity_key:card.identity_key}};}
-  function cardPatch(type,card,fields){return onChange(type,String(sourceId039(card)),fields,{operation:'patch'});}
+  function cardPatch(type,card,fields){if(fields.tags)fields={...fields,tags:fields.tags.map(storedCategory307)};return onChange(type,String(sourceId039(card)),fields,{operation:'patch'});}
   function field(label,value,spec,onValue,key){const wrap=el('label',null,'au-field'),caption=el('span',label),control=spec.enum?el('select'):el(spec.multiline?'textarea':'input'),error=el('small',null,'au-field-error');if(spec.enum){for(const option of spec.enum){const n=el('option',spec.enumNames?.[spec.enum.indexOf(option)]??option);n.value=text(option);n.disabled=spec.readOnlyValues?.includes(option)??false;control.append(n);}control.value=text(value);}else if(spec.type==='boolean'){control.type='checkbox';control.checked=Boolean(value);}else{if(!spec.multiline)control.type=['integer','number'].includes(spec.type)?'number':'text';control.value=value??'';if(spec.minimum!=null)control.min=spec.minimum;if(spec.maximum!=null)control.max=spec.maximum;if(spec.maxLength!=null)control.maxLength=spec.maxLength;if(spec.type==='integer')control.step='1';if(spec.multiline)control.rows=4;}
     control.disabled=!currentState.canEdit||spec.readOnly===true;if(key!=null)control.dataset.editKey=key;control.setAttribute('aria-label',label);const event=spec.type==='boolean'||spec.enum?'change':'input',draft=key!=null?invalidFields041.get(key):null;
     if(draft&&event==='input'){control.value=draft.value;error.textContent=draft.message;control.setAttribute('aria-invalid','true');}
@@ -260,6 +267,15 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     });
   }
   function categories(){const rows=categoryEntities212().filter(e=>!e.content.archived).map(e=>({...e.content,entity:e}));return rows.length||currentState.canEdit?rows:[...new Set([...currentCards.flatMap(c=>c.tags),...(categoryGroups055()??[]).filter(row=>!row.content.archived).flatMap(row=>row.content.categories??[])])].filter(name=>typeof name==='string'&&name).sort((a,b)=>a.localeCompare(b,'ko')).map(name=>({name}));}
+  // A renamed draft is still known to the DB, the cards and the groups by its saved name.
+  function storedCategory307(name){
+    const row=entities039(currentState).find(row=>row.entity_type==='category'&&row.localDraft060&&row.content.name===name);if(!row)return name;
+    return currentState.canonicalEntities068?.find(old=>old.entity_type==='category'&&old.entity_id===row.entity_id)?.content.name??name;
+  }
+  function categoryCounts307(){
+    if(categoryCountState307!==currentState){categoryCountState307=currentState;categoryCount307=new Map();for(const card of currentCards)for(const name of new Set(card.tags.map(categoryName307)))categoryCount307.set(name,(categoryCount307.get(name)??0)+1);}
+    return categoryCount307;
+  }
   function categoryRows054(){return categories().map(category=>({...category,aliases:[category.entity?.entity_id,category.id].filter(value=>typeof value==='string')}));}
   function categoryPicker054(key,values,onChange,mode='edit'){
     if(!categoryStates054.has(key))categoryStates054.set(key,{});
@@ -654,66 +670,6 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     }
     return details;
   }
-  function categoryManager(host){
-    const owner=currentState.user?.id??(currentState.canEdit?'editor':'public');
-    if(categoryEditor056.owner!==owner)Object.assign(categoryEditor056,{owner,open:false,archivedOpen:false,name:'',renames:new Map()});
-    const categorySpec=formSchema039(currentState,{entity_type:'category'}).properties.name??{type:'string',minLength:1,maxLength:40},box=el('details',null,'au-trait-editor'),summary=el('summary','카테고리 관리');
-    box.dataset.editKey='category056.management';summary.dataset.editKey='category056.management.summary';box.open=categoryEditor056.open;box.ontoggle=()=>{categoryEditor056.open=box.open;};box.append(summary);
-    for(const category of categories()){
-      const row=el('div',null,'au-toolbar'),id=category.entity.entity_id,renames=categoryEditor056.renames;
-      const draft=renames.get(id)??{name:category.name,busy:false};
-      const write=currentState.writeState,rejected=write?.entityType==='category'&&write.entityId===id&&write.rejected===true;
-      if(rejected)draft.busy=false;
-      const label=el('label',null,'au-field'),rename=el('input'),archive=button('보관',()=>patch(category.entity,{},'delete'));
-      rename.value=draft.name;rename.maxLength=categorySpec.maxLength;
-      rename.setAttribute('aria-label','카테고리 이름');rename.dataset.editKey=`category.${id}.name`;
-      label.append(el('span','카테고리 이름'),rename);
-      editing041.bind(rename);
-      const save=button('이름 저장',async()=>{
-        if(!currentState.canEdit||draft.busy||category.entity.pending&&!rejected||editing041.isComposing(rename))return;
-        const name=canonicalPositionCategory212(validateInput039(categorySpec,rename.value.trim()));
-        if(!rejected&&name===category.name)return;
-        const duplicate=entities039(currentState).find(entity=>entity.entity_type==='category'&&entity.entity_id!==id&&entity.content.name===name);
-        if(duplicate)throw Error(duplicate.content.archived?'보관한 카테고리 이름입니다.':'같은 이름의 카테고리가 있습니다.');
-        draft.busy=true;renames.set(id,draft);updateButtons();
-        try{
-          const result=await patch(category.entity,{name});
-          if(result?.discarded)draft.busy=false;
-          else renames.delete(id);
-        }catch(error){draft.busy=false;throw error;}
-        finally{updateButtons();}
-      });
-      save.setAttribute('aria-label',`${id} 이름 저장`);
-      function updateButtons(){
-        rename.disabled=!currentState.canEdit||draft.busy||Boolean(category.entity.pending&&!rejected);
-        save.disabled=rename.disabled||!rename.value.trim()||!rejected&&rename.value.trim()===category.name||editing041.isComposing(rename);
-        archive.disabled=rename.disabled||rename.value.trim()!==category.name;
-      }
-      rename.oninput=rename.oncompositionend=()=>{
-        draft.name=rename.value;
-        if(draft.name===category.name)renames.delete(id);
-        else renames.set(id,draft);
-        updateButtons();
-      };
-      rename.oncompositionstart=()=>{save.disabled=true;};
-      updateButtons();row.append(label,save,archive);box.append(row);
-    }
-    const input=el('input');input.placeholder='새 카테고리 이름';input.maxLength=categorySpec.maxLength;input.value=categoryEditor056.name;input.setAttribute('aria-label','새 카테고리 이름');input.dataset.editKey='category056.new-name';editing041.bind(input);
-    input.oninput=input.oncompositionend=()=>{categoryEditor056.name=input.value;};
-    const add=button('카테고리 추가',()=>{
-      const name=canonicalPositionCategory212(validateInput039(categorySpec,input.value.trim()));categoryEditor056.name=input.value;categoryEditor056.open=true;
-      const known=entities039(currentState).find(row=>row.entity_type==='category'&&(row.entity_id===name||row.content.name===name));
-      if(known)throw Error(known.content.archived?'보관한 카테고리입니다. 아래에서 복원해 주세요.':'같은 이름의 카테고리가 있습니다.');
-      return Promise.resolve(onChange('category',name,{name},{operation:'create'})).then(ack=>{
-        if(ack?.discarded||categoryEditor056.owner!==owner||categoryEditor056.name.trim()!==name)return;
-        categoryEditor056.name='';const current=[...(currentRoot?.querySelectorAll('[data-edit-key]')??[])].find(node=>node.dataset.editKey==='category056.new-name');if(current?.value.trim()===name)current.value='';
-      });
-    });
-    add.dataset.editKey='category056.add';add.disabled=!currentState.canEdit;box.append(input,add);
-    const archived=categoryEntities212().filter(e=>e.content.archived);
-    if(archived.length){const list=el('details'),archiveSummary=el('summary','보관한 카테고리');list.open=categoryEditor056.archivedOpen;list.ontoggle=()=>{categoryEditor056.archivedOpen=list.open;};archiveSummary.dataset.editKey='category056.archived.summary';list.append(archiveSummary);for(const e of archived)list.append(button(`${e.content.name} 복원`,()=>patch(e,{archived:false})));box.append(list);}host.append(box);
-  }
-  function categoriesPanel307(host){title(host,'카테고리');if(currentState.canEdit)categoryManager055.render(host);categoryManager(host);}
   function deckPanel(host){
     host.classList.add('au-deck-studio276');
     const composition=compositionMode044(currentState);
@@ -1355,7 +1311,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     const scrollPositions056=samePanel?scrollSnapshot056(root):[];const openCardId=dialog?.open?Number(dialog.dataset.source):null,active=doc.activeElement,editKey=active?.dataset?.editKey,range=editKey&&typeof active.selectionStart==='number'?[active.selectionStart,active.selectionEnd]:null;
     // The card screen changes in place: pictures, an open picker and the place in the list all stay as they are.
     if(samePanel&&!force&&section==='cards'&&refreshCatalog041)refreshCatalog041();
-    else{cards307.leave(section);quantityRefresh276=null;refreshCatalog041=null;localDeckSetup068=null;onPrepareDeckSetup068(null);root.replaceChildren();const host=el('div',null,'au-view');root.append(host);if(section==='cards'){title(host,'카드 도감');refreshCatalog041=cards307.render(host);}else if(section==='categories')categoriesPanel307(host);else if(section==='decks')deckPanel(host);else if(section==='chapters')chaptersPanel(host);else if(section==='starters')startersPanel(host);else if(section==='recovery'){title(host,'이전 자료','예전 기기에 남은 편집본은 복구 보관소에 보존됩니다. 자동으로 게임 설정을 바꾸지 않습니다.');for(const item of state.recoveries??entities039(state).filter(e=>e.entity_type==='recovery_archive').map(e=>({id:e.entity_id,name:e.content.source_key?.includes('starter')?'이전 시작 덱':e.content.source_key?.includes('character')?'이전 캐릭터 자료':e.content.source_key?.includes('review')?'이전 카드 검토':e.content.source_key?.includes('content')?'이전 원정 콘텐츠':'이전 덱·편집본',status:`DB 복구 보관소 · ${Math.ceil((e.content.bytes??0)/1024)}KB`,download:onRecoveryRead?()=>onRecoveryRead(e.entity_id):null}))){const row=el('section',null,'au-panel');row.append(el('h2',item.name??'이전 편집본'),el('p',item.status??'보관됨'));if(item.download)row.append(button('원문 내려받기',item.download));host.append(row);}}else if(section==='history')renderHistoryPanel170({host,doc,el,button,source:history170,db:state.canEdit?historyDb171:null,text:()=>stateText307(currentState,{cards:()=>currentCards}),onShowCards:sha=>{cards307.forgetRecent(sha);cards307.open({flags170:['recent'],recent170:sha});return onNavigate('cards',null,{top:true});}});else genericPanel(host,section);}
+    else{cards307.leave(section);if(section!=='categories')categories307.leave();quantityRefresh276=null;refreshCatalog041=null;localDeckSetup068=null;onPrepareDeckSetup068(null);root.replaceChildren();const host=el('div',null,'au-view');root.append(host);if(section==='cards'){title(host,'카드 도감');refreshCatalog041=cards307.render(host);}else if(section==='categories'){title(host,'카테고리');categories307.render(host);refreshCatalog041=categories307.refresh;}else if(section==='decks')deckPanel(host);else if(section==='chapters')chaptersPanel(host);else if(section==='starters')startersPanel(host);else if(section==='recovery'){title(host,'이전 자료','예전 기기에 남은 편집본은 복구 보관소에 보존됩니다. 자동으로 게임 설정을 바꾸지 않습니다.');for(const item of state.recoveries??entities039(state).filter(e=>e.entity_type==='recovery_archive').map(e=>({id:e.entity_id,name:e.content.source_key?.includes('starter')?'이전 시작 덱':e.content.source_key?.includes('character')?'이전 캐릭터 자료':e.content.source_key?.includes('review')?'이전 카드 검토':e.content.source_key?.includes('content')?'이전 원정 콘텐츠':'이전 덱·편집본',status:`DB 복구 보관소 · ${Math.ceil((e.content.bytes??0)/1024)}KB`,download:onRecoveryRead?()=>onRecoveryRead(e.entity_id):null}))){const row=el('section',null,'au-panel');row.append(el('h2',item.name??'이전 편집본'),el('p',item.status??'보관됨'));if(item.download)row.append(button('원문 내려받기',item.download));host.append(row);}}else if(section==='history')renderHistoryPanel170({host,doc,el,button,source:history170,db:state.canEdit?historyDb171:null,text:()=>stateText307(currentState,{cards:()=>currentCards}),onShowCards:sha=>{cards307.forgetRecent(sha);cards307.open({flags170:['recent'],recent170:sha});return onNavigate('cards',null,{top:true});}});else genericPanel(host,section);}
     if(openCardId!==null){const card=currentCards.find(c=>c.source_id===openCardId);if(card)openCard(card);}if(editKey){const target=[...root.querySelectorAll('[data-edit-key]'),...(dialog?.open?dialog.querySelectorAll('[data-edit-key]'):[])].find(n=>n.dataset.editKey===editKey);if(target){target.focus({preventScroll:true});if(range&&target.setSelectionRange&&target.type!=='number')try{target.setSelectionRange(...range);}catch{}}}restoreScroll056(scrollPositions056);editing041.refreshSignal();return true;}
   return {render,openCard,openCatalog307:partial=>cards307.open(partial),prepareSave068(scope={}){if(localDeckSetup068&&(scope.deckSetup068===localDeckSetup068.deckId||scope.routes071!=null&&scope.routes071===localDeckSetup068.scope071||scope.id==null&&!scope.keys&&!scope.types))return localDeckSetup068.prepare?.();},cancelLocalSetup068(){return localDeckSetup068?.cancel?.();},selectDeck(id){selected.set('decks',id);let label=null;for(const node of currentRoot?.querySelectorAll('.au-deck-option170')??[]){const on=node.getAttribute('data-deck-id')===id;node.classList.toggle('active',on);node.setAttribute('aria-current',String(on));if(on)label=node.textContent;}const current=currentRoot?.querySelector('.au-deck-current170');if(current&&label)current.textContent=`편집 중 · ${label}`;},restoreCatalog170(partial={}){cards307.open(partial);},place307(section){
       if(section==='chapters'){const zone=selected.get('chapters'),entry=zone&&filters.get(`chapter-mode066:${zone}`)==='editor'?filters.get(`chapter-selected066:${zone}`):null;return zone?{zone,...(entry?{entry}:{})}:{};}
@@ -1371,8 +1327,8 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       }
       if(!item||!ITEM_TYPES307[section])return true;const row=find(ITEM_TYPES307[section],item);if(!row)return false;
       if(section==='relics'&&row.content.shopEnabled!==true)filters.set('relic-sale307',false);selected.set(section,item);return true;
-    },selectEntity065(section,id,entryId){selected.set(section,id);if(section==='chapters'&&entryId){filters.set(`chapter-selected066:${id}`,entryId);filters.set(`chapter-mode066:${id}`,'editor');}},revealFields065(type,id,fields=[]){
-    const prefix=entityKey039(type,id),roots=type.startsWith('card_')&&dialog?.open?[dialog]:[currentRoot],labels=fields.map(key=>fieldLabel307(key,type)),controls=roots.flatMap(root=>[...root.querySelectorAll('[data-edit-key]')]);
+    },selectEntity065(section,id,entryId){if(section!=='categories')selected.set(section,id);if(section==='chapters'&&entryId){filters.set(`chapter-selected066:${id}`,entryId);filters.set(`chapter-mode066:${id}`,'editor');}},revealFields065(type,id,fields=[]){if(type==='category'||type==='category_group')categories307.open(type,id);
+    const prefix=entityKey039(type,id),roots=type.startsWith('card_')&&dialog?.open?[dialog]:/^category(_group)?$/.test(type)&&sheet307.key?[sheet307.root]:[currentRoot],labels=fields.map(key=>fieldLabel307(key,type)),controls=roots.flatMap(root=>[...root.querySelectorAll('[data-edit-key]')]);
     let target=controls.find(node=>fields.some(key=>node.dataset.editKey===`${prefix}.${key}`||node.dataset.editKey.startsWith(`${prefix}.${key}.`)));
     if(!target)target=roots.flatMap(root=>[...root.querySelectorAll('fieldset')]).find(node=>labels.includes(node.querySelector('legend')?.textContent));
     if(!target)target=roots.flatMap(root=>[...root.querySelectorAll('details')]).find(node=>labels.some(label=>node.querySelector('summary')?.textContent.startsWith(label)));

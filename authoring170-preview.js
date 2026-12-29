@@ -37,7 +37,7 @@ export function createPreviewClient170({seed,crypto=globalThis.crypto,storage=nu
   const row=(type,id,content,version)=>({entity_type:type,entity_id:id,version,state:'saved',issues:[],content:copy(content)});
   // (203) Like poc_bootstrap039: a matching p_known_revision answers without entities, capabilities or game payload.
   // Each answer is recorded (time, known revision, JSON bytes) so the studio's request rate can be checked locally.
-  const traffic=[];
+  const traffic=[],unbound=new Map();
   const record=(known,data)=>{traffic.push({at:Date.now(),known:known??null,unchanged:data.unchanged,bytes:new TextEncoder().encode(JSON.stringify(data)).length});if(traffic.length>2000)traffic.shift();return {data};};
   async function bootstrap(known=null){
     const db=current();fingerprint??=await sha256(payloadJson,crypto);
@@ -54,12 +54,20 @@ export function createPreviewClient170({seed,crypto=globalThis.crypto,storage=nu
     const revision=db.revision+1,changed=[],set=(type,id,value)=>db.overrides.set(rowKey(type,id),value);
     for(const change of intent.changes){
       const old=find(db,change.entity_type,change.entity_id);
+      // Like the DB: a category that is put away leaves its cards and comes back to them when it is restored.
+      if(change.entity_type==='category'&&(change.operation==='delete'||old?.content.archived&&change.fields.archived===false)){
+        const away=change.operation==='delete',name=change.entity_id,cards=away?rows(db).filter(item=>item.entity_type==='card_annotation'&&item.content.tags?.includes(name)).map(item=>item.entity_id):unbound.get(name)??[];
+        for(const id of cards){const item=find(db,'card_annotation',id);if(!item)continue;const tags=item.content.tags.filter(tag=>tag!==name),updated=row('card_annotation',id,{...item.content,tags:away?tags:[...tags,name]},revision);set('card_annotation',id,updated);changed.push(copy(updated));}
+        if(away)unbound.set(name,cards);else unbound.delete(name);
+        const next=row('category',name,{...old?.content,...copy(change.fields),archived:away},revision);set('category',name,next);changed.push(away?{entity_type:'category',entity_id:name,deleted:true,version:revision}:copy(next));continue;
+      }
       if(change.operation==='delete'){set(change.entity_type,change.entity_id,null);changed.push({entity_type:change.entity_type,entity_id:change.entity_id,deleted:true,version:revision});continue;}
       const renamed=change.entity_type==='category'&&change.operation==='patch'&&typeof change.fields.name==='string'&&change.fields.name!==change.entity_id?change.fields.name:null;
       if(renamed!==null){
         set('category',change.entity_id,null);changed.push({entity_type:'category',entity_id:change.entity_id,deleted:true,version:revision});
         const next=row('category',renamed,{...old?.content,...change.fields,name:renamed,archived:false},revision);set('category',renamed,next);changed.push(copy(next));
         for(const item of rows(db))if(item.entity_type==='card_annotation'&&(item.content.tags??[]).includes(change.entity_id)){const updated=row(item.entity_type,item.entity_id,{...item.content,tags:[...new Set(item.content.tags.map(tag=>tag===change.entity_id?renamed:tag))]},revision);set(item.entity_type,item.entity_id,updated);changed.push(copy(updated));}
+        else if(item.entity_type==='category_group'&&(item.content.categories??[]).includes(change.entity_id)){const updated=row(item.entity_type,item.entity_id,{...item.content,categories:[...new Set(item.content.categories.map(tag=>tag===change.entity_id?renamed:tag))]},revision);set(item.entity_type,item.entity_id,updated);changed.push(copy(updated));}
         continue;
       }
       const next=row(change.entity_type,change.entity_id,{...(old?.content??{}),...copy(change.fields)},revision);set(change.entity_type,change.entity_id,next);changed.push(copy(next));

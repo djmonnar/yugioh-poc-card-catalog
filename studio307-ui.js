@@ -22,6 +22,7 @@ const ICONS307={
   back:['M14.5 5.5L8 12l6.5 6.5'],
   next:['M9.5 5.5L16 12l-6.5 6.5'],
   plus:['M12 5v14','M5 12h14'],
+  edit:['M5 19l.8-3.6L15.7 5.5a1.7 1.7 0 0 1 2.4 0l.4.4a1.7 1.7 0 0 1 0 2.4L8.6 18.2z','M13.6 7.6l2.8 2.8'],
   grip:['M9 6.5h.01','M15 6.5h.01','M9 12h.01','M15 12h.01','M9 17.5h.01','M15 17.5h.01']
 };
 const node=(doc,tag)=>doc.createElementNS?doc.createElementNS(SVG,tag):doc.createElement(tag);
@@ -41,7 +42,8 @@ export function createSheet307({document:doc=globalThis.document,onError=()=>{},
   function ensure(){
     if(dialog)return dialog;
     dialog=el('dialog',null,'s307-sheet');dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-    dialog.addEventListener('close',()=>{const closed=view;view=null;dialog.replaceChildren();closed?.onClose?.();onClose(closed?.key);});
+    // The browser reports a close a moment later; by then the next sheet may already stand here.
+    dialog.addEventListener('close',()=>{if(dialog.open)return;const closed=view;view=null;dialog.replaceChildren();closed?.onClose?.();onClose(closed?.key);});
     doc.body.append(dialog);return dialog;
   }
   function draw(){
@@ -55,7 +57,7 @@ export function createSheet307({document:doc=globalThis.document,onError=()=>{},
     if(key){const next=[...box.querySelectorAll('[data-edit-key]')].find(n=>n.dataset.editKey===key);if(next){next.focus({preventScroll:true});if(range&&next.setSelectionRange)try{next.setSelectionRange(...range);}catch{/* number fields have no caret */}}}
   }
   return {
-    open(next){view=next;draw();if(!dialog.open)dialog.showModal();if(next.focus)dialog.querySelector(next.focus)?.focus({preventScroll:true});},
+    open(next){if(view&&view!==next)view.onClose?.();view=next;draw();if(!dialog.open)dialog.showModal();if(next.focus)dialog.querySelector(next.focus)?.focus({preventScroll:true});},
     // Drawn again with the newest rows; a field being typed in keeps its caret.
     refresh(){if(dialog?.open&&view)draw();},
     close(){if(dialog?.open)dialog.close();},
