@@ -6,21 +6,6 @@
 .au-app .au-page-jump170 input{width:78px;text-align:center;font-variant-numeric:tabular-nums}
 .au-app .au-recent-error170{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--au-error)}
 .au-app .au-bulk-check170{position:absolute;top:12px;left:12px;z-index:2;width:26px;height:26px;min-height:26px;box-shadow:0 0 0 3px #061322cc;border-radius:5px}
-.au-app .au-deck-picker170{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
-.au-app .au-deck-picker170 .au-catalog-tools{margin:0}
-.au-app .au-deck-current170{margin:0;color:var(--au-gold);font-weight:700;overflow-wrap:anywhere}
-.au-app .au-deck-count170{margin:0}
-.au-app .au-deck-list170{display:flex;flex-direction:column;gap:4px;max-height:280px;overflow:auto;padding:6px;border:1px solid #31506b;border-radius:10px;background:#081b29;overscroll-behavior:contain}
-.au-app .au-deck-option170{width:100%;min-height:40px;padding:7px 11px;text-align:left;background:transparent;border-color:transparent;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.au-app .au-deck-option170:hover{background:#133349}
-.au-app .au-deck-option170.active{background:#173c52;border-color:#706b4e;color:var(--au-gold)}
-.au-app .au-deck-import170{border-color:#4f7a91}
-.au-app .au-game-status170{align-self:flex-start;display:inline-block;margin-top:2px;padding:3px 10px;border-radius:14px;border:1px solid;font-size:12px;font-weight:700;letter-spacing:.02em}
-.au-app .au-game-live170{color:#9fe3b4;border-color:#3f8a5c;background:#10301f}
-.au-app .au-game-waiting170{color:#e2c783;border-color:#8a7440;background:#2c2512}
-.au-app .au-game-stale170{color:#ffc3b8;border-color:#9b4c4c;background:#341a1a}
-.au-app .au-game-unused170{color:#b7c9dc;border-color:#4a6c84;background:#0f2332}
-.au-app .au-entity-status .au-game-detail170{color:var(--au-muted)}
 .au-app .au-conflict-table170{width:100%;margin:8px 0 10px;border-collapse:collapse;font-size:13px;line-height:1.6}
 .au-app .au-conflict-table170 caption{text-align:left;color:var(--au-muted);padding:0 0 6px}
 .au-app .au-conflict-table170 th,.au-app .au-conflict-table170 td{padding:7px 9px;border:1px solid #3a5a72;vertical-align:top;text-align:left;overflow-wrap:anywhere}
@@ -44,7 +29,6 @@
  .au-app .au-pagination{gap:6px}
  .au-app .au-pagination button{min-width:48px;padding:8px 10px}
  .au-app .au-page-jump170{flex-basis:100%;justify-content:center}
- .au-app .au-deck-list170{max-height:240px}
  .au-app .au-restore170{margin:10px 12px 0}
  .au-app .au-preview170{padding:8px 13px}
  .au-app .au-conflict-table170{font-size:12px}

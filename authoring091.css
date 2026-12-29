@@ -1,4 +1,1 @@
-.au-app .au-deck-cover{display:flex;align-items:center;gap:7px;min-height:44px;color:var(--au-muted);font-size:13px;line-height:1.2;cursor:pointer}
-.au-app .au-deck-cover input{flex:none;width:19px;height:19px;min-height:19px;margin:0;padding:0}
-.au-app .au-deck-cover input:checked+span{color:var(--au-gold);font-weight:700}
-.au-app .au-deck-cover:has(input:disabled){cursor:default}
+/* 비었음. 이 규칙이 그리던 화면은 studio307*.js로 바뀌었다. index.html의 링크를 정리할 때 파일도 함께 지운다. */
