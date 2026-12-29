@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash, webcrypto} from 'node:crypto';
-import {GAME_IDENTITY152} from '../authoring152-identity.js';
-import {CONTENT_PROFILE161, GAME_IDENTITY161, gameIdentityMatches161} from '../authoring161-identity.js';
-import {cardMetadata161} from '../authoring161-catalog.js';
+import {packAt} from './packs307.js';
 import {thumbnailUrl170} from '../authoring170-catalog.js';
 import {normalizeBootstrap039, PROJECT039} from '../authoring039-store.js';
 import {changeDeckCard039, normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
+const {GAME_IDENTITY: GAME_IDENTITY152} = packAt(152);
+const {CONTENT_PROFILE: CONTENT_PROFILE161, GAME_IDENTITY: GAME_IDENTITY161, gameIdentityMatches: gameIdentityMatches161, cardMetadata: cardMetadata161, gameIdentityAccepts: gameIdentityAccepts161} = packAt(161);
 
 const pack=JSON.parse(readFileSync(new URL('../data/native-expansion161.json',import.meta.url),'utf8'));
 const draft=()=>({banlist_enabled:true,main:[],extra:[]});
@@ -77,7 +77,6 @@ test('recognizes prior web identity and rejects a forged scorpion catalog identi
 });
 
 test('a newer card pack in the database does not stop the studio', async () => {
-  const {gameIdentityAccepts161} = await import('../authoring161-identity.js');
   const hex = 'a'.repeat(64);
   assert(gameIdentityAccepts161(GAME_IDENTITY161));
   assert(gameIdentityAccepts161(GAME_IDENTITY152));

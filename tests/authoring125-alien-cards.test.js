@@ -2,15 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash,webcrypto} from 'node:crypto';
-import {GAME_IDENTITY122} from '../authoring122-identity.js';
-import {CONTENT_PROFILE125,GAME_IDENTITY125,gameIdentityMatches125} from '../authoring125-identity.js';
-import {cardMetadata125} from '../authoring125-catalog.js';
+import {packAt} from './packs307.js';
 import {normalizeBootstrap039,PROJECT039} from '../authoring039-store.js';
 import {changeDeckCard039,normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemeMatches067,additionThemes067} from '../authoring067-themes.js';
 import {cardQueryMatches091} from '../authoring091-search.js';
 import {fixture041} from './authoring041-test-dom.js';
+const {GAME_IDENTITY: GAME_IDENTITY122} = packAt(122);
+const {CONTENT_PROFILE: CONTENT_PROFILE125, GAME_IDENTITY: GAME_IDENTITY125, gameIdentityMatches: gameIdentityMatches125, cardMetadata: cardMetadata125} = packAt(125);
 
 const dataPath=new URL('../data/native-expansion125.json',import.meta.url);
 const pack=JSON.parse(readFileSync(dataPath,'utf8'));

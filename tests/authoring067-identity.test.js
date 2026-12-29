@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {GAME_IDENTITY067,gameIdentityMatches067} from '../authoring067-identity.js';
+import {packAt} from './packs307.js';
+const {GAME_IDENTITY: GAME_IDENTITY067, gameIdentityMatches: gameIdentityMatches067} = packAt(67);
 const layer=count=>Object.fromEntries(Object.entries(GAME_IDENTITY067).slice(0,count));
 test('the 067 web reader accepts each complete pinned earlier and current identity layer',()=>{
   for(const count of [3,5,7,9])assert.equal(gameIdentityMatches067(layer(count)),true);

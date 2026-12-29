@@ -1,5 +1,6 @@
 import {builderCardMatches} from './ai-deck-filters.js';
 import {sortCatalogRegistered049} from './authoring049-recent.js';
+import {searchKey} from './studio-shared.js';
 
 export const CARD_SORTS091=Object.freeze([
   ['relevance','관련도순'],['name','이름순'],['name-desc','이름 역순'],['registered','최근 등록순'],['registered-asc','오래된 등록순'],
@@ -7,7 +8,6 @@ export const CARD_SORTS091=Object.freeze([
   ['defense-desc','수비력 높은 순'],['defense-asc','수비력 낮은 순'],
   ['level-desc','레벨(별) 높은 순'],['level-asc','레벨(별) 낮은 순']
 ]);
-const normalize=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,'');
 const races=['전사족','마법사족','천사족','악마족','언데드족','기계족','물족','화염족','암석족','비행야수족','식물족','곤충족','번개족','드래곤족','야수족','야수전사족','공룡족','어류족','해룡족','파충류족','사이킥족','환신야수족','창조신족','환룡족','사이버스족','환상마족'];
 const attributes={땅:1,물:2,화염:4,바람:8,빛:16,어둠:32,신:64};
 const fields=['type','tier','race','attribute','subtype','limit','speedLimit','status'];
@@ -17,8 +17,8 @@ export function filterValues091(value){return [...new Set((Array.isArray(value)?
 function nativeType(card){const value=card.native_type??card.nativeType035??card.native?.type;return Number.isSafeInteger(value)?value:null;}
 function monster(card){const type=nativeType(card);return type===null?String(card.type??'').includes('몬스터'):Boolean(type&1);}
 function typeMatches(card,value){const type=nativeType(card);if(value==='몬스터')return monster(card);if(value==='마법')return type===null?String(card.type??'').includes('마법'):Boolean(type&2);if(value==='함정')return type===null?String(card.type??'').includes('함정'):Boolean(type&4);return card.type===value;}
-function raceMatches(card,value){const index=races.indexOf(value);return index>=0&&monster(card)&&(typeof card.race==='number'?Boolean(card.race&2**index):normalize(card.race)===value);}
-function attributeMatches(card,value){const key=normalize(value).replace(/속성$/,'');return Object.hasOwn(attributes,key)&&monster(card)&&(typeof card.attribute==='number'?Boolean(card.attribute&attributes[key]):normalize(card.attribute).replace(/속성$/,'')===key);}
+function raceMatches(card,value){const index=races.indexOf(value);return index>=0&&monster(card)&&(typeof card.race==='number'?Boolean(card.race&2**index):searchKey(card.race)===value);}
+function attributeMatches(card,value){const key=searchKey(value).replace(/속성$/,'');return Object.hasOwn(attributes,key)&&monster(card)&&(typeof card.attribute==='number'?Boolean(card.attribute&attributes[key]):searchKey(card.attribute).replace(/속성$/,'')===key);}
 function subtypeMatches(card,value){const[kind,subtype]=value.split(':');return ['마법','함정'].includes(kind)&&typeMatches(card,kind)&&card.subtype===subtype;}
 export function cardQueryTokens091(query){
   return String(query??'').normalize('NFKC').toLocaleLowerCase('ko')
@@ -29,9 +29,9 @@ export function cardQueryTokens091(query){
 export function cardQueryMatches091(card,query,tokens=cardQueryTokens091(query)){
   // A card name can contain an attribute word, such as ‘은혜의 바람’.
   // An exact name remains searchable before interpreting metadata keywords.
-  const wanted=normalize(query);
-  if(wanted&&[card.name_ko,card.name_en,card.name,card.nameEnglish].some(name=>normalize(name)===wanted))return true;
-  const searchable=normalize(card.searchText??[card.name_ko,card.name_en,card.name,card.nameEnglish,card.description_ko,card.description,card.type,card.subtype,card.race,card.attribute,...(card.tags??[]),...(card.search_aliases??[]),card.slot,card.source_id,card.code].join(' '));
+  const wanted=searchKey(query);
+  if(wanted&&[card.name_ko,card.name_en,card.name,card.nameEnglish].some(name=>searchKey(name)===wanted))return true;
+  const searchable=searchKey(card.searchText??[card.name_ko,card.name_en,card.name,card.nameEnglish,card.description_ko,card.description,card.type,card.subtype,card.race,card.attribute,...(card.tags??[]),...(card.search_aliases??[]),card.slot,card.source_id,card.code].join(' '));
   const monsterQuery=tokens.includes('몬스터');
   const monsterConditions=monsterQuery||tokens.some(token=>Object.hasOwn(attributes,token.replace(/속성$/,'')));
   const structuredAttribute=monsterQuery||tokens.some(token=>races.includes(token));
@@ -41,12 +41,12 @@ export function cardQueryMatches091(card,query,tokens=cardQueryTokens091(query))
       if(raceMatches(card,token))return true;
       if(monsterConditions)return false;
       const text=[card.name_ko??card.name,card.description_ko??card.description].join(' ').normalize('NFKC');
-      mentionedRaces??=new Set(Array.from(text.matchAll(writtenRace),match=>normalize(match[1])));
+      mentionedRaces??=new Set(Array.from(text.matchAll(writtenRace),match=>searchKey(match[1])));
       return mentionedRaces.has(token);
     }
-    if(Object.hasOwn(attributes,token.replace(/속성$/,'')))return attributeMatches(card,token)||(!structuredAttribute&&searchable.includes(normalize(token)));
+    if(Object.hasOwn(attributes,token.replace(/속성$/,'')))return attributeMatches(card,token)||(!structuredAttribute&&searchable.includes(searchKey(token)));
     if(['몬스터','마법','함정'].includes(token))return typeMatches(card,token);
-    return searchable.includes(normalize(token));
+    return searchable.includes(searchKey(token));
   });
 }
 export function cardFiltersMatch091(card,filters={},tokens=cardQueryTokens091(filters.query)){
@@ -69,8 +69,8 @@ function stat(card,field){if(!monster(card))return null;const value=field==='atk
 const collator=new Intl.Collator('ko');
 function tie(a,b){return collator.compare(a.name_ko??a.name??'',b.name_ko??b.name??'')||(a.source_id??a.internal_id??a.slot??0)-(b.source_id??b.internal_id??b.slot??0)||(a.slot??0)-(b.slot??0);}
 function relevance(card,phrase,tokens){
-  const names=[card.name_ko,card.name_en,card.name_english,card.name,card.nameEnglish].filter(Boolean).map(normalize);
-  const aliases=(Array.isArray(card.search_aliases)?card.search_aliases:[]).map(normalize);
+  const names=[card.name_ko,card.name_en,card.name_english,card.name,card.nameEnglish].filter(Boolean).map(searchKey);
+  const aliases=(Array.isArray(card.search_aliases)?card.search_aliases:[]).map(searchKey);
   if(names.includes(phrase))return 0;
   if(aliases.includes(phrase))return 1;
   if(/^\d+$/.test(phrase)&&[card.code,card.source_id,card.internal_id,card.slot,card.web_slot].some(id=>String(id)===phrase))return 2;
@@ -85,9 +85,9 @@ function relevance(card,phrase,tokens){
   return 8-(bestNameHits+metadataHits*.5)/tokens.length;
 }
 export function sortCards091(cards,sort='relevance',query=''){
-  const phrase=sort==='relevance'?normalize(query):'';
+  const phrase=sort==='relevance'?searchKey(query):'';
   if(phrase){
-    const tokens=cardQueryTokens091(query).map(normalize);
+    const tokens=cardQueryTokens091(query).map(searchKey);
     return cards.map(card=>({card,rank:relevance(card,phrase,tokens)}))
       .sort((a,b)=>a.rank-b.rank||tie(a.card,b.card)).map(row=>row.card);
   }

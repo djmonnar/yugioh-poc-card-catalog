@@ -2,6 +2,7 @@
 // so showing one category in two groups never adds a second tag to a card.
 import {effectiveCategoryGroupOrder056} from './authoring056-group-order.js?v=20261031-056';
 import {legacyCategoryAliases131, canonicalPositionCategory212, canonicalPositionCategories212, positionSearchKey212} from './authoring131-category-aliases.js?v=20261126-position-taxonomy212';
+import {createEl,searchKey} from './studio-shared.js';
 const ORDER054=['덱','면역','발동','소환','지원','파괴','효과'];
 const GROUP_HELP={
   발동:'발동할 때 내는 코스트와 효과의 발동 조건을 찾습니다.',
@@ -11,7 +12,6 @@ const GROUP_HELP={
   무효:'선언된 소환·공격이나 발동된 효과를 무효로 하는 분류입니다.',
   보호:'효과의 대상 지정과 파괴를 막거나, 피해를 줄이거나 파괴를 대신하는 분류입니다.'
 };
-const key054=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s+/g,'');
 export function groupCategories054(categories=[],selected=[],customGroups,orderIds){
   const known=new Map();
   for(const source of categories){const row=typeof source==='string'?{name:source}:source,raw=row?.name;if(typeof raw!=='string'||!raw.trim())continue;
@@ -56,7 +56,7 @@ export function categoryMatcher054(categories=[]){
 }
 
 export function createCategoryPicker054({document:doc=globalThis.document,categories=[],groups:customGroups,groupOrder,selected=[],onChange=()=>{},onError=()=>{},memory={},editKey='categories',mode='edit',bindControl=()=>{}}={}){
-  const el=(tag,text,cls)=>{const node=doc.createElement(tag);if(text!=null)node.textContent=String(text);if(cls)node.className=cls;return node;};
+  const el=createEl(doc);
   const root=el('div',null,'au-category-picker054');root.dataset.mode=mode;
   const search=el('input');search.type='search';search.placeholder='카테고리 찾기';search.setAttribute('aria-label',mode==='filter'?'카테고리 필터 검색':'카테고리 검색');search.dataset.editKey=`${editKey}.search`;search.value=memory.query??'';bindControl(search);
   if(mode!=='filter')root.append(el('p','묶음을 펼쳐 선택하세요. 같은 카테고리는 어느 묶음에서 골라도 함께 선택됩니다.','au-category-help054'));
@@ -79,9 +79,9 @@ export function createCategoryPicker054({document:doc=globalThis.document,catego
     for(const group of groups){const summary=[...groupsRoot.querySelectorAll('summary')].find(node=>node.dataset.group===group.key);if(summary){const count=group.items.filter(checked).length;summary.querySelector('small').textContent=count?`${count}개 선택 · ${group.items.length}개`:`${group.items.length}개`;}}
   }
   function renderGroups(){
-    groupsRoot.replaceChildren();controls=[];const query=key054(search.value),positionQuery=positionSearchKey212(query);let matches=0;
+    groupsRoot.replaceChildren();controls=[];const query=searchKey(search.value),positionQuery=positionSearchKey212(query);let matches=0;
     for(const group of groups){
-      const groupMatches=query&&key054(group.label).includes(query),found=group.items.filter(row=>!query||groupMatches||row.aliases.some(alias=>key054(alias).includes(query)||positionSearchKey212(key054(alias)).includes(positionQuery)));if(!found.length&&(query&&!groupMatches||group.items.length))continue;matches++;
+      const groupMatches=query&&searchKey(group.label).includes(query),found=group.items.filter(row=>!query||groupMatches||row.aliases.some(alias=>searchKey(alias).includes(query)||positionSearchKey212(searchKey(alias)).includes(positionQuery)));if(!found.length&&(query&&!groupMatches||group.items.length))continue;matches++;
       const details=el('details',null,'au-category-group054'),summary=el('summary'),label=el('span',group.label),count=el('small');summary.dataset.group=group.key;summary.append(label,count);details.append(summary);details.open=query.length>0||memory.open.has(group.key);
       const searchExpanded=query.length>0;details.ontoggle=()=>{if(!searchExpanded){if(details.open)memory.open.add(group.key);else memory.open.delete(group.key);}};
       const options=el('div',null,'au-category-options054');

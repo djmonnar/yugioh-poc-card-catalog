@@ -2,19 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash, webcrypto} from 'node:crypto';
-import {GAME_IDENTITY152} from '../authoring152-identity.js';
-import {GAME_IDENTITY188} from '../authoring188-identity.js';
-import {GAME_IDENTITY196} from '../authoring196-identity.js';
-import {GAME_IDENTITY197, gameIdentityAccepts197} from '../authoring197-identity.js';
-import {CONTENT_PROFILE199, GAME_IDENTITY199, gameIdentityAccepts199, gameIdentityMatches199} from '../authoring199-identity.js';
-import {cardMetadata199} from '../authoring199-catalog.js';
-import {cardMetadata197} from '../authoring197-catalog.js';
+import {packAt} from './packs307.js';
 import {thumbnailUrl170} from '../authoring170-catalog.js';
 import {normalizeBootstrap039, PROJECT039} from '../authoring039-store.js';
 import {changeDeckCard039, normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
 import {CARD_RELATIONS198, CARD_RELATIONS_META198} from '../authoring198-card-relations-data.js';
+const {GAME_IDENTITY: GAME_IDENTITY152} = packAt(152);
+const {GAME_IDENTITY: GAME_IDENTITY188} = packAt(188);
+const {GAME_IDENTITY: GAME_IDENTITY196} = packAt(196);
+const {GAME_IDENTITY: GAME_IDENTITY197, gameIdentityAccepts: gameIdentityAccepts197, cardMetadata: cardMetadata197} = packAt(197);
+const {CONTENT_PROFILE: CONTENT_PROFILE199, GAME_IDENTITY: GAME_IDENTITY199, gameIdentityAccepts: gameIdentityAccepts199, gameIdentityMatches: gameIdentityMatches199, cardMetadata: cardMetadata199} = packAt(199);
 
 // (199) 대표님 2026-11-24 카드팩: 뱀파이어·스노우맨·엘리멘틀 히어로 36장(3250~3285, 슬롯 2282~2317). 엑스트라 덱 = 엘리멘틀 히어로 디 어스(융합),
 // 메인 덱 특수 소환 몬스터 = 데저트 트위스터·뱀파이어 제네시스, 튜너 = 유니좀비. 새 분류 지원-뱀파이어('지원')·아이스 카운터('효과')는 DB 마이그레이션이 만든다.

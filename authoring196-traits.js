@@ -4,12 +4,6 @@
 // never receive the new kind. The kind carries one integer value (100..3000) and belongs to opponent decks and chapter
 // encounters only (shared:false): character shared traits and starter-deck traits keep rejecting it in the database.
 // The database definition has no default field, so this module decides the value a newly added row starts with (300).
-// This module has no imports so the database preparation (WebSync196/Database/prepare196.mjs) can load it as-is.
-export const TRAIT_KINDS196=Object.freeze([
-  Object.freeze({kind:'union_power',label:'유니온의 힘',fields:Object.freeze({value:Object.freeze({max:3000,min:100,type:'integer'})}),compiled:true,shared:false,
-    help:'유니온 몬스터를 장착한 이 상대의 몬스터는 공격력·수비력이 이 수치만큼 올라갑니다.'}),
-]);
-export const TRAIT_KIND_IDS196=Object.freeze(TRAIT_KINDS196.map(row=>row.kind));
 export const TRAIT_DEFAULTS196=Object.freeze({union_power:Object.freeze({value:300})});
 
 // The value a newly added integer field starts with: the studio default for that kind when it fits the database bounds, else the minimum.

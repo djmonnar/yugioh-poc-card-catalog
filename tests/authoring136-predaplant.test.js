@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash,webcrypto} from 'node:crypto';
-import {GAME_IDENTITY135} from '../authoring135-identity.js';
-import {CONTENT_PROFILE136,GAME_IDENTITY136,gameIdentityMatches136} from '../authoring136-identity.js';
-import {cardMetadata136} from '../authoring136-catalog.js';
+import {packAt} from './packs307.js';
 import {normalizeBootstrap039,PROJECT039} from '../authoring039-store.js';
 import {changeDeckCard039,normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
 import {cardQueryMatches091} from '../authoring091-search.js';
+const {GAME_IDENTITY: GAME_IDENTITY135} = packAt(135);
+const {CONTENT_PROFILE: CONTENT_PROFILE136, GAME_IDENTITY: GAME_IDENTITY136, gameIdentityMatches: gameIdentityMatches136, cardMetadata: cardMetadata136} = packAt(136);
 
 const pack=JSON.parse(readFileSync(new URL('../data/native-expansion136.json',import.meta.url),'utf8'));
 function bootstrapFor(catalog,identity=GAME_IDENTITY136){

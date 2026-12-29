@@ -4,11 +4,17 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gzipSync,brotliCompressSync} from 'node:zlib';
+import {packsSource} from './build-packs.mjs';
 
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 const args=process.argv.slice(2);
 if(args.some(arg=>arg!=='--check'))throw new Error('Usage: node scripts/build-authoring.mjs [--check]');
 const check=args.includes('--check');
+
+// Card pack data of the page: generated from data/card-packs.json before bundling.
+const packsPath=path.join(projectRoot,'packs.js'),packs=packsSource();
+if(!check)await writeFile(packsPath,packs);
+else if((await readFile(packsPath,'utf8')).replaceAll('\r\n','\n')!==packs)throw new Error('packs.js is stale. Run npm run build:authoring.');
 
 // Query versions are cache keys for the unbundled browser modules. Resolve the
 // same local source once when two legacy importers use different cache keys.
@@ -55,11 +61,14 @@ const css=await transform(sources.join('\n'),{loader:'css',minify:true,legalComm
 if(css.warnings.length)throw new Error(`The authoring stylesheets have invalid CSS: ${css.warnings.map(w=>w.text).join(' / ')}`);
 const styles=Buffer.from(css.code);
 
-// The key follows the content, so a changed stylesheet always gets a new address.
+// The keys follow the content, so a changed bundle or stylesheet always gets a new address.
 const pagePath=path.join(projectRoot,'index.html'),page=await readFile(pagePath,'utf8');
 const cssLink=/(<link rel="stylesheet" href="assets\/authoring\/app\.css\?v=)[\w-]*(">)/g;
 if(page.match(/<link rel="stylesheet"/g)?.length!==1||page.match(cssLink)?.length!==1)throw new Error(`index.html must load ${cssPath} as its only stylesheet.`);
-const keyedPage=page.replace(cssLink,`$1${createHash('sha256').update(styles).digest('hex').slice(0,12)}$2`);
+const jsLink=/(<script type="module" src="assets\/authoring\/app\.js\?v=)[\w-]*("><\/script>)/g;
+if(page.match(/<script/g)?.length!==1||page.match(jsLink)?.length!==1)throw new Error('index.html must load assets/authoring/app.js as its only script.');
+const contentKey=bytes=>createHash('sha256').update(bytes).digest('hex').slice(0,12);
+const keyedPage=page.replace(cssLink,`$1${contentKey(styles)}$2`).replace(jsLink,`$1${contentKey(result.outputFiles[0].contents)}$2`);
 
 const license=await readFile(path.join(projectRoot,'assets/cloud/SUPABASE-LICENSE'));
 const outputs=[...result.outputFiles,{path:path.join(projectRoot,cssPath),contents:styles},{path:pagePath,contents:Buffer.from(keyedPage)},

@@ -1,6 +1,7 @@
 // Deck picker rows, deck file export/import and the "saved vs. in game" badge.
 // Import never writes: it returns fields for the normal deck create path, after
 // rebuilding the composition card by card with the editor's own deck rule.
+import {searchKey} from './studio-shared.js';
 
 export const DECK_FILE_KIND170='yugioh-expedition-deck';
 const MAX_FILE170=200000;
@@ -8,7 +9,7 @@ const text=(value,max=100)=>typeof value==='string'?value.trim().slice(0,max):''
 const count=rows=>(rows??[]).reduce((n,row)=>n+(Number.isSafeInteger(row?.count)?row.count:0),0);
 
 export function deckMatches170(rows,query){
-  const q=String(query??'').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,'');
+  const q=searchKey(query);
   return q?rows.filter(row=>row.search.includes(q)):rows;
 }
 

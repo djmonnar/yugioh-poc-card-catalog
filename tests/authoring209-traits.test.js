@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DUEL_READY209, traitKindOffered209} from '../authoring209-traits.js';
 import {traitLabel203, traitValues203} from '../authoring203-trait-summary.js';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
 import {Document041, fixture041, field041, button041} from './authoring041-test-dom.js';
+import {DUEL_READY209} from '../scripts/trait-definitions.mjs';
+import {traitsAt} from './traits307.js';
+const {traitKindOffered: traitKindOffered209} = traitsAt(209);
 
 test('Duel Ready has fixed options and respects the server capability', () => {
   assert.deepEqual(DUEL_READY209.fields, {});

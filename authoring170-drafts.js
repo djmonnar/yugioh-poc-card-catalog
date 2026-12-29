@@ -2,13 +2,13 @@
 // as before; every write is mirrored to a per-tab localStorage copy so a closed
 // tab can offer to restore them. Restoring only stages drafts again: nothing here
 // sends a request, and saving still needs the normal save button.
+import {utf8Bytes} from './studio-shared.js';
 
 export const DRAFT_PREFIX170='poc-authoring060-drafts:';
 export const BACKUP_PREFIX170='poc-authoring170-draft-backup:';
 const TAB_KEY170='poc-authoring170-tab';
 const MAX_BYTES170=2000000;
 export const LIVE_MS170=60000;
-const bytes=value=>new TextEncoder().encode(value).byteLength;
 const tryRead=(storage,key)=>{try{return storage?.getItem(key)??null;}catch{return null;}};
 function keys170(storage){try{const rows=[];for(let i=0;i<(storage?.length??0);i++){const key=storage.key(i);if(typeof key==='string')rows.push(key);}return rows;}catch{return [];}}
 
@@ -24,7 +24,7 @@ export function createDraftBackup170({session=null,local=null,now=()=>Date.now()
   const ownerPart=key=>key.startsWith(DRAFT_PREFIX170)?key.slice(DRAFT_PREFIX170.length):null;
   const backupKey=(encodedOwner,id=tab)=>`${BACKUP_PREFIX170}${encodedOwner}:${id}`;
   function parse(key,owner){
-    const raw=tryRead(local,key);if(!raw||bytes(raw)>MAX_BYTES170+4096)return null;
+    const raw=tryRead(local,key);if(!raw||utf8Bytes(raw)>MAX_BYTES170+4096)return null;
     try{
       const data=JSON.parse(raw);if(data?.schema!==1||typeof data.text!=='string'||typeof data.tab!=='string'||!Number.isFinite(data.savedAt))return null;
       const drafts=JSON.parse(data.text);if(drafts?.schema!==1||drafts.owner!==owner||!Array.isArray(drafts.items))return null;
@@ -39,7 +39,7 @@ export function createDraftBackup170({session=null,local=null,now=()=>Date.now()
     setItem(key,value){
       if(session)session.setItem(key,value);
       const owner=ownerPart(key);if(owner===null||!local)return;
-      try{if(bytes(value)<=MAX_BYTES170){const target=backupKey(owner);local.setItem(target,JSON.stringify({schema:1,tab,savedAt:now(),aliveAt:now(),closedAt:null,text:value}));own.add(target);}}catch{/* The tab copy is still kept. */}
+      try{if(utf8Bytes(value)<=MAX_BYTES170){const target=backupKey(owner);local.setItem(target,JSON.stringify({schema:1,tab,savedAt:now(),aliveAt:now(),closedAt:null,text:value}));own.add(target);}}catch{/* The tab copy is still kept. */}
     },
     removeItem(key){
       session?.removeItem?.(key);

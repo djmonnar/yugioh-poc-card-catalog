@@ -2,14 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash,webcrypto} from 'node:crypto';
-import {GAME_IDENTITY088,gameIdentityMatches088} from '../authoring088-identity.js';
-import {GAME_IDENTITY090,gameIdentityMatches090} from '../authoring090-identity.js';
+import {packAt} from './packs307.js';
 import {normalizeBootstrap039,PROJECT039} from '../authoring039-store.js';
 import {normalizeCatalog039,createAuthoringPanels039,changeDeckCard039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
 import {traitCardMatches089} from '../authoring089-traits.js';
 import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+const {GAME_IDENTITY: GAME_IDENTITY088, gameIdentityMatches: gameIdentityMatches088} = packAt(88);
+const {GAME_IDENTITY: GAME_IDENTITY090, gameIdentityMatches: gameIdentityMatches090} = packAt(90);
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),'utf8')),manifest=read('../data/native-expansion090.json'),sha=b=>createHash('sha256').update(b).digest('hex');
 function fixture090(){const state=fixture041();state.user={id:'synthetic090'};for(const version of ['049','053','067','081','084','088','090'])state.bootstrap.catalog.cards.push(...read(`../data/native-expansion${version}.json`).cards.map(c=>({...c,source_id:c.sourceId,web_slot:c.slot,native_type:c.type,type_name:c.typeName,categories:c.categories,stock:true,draw_enabled:true})));return state;}
 test('090 accepts complete current and historical identities; partial/mixed layers fail',()=>{

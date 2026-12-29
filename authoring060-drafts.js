@@ -1,5 +1,6 @@
 // Uncommitted edits only. The existing store owns every RPC, CAS and outbox retry.
 import { compareChanges276 } from './authoring068-batch.js?v=20261102-068';
+import {utf8Bytes} from './studio-shared.js';
 const clone=value=>structuredClone(value);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const own=(value,key)=>Object.prototype.hasOwnProperty.call(value,key);
@@ -14,7 +15,6 @@ function same(a,b){
 const need=(ok,message)=>{if(!ok)throw new Error(message);};
 const idValid=value=>typeof value==='string'&&value.length>0&&value.length<=200&&!/[\u0000-\u001f\u007f]/.test(value);
 const kindValid=value=>typeof value==='string'&&/^[a-z][a-z0-9_]{0,63}$/.test(value);
-const bytes=value=>new TextEncoder().encode(value).byteLength;
 function safe(value,depth=0){
   need(depth<32,'초안의 항목이 너무 깊게 중첩되어 있습니다.');
   if(Array.isArray(value)){need(value.length<=20000,'초안의 항목 수를 확인해 주세요.');for(const item of value)safe(item,depth+1);return;}
@@ -41,7 +41,7 @@ export class AuthoringDrafts060 {
   _fields(fields){need(object(fields),'초안 필드를 확인해 주세요.');safe(fields);return clone(fields);}
   // Shared by the tab's own storage and an explicit restore from a closed tab.
   _parseStored(raw,owner){
-    need(typeof raw==='string'&&bytes(raw)<=this.maxBytes,'초안 보관 한도');const data=JSON.parse(raw);safe(data);
+    need(typeof raw==='string'&&utf8Bytes(raw)<=this.maxBytes,'초안 보관 한도');const data=JSON.parse(raw);safe(data);
     need(data.schema===1&&data.owner===owner&&Array.isArray(data.items)&&data.items.length<=this.maxItems,'초안 계정 또는 형식');
     const restored=new Map();
     for(const row of data.items){
@@ -66,7 +66,7 @@ export class AuthoringDrafts060 {
     const bank=this._bank(owner);if(!bank||!this.storage||bank.storageBlocked)return;
     try{
       const items=[...bank.records.values()].map(({type,id,operation,baseVersion,baseContent,fields,submitted})=>({type,id,operation,baseVersion,baseContent,fields,submitted:submitted?{operation:submitted.operation,fields:submitted.fields,baseVersion:submitted.baseVersion,baseContent:submitted.baseContent,...(submitted.batchKeys068?{batchKeys068:submitted.batchKeys068}:{})}:null}));
-      const text=JSON.stringify({schema:1,owner,items});need(bytes(text)<=this.maxBytes,'보관 한도');
+      const text=JSON.stringify({schema:1,owner,items});need(utf8Bytes(text)<=this.maxBytes,'보관 한도');
       if(items.length)this.storage.setItem(this.storageKey(owner),text);else this.storage.removeItem?.(this.storageKey(owner));bank.storageError=null;
     }catch{bank.storageError='이 기기에 초안을 보관하지 못했습니다. 저장이 끝날 때까지 이 창을 유지해 주세요.';}
   }

@@ -1,5 +1,3 @@
-import {traitKindOffered209} from './authoring209-traits.js';
-
 export const DESTRUCTION_REWARD211 = Object.freeze({
   kind: 'destruction_reward211',
   label: '파괴 보상',
@@ -35,9 +33,4 @@ export function destructionRewardValues211(value) {
   const cause = DESTRUCTION_OPTIONS211.cause[value.cause];
   return [DESTRUCTION_OPTIONS211.frequency[value.frequency], `${cause}${value.cause === 'spell' || value.cause === 'trap' ? '으로' : '로'} 파괴 시`,
     value.reward === 'draw' ? `${amount}장 드로우` : `LP ${amount} 회복`];
-}
-
-export function traitKindOffered211(definition, shared, starter = false) {
-  if (definition?.kind !== DESTRUCTION_REWARD211.kind) return traitKindOffered209(definition, shared, starter);
-  return definition.compiled === true && (starter ? definition.starter === true : !shared || definition.shared === true);
 }

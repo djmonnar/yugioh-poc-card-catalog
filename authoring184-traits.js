@@ -20,14 +20,6 @@ export const TRAIT_KIND_IDS184=Object.freeze(TRAIT_KINDS184.map(row=>row.kind));
 // Dark Necrofear (code 31829185) wakes the Ouija board; the trait does not add the card to the deck.
 export const NECROFEAR_CODE184=31829185;
 
-// Which database trait definitions an editor offers. Opponent decks and chapter encounters (direct traits)
-// take every compiled kind; character shared traits and starter-deck traits take every kind except the ones
-// marked shared:false (the four 184 kinds).
-export function traitKindOffered184(definition,shared){
-  if(!definition||typeof definition.kind!=='string')return false;
-  return shared?definition.shared!==false:definition.compiled===true;
-}
-
 // Help text under a trait: the database definition wins; the four 184 kinds keep their built-in copy.
 export function traitHelp184(definition){
   if(typeof definition?.help==='string'&&definition.help.trim())return definition.help;

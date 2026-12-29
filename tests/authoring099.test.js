@@ -2,8 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash,webcrypto} from 'node:crypto';
-import {GAME_IDENTITY093,gameIdentityMatches093} from '../authoring093-identity.js';
-import {GAME_IDENTITY099,gameIdentityMatches099} from '../authoring099-identity.js';
+import {packAt} from './packs307.js';
 import {normalizeBootstrap039,PROJECT039} from '../authoring039-store.js';
 import {normalizeCatalog039,createAuthoringPanels039,changeDeckCard039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
@@ -11,6 +10,8 @@ import {additionThemes067} from '../authoring067-themes.js';
 import {traitCardMatches089,sharedTraitRefMatches089} from '../authoring089-traits.js';
 import {CARD_SORTS091,sortCards091,cardQueryMatches091,cardFiltersMatch091} from '../authoring091-search.js';
 import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+const {GAME_IDENTITY: GAME_IDENTITY093, gameIdentityMatches: gameIdentityMatches093} = packAt(93);
+const {GAME_IDENTITY: GAME_IDENTITY099, gameIdentityMatches: gameIdentityMatches099} = packAt(99);
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),'utf8'));
 const manifest=read('../data/native-expansion099.json'),sha=b=>createHash('sha256').update(b).digest('hex');
 function current099(){const state=fixture041();state.user={id:'synthetic099'};for(const v of ['049','053','067','081','084','088','090','093','099'])state.bootstrap.catalog.cards.push(...read(`../data/native-expansion${v}.json`).cards.map(c=>({...c,source_id:c.sourceId,web_slot:c.slot,native_type:c.type,type_name:c.typeName,categories:c.categories,stock:c.playable!==false,draw_enabled:c.playable!==false})));return state;}
@@ -67,7 +68,8 @@ test('099 update leaves an existing093 web session and its unfinished draft inta
  const url=new URL('../authoring039-store.js',import.meta.url);
  let oldSource=fs.readFileSync(new URL('./fixtures/authoring039-store093.js',import.meta.url),'utf8').replaceAll('\r\n','\n');
  assert.equal(sha(oldSource),'5bdd1c504a0b1ee965d6c226f34a964b5543db762525e439e8861652849b41de');
- oldSource=oldSource.replace(/from (['"])(\.\/[^'"]+)\1/g,(_all,quote,path)=>`from ${quote}${new URL(path,url).href}${quote}`);
+ const fixtures=new URL('./fixtures/',import.meta.url);
+ oldSource=oldSource.replace(/from (['"])(\.\/[^'"]+)\1/g,(_all,quote,path)=>`from ${quote}${new URL(path,path.startsWith('./authoring093-identity.js')?fixtures:url).href}${quote}`);
  const {AuthoringStore039:OldStore093}=await import('data:text/javascript;base64,'+Buffer.from(oldSource).toString('base64'));
  const cards=current099().bootstrap.catalog.cards;
  const makeWire=(identity,count,revision)=>{const payload=JSON.stringify({catalog:cards.slice(0,count),deck_rules035:{},opponents:{},starters:{},content022:{},meta017:{},characters:[],shop_rules:{}});return {schema:1,kind:'unified039-bootstrap',project_id:PROJECT039,view:'authoring',project_revision:revision,unchanged:false,permissions:{can_edit:true},authoring:{entities:[{entity_type:'deck',entity_id:'draft099',version:543,content:{name:'기존 덱',main:[]},state:'draft',issues:[]}]},game:{schema:1,kind:'poc-unified-game039',game_revision:revision,authoring_revision:revision,metadata_revision:String(revision),identity,payload_json:payload,source_fingerprint:sha(payload)}};};

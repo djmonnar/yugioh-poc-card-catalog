@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CONTENT_PROFILE184,TRAIT_KINDS184,TRAIT_KIND_IDS184,NECROFEAR_CODE184,traitKindOffered184,traitHelp184,ouijaWithoutNecrofear184} from '../authoring184-traits.js';
+import {CONTENT_PROFILE184,TRAIT_KINDS184,TRAIT_KIND_IDS184,NECROFEAR_CODE184,traitHelp184,ouijaWithoutNecrofear184} from '../authoring184-traits.js';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
 import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {traitsAt} from './traits307.js';
+const {traitKindOffered: traitKindOffered184} = traitsAt(184);
 
 // (184) Opponent traits 184 in the studio: the database adds four parameter-free definitions to
 // capabilities.trait_form.kinds (shared:false, with Korean help). Decks and chapter encounters offer them;

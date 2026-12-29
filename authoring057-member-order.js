@@ -1,5 +1,5 @@
+import {createEl,sameJson} from './studio-shared.js';
 const names057=values=>[...new Set((values??[]).filter(value=>typeof value==='string'&&value))];
-const same057=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 
 // Ordering belongs to this group's membership array. Other groups and the
 // canonical category records are deliberately outside this editor's scope.
@@ -10,7 +10,7 @@ export function moveCategoryMember057(values,source,target,after=false){
 
 export function createCategoryMemberOrderEditor057({document:doc=globalThis.document,values=[],archived=[],disabled=false,editKey='category-members057',onChange=()=>{},onInteraction=()=>{}}={}){
   let names=names057(values),locked=disabled,drag=null;const archivedNames=new Set(archived),rows=new Map(),grips=new Map(),ups=new Map(),downs=new Map();
-  const el=(tag,text,cls)=>{const node=doc.createElement(tag);if(text!=null)node.textContent=String(text);if(cls)node.className=cls;return node;};
+  const el=createEl(doc);
   const root=el('section',null,'au-member-order057'),heading=el('h3','포함한 카테고리 순서'),list=el('ol',null,'au-member-order-list057'),live=el('p',null,'au-member-order-live057');
   list.setAttribute('aria-label','묶음 안 카테고리 순서');live.setAttribute('role','status');live.setAttribute('aria-live','polite');
   root.append(heading,el('p','손잡이를 끌어 순서를 바꾸고 아래에서 변경 사항을 저장하세요. 카테고리 검색과 관계없이 전체 순서가 표시됩니다.','au-hint'),list,live);
@@ -18,13 +18,13 @@ export function createCategoryMemberOrderEditor057({document:doc=globalThis.docu
   const announce=name=>live.textContent=`${name} · ${names.indexOf(name)+1}번째로 이동했습니다.`;
   function controls(){for(const [index,name] of names.entries()){grips.get(name).disabled=locked;grips.get(name).draggable=!locked;ups.get(name).disabled=locked||Boolean(drag)||index===0;downs.get(name).disabled=locked||Boolean(drag)||index===names.length-1;}}
   function show(){for(const [index,name] of names.entries()){const row=rows.get(name);row.style.order=String(index);if(!drag)list.append(row);row.querySelector('.au-member-order-position057').textContent=String(index+1);}controls();}
-  function apply(next,name){if(locked)return;const before=names;names=next;show();if(!drag&&!same057(before,names)){onChange([...names]);announce(name);}}
+  function apply(next,name){if(locked)return;const before=names;names=next;show();if(!drag&&!sameJson(before,names)){onChange([...names]);announce(name);}}
   function move(name,target,after){apply(moveCategoryMember057(names,name,target,after),name);}
   function step(name,delta){if(locked||drag)return;const target=names[names.indexOf(name)+delta];if(target){move(name,target,delta>0);grips.get(name)?.focus({preventScroll:true});}}
   function finish(accepted){
     if(!drag)return;const previous=drag;drag=null;if(!accepted)names=previous.start;
     for(const [name,row] of rows){row.classList.remove('is-dragging');grips.get(name).setAttribute('aria-pressed','false');}show();
-    if(accepted&&!same057(previous.start,names)){onChange([...names]);announce(previous.name);}onInteraction(false);
+    if(accepted&&!sameJson(previous.start,names)){onChange([...names]);announce(previous.name);}onInteraction(false);
   }
   function begin(name,kind,pointerId){if(locked||drag)return false;drag={name,kind,pointerId,start:[...names]};rows.get(name).classList.add('is-dragging');grips.get(name).setAttribute('aria-pressed','true');controls();onInteraction(true);return true;}
   function moveAt(clientY){
@@ -53,7 +53,7 @@ export function createCategoryMemberOrderEditor057({document:doc=globalThis.docu
     if(!names.length)list.append(el('li','아래에서 카테고리를 선택하면 순서를 바꿀 수 있습니다.','au-hint'));show();
   }
   list.ondragover=event=>{if(drag?.kind==='html'){event.preventDefault();if(event.dataTransfer)event.dataTransfer.dropEffect='move';moveAt(event.clientY);}};list.ondrop=event=>{if(drag?.kind==='html'){event.preventDefault();moveAt(event.clientY);finish(true);}};
-  function setValues(next){const clean=names057(next);if(same057(names,clean))return;finish(false);names=clean;live.textContent='';build();}
+  function setValues(next){const clean=names057(next);if(sameJson(names,clean))return;finish(false);names=clean;live.textContent='';build();}
   function setDisabled(value){locked=Boolean(value);if(locked)finish(false);controls();}
   build();return {root,setValues,setDisabled,isDragging:()=>Boolean(drag),values:()=>[...names]};
 }

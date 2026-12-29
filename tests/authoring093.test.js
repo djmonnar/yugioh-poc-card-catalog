@@ -2,8 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash,webcrypto} from 'node:crypto';
-import {GAME_IDENTITY090,gameIdentityMatches090} from '../authoring090-identity.js';
-import {GAME_IDENTITY093,gameIdentityMatches093} from '../authoring093-identity.js';
+import {packAt} from './packs307.js';
 import {normalizeBootstrap039,PROJECT039} from '../authoring039-store.js';
 import {normalizeCatalog039,createAuthoringPanels039,changeDeckCard039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
@@ -11,6 +10,8 @@ import {additionThemes067} from '../authoring067-themes.js';
 import {traitCardMatches089,sharedTraitRefMatches089} from '../authoring089-traits.js';
 import {CARD_SORTS091,sortCards091,cardQueryMatches091,cardFiltersMatch091} from '../authoring091-search.js';
 import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+const {GAME_IDENTITY: GAME_IDENTITY090, gameIdentityMatches: gameIdentityMatches090} = packAt(90);
+const {GAME_IDENTITY: GAME_IDENTITY093, gameIdentityMatches: gameIdentityMatches093} = packAt(93);
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),'utf8')),manifest=read('../data/native-expansion093.json'),sha=b=>createHash('sha256').update(b).digest('hex');
 function current093(){const state=fixture041();state.user={id:'synthetic093'};for(const v of ['049','053','067','081','084','088','090','093'])state.bootstrap.catalog.cards.push(...read(`../data/native-expansion${v}.json`).cards.map(c=>({...c,source_id:c.sourceId,web_slot:c.slot,native_type:c.type,type_name:c.typeName,categories:c.categories,stock:true,draw_enabled:true})));return state;}
 test('093 complete19-field identity accepts historical clients but rejects partial, mixed and extra identities',()=>{

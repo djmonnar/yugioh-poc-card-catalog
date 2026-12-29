@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {catalogAdditions049,catalogAdditionMatches049} from '../authoring049-recent.js';
 import {additionThemes067,additionThemeMatches067} from '../authoring067-themes.js';
-import {ADDITION_BATCHES067} from '../authoring067-batch-data.js';
+import {packAt} from './packs307.js';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
 import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+const {ADDITION_BATCHES: ADDITION_BATCHES067} = packAt(67);
 
 const clone=structuredClone,manifest=version=>JSON.parse(fs.readFileSync(new URL(`../data/native-expansion${version}.json`,import.meta.url),'utf8')).cards;
 function fixture067(){

@@ -2,11 +2,7 @@
 // Reads only public card files and test contracts from this repository; never a DB.
 import {readFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
-import {TRAIT_KINDS184} from '../authoring184-traits.js';
-import {TRAIT_KINDS196} from '../authoring196-traits.js';
-import {TRAIT_KINDS197,CHARACTER_KINDS197} from '../authoring197-traits.js';
-import {TRAIT_KINDS199} from '../authoring199-traits.js';
-import {TRAIT_KINDS203} from '../authoring203-traits.js';
+import {TRAIT_KINDS184,TRAIT_KINDS196,TRAIT_KINDS197,TRAIT_KINDS199,TRAIT_KINDS203,characterKinds} from './trait-definitions.mjs';
 import {COUNTER_GAIN253,COUNTER_DOUBLE253,COUNTER_TRAIT_LABELS253} from '../authoring253-counter-traits.js';
 import {GRAVE_RECOVER259} from '../authoring259-grave-recover.js';
 
@@ -24,7 +20,7 @@ export async function previewSeed170(root){
   // (203) Later migrations as well: union_power (196), the recover kinds and shared 184/196 kinds (197), the 199 kinds
   // and the starter loadout capability (153), so the starter and character screens look like the live studio.
   for(const kind of [...TRAIT_KINDS196,...TRAIT_KINDS197,...TRAIT_KINDS199,...TRAIT_KINDS203])if(!capabilities.trait_form.kinds.some(row=>row.kind===kind.kind))capabilities.trait_form.kinds.push(copy(kind));
-  for(const kind of capabilities.trait_form.kinds)if(CHARACTER_KINDS197.includes(kind.kind))kind.shared=true;
+  for(const kind of capabilities.trait_form.kinds)if(characterKinds(197).includes(kind.kind))kind.shared=true;
   for(const [kind,fields] of [
     [COUNTER_GAIN253,{value:{type:'counter-id'},threshold:{type:'integer',min:1,max:12}}],
     [COUNTER_DOUBLE253,{value:{type:'counter-id'}}],

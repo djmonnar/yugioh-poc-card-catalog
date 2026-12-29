@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
-import {cardMetadata210} from '../authoring210-catalog.js';
-import {GAME_IDENTITY207} from '../authoring207-identity.js';
-import {GAME_IDENTITY210, gameIdentityAccepts210} from '../authoring210-identity.js';
+import {packAt} from './packs307.js';
+const {GAME_IDENTITY: GAME_IDENTITY207} = packAt(207);
+const {cardMetadata: cardMetadata210, GAME_IDENTITY: GAME_IDENTITY210, gameIdentityAccepts: gameIdentityAccepts210} = packAt(210);
 
 const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url));
 const bytes = read('data/native-expansion210.json');

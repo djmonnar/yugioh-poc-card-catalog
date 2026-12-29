@@ -2,15 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash, webcrypto} from 'node:crypto';
-import {GAME_IDENTITY136} from '../authoring136-identity.js';
-import {CONTENT_PROFILE143, GAME_IDENTITY143, gameIdentityMatches143} from '../authoring143-identity.js';
-import {cardMetadata143} from '../authoring143-catalog.js';
+import {packAt} from './packs307.js';
 import {normalizeBootstrap039, PROJECT039} from '../authoring039-store.js';
 import {changeDeckCard039, normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
 import {cardQueryMatches091} from '../authoring091-search.js';
 import previous from '../data/native-expansion136.json' with {type: 'json'};
+const {GAME_IDENTITY: GAME_IDENTITY136} = packAt(136);
+const {CONTENT_PROFILE: CONTENT_PROFILE143, GAME_IDENTITY: GAME_IDENTITY143, gameIdentityMatches: gameIdentityMatches143, cardMetadata: cardMetadata143} = packAt(143);
 
 const pack = JSON.parse(readFileSync(new URL('../data/native-expansion143.json', import.meta.url), 'utf8'));
 const copyDeck = () => ({banlist_enabled: true, main: [], extra: []});

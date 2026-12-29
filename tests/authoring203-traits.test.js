@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TRAIT_KINDS184} from '../authoring184-traits.js';
-import {TRAIT_KINDS196} from '../authoring196-traits.js';
-import {TRAIT_KINDS197} from '../authoring197-traits.js';
-import {TRAIT_KINDS199, STARTER_KINDS199, CHARACTER_KINDS199, traitKindOffered199} from '../authoring199-traits.js';
-import {TRAIT_KINDS203, TRAIT_KIND_IDS203, STARTER_KINDS203, CHARACTER_KINDS203, TRAIT_LABELS203, traitKindOffered203} from '../authoring203-traits.js';
+import {TRAIT_KINDS199} from '../authoring199-traits.js';
 import {traitLabel203, traitValues203} from '../authoring203-trait-summary.js';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
 import {Document041, fixture041, field041, button041} from './authoring041-test-dom.js';
+import {TRAIT_KINDS196, TRAIT_KINDS197, TRAIT_KINDS203} from '../scripts/trait-definitions.mjs';
+import {traitsAt} from './traits307.js';
+const {STARTER_KINDS: STARTER_KINDS199, CHARACTER_KINDS: CHARACTER_KINDS199, traitKindOffered: traitKindOffered199} = traitsAt(199);
+const {TRAIT_KIND_IDS: TRAIT_KIND_IDS203, STARTER_KINDS: STARTER_KINDS203, CHARACTER_KINDS: CHARACTER_KINDS203, TRAIT_LABELS: TRAIT_LABELS203, traitKindOffered: traitKindOffered203} = traitsAt(203);
 
 // (203) 대표님 2026-11-25: 특성 LP배리어(lp_barrier)·하이랜더(highlander). 출처 UnityExpeditionWork/Traits203/traits203-contract.json.
 // DB 경로 203 마이그레이션(websync203)이 두 정의를 capabilities.trait_form.kinds 끝에 더한다(compiled, shared, starter, 칸 없음).

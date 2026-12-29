@@ -1,17 +1,16 @@
-const content056=row=>row?.content??row;
+import {createEl,rowContent,sameJson} from './studio-shared.js';
 const id056=row=>row?.entity_id??row?.id;
-const same056=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 
 // The saved list may be partial. New groups get a deterministic place, while
 // archived groups keep their slot so restoring one does not shuffle the list.
 export function effectiveCategoryGroupOrder056(groups=[],orderIds=[]){
   const known=new Map();for(const row of groups){const id=id056(row);if(typeof id==='string'&&id&&!row?.deleted&&!known.has(id))known.set(id,row);}
   const rows=[],seen=new Set();for(const id of orderIds??[])if(known.has(id)&&!seen.has(id)){seen.add(id);rows.push(known.get(id));}
-  rows.push(...[...known.values()].filter(row=>!seen.has(id056(row))).sort((a,b)=>String(content056(a)?.name??'').localeCompare(String(content056(b)?.name??''),'ko')||id056(a).localeCompare(id056(b))));return rows;
+  rows.push(...[...known.values()].filter(row=>!seen.has(id056(row))).sort((a,b)=>String(rowContent(a)?.name??'').localeCompare(String(rowContent(b)?.name??''),'ko')||id056(a).localeCompare(id056(b))));return rows;
 }
 export const categoryGroupOrderIds056=(groups,orderIds)=>effectiveCategoryGroupOrder056(groups,orderIds).map(id056);
 export function moveCategoryGroup056(groups,orderIds,source,target,after=false){
-  const rows=effectiveCategoryGroupOrder056(groups,orderIds),active=rows.filter(row=>!content056(row).archived).map(id056),all=rows.map(id056);
+  const rows=effectiveCategoryGroupOrder056(groups,orderIds),active=rows.filter(row=>!rowContent(row).archived).map(id056),all=rows.map(id056);
   if(source===target||!active.includes(source)||!active.includes(target))return all;
   active.splice(active.indexOf(source),1);active.splice(active.indexOf(target)+(after?1:0),0,source);
   const activeSet=new Set(active);let index=0;return all.map(id=>activeSet.has(id)?active[index++]:id);
@@ -19,7 +18,7 @@ export function moveCategoryGroup056(groups,orderIds,source,target,after=false){
 
 export function createCategoryGroupOrderEditor056({document:doc=globalThis.document,getState,onSave,onError=()=>{}}={}){
   let owner,root=null,host=null,opened=false,draft=null,drag=null;
-  const el=(tag,text,cls)=>{const node=doc.createElement(tag);if(text!=null)node.textContent=String(text);if(cls)node.className=cls;return node;};
+  const el=createEl(doc);
   const current=()=>{const state=getState();if(owner!==state.owner){owner=state.owner;draft=null;drag=null;opened=false;}return state;};
   const rowOf=state=>state.order;
   const idsOf=state=>categoryGroupOrderIds056(state.groups,rowOf(state)?.content?.group_ids??[]);
@@ -43,17 +42,17 @@ export function createCategoryGroupOrderEditor056({document:doc=globalThis.docum
     const error=el('p',null,'au-group-error055');error.setAttribute('role','alert');const status=el('p',null,'au-group-status055');status.setAttribute('role','status');
     const actions=el('div',null,'au-group-actions055');
     const button=(label,fn)=>{const node=el('button',label);node.type='button';node.onclick=()=>{try{Promise.resolve(fn()).catch(onError);}catch(failure){onError(failure);}};return node;};
-    const activeIds=()=>effectiveCategoryGroupOrder056(current().groups,draft.ids).filter(row=>!content056(row).archived).map(id056);
+    const activeIds=()=>effectiveCategoryGroupOrder056(current().groups,draft.ids).filter(row=>!rowContent(row).archived).map(id056);
     const conflicted=()=>rowOf(current())?.version!==draft.baseVersion;
     const locked=()=>{const now=current(),head=now.writeState,refused=isOwn(head)&&head.phase==='invalid'&&head.rejected;return !canWrite||draft.busy||Boolean(rowOf(now)?.pending)&&!refused;};
-    function announce(id){const ids=activeIds(),row=current().groups.find(row=>id056(row)===id);live.textContent=`${content056(row)?.name??'묶음'} · ${ids.indexOf(id)+1}번째로 이동했습니다.`;}
+    function announce(id){const ids=activeIds(),row=current().groups.find(row=>id056(row)===id);live.textContent=`${rowContent(row)?.name??'묶음'} · ${ids.indexOf(id)+1}번째로 이동했습니다.`;}
     function showOrder(){
       // Keep the dragged node attached: reparenting it during touch/native
       // drag can drop pointer capture or cancel the browser's drag session.
       const ids=activeIds();for(const [index,id] of ids.entries()){const row=rows.get(id);if(row){row.style.order=String(index);if(!drag)list.append(row);row.querySelector('.au-group-order-position056').textContent=String(index+1);}}
       update();
     }
-    function apply(next,id){if(locked())return;draft.ids=next;draft.dirty=draft.forceSave||!same056(next,draft.savedIds);draft.error='';draft.notice='';showOrder();announce(id);}
+    function apply(next,id){if(locked())return;draft.ids=next;draft.dirty=draft.forceSave||!sameJson(next,draft.savedIds);draft.error='';draft.notice='';showOrder();announce(id);}
     function move(id,target,after){apply(moveCategoryGroup056(current().groups,draft.ids,id,target,after),id);}
     function step(id,delta){if(locked()||drag)return;const ids=activeIds(),index=ids.indexOf(id),target=ids[index+delta];if(target){move(id,target,delta>0);handles.get(id)?.focus({preventScroll:true});}}
     function finish(accepted){
@@ -67,8 +66,8 @@ export function createCategoryGroupOrderEditor056({document:doc=globalThis.docum
       const visible=activeIds().map(id=>({id,rect:rows.get(id)?.getBoundingClientRect?.()})).filter(row=>row.rect&&row.rect.height>0);
       if(!visible.length)return;const target=visible.find(row=>clientY<row.rect.bottom)??visible.at(-1);if(target.id!==drag.id)move(drag.id,target.id,clientY>=target.rect.top+target.rect.height/2);
     }
-    for(const row of effectiveCategoryGroupOrder056(state.groups,draft.ids).filter(row=>!content056(row).archived)){
-      const id=id056(row),value=content056(row),item=el('li',null,'au-group-order-row056');item.dataset.orderGroupId=id;
+    for(const row of effectiveCategoryGroupOrder056(state.groups,draft.ids).filter(row=>!rowContent(row).archived)){
+      const id=id056(row),value=rowContent(row),item=el('li',null,'au-group-order-row056');item.dataset.orderGroupId=id;
       const grip=button('',()=>{});grip.className='au-group-order-grip056';grip.draggable=true;grip.dataset.editKey=`category-order056.${id}.grip`;grip.setAttribute('aria-label',`${value.name} 순서 이동`);grip.setAttribute('aria-pressed','false');grip.title='드래그하거나 방향키로 이동';
       const svg=doc.createElementNS?doc.createElementNS('http://www.w3.org/2000/svg','svg'):doc.createElement('svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','20');svg.setAttribute('height','20');svg.setAttribute('aria-hidden','true');
       for(const x of [8,16])for(const y of [5,12,19]){const dot=doc.createElementNS?doc.createElementNS('http://www.w3.org/2000/svg','circle'):doc.createElement('circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','1.6');dot.setAttribute('fill','currentColor');svg.append(dot);}grip.append(svg);

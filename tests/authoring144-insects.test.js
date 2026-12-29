@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash, webcrypto} from 'node:crypto';
-import {GAME_IDENTITY143} from '../authoring143-identity.js';
-import {CONTENT_PROFILE144, GAME_IDENTITY144, gameIdentityMatches144} from '../authoring144-identity.js';
-import {cardMetadata144} from '../authoring144-catalog.js';
+import {packAt} from './packs307.js';
 import {normalizeBootstrap039, PROJECT039} from '../authoring039-store.js';
 import {changeDeckCard039, normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
+const {GAME_IDENTITY: GAME_IDENTITY143} = packAt(143);
+const {CONTENT_PROFILE: CONTENT_PROFILE144, GAME_IDENTITY: GAME_IDENTITY144, gameIdentityMatches: gameIdentityMatches144, cardMetadata: cardMetadata144} = packAt(144);
 
 const pack=JSON.parse(readFileSync(new URL('../data/native-expansion144.json',import.meta.url),'utf8'));
 const draft=()=>({banlist_enabled:true,main:[],extra:[]});

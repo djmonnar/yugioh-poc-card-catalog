@@ -2,15 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash,webcrypto} from 'node:crypto';
-import {GAME_IDENTITY067,gameIdentityMatches067} from '../authoring067-identity.js';
-import {GAME_IDENTITY081,gameIdentityMatches081} from '../authoring081-identity.js';
+import {packAt} from './packs307.js';
 import {normalizeBootstrap039,PROJECT039} from '../authoring039-store.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
-import {ADDITION_BATCHES081} from '../authoring081-batch-data.js';
 import {portraitUrl081} from '../authoring081-assets.js';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
 import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+const {GAME_IDENTITY: GAME_IDENTITY067, gameIdentityMatches: gameIdentityMatches067} = packAt(67);
+const {GAME_IDENTITY: GAME_IDENTITY081, gameIdentityMatches: gameIdentityMatches081, ADDITION_BATCHES: ADDITION_BATCHES081} = packAt(81);
 const read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 const bytes=fs.readFileSync(new URL('../data/native-expansion081.json',import.meta.url)),manifest=JSON.parse(bytes),sha=value=>createHash('sha256').update(value).digest('hex');
 function fixture081(){

@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
-import {STARTER_KINDS197, CHARACTER_KINDS197} from '../authoring197-traits.js';
-import {START_DECK_DEFINITION199, TRAIT_KINDS199, TRAIT_KIND_IDS199, STARTER_KINDS199, CHARACTER_KINDS199, traitKindOffered199} from '../authoring199-traits.js';
+import {START_DECK_DEFINITION199, TRAIT_KINDS199, TRAIT_KIND_IDS199} from '../authoring199-traits.js';
 import {normalizeBootstrap039, PROJECT039, IDENTITY039} from '../authoring039-store.js';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
 import {Document041, fixture041} from './authoring041-test-dom.js';
+import {traitsAt} from './traits307.js';
+const {STARTER_KINDS: STARTER_KINDS197, CHARACTER_KINDS: CHARACTER_KINDS197} = traitsAt(197);
+const {STARTER_KINDS: STARTER_KINDS199, CHARACTER_KINDS: CHARACTER_KINDS199, traitKindOffered: traitKindOffered199} = traitsAt(199);
 
 // (199) 대표님 2026-11-24: trait "시작 덱에 카드 추가" (start_deck) and category groups up to 512 members.
 // The 199 migration appends START_DECK_DEFINITION199 to capabilities.trait_form.kinds (compiled, shared) and raises the

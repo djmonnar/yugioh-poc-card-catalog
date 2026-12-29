@@ -2,20 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash, webcrypto} from 'node:crypto';
-import {GAME_IDENTITY152} from '../authoring152-identity.js';
-import {GAME_IDENTITY188} from '../authoring188-identity.js';
-import {GAME_IDENTITY197} from '../authoring197-identity.js';
-import {GAME_IDENTITY199} from '../authoring199-identity.js';
-import {GAME_IDENTITY202, gameIdentityAccepts202} from '../authoring202-identity.js';
-import {CONTENT_PROFILE203, GAME_IDENTITY203, gameIdentityAccepts203, gameIdentityMatches203} from '../authoring203-identity.js';
-import {cardMetadata203} from '../authoring203-catalog.js';
-import {cardMetadata202} from '../authoring202-catalog.js';
+import {packAt} from './packs307.js';
 import {thumbnailUrl170} from '../authoring170-catalog.js';
 import {normalizeBootstrap039, PROJECT039} from '../authoring039-store.js';
 import {changeDeckCard039, normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
 import {CARD_RELATIONS198, CARD_RELATIONS_META198} from '../authoring198-card-relations-data.js';
+const {GAME_IDENTITY: GAME_IDENTITY152} = packAt(152);
+const {GAME_IDENTITY: GAME_IDENTITY188} = packAt(188);
+const {GAME_IDENTITY: GAME_IDENTITY197} = packAt(197);
+const {GAME_IDENTITY: GAME_IDENTITY199} = packAt(199);
+const {GAME_IDENTITY: GAME_IDENTITY202, gameIdentityAccepts: gameIdentityAccepts202, cardMetadata: cardMetadata202} = packAt(202);
+const {CONTENT_PROFILE: CONTENT_PROFILE203, GAME_IDENTITY: GAME_IDENTITY203, gameIdentityAccepts: gameIdentityAccepts203, gameIdentityMatches: gameIdentityMatches203, cardMetadata: cardMetadata203} = packAt(203);
 
 // (203 카드, 경로 204) 대표님 2026-11-25 카드팩: 아마조네스·해피·미사와 22장(3328~3349, 슬롯 2360~2381). 엑스트라 덱 = 아마조네스 융합 4장,
 // 메인 덱 특수 소환 몬스터 = 워터 드래곤·워터 드래곤－클러스터, 튜너·유니온·토큰 없음, 덱 제한 전부 3.

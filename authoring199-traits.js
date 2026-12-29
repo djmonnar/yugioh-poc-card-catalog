@@ -5,8 +5,6 @@
 //  - destiny_draw "데스티니 드로우", opening_reload "리로드"(리로드 유물처럼 내 첫 턴 시작에 한 번 묻는다): 칸 없음(회수 특성과 같은 {kind}).
 // 199 마이그레이션(B)이 이 정의를 capabilities.trait_form.kinds 끝에 더하고 공개 경로 poc_bootstrap199를 연다(197까지는 고정, 0.18.127 이하는 받지 않는다).
 // 덱·장별 상대(typed), 캐릭터 공용 특성, 시작 덱 모두에 쓸 수 있다.
-// 197 모듈(가져오기 없음)만 가져오므로 DB 준비(WebSync199/Database/prepare199.mjs)가 그대로 불러올 수 있다.
-import {STARTER_KINDS197, CHARACTER_KINDS197} from './authoring197-traits.js';
 
 const freezeDeep = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freezeDeep); Object.freeze(value); } return value; };
 export const TRAIT_KINDS199 = freezeDeep([
@@ -33,18 +31,8 @@ export const TRAIT_KINDS199 = freezeDeep([
 export const START_DECK_DEFINITION199 = TRAIT_KINDS199[0];
 export const STAT_AURA_DEFINITION199 = TRAIT_KINDS199[1];
 export const TRAIT_KIND_IDS199 = Object.freeze(TRAIT_KINDS199.map(row => row.kind));
-export const CHARACTER_KINDS199 = Object.freeze([...CHARACTER_KINDS197, ...TRAIT_KIND_IDS199]);
-// Starter deck traits: what studio153_compile_starter_loadout accepts from 199 on (the 197 list and the four 199 kinds).
-export const STARTER_KINDS199 = Object.freeze([...STARTER_KINDS197, ...TRAIT_KIND_IDS199]);
 // Cards a counted list (시작 묘지, 시작 덱) may hold in total.
 export const COUNTED_TOTAL199 = 12;
-
-export function traitKindOffered199(definition, shared, starter = false) {
-  if (!definition || typeof definition.kind !== 'string') return false;
-  if (starter === true) return STARTER_KINDS199.includes(definition.kind);
-  if (!shared) return definition.compiled === true;
-  return definition.shared !== false;
-}
 
 // ---- stat_aura ----
 export const AURA_KEYS199 = Object.freeze(['types', 'attributes', 'races', 'levels', 'atk', 'def']);

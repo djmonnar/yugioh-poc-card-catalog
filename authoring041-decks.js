@@ -1,8 +1,8 @@
 // Read-only presentation policy matching the DB039 deck/starter projection.
 // IDs and compositions remain distinct even when their display names match.
+import {searchKey} from './studio-shared.js';
 const count = rows => (rows??[]).reduce((n,row)=>n+(Number.isSafeInteger(row.count)?row.count:0),0);
 const extra = card => Boolean((card.native_type??0)&(0x40|0x2000|0x800000|0x4000000));
-const normalized = value => String(value??'').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,'');
 const family = card => card.alias||card.code||card.source_id;
 const canonical = (value,key='') => Array.isArray(value)?(key==='main'||key==='extra'?[...value].sort((a,b)=>a.source_id-b.source_id):value).map(row=>canonical(row)):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(name=>[name,canonical(value[name],name)])):value;
 export function groupExactDecks041(rows){const groups=new Map();for(const row of rows){const key=JSON.stringify(canonical((row.entity??row).content));if(!groups.has(key))groups.set(key,{key,representative:row,rows:[]});groups.get(key).rows.push(row);}return [...groups.values()];}
@@ -50,7 +50,7 @@ export function deckManagementTitle041(content,fallback='이름 없는 덱') {
 }
 
 export function deckOptions041(decks,{query='',exclude=[],cards=[],characters=[]}={}) {
-  const excluded=new Set(exclude),names=new Map(),q=normalized(query),rules=deckRules041(cards);
+  const excluded=new Set(exclude),names=new Map(),q=searchKey(query),rules=deckRules041(cards);
   for(const deck of decks){
     const title=deckManagementTitle041(deck.content);
     if(!names.has(title))names.set(title,[]);
@@ -65,7 +65,7 @@ export function deckOptions041(decks,{query='',exclude=[],cards=[],characters=[]
     const prefix=/^ch([123])_(battle|elite|boss)_/.exec(deck.entity_id),idLabel=prefix?`${prefix[1]}장 ${{battle:'일반',elite:'엘리트',boss:'보스'}[prefix[2]]} · ${deck.entity_id.slice(-7)}`:`덱 ${deck.entity_id.slice(-7)}`;
     const detail=[gameTitle!==title?gameTitle:null,name!==title&&name!==gameTitle?name:null,counts,sameName?idLabel:null].filter(Boolean).join(' · ');
     const readiness=readiness041(deck,rules,true);
-    return {entity:deck,id:deck.entity_id,title,gameTitle,displayTitle,variant,detail,readiness,search:normalized([title,gameTitle,name,variant,value.profile_id,deck.entity_id].join(' '))};
+    return {entity:deck,id:deck.entity_id,title,gameTitle,displayTitle,variant,detail,readiness,search:searchKey([title,gameTitle,name,variant,value.profile_id,deck.entity_id].join(' '))};
   }).filter(row=>!q||row.search.includes(q)).sort((a,b)=>a.title.localeCompare(b.title,'ko')||a.id.localeCompare(b.id));
 }
 

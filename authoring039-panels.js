@@ -26,7 +26,8 @@ import {traitHelp184,ouijaWithoutNecrofear184} from './authoring184-traits.js';
 import {AURA_GROUPS199,AURA_DEFAULT199,auraOptions199,auraSummary199} from './authoring199-traits.js';
 import {DESTRUCTION_DEFAULT211,DESTRUCTION_OPTIONS211,destructionAmount211,destructionRewardValues211} from './authoring211-traits.js';
 import {COUNTER_GAIN253,COUNTER_TYPES253,COUNTER_TRAIT_HELP253,counterTraitValues253,counterTypeValid253} from './authoring253-counter-traits.js';
-import {GRAVE_RECOVER259,GRAVE_RECOVER_TYPES259,graveRecoverValues259,traitKindOffered259} from './authoring259-grave-recover.js';
+import {GRAVE_RECOVER259,GRAVE_RECOVER_TYPES259,graveRecoverValues259} from './authoring259-grave-recover.js';
+import {traitKindOffered} from './trait-kinds.js';
 import {traitFieldLabel196,traitDefault196} from './authoring196-traits.js';
 import {traitLabel203,traitValues203,traitLines203,encounterTraitText203} from './authoring203-trait-summary.js';
 import {CARD_SORTS091,filterValues091,cardQueryTokens091,cardFiltersMatch091,sortCards091} from './authoring091-search.js?v=20261106-091';
@@ -69,9 +70,7 @@ function derivePublicEntities039(state){
 export function deckDisplayName039(state,deck,displayTitle){const all=entities039(state),usages=[];for(const e of all){if(e.entity_type==='chapter_role'&&e.content.entries?.some(r=>r.deck_id===deck.entity_id))usages.push(`${e.content.chapter}장 ${{battle:'일반',elite:'엘리트',boss:'보스'}[e.content.role]}`);if(e.entity_type==='starter_list'&&e.content.entries?.some(r=>r.deck_id===deck.entity_id))usages.push('시작 덱');}displayTitle??=deckOptions041(all.filter(e=>e.entity_type==='deck')).find(row=>row.id===deck.entity_id)?.displayTitle;return `${displayTitle||deckManagementTitle041(deck.content)} · ${usages.join(', ')||'미편성'}`;}
 export function sourceId039(card){const id=card?.source_id??card?.sourceId??card?.internal_id;return Number.isSafeInteger(id)&&id>=0?id:null;}
 export function fieldValue039(value,path,next){const parts=Array.isArray(path)?path:[path];if(!parts.length||parts.some(k=>['__proto__','prototype','constructor'].includes(k)))throw Error('편집할 항목을 확인해 주세요.');const result=clone(value),first=parts[0];let node=result;for(const k of parts.slice(0,-1)){if(!node[k]||typeof node[k]!=='object'||Array.isArray(node[k]))node[k]={};node=node[k];}node[parts.at(-1)]=next;return {[first]:result[first]};}
-import {cardMetadata109} from './authoring109-catalog.js?v=20261114-109';
-import {cardMetadata302} from './authoring302-catalog.js?v=synchro-warrior302-a3613b5b414f';
-import {officialCardText302} from './authoring302-official.js?v=synchro-warrior302-a3613b5b414f';
+import {packCard,packAliases,officialCardText} from './registry.js';
 import {canonicalPositionCategory212,canonicalPositionCategories212} from './authoring131-category-aliases.js?v=20261126-position-taxonomy212';
 
 const cardOverrides039=new Set(['card_display','card_setting','card_annotation','card_limit']);
@@ -84,16 +83,15 @@ export function normalizeCatalog039(state){
   if(signature!==null){const cached=catalogProjections039.get(rows);if(cached?.signature===signature)return cached.cards;}
   for(const e of overrides){const id=sourceId039(e.content)??(/^\d+$/.test(e.entity_id)?Number(e.entity_id):null);if(id!==null)lookup.set(entityKey039(e.entity_type,id),e.content);}
   const normalized=rows.map(raw=>{const id=sourceId039(raw);if(id===null)throw Error('카드 자료의 번호가 올바르지 않습니다.');const display=lookup.get(entityKey039('card_display',id))??{},setting=lookup.get(entityKey039('card_setting',id))??{},annotation=lookup.get(entityKey039('card_annotation',id))??{},limit=lookup.get(entityKey039('card_limit',id))??{};
-    const metadata120=cardMetadata302(id,raw.identity_key),maximumNormalLimit=metadata120?.maximumNormalLimit??(raw.token===true?0:undefined),fixedToken=maximumNormalLimit===0;
+    const metadata=packCard(id,raw.identity_key),maximumNormalLimit=metadata?.maximumNormalLimit??(raw.token===true?0:undefined),fixedToken=maximumNormalLimit===0;
     const inherited=(key,frozen,fallback)=>{if(!own(limit,key))return fallback;if(limit[key]!==null)return limit[key];if(!own(limit,frozen))throw Error('카드 제한의 기본 자료를 다시 확인해 주세요.');return limit[frozen];};
     const storedNormalLimit=inherited('normal_limit','frozen_normal_limit',raw.normal_limit??raw.deck_limit??raw.maxCopies??3);
     const normalLimit=maximumNormalLimit==null?storedNormalLimit:Math.min(maximumNormalLimit,storedNormalLimit),speedLimit=inherited('speed_limit','frozen_speed_limit',raw.speed_limit??null);
     const numeric=raw.native_type??(typeof raw.type==='number'?raw.type:0),spell=Boolean(numeric&2),kind=raw.type_name??(typeof raw.type==='string'?raw.type:numeric&1?numeric&0x40?'융합 몬스터':numeric&0x80?'의식 몬스터':numeric&0x20?'효과 몬스터':'일반 몬스터':spell?'마법':numeric&4?'함정':'특수 카드');
     const subtype=raw.subtype??(numeric&1?'':spell?numeric&0x10000?'속공':numeric&0x20000?'지속':numeric&0x40000?'장착':numeric&0x80000?'필드':numeric&0x80?'의식':'일반':numeric&0x100000?'카운터':numeric&0x20000?'지속':'일반');
-    const metadata=metadata120??cardMetadata109(id,raw.identity_key);
     const image=metadata?.image??raw.image_url??raw.image??raw.imageUrl??(id>=2390&&id<=2419?`assets/native035/cards/${id}.jpg`:raw.web_slot?`assets/cards/${String(raw.web_slot).padStart(4,'0')}.webp`:'');
-    const aliases=display.search_aliases??raw.search_aliases??raw.searchAliases??metadata?.searchAliases??[];
-    const card={...raw,rarity:setting.rarity??raw.rarity,stock:fixedToken?false:setting.stock??raw.stock,draw_enabled:fixedToken?false:setting.draw_enabled??raw.draw_enabled,source_id:id,internal_id:id,slot:raw.web_slot??raw.slot,identity_key:raw.identity_key,name_ko:display.name??raw.name??raw.name_ko,name_en:display.name_english??raw.name_english??raw.nameEnglish??raw.name_en,description_ko:display.description??raw.description??raw.description_ko,type:kind,subtype,race:typeof raw.race==='number'?RACES039.find((_,i)=>raw.race===2**i)??'':raw.race,attribute:ATTR039[raw.attribute]??raw.attribute,atk:raw.attack??raw.atk,def:raw.defense??raw.def,deck_limit:normalLimit,speed_limit:speedLimit,tags:annotation.tags??raw.categories??raw.tags??[],links:annotation.links??raw.links??[],special:fixedToken||raw.token===true||raw.playable===false,image,search_aliases:metadata120?[...new Set([...aliases,...metadata120.searchAliases])]:aliases};
+    const aliases=packAliases(metadata,display.search_aliases??raw.search_aliases??raw.searchAliases,[raw.name??raw.name_ko,raw.name_english??raw.nameEnglish??raw.name_en]);
+    const card={...raw,rarity:setting.rarity??raw.rarity,stock:fixedToken?false:setting.stock??raw.stock,draw_enabled:fixedToken?false:setting.draw_enabled??raw.draw_enabled,source_id:id,internal_id:id,slot:raw.web_slot??raw.slot,identity_key:raw.identity_key,name_ko:display.name??raw.name??raw.name_ko,name_en:display.name_english??raw.name_english??raw.nameEnglish??raw.name_en,description_ko:display.description??raw.description??raw.description_ko,type:kind,subtype,race:typeof raw.race==='number'?RACES039.find((_,i)=>raw.race===2**i)??'':raw.race,attribute:ATTR039[raw.attribute]??raw.attribute,atk:raw.attack??raw.atk,def:raw.defense??raw.def,deck_limit:normalLimit,speed_limit:speedLimit,tags:annotation.tags??raw.categories??raw.tags??[],links:annotation.links??raw.links??[],special:fixedToken||raw.token===true||raw.playable===false,image,search_aliases:aliases};
     card.tags=canonicalPositionCategories212(card.tags);
     card.normal_limit_setting=own(limit,'normal_limit')?limit.normal_limit:raw.normal_limit??null;card.speed_limit_setting=own(limit,'speed_limit')?limit.speed_limit:raw.speed_limit??null;if(card.speed_limit===-1)card.speed_limit=null;card.reward_eligible=!fixedToken&&(raw.reward_eligible??card.rarity!=='L');card.searchText=[builderSearchText(card),...card.search_aliases,card.code,card.name_ko?.replaceAll('앤틱','엔틱'),...card.tags].join(' ').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,'');return card;});const limits=new Map();for(const c of normalized){const family=c.alias||c.code||c.source_id;limits.set(family,Math.min(limits.get(family)??3,c.deck_limit));}for(const c of normalized){c.effective_normal_limit=limits.get(c.alias||c.code||c.source_id);c.effective_copy_limit=c.speed_limit===0?0:c.effective_normal_limit;}
   projected276.add(normalized);
@@ -352,7 +350,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   function skillFields(host,rows,onRows,key,shared=false,getRows=()=>rows,allowed=()=>true,starter=false){
     // (197) Character shared traits take the kinds the database marks shared (from 197 also the 184 kinds, union_power and the recover kinds);
     // Starter decks take the supported starter kinds. Decks and encounters take every compiled kind.
-    const form=currentState.bootstrap?.capabilities?.trait_form,definitions=(form?.kinds??[]).filter(k=>traitKindOffered259(k,shared,starter)&&allowed(k.kind));
+    const form=currentState.bootstrap?.capabilities?.trait_form,definitions=(form?.kinds??[]).filter(k=>traitKindOffered(k,shared,starter)&&allowed(k.kind));
     if(!definitions.length){host.append(el('p',`설정된 특성 ${rows.length}개 · 특성 편집 자료를 확인하는 중입니다.`,'au-hint'));return;}
     const mainCard=c=>traitCardMatches089(c),cardRef=c=>({slot:c.slot,internal_id:c.source_id,identity_key:c.identity_key,name_ko:c.name_ko});
     const liveRows=()=>getRows()??[],summaryOptions=traitOptions203();
@@ -564,7 +562,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     if(lines.length===1)description.textContent=lines[0];
     else for(const [index,line] of lines.entries()){if(index)description.append(el('br'));description.append(el('span',line));}
     body.append(limitBadges(card,{includeUnrestricted:true}));
-    const officialText=officialCardText302(card.code);
+    const officialText=officialCardText(card.code);
     if(officialText){
       const link=el('a','공식 카드 텍스트','au-official-card-text212');
       link.setAttribute('href',officialText);link.setAttribute('target','_blank');link.setAttribute('rel','noopener noreferrer');
@@ -573,7 +571,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     body.append(description);const relations198=cardRelationsSection198(card);if(relations198)body.append(relations198);body.append(cardDecks172(card));
     if(currentState.canEdit){
       const forms=el('div',null,'au-form-grid'),allowed=(currentState.bootstrap?.capabilities?.entities?.card_setting?.fields?.rarity?.values??['N','R','SR','UR']).filter(r=>r!=='L'||card.source_id<2390),rarities=[...new Set([...allowed,...(card.source_id<2390?['L']:[]),card.rarity])];
-      const {maximumNormalLimit,maximumSpeedLimit}=cardMetadata302(card.source_id,card.identity_key)??{};
+      const {maximumNormalLimit,maximumSpeedLimit}=packCard(card.source_id,card.identity_key)??{};
       const effectToken=maximumNormalLimit===0,stockReadOnly=card.rarity==='L'||effectToken;
       forms.append(field('카드 이름',card.name_ko,{type:'string',maxLength:100},v=>cardPatch('card_display',card,{name:v}),`card.${card.source_id}.name`),field('영문 이름',card.name_en,{type:'string',maxLength:160},v=>cardPatch('card_display',card,{name_english:v}),`card.${card.source_id}.english`),field('카드 설명',card.description_ko,{type:'string',multiline:true,maxLength:12000},v=>cardPatch('card_display',card,{description:v}),`card.${card.source_id}.description`),field('등급',card.rarity,{type:'string',enum:rarities,readOnlyValues:card.source_id<2390?[]:rarities.filter(v=>!allowed.includes(v))},v=>cardPatch('card_setting',card,v==='L'?{rarity:v,stock:false,draw_enabled:false}:{rarity:v}),`card.${card.source_id}.rarity`),field('상점 판매',card.stock,{type:'boolean',readOnly:stockReadOnly},v=>cardPatch('card_setting',card,{stock:v}),`card.${card.source_id}.stock`),field('전투 보상',card.draw_enabled!==false,{type:'boolean',readOnly:stockReadOnly},v=>cardPatch('card_setting',card,{draw_enabled:v}),`card.${card.source_id}.draw`));body.append(forms,el('small','설명을 바꾸어도 카드의 실제 효과 처리 규칙은 바뀌지 않습니다.','au-hint'));
       if(!effectToken){

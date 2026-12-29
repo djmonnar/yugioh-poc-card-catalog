@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TRAIT_KINDS184} from '../authoring184-traits.js';
-import {TRAIT_KINDS196} from '../authoring196-traits.js';
-import {TRAIT_KINDS197, STARTER_KINDS197, CHARACTER_KINDS197} from '../authoring197-traits.js';
-import {TRAIT_KINDS199, TRAIT_KIND_IDS199, STARTER_KINDS199, CHARACTER_KINDS199, STAT_AURA_DEFINITION199, AURA_KEYS199, AURA_DEFAULT199,
-  auraMask199, auraOptions199, auraValid199, auraSummary199, traitKindOffered199} from '../authoring199-traits.js';
+import {TRAIT_KINDS199, TRAIT_KIND_IDS199, STAT_AURA_DEFINITION199, AURA_KEYS199, AURA_DEFAULT199, auraMask199, auraOptions199, auraValid199, auraSummary199} from '../authoring199-traits.js';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
 import {Document041, fixture041, field041, button041} from './authoring041-test-dom.js';
+import {TRAIT_KINDS196, TRAIT_KINDS197} from '../scripts/trait-definitions.mjs';
+import {traitsAt} from './traits307.js';
+const {STARTER_KINDS: STARTER_KINDS197, CHARACTER_KINDS: CHARACTER_KINDS197} = traitsAt(197);
+const {STARTER_KINDS: STARTER_KINDS199, CHARACTER_KINDS: CHARACTER_KINDS199, traitKindOffered: traitKindOffered199} = traitsAt(199);
 
 // (199) 대표님 2026-11-24: 특성 3종 더(공격력·수비력 조정 (조건) stat_aura, 데스티니 드로우 destiny_draw, 리로드 opening_reload).
 // 출처 UnityExpeditionWork/Traits199/traits199-contract.json. DB 199 마이그레이션이 네 정의(start_deck 포함)를 capabilities.trait_form.kinds 끝에 더한다

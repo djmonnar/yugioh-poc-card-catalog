@@ -1,9 +1,9 @@
 import {createCategoryGroupOrderEditor056,effectiveCategoryGroupOrder056} from './authoring056-group-order.js?v=20261031-056';
 import {createCategoryMemberOrderEditor057} from './authoring057-member-order.js?v=20261031-057';
+import {createEl,rowContent} from './studio-shared.js';
 const folded055=value=>String(value??'').trim().toLocaleLowerCase('ko').replace(/\s+/g,' ');
-const content055=row=>row?.content??row;
 const unique055=values=>[...new Set(values??[])];
-const snapshotContent058=row=>{const value=content055(row);return value?{name:value.name??'',categories:unique055(value.categories),archived:value.archived===true}:null;};
+const snapshotContent058=row=>{const value=rowContent(row);return value?{name:value.name??'',categories:unique055(value.categories),archived:value.archived===true}:null;};
 const sameContent058=(left,right)=>JSON.stringify(snapshotContent058(left))===JSON.stringify(snapshotContent058(right));
 
 // Drafts live only while this editor is open. The store's normal intent queue
@@ -11,9 +11,9 @@ const sameContent058=(left,right)=>JSON.stringify(snapshotContent058(left))===JS
 export function createCategoryGroupManager055({document:doc=globalThis.document,getState,onSave,onRetry=null,onError=()=>{},bindControl=()=>{},newId=()=>`category-group-${globalThis.crypto.randomUUID()}`}={}){
   const drafts=new Map();let owner=null,selected='new',open=false,currentRoot=null,currentHost=null;
   const orderEditor056=createCategoryGroupOrderEditor056({document:doc,getState,onSave,onError});
-  const el=(tag,text,cls)=>{const node=doc.createElement(tag);if(text!=null)node.textContent=String(text);if(cls)node.className=cls;return node;};
+  const el=createEl(doc);
   const stateNow=()=>{const state=getState();if(owner!==state.owner){owner=state.owner;drafts.clear();selected='new';open=false;}return state;};
-  const makeDraft=row=>({name:content055(row)?.name??'',categories:unique055(content055(row)?.categories),baseVersion:row?.version??0,baseContent:snapshotContent058(row),dirty:false,busy:false,error:'',query:''});
+  const makeDraft=row=>({name:rowContent(row)?.name??'',categories:unique055(rowContent(row)?.categories),baseVersion:row?.version??0,baseContent:snapshotContent058(row),dirty:false,busy:false,error:'',query:''});
   const rowsOf=state=>(state.groups??[]).filter(row=>row&&!row.deleted);
   const find=(state,id)=>rowsOf(state).find(row=>row.entity_id===id);
   function draftFor(state,id){const row=id==='new'?null:find(state,id);let draft=drafts.get(id);if(!draft){draft=makeDraft(row);drafts.set(id,draft);}else if(row&&!draft.dirty&&!draft.busy&&row.version>draft.baseVersion){const query=draft.query;Object.assign(draft,makeDraft(row),{query});}return draft;}
@@ -25,7 +25,7 @@ export function createCategoryGroupManager055({document:doc=globalThis.document,
     for(const draft of drafts.values())if(draft.busy&&write?.entityType==='category_group'&&write.entityId===draft.requestEntityId&&write.rejected&&write.phase==='invalid'){
       draft.busy=false;draft.ticket=(draft.ticket??0)+1;draft.serverRejected=true;draft.error=state.error??'묶음을 저장하지 못했습니다. 내용을 확인한 뒤 다시 저장해 주세요.';if(draft.pendingKind==='save')draft.dirty=true;
     }
-    const rows=state.order?effectiveCategoryGroupOrder056(rowsOf(state),state.order.content?.group_ids):rowsOf(state),active=rows.filter(row=>!content055(row).archived||row.pending&&row.entity_id===selected),archived=rows.filter(row=>content055(row).archived&&!active.includes(row));
+    const rows=state.order?effectiveCategoryGroupOrder056(rowsOf(state),state.order.content?.group_ids):rowsOf(state),active=rows.filter(row=>!rowContent(row).archived||row.pending&&row.entity_id===selected),archived=rows.filter(row=>rowContent(row).archived&&!active.includes(row));
     if(selected!=='new'&&!active.some(row=>row.entity_id===selected))selected=active[0]?.entity_id??'new';
     const row=selected==='new'?null:find(state,selected),draft=draftFor(state,selected),canWrite=state.canEdit===true&&state.canWrite!==false;
     const previous=currentRoot,focus=doc.activeElement?.dataset?.editKey,selection=focus&&typeof doc.activeElement.selectionStart==='number'?[doc.activeElement.selectionStart,doc.activeElement.selectionEnd]:null;
@@ -34,7 +34,7 @@ export function createCategoryGroupManager055({document:doc=globalThis.document,
     if(!canWrite)root.append(el('p',state.canEdit?'묶음 편집 기능을 불러오지 못했습니다. 화면을 새로고침해 주세요.':'묶음을 편집하려면 편집 계정으로 로그인해 주세요.','au-hint'));
     orderEditor056.render(root);
     const tools=el('div',null,'au-group-tools055'),selectLabel=el('label',null,'au-field'),select=el('select');select.setAttribute('aria-label','편집할 카테고리 묶음');select.dataset.editKey='category-groups055.select';
-    const newOption=el('option','새 묶음 만들기');newOption.value='new';select.append(newOption);for(const item of active){const option=el('option',content055(item).name);option.value=item.entity_id;select.append(option);}select.value=selected;
+    const newOption=el('option','새 묶음 만들기');newOption.value='new';select.append(newOption);for(const item of active){const option=el('option',rowContent(item).name);option.value=item.entity_id;select.append(option);}select.value=selected;
     select.onchange=()=>{selected=select.value;open=true;redraw();};bindControl(select);selectLabel.append(el('span','편집할 묶음'),select);tools.append(selectLabel);
     const button=(label,fn,key)=>{const node=el('button',label);node.type='button';if(key)node.dataset.editKey=key;node.onclick=()=>{try{Promise.resolve(fn()).catch(onError);}catch(error){onError(error);}};return node;};
     const newButton=button('새 묶음',()=>{selected='new';open=true;redraw();},'category-groups055.new');newButton.disabled=!canWrite||draft.busy||rows.length>=64;tools.append(newButton);root.append(tools);
@@ -50,9 +50,9 @@ export function createCategoryGroupManager055({document:doc=globalThis.document,
       const nextName=name.value.trim(),signature=folded055(nextName);
       if(!nextName||nextName.length>40||/[\u0000-\u001f\u007f]/.test(nextName)){draft.error='묶음 이름은 1~40자로 입력해 주세요.';updateStatus();return;}
       const ownId=row?.entity_id??draft.id??selected;
-      if(rowsOf(latestState).some(item=>item.entity_id!==ownId&&folded055(content055(item).name)===signature)){draft.error='같은 이름의 묶음이 있습니다. 다른 이름을 입력해 주세요.';updateStatus();return;}
+      if(rowsOf(latestState).some(item=>item.entity_id!==ownId&&folded055(rowContent(item).name)===signature)){draft.error='같은 이름의 묶음이 있습니다. 다른 이름을 입력해 주세요.';updateStatus();return;}
       if(!row&&rowsOf(latestState).length>=64){draft.error='묶음은 보관한 항목을 포함해 64개까지 만들 수 있습니다.';updateStatus();return;}
-      const activeNames=new Set((latestState.categories??[]).filter(item=>!item.archived).map(item=>item.name)),existing=new Set(content055(latest)?.categories??[]);
+      const activeNames=new Set((latestState.categories??[]).filter(item=>!item.archived).map(item=>item.name)),existing=new Set(rowContent(latest)?.categories??[]);
       if(draft.categories.some(category=>!activeNames.has(category)&&!existing.has(category))){draft.error='보관되거나 이름이 바뀐 카테고리가 있습니다. 최신 내용을 불러온 뒤 다시 선택해 주세요.';updateStatus();return;}
       const id=row?.entity_id??(draft.id??=newId()),requestOwner=owner,ticket=(draft.ticket??0)+1,rejected=latestState.writeState?.entityType==='category_group'&&latestState.writeState.entityId===id&&latestState.writeState.rejected;
       draft.name=nextName;draft.busy=true;draft.error='';draft.ticket=ticket;draft.requestEntityId=id;draft.pendingKind='save';draft.serverRejected=false;updateStatus();
@@ -85,7 +85,7 @@ export function createCategoryGroupManager055({document:doc=globalThis.document,
     async function archiveChange(item,archivedValue){const latestState=stateNow();if(!item||latestState.canEdit!==true||latestState.canWrite===false||draft.busy)return;const requestOwner=owner,ticket=(draft.ticket??0)+1;draft.busy=true;draft.error='';draft.ticket=ticket;draft.requestEntityId=item.entity_id;draft.pendingKind=archivedValue?'archive':'restore';draft.pendingAction={row:item,archived:archivedValue};draft.serverRejected=false;updateStatus();try{const result=await onSave('category_group',item.entity_id,{archived:archivedValue},{operation:'patch'});if(stateNow().owner!==requestOwner||ticket!==draft.ticket)return;draft.busy=false;if(result?.discarded){draft.error='대기하던 변경을 취소했습니다.';redraw();return;}drafts.delete(item.entity_id);if(archivedValue&&selected===item.entity_id)selected='new';redraw();}catch(failure){if(stateNow().owner!==requestOwner||ticket!==draft.ticket)return;draft.busy=false;draft.error=failure.message;updateStatus();onError(failure);}}
     name.oninput=changed;name.oncompositionend=changed;search.oninput=()=>{draft.query=search.value;renderMembers();};search.oncompositionend=search.oninput;search.onsearch=search.oninput;
     form.append(actions,status);form.insertBefore(error,count);form.insertBefore(retryArea,count);root.append(form);if(rows.length>=64)root.append(el('p','묶음은 보관한 항목을 포함해 64개까지 만들 수 있습니다.','au-hint'));
-    if(archived.length){const archiveList=el('details',null,'au-group-archive055');archiveList.append(el('summary',`보관한 묶음 · ${archived.length}개`),el('p','묶음을 보관해도 카테고리와 카드의 분류는 유지됩니다.','au-hint'));for(const item of archived){const restore=button(`${content055(item).name} 복원`,()=>archiveChange(item,false));restore.disabled=!canWrite||draft.busy;archiveList.append(restore);}root.append(archiveList);}
+    if(archived.length){const archiveList=el('details',null,'au-group-archive055');archiveList.append(el('summary',`보관한 묶음 · ${archived.length}개`),el('p','묶음을 보관해도 카테고리와 카드의 분류는 유지됩니다.','au-hint'));for(const item of archived){const restore=button(`${rowContent(item).name} 복원`,()=>archiveChange(item,false));restore.disabled=!canWrite||draft.busy;archiveList.append(restore);}root.append(archiveList);}
     renderMembers();if(previous?.parentNode===host){host.insertBefore(root,previous);previous.remove();}else host.append(root);currentRoot=root;
     if(focus){const target=[...root.querySelectorAll('[data-edit-key]')].find(node=>node.dataset.editKey===focus);if(target){target.focus({preventScroll:true});if(selection&&target.setSelectionRange)try{target.setSelectionRange(...selection);}catch{}}}
     return root;

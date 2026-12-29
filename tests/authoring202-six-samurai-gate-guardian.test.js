@@ -2,19 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash, webcrypto} from 'node:crypto';
-import {GAME_IDENTITY152} from '../authoring152-identity.js';
-import {GAME_IDENTITY188} from '../authoring188-identity.js';
-import {GAME_IDENTITY197} from '../authoring197-identity.js';
-import {GAME_IDENTITY199, gameIdentityAccepts199} from '../authoring199-identity.js';
-import {CONTENT_PROFILE202, GAME_IDENTITY202, gameIdentityAccepts202, gameIdentityMatches202} from '../authoring202-identity.js';
-import {cardMetadata202} from '../authoring202-catalog.js';
-import {cardMetadata199} from '../authoring199-catalog.js';
+import {packAt} from './packs307.js';
 import {thumbnailUrl170} from '../authoring170-catalog.js';
 import {normalizeBootstrap039, PROJECT039} from '../authoring039-store.js';
 import {changeDeckCard039, normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
 import {CARD_RELATIONS198, CARD_RELATIONS_META198} from '../authoring198-card-relations-data.js';
+const {GAME_IDENTITY: GAME_IDENTITY152} = packAt(152);
+const {GAME_IDENTITY: GAME_IDENTITY188} = packAt(188);
+const {GAME_IDENTITY: GAME_IDENTITY197} = packAt(197);
+const {GAME_IDENTITY: GAME_IDENTITY199, gameIdentityAccepts: gameIdentityAccepts199, cardMetadata: cardMetadata199} = packAt(199);
+const {CONTENT_PROFILE: CONTENT_PROFILE202, GAME_IDENTITY: GAME_IDENTITY202, gameIdentityAccepts: gameIdentityAccepts202, gameIdentityMatches: gameIdentityMatches202, cardMetadata: cardMetadata202} = packAt(202);
 
 // (202) 대표님 2026-11-25 카드팩: 여섯 무사·시엔·게이트 가디언 42장(3286~3327, 슬롯 2318~2359). 엑스트라 덱 = 게이트 가디언 융합 4장(콘택트 융합),
 // 메인 덱 특수 소환 몬스터 = 시엔의 노중 에니시, 튜너 = 시엔의 하급무사, 유니온 = 여섯 무사의 영물. 덱 제한: 시엔의 도량 2, 여섯 무의 문 1.
