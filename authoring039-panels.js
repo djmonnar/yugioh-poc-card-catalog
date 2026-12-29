@@ -25,7 +25,7 @@ import {portraitUrl081} from './authoring081-assets.js?v=20261105-082';
 import {sortCards091} from './authoring091-search.js?v=20261106-091';
 import {deckDeletionChanges153,deckDeletionPlan174,deckDeletionSteps174,openDeckDeletion153} from './authoring153-deck-delete.js';
 import {cardDeckUsages172,deckHref172} from './authoring172-card-decks.js';import {cardRelations198,cardHref198} from './authoring198-card-relations.js';import {CATALOG_PARAMS170,thumbnailUrl170} from './authoring170-catalog.js';
-import {renderHistoryPanel170} from './authoring170-history.js';
+import {createHistoryScreen307} from './studio307-history.js';
 
 export const AUTHORING_SECTIONS039=[['cards','카드 도감'],['categories','카테고리'],['decks','덱'],['chapters','장별 편성'],['map','맵 분포'],['starters','시작 덱'],['characters','캐릭터'],['relics','유물'],['events','이벤트'],['shop','상점'],['packs','카드팩'],['balance','점수·보상'],['recovery','이전 자료'],['history','변경 이력']];
 const clone=structuredClone,own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),text=v=>String(v??'');
@@ -126,7 +126,7 @@ export function formSchema039(state,entity){
   return {type:'object',properties};
 }
 
-export function createAuthoringPanels039({document:doc=globalThis.document,onChange,onNavigate=()=>{},onError=()=>{},onUpload=null,onRecoveryRead=null,onSaveDrafts060=null,onResolveDrafts060=null,getLatestState068=null,onStageMany071=null,onDeleteDecks153=null,onCancelDrafts174=null,onPlace307=()=>{},onEditingChange=()=>{},history170=null,historyDb171=null,catalogUrl170=null,onGroup170=run=>run(),onDownload170=null,typed307=createTyped307()}={}){
+export function createAuthoringPanels039({document:doc=globalThis.document,onChange,onNavigate=()=>{},onError=()=>{},onUpload=null,onRecoveryRead=null,onSaveDrafts060=null,onResolveDrafts060=null,getLatestState068=null,onStageMany071=null,onDeleteDecks153=null,onCancelDrafts174=null,onPlace307=()=>{},onEditingChange=()=>{},history170=null,historyDb171=null,catalogUrl170=null,onGroup170=run=>run(),onDownload170=null,typed307=createTyped307(),saved307=null,onReverse307=null,onOpenItem307=()=>{}}={}){
   let deckDeletionDialog153=null;
   // Bulk selection and image/recent-change lookups live for this panel instance only.
   let relationTrail198=[];
@@ -134,6 +134,9 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   const selected=new Map(),filters=new Map(),categoryStates054=new Map();let dialog=null,refreshCardSave307=()=>{},issues307=[],marked307=[],currentState=null,currentCards=[],currentRoot=null,refreshCatalog041=null,quantityEdit276=null,painting307=false;
   // The card screen and the deck builder's card pool are one module; it reaches the panel only through these.
   const sheet307=createSheet307({document:doc,onError}),traitSheet307=createSheet307({document:doc,onError});
+  const here307=()=>doc.defaultView?.location?.href??doc.location?.href??'https://studio.invalid/index.html';
+  const history307=createHistoryScreen307({document:doc,el,button,db:historyDb171,source:history170,saved:saved307,getState:()=>currentState,getCards:()=>currentCards,getHref:here307,text:()=>stateText307(currentState,{cards:()=>currentCards}),open:onOpenItem307,onReverse:onReverse307,onError,
+    onShowCards:sha=>{cards307.forgetRecent(sha);cards307.open({flags170:['recent'],recent170:sha});return onNavigate('cards',null,{top:true});}});
   let categoryCountState307=null,categoryCount307=null,categoryIndexState307=null,categoryIndex307=null,baseRulesState307=null,baseRules307=null;
   const cards307=createCardsScreen307({document:doc,el,button,sheet:sheet307,onError,history:history170,missingImages:missingImages170,
     cards:()=>currentCards,entities:()=>entities039(currentState),canEdit:()=>currentState?.canEdit===true,writeState:()=>currentState.writeState,localIssue:()=>currentState.localValidation066,
@@ -221,7 +224,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     if(!usage.size){box.append(el('p','이 카드를 넣은 덱이 없습니다.','au-hint'));return box;}
     heading.append(el('small',`${usage.size.toLocaleString('ko-KR')}개`));
     const rows=decks307.rows().filter(row=>usage.has(row.id)),list=el('ul',null,'au-card-deck-list172'),more=button('덱 더 보기',()=>{shown+=12;draw();},'au-text-button');let shown=12;
-    const href=id=>deckHref172(doc.defaultView?.location?.href??doc.location?.href??'https://studio.invalid/index.html',id,CATALOG_PARAMS170);
+    const href=id=>deckHref172(here307(),id,CATALOG_PARAMS170);
     const draw=()=>{list.replaceChildren(...rows.slice(0,shown).map(row=>{
       const item=el('li'),link=el('a',null,'au-card-deck-link172'),words=el('span'),{main,extra}=usage.get(row.id);link.href=href(row.id);link.dataset.deckId=row.id;words.append(el('b',row.title));if(row.tell)words.append(el('small',row.tell));
       link.append(words,el('small',[main?`메인 ${main}장`:null,extra?`EX ${extra}장`:null].filter(Boolean).join(', ')));
@@ -234,7 +237,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   function cardRelationsSection198(card){
     const groups=cardRelations198(card,currentCards);if(!groups.length)return null;
     const box=el('section',null,'au-card-relations198');box.setAttribute('aria-label','관련 카드');box.append(el('h3','관련 카드'));
-    const href=target=>cardHref198(doc.defaultView?.location?.href??doc.location?.href??'https://studio.invalid/index.html',target);
+    const href=target=>cardHref198(here307(),target);
     for(const group of groups){
       const wrap=el('div',null,'au-card-relation-group198'),list=el('ul',null,'au-card-relation-list198'),step=group.page??group.cards.length;let shown=step;
       const head=el('h4',`${group.label} `);head.append(el('small',`${group.cards.length.toLocaleString('ko-KR')}장`));wrap.dataset.relation=group.key;wrap.append(head,list);
@@ -453,7 +456,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     if(section==='chapters'){title(host,'장별 편성');lineups307Screen.screen(host);}
     else if(section==='map')mapPanel307(host);
     else if(section==='recovery')recoveryPanel307(host,state);
-    else if(section==='history')renderHistoryPanel170({host,doc,el,button,source:history170,db:state.canEdit?historyDb171:null,text:()=>stateText307(currentState,{cards:()=>currentCards}),onShowCards:sha=>{cards307.forgetRecent(sha);cards307.open({flags170:['recent'],recent170:sha});return onNavigate('cards',null,{top:true});}});
+    else if(section==='history'){title(host,'변경 이력');history307.render(host);}
     else items307.screen(host,section);
     return null;
   }

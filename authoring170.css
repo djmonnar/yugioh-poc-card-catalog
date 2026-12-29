@@ -17,14 +17,6 @@
 .au-app .au-restore170 strong{flex-basis:100%}
 .au-app .au-restore170 p{flex-basis:100%;margin:0}
 .au-app .au-preview170{margin:0;padding:8px 25px;background:#2c2512;color:var(--au-gold);border-bottom:1px solid #8a7440;font-size:13px;line-height:1.6}
-.au-app .au-history-status170{margin:0 0 14px}
-.au-app .au-history-head170{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
-.au-app .au-history-head170 h2{margin:0 0 6px;font-size:18px}
-.au-app .au-history-head170 small{color:var(--au-muted);font-variant-numeric:tabular-nums}
-.au-app .au-history-sections170{margin:6px 0 12px;padding-left:20px;line-height:1.8;font-size:14px}
-.au-app .au-history-actions170{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.au-app .au-history-db171{margin:0 0 20px}
-.au-app .au-history-db171 h3{margin:0 0 6px;font-size:16px}
 @media(max-width:700px){
  .au-app .au-pagination{gap:6px}
  .au-app .au-pagination button{min-width:48px;padding:8px 10px}

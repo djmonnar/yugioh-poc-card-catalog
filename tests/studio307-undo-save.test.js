@@ -38,7 +38,7 @@ test('307 the offer goes with the next edit, with × and with another screen, an
   const {m,ids:[a,b],old}=await relics307(t);await type307(price307(m,a),old[0]+30);await save307(m);await type307(price307(m,b),old[1]+1);assert.equal(done307(m).hidden,true);assert.equal(bar307(m).hidden,false);
   await save307(m);done307(m).querySelector('[aria-label="닫기"]').click();await flush307();assert.equal(done307(m).hidden,true);
   await type307(price307(m,b),old[1]+2);await save307(m);m.shell.navigate('events');await flush307();assert.equal(done307(m).hidden,true);
-  await m.reload();const log=createSavedLog307({storage:m.local}),owner=m.store.snapshot().user.id;assert.deepEqual(log.last(owner).items.map(item=>[item.id,item.before,item.fields]),[[b,{price:old[1]+1},{price:old[1]+2}]]);assert.equal(log.revisions(owner).get(content307(m,'relic',b)&&log.last(owner).items[0].revision).length,1);assert.equal(log.last('someone-else'),null,'one account never sees the saves of another');
+  await m.reload();const log=createSavedLog307({storage:m.local}),owner=m.store.snapshot().user.id;assert.deepEqual(log.last(owner).items.map(item=>[item.id,item.before,item.fields]),[[b,{price:old[1]+1},{price:old[1]+2}]]);assert.equal(log.last(owner).items[0].revision,m.store.snapshot().bootstrap.project_revision,'the DB log can be matched to it');assert.equal(log.last('someone-else'),null,'one account never sees the saves of another');
 });
 
 test('307 a failed save leaves nothing to take back',async t=>{
@@ -63,8 +63,8 @@ test('307 what a draft can and cannot take back',()=>{
 test('307 the record keeps the newest saves within its size and one press of 저장 is one save',()=>{
   const storage=new Storage307(),log=createSavedLog307({storage,now:()=>7,maxSaves:3}),add=(id,revision)=>log.add({owner:'me',type:'relic',id,operation:'patch',fields:{price:2},before:{price:1,name:'이름'},revision});
   log.begin('me');add('a',10);add('b',11);assert.equal(log.end().items.length,2);assert.deepEqual(log.last('me').items[0].before,{price:1},'only the fields that changed are kept');
-  for(const id of ['c','d','e'])add(id,12);assert.deepEqual(createSavedLog307({storage}).last('me').items.map(item=>item.id),['e']);assert.equal(log.revisions('me').has(10),false,'the oldest save made room');assert.equal(log.revisions('me').get(12).length,3);
-  const small=createSavedLog307({storage:new Storage307(),maxChars:400});for(let n=0;n<9;n++)small.add({owner:'me',type:'relic',id:'r'+n,operation:'patch',fields:{price:n},before:{price:0},revision:n});assert.equal(small.last('me').items[0].id,'r8');assert.ok(small.revisions('me').size<9);
+  for(const id of ['c','d','e'])add(id,12);assert.deepEqual(createSavedLog307({storage}).last('me').items.map(item=>item.id),['e']);assert.deepEqual(log.saves('me').map(save=>save.items.map(item=>item.id)),[['c'],['d'],['e']],'the oldest save made room');
+  const small=createSavedLog307({storage:new Storage307(),maxChars:400});for(let n=0;n<9;n++)small.add({owner:'me',type:'relic',id:'r'+n,operation:'patch',fields:{price:n},before:{price:0},revision:n});assert.equal(small.last('me').items[0].id,'r8');assert.ok(small.saves('me').length<9);assert.deepEqual(small.saves(null),[]);
   const broken=new Storage307();broken.setItem('poc-authoring307-saved:me','{oops');assert.equal(createSavedLog307({storage:broken}).last('me'),null);
   const full={getItem:()=>null,setItem(){throw Error('quota');}},inMemory=createSavedLog307({storage:full});inMemory.add({owner:'me',type:'relic',id:'a',operation:'patch',fields:{price:2},before:{price:1},revision:1});assert.equal(inMemory.last('me').items.length,1,'a full storage does not break saving');
 });

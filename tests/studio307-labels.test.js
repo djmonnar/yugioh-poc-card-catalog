@@ -2,8 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TYPE_LABELS307,OPERATION_LABELS307,ROLE_LABELS307,fieldKnown307,fieldLabel307,paramKnown307,paramLabel307,typeLabel307,withParticle307} from '../studio307-labels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
-import {describeDbHistoryRow171,savedChanges307} from '../authoring170-history.js';
-import {stateText307} from '../studio307-values.js';
 import {studio307,seed307,flush307,bar307,follow307,link307} from './studio307-harness.js';
 import {button041,field041} from './authoring041-test-dom.js';
 
@@ -95,15 +93,16 @@ test('the save bar, the comparison and a refused save name the edited fields in 
   const form=m.root.querySelector('.s307-form');assert.match(form.querySelector('.s307-issue').textContent,/합계는 100이어야/);assertKorean(form,keys,'wrong field');
 });
 
-test('the change log names items and fields, for every field of every item type',async()=>{
-  const {seed,keys}=await audited(),text=stateText307({entities:seed.rows,bootstrap:{characters:seed.characters,capabilities:seed.capabilities}},{cards:()=>seed.catalog.map(card=>({...card,name_ko:card.name,slot:card.web_slot}))});
-  const samples=new Map();for(const row of seed.rows)if(!samples.has(row.entity_type)||row.entity_type==='deck'||row.entity_type==='chapter_role')samples.set(`${row.entity_type}:${row.entity_id}`,row);
-  const items=[...samples.values()].slice(0,80).map(row=>({entity_type:row.entity_type,entity_id:row.entity_id,operation:'patch',fields:Object.keys(row.content)}));
-  for(const item of items)assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[item]},{text}).lines.flat(),keys,item.entity_type);
-  assertKorean(describeDbHistoryRow171({revision:9,kind:'management-additive-websync161',items:[]}).lines.flat(),keys,'management');
-  assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[{entity_type:'deck',entity_id:'deck-gone',operation:'delete',fields:['deck_name']}]},{text}).lines.flat(),keys,'deleted deck');
-  const saved=savedChanges307({changes:items.map(item=>({...item,fields:samples.get(`${item.entity_type}:${item.entity_id}`).content}))},text);
-  for(const change of saved)assertKorean([change.title,change.kind,...change.rows.flatMap(([label,value])=>['설명','영문 이름','아이콘','종류','관리 번호'].includes(label)?[label]:[label,value])],keys,change.title);
+test('the change log names items and fields, for every field of every item type',async t=>{
+  const {seed,keys}=await audited(),samples=new Map();for(const row of seed.rows)if(!samples.has(row.entity_type)||row.entity_type==='deck'||row.entity_type==='chapter_role')samples.set(`${row.entity_type}:${row.entity_id}`,row);
+  const items=[...samples.values()].slice(0,80).map(row=>({entity_type:row.entity_type,entity_id:row.entity_id,operation:'patch',fields:row.content}));
+  seed.history=[{revision:3,created_at:'2026-11-20T03:00:00Z',actor:null,kind:'management-additive-websync161',changes:[]},{revision:2,created_at:'2026-11-19T03:00:00Z',actor:'editor@example.invalid',kind:'studio',changes:[{entity_type:'deck',entity_id:'deck-gone',operation:'delete',fields:{deck_name:'x'}}]},{revision:1,created_at:'2026-11-18T03:00:00Z',actor:'editor@example.invalid',kind:'studio',changes:items}];
+  const m=await studio307(t,{seed,search:'?section=history'}),log=()=>m.root.querySelector('.s307-log'),more=async label=>{let node;while((node=log().querySelectorAll('.s307-log-more').find(node=>label.test(node.textContent)))){node.click();await flush307();}};
+  await more(/^(항목|이름) .*개 더$/);assertKorean(log(),keys,'closed log');assert.equal(new Set(log().querySelectorAll('.s307-log-name').map(node=>node.textContent)).size>20,true);
+  await more(/바뀐 값 보기/);await more(/개 더$/);assert.ok(log().querySelectorAll('.s307-log-change').length>40);
+  // What people wrote themselves may be anything; the names around it may not.
+  for(const row of log().querySelectorAll('.s307-log-change'))if(['설명','영문 이름','아이콘','종류','관리 번호'].includes(row.children[0].textContent))row.children[1].replaceChildren();
+  assertKorean(log(),keys,'open log');
 });
 
 test('validation messages use the same names and read naturally',()=>{

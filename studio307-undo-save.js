@@ -30,8 +30,8 @@ export function createSavedLog307({storage=null,now=()=>Date.now(),maxSaves=40,m
     },
     end(){const save=open?.save??null;open=null;return save;},
     last:owner=>owner?bank(owner).at(-1)??null:null,
-    // revision -> the changed items of this browser, with what they were before.
-    revisions(owner){const found=new Map();if(owner)for(const save of bank(owner))for(const item of save.items)if(Number.isSafeInteger(item.revision))found.set(item.revision,[...found.get(item.revision)??[],item]);return found;}
+    // Oldest first; 변경 이력 finds its revisions here with what they were before.
+    saves:owner=>owner?bank(owner):[]
   };
 }
 

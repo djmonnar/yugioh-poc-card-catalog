@@ -337,11 +337,11 @@ test('170 deck files export the composition and import through the editor deck r
 // 12. History panel
 test('170 the 변경 이력 panel lists public history commits with links and fails soft',async t=>{
   const history=fakeHistory(),m=panelsHarness(t,{history,section:'history'});await flush();
-  const item=m.root.querySelector('.au-history-item170');assert.match(item.textContent,/웹 DB 개정 9.*카드변경 2/);
-  const links=item.querySelectorAll('a');assert.deepEqual(links.map(a=>a.textContent),['커밋 보기','이전 기록과 비교']);assert.equal(links[1].href,`https://github.com/x/y/compare/${'b'.repeat(40)}...${'a'.repeat(40)}`);assert.ok(links.every(a=>a.rel.includes('noopener')));
+  const item=m.root.querySelector('.s307-log-save');assert.match(item.textContent,/카드 변경 2/);assert.match(m.root.querySelector('.s307-log-day').textContent,/11월 18일/);
+  const links=item.querySelectorAll('a');assert.deepEqual(links.map(a=>a.textContent),['원본 비교']);assert.equal(links[0].href,`https://github.com/x/y/compare/${'b'.repeat(40)}...${'a'.repeat(40)}`);assert.ok(links.every(a=>a.rel.includes('noopener')));
   button041(item,'바뀐 카드 보기').click();assert.equal(m.navigations.at(-1)[0],'cards');
   m.render(m.state,'cards');assert.ok(named041(m.root,'최근 변경 해제'));await flush();assert.deepEqual(history.calls.at(-1),`changed:${'a'.repeat(40)}`);
-  const offline=panelsHarness(t,{history:fakeHistory({fail:true}),section:'history'});await flush();assert.match(offline.root.textContent,/오프라인.*편집에는 영향이 없습니다/);
+  const offline=panelsHarness(t,{history:fakeHistory({fail:true}),section:'history'});await flush();assert.match(offline.root.textContent,/오프라인/);assert.equal(offline.errors.length,0);assert.ok(button041(offline.root,'다시 불러오기'));
 });
 
 // Local preview stays local
