@@ -124,10 +124,10 @@
  .au-app .s307-menu-panel{display:none;position:absolute;right:4px;top:calc(100% + 4px);z-index:40;width:212px;padding:6px;background:#12304a;border-radius:14px;box-shadow:0 14px 40px #000a}
  .au-app .s307-menu[data-open=true]>.s307-menu-panel{display:grid;gap:0}
  .au-app .s307-menu-panel>:is(button,.au-auth,.au-reload083,.au-sync-detail083){grid-area:auto}
- .au-app .s307-menu-panel>button{display:block;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--au-text);font-size:16px;text-align:left}
+ .au-app .s307-menu-panel>:is(button,.au-auth,.au-reload083){display:block;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--au-text);font-size:16px;text-align:left}
  .au-app .s307-menu-panel>button[aria-current=page]{color:var(--au-gold)}
- .au-app .s307-menu-panel>.au-reload083{order:3;color:var(--au-text)}
- .au-app .s307-menu-panel>.au-auth{order:4;margin:0;color:var(--au-text)}
+ .au-app .s307-menu-panel>.au-reload083{order:3}
+ .au-app .s307-menu-panel>.au-auth{order:4;margin:0}
  .au-app .au-top .au-sync-detail083{display:block;order:5;padding:10px 14px 8px;font-size:13px;text-align:left;color:var(--au-muted)}
  .au-app .au-top .au-sync-detail083:empty{display:none}
  .au-app .au-auth{margin:0 6px 0 0}
