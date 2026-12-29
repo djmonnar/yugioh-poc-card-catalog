@@ -8,6 +8,7 @@ import {draftScope068} from './authoring068-scope.js?v=20261103-071';
 import {draftLabel083,syncDetail083} from './authoring083-status.js?v=20261105-083';
 import {fieldLabel307,roleName307,typeLabel307} from './studio307-labels.js';
 import {contentTitle307,stateText307} from './studio307-values.js';
+import {createScroll307,readPlace307,samePlace307,targetPlace307,writePlace307} from './studio307-place.js';
 import {editableControl041} from './authoring041-editing.js?v=20261031-060';
 import {CATALOG_PARAMS170,readCatalogParams170,writeCatalogParams170} from './authoring170-catalog.js';
 import {conflictRows170,renderConflictTable170} from './authoring170-conflict.js';
@@ -30,6 +31,8 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
   const undo170=createUndoStack170(),restoreDismissed170=new Set();
   const readView039=()=>store.snapshot({readOnlyGame:true,readOnlyEntities:true});
   let lastFrozenEntities276=null;
+  // (307) place307 is what the address says is open. wanted307 waits for rows the current account cannot see yet.
+  const scroll307=createScroll307(win);let place307=readPlace307(new URL(win.location.href),route039(win.location.href).section),wanted307=place307;
   let state=readView039(),route=route039(win.location.href),toastTimer,lastCardHash='',lastContentSignature='',lastReadOnlyCatalog=null,observedDraftSnapshot=null,forceRenderNext=true,destroyed060=false,draftRenderQueued060=false,latestSnapshot060=state,localIssue066=null,localDeckSetup068=null,reloadBusy083=false;
   // A save the editor refuses itself: name the item in the notice and leave the draft as it is.
   function refused307(error){
@@ -172,7 +175,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     if(!head)return;
     const type=head.entityType,id=head.entityId,fields=head.validation?.fields??head.fields??[],section=type.startsWith('card_')?'cards':({deck:'decks',chapter_role:'chapters',starter_list:'starters',character:'characters',relic:'relics',event:'events',shop_rules:'shop',map_rules:'map',meta_pack:'packs',meta_score:'balance',category:'cards',category_group:'cards',category_group_order:'cards'})[type];
     if(!section)return;
-    panels.selectEntity065(section,id,head.entryId);navigate(section,type==='deck'?id:null);
+    panels.selectEntity065(section,id,head.entryId);navigate(section,type==='deck'?id:null,{top:true});
     if(type.startsWith('card_')){const card=normalizeCatalog039(state).find(card=>String(card.source_id)===String(id));if(card)panels.openCard(card);}
     panels.revealFields065(type,id,fields);
   }
@@ -202,12 +205,25 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
       const subject=writeSubject060(state,{type:item.type,id:item.id,fields:item.conflicts}),line=el('div',null,'au-manual-conflict060'),table=renderConflictTable170(doc,conflictRows170({type:item.type,id:item.id,fields:item.conflicts,mine:item.fields,db:canonical170.get(`${item.type}\n${item.id}`)?.content??{},text}));line.append(el('p',`${subject.title} · ${subject.fields}의 DB 내용이 달라졌습니다. 아래에서 두 값을 비교한 뒤 고르세요.`),table,button('내 수정 유지',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'local'})),button('DB 내용 사용',()=>drafts060.resolveConflicts({keys:[{type:item.type,id:item.id}],choice:'remote'})));draftConflicts060.append(line);
     }
   }
-  function focusSection(){view.focus?.({preventScroll:true});win.scrollTo?.({top:0,left:0,behavior:'instant'});}
   function revealNavigation(){const b=[...nav.children].find(n=>n.dataset.section===route.section);if(nav.scrollWidth>nav.clientWidth)b?.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'instant'});}
   function prepareNavigation068(next){if(!localDeckSetup068?.hasLocal)return next();const owner=state.user?.id,previousDeck=localDeckSetup068.deckId,failed=error=>{panels.selectDeck(previousDeck);notify(error);};try{return Promise.resolve(panels.prepareSave068()).then(()=>{if(state.user?.id===owner)return next();}).catch(failed);}catch(error){failed(error);}}
-  function navigate(section,deck=null){return prepareNavigation068(()=>{const url=new URL(win.location.href);url.searchParams.set('section',section);if(deck)url.searchParams.set('deck',deck);else if(section!=='decks')url.searchParams.delete('deck');if(section!=='cards')for(const key of CATALOG_PARAMS170)url.searchParams.delete(key);url.hash='';win.history.pushState(null,'',url.pathname+url.search);route=route039(url);lastContentSignature='';forceRenderNext=true;render(readView039());focusSection();revealNavigation();});}
+  function navigate(section,target=null,{top=false}={}){return prepareNavigation068(()=>{
+    const url=new URL(win.location.href),same=section===route.section,wanted=targetPlace307(section,target),next=wanted??panels.place307(section);
+    scroll307.remember(route.section,place307);
+    url.searchParams.set('section',section);writePlace307(url,section,next);if(section!=='cards')for(const key of CATALOG_PARAMS170)url.searchParams.delete(key);url.hash='';
+    if(url.href!==win.location.href)win.history.pushState(null,'',url.pathname+url.search);
+    route=route039(url);place307=next;wanted307=wanted;lastContentSignature='';forceRenderNext=true;render(readView039());
+    // A link opens its target at the top. The menu returns to where the section was left; pressing it again goes up.
+    view.focus?.({preventScroll:true});if(wanted||top||same)scroll307.top();else scroll307.show(section,place307,{section:true});revealNavigation();
+  });}
+  // The open item, zone or placement changed inside a section: keep the address in step without a new history entry.
+  function showPlace307(section,{chosen=false}={}){
+    if(section!==route.section)return;if(chosen)wanted307=null;if(wanted307)return;
+    const next=panels.place307(section);if(samePlace307(section,next,place307))return;
+    place307=next;const url=writePlace307(new URL(win.location.href),section,next);win.history.replaceState?.(win.history.state??null,'',url.pathname+url.search+url.hash);
+  }
   const historyDb171=typeof store.loadHistory039==='function'?{list:before=>store.loadHistory039({before}),detail:revision=>store.loadHistoryRevision039(revision)}:null;
-  const panels=createAuthoringPanels039({document:doc,history170,historyDb171,catalogUrl170,onGroup170:run=>undo170.group(run),onDownload170:download170,getLatestState068:latestState068,onStageMany071:stageMany071,onDeleteDecks153:changes=>{const request=saveBatch068(changes);store.flushPending083?.();return request;},onCancelDrafts174:drafts060?keys=>drafts060.cancel({keys}):null,onPrepareDeckSetup068:setup=>{localDeckSetup068=setup;renderDraftBar060();},onRetryWrite:()=>store.retry(),onSaveDrafts060:manualSave?saveDrafts060:null,onResolveDrafts060:manualSave?(scope,choice)=>drafts060.resolveConflicts({keys:drafts060.summary().items.filter(item=>item.id===String(scope.id)&&(!scope.types||scope.types.includes(item.type))).map(item=>({type:item.type,id:item.id})),choice}):null,onChange:change060,onNavigate:navigate,onError:notify,onEditingChange:editing=>{shell.classList.toggle('au-editing',editing);renderDraftBar060();},onUpload:uploadAsset??(store.uploadAsset?file=>store.uploadAsset(file):null),onRecoveryRead:async id=>{const row=await store.readRecovery(id),url=win.URL.createObjectURL(new Blob([row.raw_json],{type:'application/json;charset=utf-8'})),link=el('a');link.href=url;link.download=`이전자료_${row.source_key.replace(/[^A-Za-z0-9_-]/g,'_')}.json`;link.click();win.setTimeout(()=>win.URL.revokeObjectURL(url),10000);}});
+  const panels=createAuthoringPanels039({document:doc,history170,historyDb171,catalogUrl170,onGroup170:run=>undo170.group(run),onDownload170:download170,getLatestState068:latestState068,onStageMany071:stageMany071,onDeleteDecks153:changes=>{const request=saveBatch068(changes);store.flushPending083?.();return request;},onCancelDrafts174:drafts060?keys=>drafts060.cancel({keys}):null,onPrepareDeckSetup068:setup=>{localDeckSetup068=setup;renderDraftBar060();},onRetryWrite:()=>store.retry(),onSaveDrafts060:manualSave?saveDrafts060:null,onResolveDrafts060:manualSave?(scope,choice)=>drafts060.resolveConflicts({keys:drafts060.summary().items.filter(item=>item.id===String(scope.id)&&(!scope.types||scope.types.includes(item.type))).map(item=>({type:item.type,id:item.id})),choice}):null,onChange:change060,onNavigate:navigate,onPlace307:showPlace307,onError:notify,onEditingChange:editing=>{shell.classList.toggle('au-editing',editing);renderDraftBar060();},onUpload:uploadAsset??(store.uploadAsset?file=>store.uploadAsset(file):null),onRecoveryRead:async id=>{const row=await store.readRecovery(id),url=win.URL.createObjectURL(new Blob([row.raw_json],{type:'application/json;charset=utf-8'})),link=el('a');link.href=url;link.download=`이전자료_${row.source_key.replace(/[^A-Za-z0-9_-]/g,'_')}.json`;link.click();win.setTimeout(()=>win.URL.revokeObjectURL(url),10000);}});
   for(const [key,label] of AUTHORING_SECTIONS039){const b=button(label,()=>navigate(key));b.dataset.section=key;nav.append(b);}
   function render(snapshot){if((state.user?.id??null)!==(snapshot.user?.id??null)){toast.hidden=true;toast.textContent='';win.clearTimeout(toastTimer);}latestSnapshot060=snapshot;if(localIssue066&&localIssue066.owner!==(snapshot.user?.id??null))localIssue066=null;if(drafts060){if(!snapshot.gamePayload||!Object.isFrozen(snapshot.gamePayload)||observedDraftSnapshot!==snapshot){drafts060.observe(snapshot);observedDraftSnapshot=snapshot;}state={...drafts060.overlay(snapshot,{shareUntouched:true}),manualSave060:true,manualDrafts060:drafts060.summary(),canonicalEntities068:snapshot.entities??snapshot.bootstrap?.authoring?.entities??[]};}else state=snapshot;if(localIssue066&&manualSet060.has(localIssue066.entityType)&&!state.manualDrafts060?.items.some(item=>item.type===localIssue066.entityType&&item.id===localIssue066.entityId))localIssue066=null;state={...state,localValidation066:localIssue066};saveStatus.textContent=saveLabel039(state);saveStatus.dataset.state=state.error||localIssue066?'error':state.pending?'saving':state.manualDrafts060?.dirtyCount?'draft':'saved';authButton.textContent=state.user?'로그아웃':'로그인';authButton.title=state.user?.email??'편집 계정으로 로그인';notice.replaceChildren();notice.hidden=true;renderDraftBar060();renderRestore170();
     renderSync083();renderNotice066();
@@ -231,6 +247,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
         route={...route,deck:null};
       }
     }
+    if(wanted307&&(panels.openPlace307(route.section,wanted307,state)||state.canEdit))wanted307=null;
     const catalog=state.bootstrap.catalog??state.gamePayload?.catalog??state.bootstrap.game?.catalog;
     const readOnlyCatalog=catalog&&Object.isFrozen(catalog)?catalog:null;
     const baseEntities=state.canonicalEntities068??state.entities??state.bootstrap.authoring?.entities;
@@ -239,11 +256,19 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     if(lastFrozenEntities276!==frozenRows||signature!==lastContentSignature||readOnlyCatalog!==lastReadOnlyCatalog){lastFrozenEntities276=frozenRows;lastContentSignature=signature;lastReadOnlyCatalog=readOnlyCatalog;panels.render(route.section,content,state,{force:forceRenderNext});forceRenderNext=false;}
     if(route.card&&lastCardHash!==route.card){const card=normalizeCatalog039(state).find(c=>String(c.slot??c.legacy_slot)===route.card);if(card){lastCardHash=route.card;panels.openCard(card);}}
   }
-  const unsubscribe=store.subscribe(render,{readOnlyGame:true,readOnlyEntities:true});const pop=()=>prepareNavigation068(()=>{const previousSection=route.section;route=route039(win.location.href);if(route.section==='cards')panels.restoreCatalog170(catalogUrl170.read());lastContentSignature='';forceRenderNext=true;render(readView039());if(route.section!==previousSection)focusSection();revealNavigation();});win.addEventListener('popstate',pop);win.addEventListener('hashchange',pop);
+  const unsubscribe=store.subscribe(render,{readOnlyGame:true,readOnlyEntities:true});const pop=()=>prepareNavigation068(()=>{
+    const from=route.section,left=place307,url=new URL(win.location.href);scroll307.remember(from,left);
+    route=route039(url);place307=readPlace307(url,route.section);wanted307=place307;const moved=route.section!==from||!samePlace307(from,left,place307);
+    if(route.section==='cards')panels.restoreCatalog170(catalogUrl170.read());lastContentSignature='';forceRenderNext=true;render(readView039());
+    if(route.section!==from)view.focus?.({preventScroll:true});if(moved)scroll307.show(route.section,place307);revealNavigation();
+  });
+  // The browser restores a position before the DB rows are drawn; the editor puts the page back itself.
+  const restoration307=win.history?.scrollRestoration;if(restoration307)win.history.scrollRestoration='manual';
+  win.addEventListener('popstate',pop);win.addEventListener('hashchange',pop);
   const beforeUnload060=event=>{if(drafts060?.summary().dirtyCount||localDeckSetup068?.hasLocal){event.preventDefault?.();event.returnValue='';}};if(manualSave)win.addEventListener('beforeunload',beforeUnload060);
   const saveShortcut083=event=>{if(!manualSave||event.isComposing||event.altKey||!(event.ctrlKey||event.metaKey)||String(event.key).toLowerCase()!=='s')return;event.preventDefault?.();if(state.canEdit&&!saveAll060.disabled)Promise.resolve(saveDrafts060()).catch(notify);};
   if(manualSave)win.addEventListener('keydown',saveShortcut083);
   const undoShortcut170=event=>{if(!manualSave||event.isComposing||event.altKey||event.shiftKey||!(event.ctrlKey||event.metaKey)||String(event.key).toLowerCase()!=='z')return;const target=event.target??doc.activeElement;if(editableControl041(target)||target?.isContentEditable===true)return;event.preventDefault?.();if(state.canEdit&&!undoButton170.disabled)try{undoLast170();}catch(error){notify(error);}};
   if(manualSave)win.addEventListener('keydown',undoShortcut170);
-  return {navigate,render,drafts060,undo170:()=>undoLast170(),destroy(){destroyed060=true;unsubscribe?.();panels.destroy();login.remove();win.removeEventListener('popstate',pop);win.removeEventListener('hashchange',pop);win.removeEventListener('beforeunload',beforeUnload060);win.removeEventListener('keydown',saveShortcut083);win.removeEventListener('keydown',undoShortcut170);root.replaceChildren();}};
+  return {navigate,render,drafts060,undo170:()=>undoLast170(),destroy(){destroyed060=true;if(restoration307)win.history.scrollRestoration=restoration307;unsubscribe?.();panels.destroy();login.remove();win.removeEventListener('popstate',pop);win.removeEventListener('hashchange',pop);win.removeEventListener('beforeunload',beforeUnload060);win.removeEventListener('keydown',saveShortcut083);win.removeEventListener('keydown',undoShortcut170);root.replaceChildren();}};
 }

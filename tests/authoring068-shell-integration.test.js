@@ -76,6 +76,9 @@ test('confirming deck deletion sends only that deck and leaves unrelated local d
   // (174) 저장 전 변경이 있는 덱도 직접 고를 수 있지만(초안 취소 안내), 한꺼번에 고르기에는 들어가지 않는다.
   assert.equal(draft.querySelector('input').disabled,false);
   assert.match(draft.textContent,/저장 전 변경은 취소돼요/);
+  // (307) 열려 있던 덱이 맨 위에 체크되어 있고, 다른 덱을 지우려면 체크를 풀면 된다.
+  assert.equal(rows[0],draft);assert.equal(draft.querySelector('input').checked,true);
+  const tick=draft.querySelector('input');tick.checked=false;tick.fire('change');
   click(m,'검색 결과 선택',dialog);
   click(m,'선택 확인',dialog);
   click(m,'1개 삭제',dialog);

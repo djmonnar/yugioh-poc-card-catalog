@@ -101,7 +101,7 @@ test('the change log names items and fields, for every field of every item type'
   assertKorean(describeDbHistoryRow171({revision:9,kind:'management-additive-websync161',items:[]}).lines,keys,'management');
   assertKorean(describeDbHistoryRow171({revision:9,kind:'studio',items:[{entity_type:'deck',entity_id:'deck-gone',operation:'delete',fields:['deck_name']}]},{text}).lines,keys,'deleted deck');
   const saved=savedChanges307({changes:items.map(item=>({...item,fields:samples.get(`${item.entity_type}:${item.entity_id}`).content}))},text);
-  for(const change of saved)assertKorean([change.title,...change.rows.flatMap(([label,value])=>['설명','영문 이름','아이콘','종류','관리 번호'].includes(label)?[label]:[label,value])],keys,change.title);
+  for(const change of saved)assertKorean([change.title,change.kind,...change.rows.flatMap(([label,value])=>['설명','영문 이름','아이콘','종류','관리 번호'].includes(label)?[label]:[label,value])],keys,change.title);
 });
 
 test('validation messages use the same names and read naturally',()=>{

@@ -33,8 +33,8 @@ test('one saved revision reads as Korean fields and values, never as stored JSON
     {entity_type:'deck',entity_id:'deck-a',operation:'patch',fields:{main:[{source_id:1,identity_key:'k',count:2},{source_id:2,identity_key:'k',count:1}],banlist_enabled:true}},
     {entity_type:'relic',entity_id:'restoring_ankh',operation:'patch',fields:{params:{lp:500}}}]},text);
   assert.deepEqual(saved,[
-    {title:'덱 · 용의 숨결 · 수정',rows:[['메인 덱','시험 카드 1 ×2, 시험 카드 2'],['카드 제한 적용','예']]},
-    {title:'유물 · 재생의 앙크 · 수정',rows:[['효과 수치','LP 500']]}]);
+    {title:'용의 숨결',kind:'덱 수정',rows:[['메인 덱','시험 카드 1 ×2, 시험 카드 2'],['카드 제한 적용','예']]},
+    {title:'재생의 앙크',kind:'유물 수정',rows:[['효과 수치','LP 500']]}]);
 });
 
 test('the store reads the editor-only history functions and refuses without an editor login', async () => {

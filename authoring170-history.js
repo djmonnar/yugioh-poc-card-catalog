@@ -159,7 +159,8 @@ export function describeDbHistoryRow171(row,{text=valueText307()}={}){
 export function savedChanges307(detail,text=valueText307()){
   return (Array.isArray(detail?.changes)?detail.changes:[]).map(change=>{
     const type=change?.entity_type,id=String(change?.entity_id??'');
-    return {title:[typeLabel307(type),type?text.name(type,id):'',operationLabel307(change?.operation)].filter(Boolean).join(' · '),
+    const kind=`${typeLabel307(type)} ${operationLabel307(change?.operation)}`,name=type?text.name(type,id):'';
+    return {title:name||kind,kind:name?kind:'',
       rows:Object.entries(change?.fields??{}).map(([key,value])=>[fieldLabel307(key,type),text.display(key,value,{type,itemId:id})])};
   });
 }
@@ -183,7 +184,7 @@ export function renderDbHistory171({host,el,button,db,pageSize=50,text=()=>value
           const changes=savedChanges307(await db.detail(info.revision),text());
           for(const change of changes){
             const facts=el('dl');for(const [label,value] of change.rows)facts.append(el('dt',label),el('dd',value));
-            saved.append(el('h4',change.title),facts);
+            const heading=el('h4',change.title);if(change.kind)heading.append(el('small',change.kind));saved.append(heading,facts);
           }
           if(!changes.length)saved.append(el('p','저장 내용이 남아 있지 않습니다.','au-hint'));
           saved.hidden=false;toggle.textContent='저장 내용 닫기';

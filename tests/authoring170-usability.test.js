@@ -333,7 +333,7 @@ test('170 the 변경 이력 panel lists public history commits with links and fa
   const history=fakeHistory(),m=panelsHarness(t,{history,section:'history'});await flush();
   const item=m.root.querySelector('.au-history-item170');assert.match(item.textContent,/웹 DB 개정 9.*카드 · 변경 2/);
   const links=item.querySelectorAll('a');assert.deepEqual(links.map(a=>a.textContent),['커밋 보기','이전 기록과 비교']);assert.equal(links[1].href,`https://github.com/x/y/compare/${'b'.repeat(40)}...${'a'.repeat(40)}`);assert.ok(links.every(a=>a.rel.includes('noopener')));
-  button041(item,'바뀐 카드 보기').click();assert.deepEqual(m.navigations.at(-1),['cards']);
+  button041(item,'바뀐 카드 보기').click();assert.equal(m.navigations.at(-1)[0],'cards');
   m.render(m.state,'cards');assert.equal(field041(m.root,'최근 변경').checked,true);await flush();assert.deepEqual(history.calls.at(-1),`changed:${'a'.repeat(40)}`);
   const offline=panelsHarness(t,{history:fakeHistory({fail:true}),section:'history'});await flush();assert.match(offline.root.textContent,/오프라인.*편집에는 영향이 없습니다/);
 });

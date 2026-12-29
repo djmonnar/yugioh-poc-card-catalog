@@ -2,7 +2,7 @@ import {encounterPreview276} from './authoring276-encounter.js?v=20261212-276';
 // A short roster and one selected encounter editor share the canonical draft.
 import {ROLE_LABELS307} from './studio307-labels.js';
 import {placementId095,selectedPlacements095,excludePlacements095} from './authoring095-chapter-selection.js?v=20261107-095';
-export function renderChapters066({host,getState,entities,cards,characters,deckOptions,readiness,el,button,field,patch,onNavigate,onSaveDrafts,manualSaveControl,status,encounterDefaults,encounterForm,selected,filters,rerender,onBulkAssign,traitText=null}){
+export function renderChapters066({host,getState,entities,cards,characters,deckOptions,readiness,el,button,field,patch,onNavigate,onSaveDrafts,manualSaveControl,status,encounterDefaults,encounterForm,selected,filters,rerender,onBulkAssign,onPlace=()=>{},traitText=null}){
   const clone=structuredClone,state=getState(),all=entities(state),decks=all.filter(row=>row.entity_type==='deck'),roles=all.filter(row=>row.entity_type==='chapter_role'),roleNames=ROLE_LABELS307;
   host.classList.add('au-chapters066');host.append(el('h1','장별 적 편성'),el('p','체크한 상대는 한꺼번에 제외하고, 이름을 누르면 개별 설정을 엽니다.','au-lead'));
   if(onBulkAssign)host.append(button('여러 구역에 배치',()=>onBulkAssign(),'au-bulk-open071'));
@@ -27,7 +27,7 @@ export function renderChapters066({host,getState,entities,cards,characters,deckO
   if(!entries.some(entry=>entryKey(entry)===filters.get(selectedKey)))filters.delete(selectedKey);
   if(filters.get(modeKey)==='editor'&&!filters.get(selectedKey))filters.set(modeKey,'list');
   const modeTabs=el('nav',null,'au-chapter-modes066'),workspace=el('section',null,'au-chapter-workspace066'),pool=el('section',null,'au-pool-selected au-assigned066'),editor=el('section',null,'au-encounter-editor066'),available=el('section',null,'au-pool-candidates au-add066');workspace.setAttribute('aria-label',`${contextName} 편집`);
-  const setMode=mode=>{filters.set(modeKey,mode);workspace.dataset.mode=mode;for(const tab of modeTabs.children)tab.setAttribute('aria-pressed',String(tab.dataset.mode===(mode==='add'?'add':'list')));};
+  const setMode=mode=>{filters.set(modeKey,mode);workspace.dataset.mode=mode;for(const tab of modeTabs.children)tab.setAttribute('aria-pressed',String(tab.dataset.mode===(mode==='add'?'add':'list')));onPlace();};
   for(const [mode,label] of [['list','편성된 상대'],['add','상대 추가']]){const tab=button(label,()=>setMode(mode));tab.dataset.mode=mode;modeTabs.append(tab);}host.append(modeTabs,workspace,settings);workspace.append(pool,editor,available);pool.setAttribute('aria-label','편성된 상대');
   const assignedQuery=el('input'),assignedRows=el('div',null,'au-assigned-list'),assignedPager=el('div',null,'au-pagination');assignedQuery.type='search';assignedQuery.placeholder='상대 이름·덱 이름으로 찾기';assignedQuery.setAttribute('aria-label','편성된 덱 검색');assignedQuery.className='au-candidate-search';assignedQuery.dataset.editKey=assignedKey;assignedQuery.value=filters.get(assignedKey)??'';
   let visibleEntries=[],matchingEntries=[];
