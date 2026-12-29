@@ -149,37 +149,50 @@
  /* Typing needs the room: the tabs leave while the keyboard is up. They come back a moment later than the field loses focus,
     so a tap on 저장 that ends the typing still lands on 저장. This is not motion: it also holds with reduced motion. */
  .au-app .s307-nav{transition:visibility 0s .25s!important}
- .au-app .au-manual-save060{transition:bottom 0s .25s!important}
- .au-app:has(:is(input:not([type=checkbox]):not([type=radio]),textarea):focus) :is(.s307-nav,.au-manual-save060){transition:none!important}
+ .s307-save{transition:bottom 0s .25s!important}
+ .au-app:has(:is(input:not([type=checkbox]):not([type=radio]),textarea):focus) :is(.s307-nav,.s307-save){transition:none!important}
  .au-app:has(:is(input:not([type=checkbox]):not([type=radio]),textarea):focus) .s307-nav{visibility:hidden}
 
  .au-app .au-main{padding:14px 14px calc(var(--s307-bar) + 28px + env(safe-area-inset-bottom))}
- .au-app.au-manual-mode060 .au-main{padding-bottom:calc(var(--s307-bar) + 96px + env(safe-area-inset-bottom))}
- .au-app.au-chapter-idle066 .au-main{padding-bottom:calc(var(--s307-bar) + 28px + env(safe-area-inset-bottom))}
+ .au-app:has(.s307-save:not([hidden])) .au-main{padding-bottom:calc(var(--s307-bar) + 88px + env(safe-area-inset-bottom))}
  .au-app h1{font-size:20px;margin:0 0 12px}
  /* The tab above already says it. */
  .au-app:is([data-section=cards],[data-section=decks],[data-section=chapters],[data-section=categories],[data-section=packs],[data-section=starters],[data-section=map],[data-section=relics],[data-section=events],[data-section=shop],[data-section=balance],[data-section=history],[data-section=recovery]) .au-view>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+ .au-app .au-toast{bottom:calc(var(--s307-bar) + 84px + env(safe-area-inset-bottom))}
+}
 
- .au-app .au-manual-save060{bottom:calc(var(--s307-bar) + env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 10px 8px 14px;background:#12304a;border:0;border-top:1px solid #2b4d66;box-shadow:none}
- .au-app:has(:is(input:not([type=checkbox]):not([type=radio]),textarea):focus) .au-manual-save060{bottom:0}
- .au-app .au-manual-message060{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
- .au-app .au-manual-save060 .au-manual-actions060{display:flex;flex-wrap:nowrap;gap:2px;align-items:center}
- .au-app .au-manual-save060 .au-manual-actions060>*{flex:none}
- .au-app .au-manual-save060 .au-manual-actions060>.s307-cancel-all{display:none}
- /* The bar below says how much; the header keeps only its light. */
- .au-app:has(.au-manual-save060:not([hidden])) .au-top .au-save-status[data-state=draft]{width:16px;overflow:hidden;color:transparent;white-space:nowrap}
- .au-app .au-manual-save060 .au-manual-actions060>.au-primary.au-primary.au-primary{order:3;width:auto;height:auto;min-width:76px;margin-left:6px;padding:0 16px;font-size:16px}
- .au-app .au-manual-save060 .s307-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .au-app .au-manual-save060 .au-manual-actions060 :is(.au-compare-trigger276,button:not(.au-primary)[aria-keyshortcuts]){display:grid;place-items:center;width:var(--s307-touch);height:var(--s307-touch);min-width:0;min-height:0;padding:0;border:0;background:none;color:var(--au-text)}
- .au-app .au-manual-save060 .au-manual-actions060 :is(.au-compare-trigger276,button[aria-keyshortcuts])>.s307-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .au-app.au-manual-mode060 .au-toast,.au-app .au-toast{bottom:calc(var(--s307-bar) + 84px + env(safe-area-inset-bottom))}
+/* ---- 저장: one line, above the menu of a phone and in the corner of a desktop ---- */
+.s307-save{position:fixed;z-index:35;inset-inline-end:24px;bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;max-width:calc(100vw - 48px);min-height:64px;padding:8px 10px 8px 22px;border-radius:12px;background:#12304a;box-shadow:0 12px 40px #0007}
+.s307-save[hidden]{display:none}
+.s307-save-text{flex:1;min-width:0;margin:0 14px 0 0;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+.s307-save-text:empty{display:none}
+.s307-save .s307-save-link{min-height:var(--s307-touch);margin-right:6px;padding:0 10px;border:0;background:none;color:var(--au-error);font-size:15px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.s307-save-compare{display:contents}
+.s307-save :is(.s307-save-tool,.au-compare-trigger276){display:flex;align-items:center;justify-content:center;gap:8px;min-width:var(--s307-touch);min-height:46px;padding:0 12px;border:0;background:none;color:var(--au-text);font-size:15px;white-space:nowrap}
+.s307-save :is(.s307-save-tool,.au-compare-trigger276):hover:not(:disabled){background:#1d425c}
+.s307-save>.au-primary{min-width:132px;min-height:48px;margin-left:6px;padding:0 18px;font-size:16px;white-space:nowrap}
+.s307-save-done>.s307-save-tool:last-child>.s307-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* The line says how much; the header keeps only its light. */
+.au-app:has(.s307-save:not([hidden])) .au-top .au-save-status{width:16px;overflow:hidden;color:transparent;white-space:nowrap}
+.au-app:has(.s307-save:not([hidden])) .au-toast{bottom:108px}
+.s307-issue{margin:0 0 14px;font-size:14px;line-height:1.6}
+.s307-conflict+.s307-conflict{margin-top:20px;padding-top:20px;border-top:1px solid var(--au-line)}
+.s307-conflict>h3{margin:0;font-size:16px}
+.s307-conflict>button{margin:0 8px 0 0}
+@media(max-width:700px){
+ .s307-save{inset-inline:0;bottom:calc(var(--s307-bar) + env(safe-area-inset-bottom));gap:0;max-width:none;min-height:60px;padding:6px 10px 6px 16px;border-top:1px solid #2b4d66;border-radius:0;box-shadow:none}
+ .au-app:has(:is(input:not([type=checkbox]):not([type=radio]),textarea):focus) .s307-save{bottom:0}
+ .s307-save-text{margin-right:6px;font-size:14px}
+ .s307-save .s307-save-link{flex:none;margin-right:auto;padding:0 6px;font-size:14px}
+ .s307-save[data-linked=true]>.s307-save-text{flex:0 1 auto}
+ .s307-save>.au-primary{min-width:76px;padding:0 16px}
+ .s307-save :is(.s307-long,.s307-save-tool>.s307-word,.au-compare-trigger276>.s307-word){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .s307-save[data-linked=false] .s307-save-text>.s307-long,.s307-save-done>.s307-save-tool:not(:last-child)>.s307-word{position:static;width:auto;height:auto;clip-path:none}
+ .s307-save :is(.s307-save-tool,.au-compare-trigger276){padding:0}
+ .s307-save-done>.s307-save-tool:not(:last-child){padding:0 8px;color:var(--au-cyan);font-size:14px}
+ .au-app:has(.s307-save:not([hidden])) .au-toast{bottom:calc(var(--s307-bar) + 76px + env(safe-area-inset-bottom))}
 }
-@media(min-width:701px){
- .au-app .au-manual-save060{background:#12304a;border-color:#2b4d66;box-shadow:0 12px 40px #0007}
- .au-app .au-manual-actions060>.au-primary{order:3}
- .au-app .au-manual-actions060 :is(.au-compare-trigger276,button[aria-keyshortcuts]:not(.au-primary)){display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
- .au-compare-dialog276>footer{display:none}
-}
+@media(min-width:701px){.au-app:has(.s307-save:not([hidden])) .au-main{padding-bottom:120px}}
 .au-compare-dialog276>footer{flex:none;padding:10px 16px;border-top:1px solid var(--au-line)}
 .au-compare-dialog276>footer>button{width:100%;min-height:46px;color:var(--au-error)}
 

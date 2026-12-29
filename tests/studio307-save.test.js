@@ -50,7 +50,7 @@ test('307 pressing add and save at once still saves the 편성 once',async t=>{
 test('307 a choice that is closed or a change that is cancelled leaves the DB and the screen as they were',async t=>{
   const m=await studio307(t,{zones:trio(),search:'?section=chapters'}),before=copy(m.remote.rows);let sheet=await openAdd(m,{deck:'deck-b',who:'카이바',zones:['1:elite']});named041(sheet,'닫기').click();await flush307();assert.equal(m.drafts().dirtyCount,0);assert.equal(m.bar().hidden,true);
   sheet=await openAdd(m,{});assert.equal(field041(sheet,'캐릭터').selectedOptions[0].textContent,'합성 카이바','an unfinished choice is still there');await m.press('편성 추가',sheet);assert.equal(m.drafts().dirtyCount,1);assert.equal(m.root.querySelectorAll('.s307-item').length,2);
-  await m.go('cards');await m.press('변경 취소',m.bar());assert.equal(m.drafts().dirtyCount,0);await m.go('chapters');assert.equal(m.root.querySelectorAll('.s307-item').length,1);assert.deepEqual(m.remote.rows,before);assert.equal(m.writes.length,0);assert.equal(m.store.queue.length,0);
+  await m.go('cards');await m.press('변경 비교',m.bar());await m.press('모두 취소',m.bar());assert.equal(m.drafts().dirtyCount,0);await m.go('chapters');assert.equal(m.root.querySelectorAll('.s307-item').length,1);assert.deepEqual(m.remote.rows,before);assert.equal(m.writes.length,0);assert.equal(m.store.queue.length,0);
 });
 
 test('307 another character drops the linked set of the former one; two characters of one face stay two',async t=>{
@@ -85,15 +85,30 @@ test('307 without an answer the same request waits with its number and is applie
   assert.equal(m.remote.commits,1);assert.deepEqual(m.writes[0],m.writes[1]);assert.deepEqual(m.writes[1],frozen);assert.deepEqual(m.entries('1:battle'),[]);assert.equal(m.drafts().dirtyCount,0);assert.deepEqual(m.remote.rows.filter(row=>row.entity_type==='deck'),decks);
 });
 
-test('307 one wrong zone keeps the whole save in the browser and is named',async t=>{
-  const m=await studio307(t,{zones:trio(),search:'?section=decks&deck=deck-a&part=name'}),bad=entry307('invalid-encounter',{who:KAIBA,name:'잘못된 상대'});bad.encounter.skills=badTrait;m.shell.drafts060.stage('chapter_role','1:boss',{entries:[bad]});await m.type('덱 이름','거절돼야 하는 덱 이름');await m.save();
-  assert.equal(m.writes.length,0);assert.equal(m.store.queue.length,0);assert.equal(m.drafts().submittedCount,0);assert.equal(m.drafts().dirtyCount,2);assert.equal(m.canonical('deck','deck-a').content.deck_name,'deck-a');assert.match(m.notice().textContent,/잘못된 상대|특성/);
-  m.shell.drafts060.stage('chapter_role','1:boss',{entries:[entry307('dup'),entry307('dup')]});await flush307();await m.save();assert.equal(m.writes.length,0);assert.equal(m.drafts().dirtyCount,2);await m.go('chapters');assert.ok(m.root.querySelectorAll('.s307-item').length,'the screen still opens');
+test('307 one wrong zone waits by itself: the rest is saved, the zone stays a draft and the bar leads to it',async t=>{
+  const m=await studio307(t,{zones:trio(),search:'?section=decks&deck=deck-a&part=name'}),bad=entry307('invalid-encounter',{who:KAIBA,name:'잘못된 상대'});bad.encounter.skills=badTrait;m.shell.drafts060.stage('chapter_role','1:boss',{entries:[bad]});await m.type('덱 이름','고친 덱 이름');
+  assert.equal(m.link(),'확인 필요 1개');await m.save();assert.deepEqual(m.store.queue[0].changes.map(row=>[row.type,row.id]),[['deck','deck-a']]);await m.send();
+  assert.equal(m.canonical('deck','deck-a').content.deck_name,'고친 덱 이름');assert.deepEqual(m.entries('1:boss'),[]);assert.equal(m.drafts().submittedCount,0);assert.deepEqual(m.drafts().items.map(row=>row.id),['1:boss']);
+  await m.save();assert.equal(m.writes.length,1,'nothing that can be sent is left');assert.equal(m.param('entry'),'invalid-encounter','the press leads to what is wrong');assert.match(m.form().querySelector('.s307-issue').textContent,/잘못된 상대: /);
+  m.shell.drafts060.stage('chapter_role','1:boss',{entries:[entry307('dup'),entry307('dup')]});await flush307();await m.save();assert.equal(m.writes.length,1);assert.equal(m.drafts().dirtyCount,1);await m.go('chapters');assert.ok(m.root.querySelectorAll('.s307-item').length,'the screen still opens');
 });
 
-test('307 a value that cannot be saved stays in its field and is not in the request',async t=>{
-  const m=await studio307(t,{zones:trio(),search:'?section=chapters&entry=t1'});await m.type('추가 LP',50,{root:m.form()});assert.equal(field041(m.form(),'추가 LP').getAttribute('aria-invalid'),'true');assert.equal(m.drafts().dirtyCount,0);assert.equal(m.bar().hidden,true);
-  await m.go('decks',{deck:'deck-b'});await m.go('chapters',{entry:'t1'});const field=field041(m.form(),'추가 LP');assert.equal(field.value,'50');assert.equal(field.getAttribute('aria-invalid'),'true');await m.type('추가 LP',500,{root:m.form()});await m.save();await m.send();assert.equal(m.entries('1:battle')[0].encounter.lp_bonus,500);
+test('307 what leans on a wrong item waits with it: a zone does not arrive before its new deck',async t=>{
+  const m=await studio307(t,{zones:trio()}),made=deck307('deck-new',1);m.shell.drafts060.stage('deck','deck-new',{...made.content,representative_source_id:999},{operation:'create'});m.shell.drafts060.stage('chapter_role','1:boss',{entries:[entry307('new-1',{deck:'deck-new'})]});m.shell.drafts060.stage('deck','deck-b',{deck_name:'따로 고친 덱'});await flush307();
+  await m.save();assert.deepEqual(m.store.queue[0].changes.map(row=>row.id),['deck-b']);await m.send();assert.deepEqual(m.drafts().items.map(row=>row.id).sort(),['1:boss','deck-new']);
+  m.shell.drafts060.stage('deck','deck-new',{representative_source_id:null});await flush307();assert.equal(m.link(),'');await m.save();await m.send();assert.deepEqual(m.writes.at(-1).changes.map(row=>row.entity_id),['deck-new','1:boss']);assert.equal(m.drafts().dirtyCount,0);
+});
+
+test('307 a value that cannot be saved stays in its field, is marked while typing and is not in the request',async t=>{
+  const m=await studio307(t,{zones:trio(),search:'?section=chapters&entry=t1'});await m.type('추가 LP',50,{root:m.form()});assert.equal(field041(m.form(),'추가 LP').getAttribute('aria-invalid'),'true');assert.equal(m.drafts().dirtyCount,0);assert.equal(m.bar().hidden,false);assert.equal(m.link(),'확인 필요 1개');
+  await m.go('decks',{deck:'deck-b',part:'name'});await m.type('덱 이름','함께 고친 덱');await m.save();assert.deepEqual(m.store.queue[0].changes.map(row=>row.id),['deck-b'],'the wrong field holds nothing else back');await m.send();assert.equal(m.drafts().dirtyCount,0);
+  await m.press('확인 필요 1개',m.bar());assert.equal(m.param('entry'),'t1');const field=field041(m.form(),'추가 LP');assert.equal(m.document.activeElement,field);assert.equal(field.value,'50');assert.equal(field.getAttribute('aria-invalid'),'true');
+  await m.type('추가 LP',500,{root:m.form()});assert.equal(m.link(),'');await m.save();await m.send();assert.equal(m.entries('1:battle')[0].encounter.lp_bonus,500);
+});
+
+test('307 the last good number on the way to a wrong one is not saved in its place',async t=>{
+  const m=await studio307(t,{zones:trio(),search:'?section=chapters&entry=t1'});await m.type('추가 LP',800,{root:m.form()});await m.type('추가 LP',80000,{root:m.form()});assert.ok(m.drafts().dirtyCount,'800 is still in the draft');await m.save();assert.equal(m.store.queue.length,0);assert.equal(m.writes.length,0);
+  await m.press('되돌리기',m.bar());assert.equal(field041(m.form(),'추가 LP').value,'800','one step back is the last number that was fine');assert.equal(m.link(),'');await m.save();await m.send();assert.equal(m.entries('1:battle')[0].encounter.lp_bonus,800);
 });
 
 test('307 a new deck joins what is already changed; a zone never arrives before the deck it uses',async t=>{
@@ -153,5 +168,5 @@ test('307 the tap on 저장 that ends typing is not lost: leaving the field neit
   field.focus();await flush307();field.value='1700';field.fire('input');field.blur();await flush307();
   assert.equal(m.bar().querySelector('.au-primary'),save);assert.deepEqual([...save.children].map((node,i)=>node===words[i]),[true,true]);
   await m.save();await m.send();assert.equal(m.entries('1:battle')[0].encounter.lp_bonus,1700);assert.equal(save.textContent,'변경 사항 저장');
-  const css=await readFile(new URL('../studio307.css',import.meta.url),'utf8');assert.match(css,/\.s307-nav\{transition:visibility 0s \.25s!important\}/);assert.match(css,/\.au-manual-save060\{transition:bottom 0s \.25s!important\}/);
+  const css=await readFile(new URL('../studio307.css',import.meta.url),'utf8');assert.match(css,/\.s307-nav\{transition:visibility 0s \.25s!important\}/);assert.match(css,/\.s307-save\{transition:bottom 0s \.25s!important\}/);
 });

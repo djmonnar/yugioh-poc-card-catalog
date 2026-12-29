@@ -6,13 +6,13 @@
 .au-app .au-page-jump170 input{width:78px;text-align:center;font-variant-numeric:tabular-nums}
 .au-app .au-recent-error170{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--au-error)}
 .au-app .au-bulk-check170{position:absolute;top:12px;left:12px;z-index:2;width:26px;height:26px;min-height:26px;box-shadow:0 0 0 3px #061322cc;border-radius:5px}
-.au-app .au-conflict-table170{width:100%;margin:8px 0 10px;border-collapse:collapse;font-size:13px;line-height:1.6}
-.au-app .au-conflict-table170 caption{text-align:left;color:var(--au-muted);padding:0 0 6px}
-.au-app .au-conflict-table170 th,.au-app .au-conflict-table170 td{padding:7px 9px;border:1px solid #3a5a72;vertical-align:top;text-align:left;overflow-wrap:anywhere}
-.au-app .au-conflict-table170 tr:first-child th{background:#0e2a3c;color:var(--au-gold)}
-.au-app .au-conflict-mine170{background:#10283a}
-.au-app .au-conflict-db170{background:#1d2633}
-.au-app .au-conflict-table170 small{display:block;margin-top:4px;color:var(--au-cyan)}
+.au-conflict-table170{width:100%;margin:8px 0 10px;border-collapse:collapse;font-size:13px;line-height:1.6}
+.au-conflict-table170 caption{text-align:left;color:var(--au-muted);padding:0 0 6px}
+.au-conflict-table170 :is(th,td){padding:7px 9px;border:1px solid #3a5a72;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.au-conflict-table170 tr:first-child th{background:#0e2a3c;color:var(--au-gold)}
+.au-conflict-mine170{background:#10283a}
+.au-conflict-db170{background:#1d2633}
+.au-conflict-table170 small{display:block;margin-top:4px;color:var(--au-cyan)}
 .au-app .au-restore170{max-width:1800px;margin:14px auto 0;padding:14px 18px;border:1px solid #a98753;border-radius:10px;background:#392c24;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .au-app .au-restore170 strong{flex-basis:100%}
 .au-app .au-restore170 p{flex-basis:100%;margin:0}
@@ -31,7 +31,7 @@
  .au-app .au-page-jump170{flex-basis:100%;justify-content:center}
  .au-app .au-restore170{margin:10px 12px 0}
  .au-app .au-preview170{padding:8px 13px}
- .au-app .au-conflict-table170{font-size:12px}
+ .au-conflict-table170{font-size:12px}
 }
 /* (171) 휴대폰에서 카드 필터와 카테고리 고르기를 짧게: 필터는 두 칸씩, 카테고리는 작은 칩으로 감싸고 묶음마다 안에서 넘긴다. */
 .au-app .au-category-options054{flex-direction:row;flex-wrap:wrap;gap:6px;max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;padding:4px 2px 10px}

@@ -20,6 +20,7 @@ import {completeEventText066} from './authoring066-validation.js?v=20261101-066'
 import {enumLabels307,fieldLabel307,paramLabel307} from './studio307-labels.js';
 import {stateText307} from './studio307-values.js';
 import {draftScope068} from './authoring068-scope.js?v=20261103-071';
+import {createTyped307,issueKeys307} from './studio307-check.js';
 import {portraitUrl081} from './authoring081-assets.js?v=20261105-082';
 import {sortCards091} from './authoring091-search.js?v=20261106-091';
 import {deckDeletionChanges153,deckDeletionPlan174,deckDeletionSteps174,openDeckDeletion153} from './authoring153-deck-delete.js';
@@ -125,12 +126,12 @@ export function formSchema039(state,entity){
   return {type:'object',properties};
 }
 
-export function createAuthoringPanels039({document:doc=globalThis.document,onChange,onNavigate=()=>{},onError=()=>{},onUpload=null,onRecoveryRead=null,onSaveDrafts060=null,onResolveDrafts060=null,getLatestState068=null,onStageMany071=null,onDeleteDecks153=null,onCancelDrafts174=null,onPlace307=()=>{},onEditingChange=()=>{},history170=null,historyDb171=null,catalogUrl170=null,onGroup170=run=>run(),onDownload170=null}={}){
+export function createAuthoringPanels039({document:doc=globalThis.document,onChange,onNavigate=()=>{},onError=()=>{},onUpload=null,onRecoveryRead=null,onSaveDrafts060=null,onResolveDrafts060=null,getLatestState068=null,onStageMany071=null,onDeleteDecks153=null,onCancelDrafts174=null,onPlace307=()=>{},onEditingChange=()=>{},history170=null,historyDb171=null,catalogUrl170=null,onGroup170=run=>run(),onDownload170=null,typed307=createTyped307()}={}){
   let deckDeletionDialog153=null;
   // Bulk selection and image/recent-change lookups live for this panel instance only.
   let relationTrail198=[];
   const missingImages170=new Set();
-  const selected=new Map(),filters=new Map(),categoryStates054=new Map(),manualControls060=new Map();let dialog=null,currentState=null,currentCards=[],currentRoot=null,refreshCatalog041=null,quantityEdit276=null,painting307=false;
+  const selected=new Map(),filters=new Map(),categoryStates054=new Map();let dialog=null,refreshCardSave307=()=>{},issues307=[],marked307=[],currentState=null,currentCards=[],currentRoot=null,refreshCatalog041=null,quantityEdit276=null,painting307=false;
   // The card screen and the deck builder's card pool are one module; it reaches the panel only through these.
   const sheet307=createSheet307({document:doc,onError}),traitSheet307=createSheet307({document:doc,onError});
   let categoryCountState307=null,categoryCount307=null,categoryIndexState307=null,categoryIndex307=null,baseRulesState307=null,baseRules307=null;
@@ -163,7 +164,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     return [...nodes].filter(node=>typeof node.scrollTop==='number'||typeof node.scrollLeft==='number').map(node=>({node,top:node.scrollTop??0,left:node.scrollLeft??0}));
   }
   function restoreScroll056(rows){for(const {node,top,left} of rows)if(node.isConnected!==false){node.scrollTop=top;node.scrollLeft=left;}}
-  const invalidFields041=new Map(),editing041=createEditingGuard041({document:doc,getRoots:()=>[currentRoot,dialog?.open?dialog:null,sheet307.key?sheet307.root:null,traitSheet307.key?traitSheet307.root:null].filter(Boolean),onEditingChange});
+  const editing041=createEditingGuard041({document:doc,getRoots:()=>[currentRoot,dialog?.open?dialog:null,sheet307.key?sheet307.root:null,traitSheet307.key?traitSheet307.root:null].filter(Boolean),onEditingChange});
   function mapPanel307(host){
     const find=rows=>(rows??[]).find(row=>row.entity_type==='map_rules'&&row.entity_id==='main'&&!row.deleted),live=find(entities039(currentState)),stored=find(currentState.bootstrap?.authoring?.entities)??(live?.pending||live?.localDraft060?null:live);
     title(host,'맵 분포');
@@ -171,30 +172,45 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       canWrite:currentState.canEdit===true&&Boolean(live)&&currentState.bootstrap?.capabilities?.entities?.map_rules?.operations?.includes('patch')===true,
       editKey:entityKey039('map_rules','main'),onStage:fields=>onChange('map_rules','main',fields,{operation:'patch'}),onError,bindControl:control=>editing041.bind(control)});
   }
+  // Where the fields of one item stand: its own window or sheet, or the page.
+  const issueRoot307=(type,id)=>type.startsWith('card_')?dialog?.open&&dialog.dataset.source===String(id)?dialog:null:/^category(_group)?$/.test(type)?sheet307.key?sheet307.root:null:currentRoot;
+  function issueFields307(issue,root=issueRoot307(issue.type,issue.id)){
+    const keys=issueKeys307(issue),nodes=[...root?.querySelectorAll('[data-edit-key]')??[]].filter(node=>node.matches('input,select,textarea')&&node.type!=='search'),exact=nodes.filter(node=>keys.includes(node.dataset.editKey)),parts=nodes.filter(node=>keys.some(key=>node.dataset.editKey.startsWith(`${key}.`)));
+    // One stored field can be several numbers: the message says which one it means.
+    return [...exact,...(issue.message?parts.filter(node=>issue.message.includes(node.getAttribute('aria-label'))):parts)];
+  }
+  // Marks what the rules of the DB refuse, where it stands. Text that is no value yet marks itself while it is typed.
+  function mark307(issues=[]){
+    for(const undo of marked307)undo();marked307=[];issues307=issues;refreshCardSave307();
+    for(const issue of issues){
+      if(issue.typed||issue.type==='map_rules')continue;
+      const fields=issueFields307(issue),alone=fields.length===1?fields[0].closest('.au-field')?.querySelector('.au-field-error'):null;
+      for(const node of fields){node.setAttribute('aria-invalid','true');marked307.push(()=>node.setAttribute('aria-invalid','false'));}
+      if(alone){alone.textContent=issue.message;marked307.push(()=>{if(alone.textContent===issue.message)alone.textContent='';});continue;}
+      const place=fields[0]?.closest('.s307-pairs')??issuePage307(issue);if(!place)continue;
+      const note=el('p',issue.message,'au-field-error s307-issue');if(fields.length)place.parentElement.insertBefore(note,place);else place.insertBefore(note,place.children[0]??null);marked307.push(()=>note.remove());
+    }
+  }
+  // The open page of an item whose wrong part has no field of its own.
+  function issuePage307({type,id,entryId=null,deckId=null}){
+    const at=currentState?.section,open=selected.get(at),find=name=>currentRoot?.querySelector(name)??null;
+    if(type.startsWith('card_'))return issueRoot307(type,id)?.querySelector('.s307-card-values')??null;
+    if(type==='deck')return at==='decks'&&open===id?find('.s307-part'):null;
+    if(type==='starter_list')return at==='decks'&&open===deckId?find('.s307-part-starter'):null;
+    if(type==='chapter_role')return entryId&&selected.get('lineup')===entryId?find('.s307-place'):null;
+    if(type==='shop_rules'||type==='meta_score')return find('.s307-form');
+    return ITEM_TYPES307[at]===type&&open===id?find('.s307-detail'):null;
+  }
   function el(tag,value,cls){const n=doc.createElement(tag);if(value!=null)n.textContent=text(value);if(cls)n.className=cls;return n;}
   function button(label,fn,cls=''){const b=el('button',label,cls);b.type='button';b.onclick=()=>{try{Promise.resolve(fn()).catch(onError);}catch(e){onError(e);}};return b;}
-  function refreshManualControls060(){for(const [node,refresh] of manualControls060){if(node.isConnected===false)manualControls060.delete(node);else refresh();}}
-  function manualSaveControl060(scope,save,{message=null,choices=null,choiceButtons=[]}={}){
-    refreshManualControls060();
-    const refresh=()=>{
-      const summary=currentState?.manualDrafts060;
-      const keys=draftScope068({scope,items:summary?.items??[]});
-      const items=(summary?.items??[]).filter(item=>keys.some(key=>key.type===item.type&&key.id===item.id)),dirty=items.some(item=>item.dirty===true),conflicted=items.some(item=>item.conflicts?.length),structural=items.find(item=>item.structuralConflict)?.structuralConflict;
-      const busy=Boolean(summary?.saving||summary?.submittedCount||currentState?.pending>0),blocked=Boolean(currentState?.error||['loading','error','conflict','invalid'].includes(currentState?.phase));
-      const reason=!currentState?.canEdit?'편집 계정으로 로그인해 주세요.':busy?'저장 결과를 확인하고 있습니다.':blocked?(currentState?.phase==='error'&&!currentState?.pending?'상단의 다시 연결을 눌러 최신 자료를 확인해 주세요.':'먼저 기존 저장 오류나 DB 연결을 확인해 주세요.'):conflicted?'이 항목의 DB 내용이 바뀌었습니다. 사용할 내용을 골라 주세요.':structural||(!dirty?'저장할 변경이 없습니다.':'저장 전 변경이 있습니다.');
-      save.disabled=!currentState?.canEdit||busy||blocked||conflicted||Boolean(structural)||!dirty;save.title=save.disabled?reason:'';
-      if(message)message.textContent=summary?.storageError||summary?.error||reason;if(choices)choices.hidden=!conflicted;for(const choice of choiceButtons)choice.disabled=busy||!currentState?.canEdit;
-    };
-    manualControls060.set(save,refresh);refresh();return save;
-  }
   function patch(entity,fields,operation='patch'){if(!currentState.canEdit)throw Error('편집 계정으로 로그인해 주세요.');if(entity.entity_type==='character'&&operation!=='delete')fields=completeCharacterTraits065(entity.content,fields);if(entity.entity_type==='event'&&operation!=='delete')fields=completeEventText066(entities039(currentState).find(row=>row.entity_type==='event'&&row.entity_id===entity.entity_id)?.content??entity.content,fields);return onChange(entity.entity_type,entity.entity_id,fields,{operation});}
   function limitBadges(card,{includeUnrestricted=false}={}){const box=el('div',null,'au-limit-badges');for(const badge of cardLimitBadges044(card,{includeUnrestricted,cards:currentCards})){const item=el('span',badge.label,`au-limit-badge au-limit-${badge.kind}`);item.title=badge.title;item.dataset.rule=badge.rule;box.append(item);}return box;}
   function cardPatch(type,card,fields){if(fields.tags)fields={...fields,tags:fields.tags.map(storedCategory307)};return onChange(type,String(sourceId039(card)),fields,{operation:'patch'});}
   function field(label,value,spec,onValue,key){const wrap=el('label',null,'au-field'),caption=el('span',label),control=spec.enum?el('select'):el(spec.multiline?'textarea':'input'),error=el('small',null,'au-field-error');if(spec.enum){for(const option of spec.enum){const n=el('option',spec.enumNames?.[spec.enum.indexOf(option)]??option);n.value=text(option);n.disabled=spec.readOnlyValues?.includes(option)??false;control.append(n);}control.value=text(value);}else if(spec.type==='boolean'){control.type='checkbox';control.checked=Boolean(value);}else{if(!spec.multiline)control.type=['integer','number'].includes(spec.type)?'number':'text';control.value=value??'';if(spec.minimum!=null)control.min=spec.minimum;if(spec.maximum!=null)control.max=spec.maximum;if(spec.maxLength!=null)control.maxLength=spec.maxLength;if(spec.type==='integer')control.step='1';if(spec.multiline)control.rows=4;}
-    control.disabled=!currentState.canEdit||spec.readOnly===true;if(key!=null)control.dataset.editKey=key;control.setAttribute('aria-label',label);const event=spec.type==='boolean'||spec.enum?'change':'input',draft=key!=null?invalidFields041.get(key):null;
+    control.disabled=!currentState.canEdit||spec.readOnly===true;if(key!=null)control.dataset.editKey=key;control.setAttribute('aria-label',label);const event=spec.type==='boolean'||spec.enum?'change':'input',typedKey=key?.replace(/^list\./,'')??null,draft=typedKey!=null?typed307.get(typedKey):null;
     if(draft&&event==='input'){control.value=draft.value;error.textContent=draft.message;control.setAttribute('aria-invalid','true');}
     let lastSent=JSON.stringify(spec.type==='boolean'?Boolean(value):value??'');editing041.bind(control);
-    const commit=inputEvent=>{if(control.isConnected===false||inputEvent?.isComposing||editing041.isComposing(control))return;try{const input=spec.type==='boolean'?control.checked:spec.enum?spec.enum.find(v=>text(v)===control.value):control.value,next=validateInput039(spec,input),signature=JSON.stringify(next);error.textContent='';control.setAttribute('aria-invalid','false');if(key!=null)invalidFields041.delete(key);if(signature===lastSent)return;lastSent=signature;Promise.resolve(onValue(next)).catch(e=>{lastSent=null;error.textContent=e.message;control.setAttribute('aria-invalid','true');if(key!=null&&event==='input')invalidFields041.set(key,{value:control.value,message:e.message});onError(e);});}catch(e){error.textContent=e.message;control.setAttribute('aria-invalid','true');if(key!=null&&event==='input')invalidFields041.set(key,{value:control.value,message:e.message});}};
+    const commit=inputEvent=>{if(control.isConnected===false||inputEvent?.isComposing||editing041.isComposing(control))return;try{const input=spec.type==='boolean'?control.checked:spec.enum?spec.enum.find(v=>text(v)===control.value):control.value,next=validateInput039(spec,input),signature=JSON.stringify(next);error.textContent='';control.setAttribute('aria-invalid','false');if(typedKey!=null)typed307.delete(typedKey);if(signature===lastSent)return;lastSent=signature;Promise.resolve(onValue(next)).catch(e=>{lastSent=null;error.textContent=e.message;control.setAttribute('aria-invalid','true');if(typedKey!=null&&event==='input')typed307.set(typedKey,{value:control.value,message:e.message,label});onError(e);});}catch(e){error.textContent=e.message;control.setAttribute('aria-invalid','true');if(typedKey!=null&&event==='input')typed307.set(typedKey,{value:control.value,message:e.message,label});}};
     control.addEventListener(event,commit);if(event==='input')control.addEventListener('compositionend',commit);wrap.append(caption,control,error);if(spec.description)wrap.append(el('small',spec.description,'au-hint'));return wrap;}
   // The decks that hold this card, by the names and zones of the deck list; each opens in place or in a new tab.
   function cardDecks172(card){
@@ -313,11 +329,18 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       if(event.target===disclosure&&disclosure.isConnected)rememberFold(disclosure);
     });
   }
+  // The one save button outside the bar: a card is often edited and saved without leaving its window.
   function cardSaveBar307(card){
     if(!currentState.canEdit||!currentState.manualSave060||!onSaveDrafts060)return null;
-    const types=['card_display','card_setting','card_annotation','card_limit'],scope={id:String(card.source_id),types},actions=el('div',null,'au-card-save060'),message=el('span'),save=button('이 카드 저장',()=>onSaveDrafts060(scope),'au-primary');actions.append(message,save);
-    let choices=null,choiceButtons=[];if(onResolveDrafts060){choices=el('div',null,'au-card-save-choices060');choiceButtons=[button('내 수정 유지',()=>onResolveDrafts060(scope,'local')),button('DB 내용 사용',()=>onResolveDrafts060(scope,'remote'))];choices.append(...choiceButtons);actions.append(choices);}
-    manualSaveControl060(scope,save,{message,choices,choiceButtons});return actions;
+    const scope={id:String(card.source_id),types:['card_display','card_setting','card_annotation','card_limit']},actions=el('div',null,'au-card-save060'),message=el('span'),save=button('이 카드 저장',()=>onSaveDrafts060(scope),'au-primary'),choices=el('div',null,'au-card-save-choices060'),choiceButtons=[button('내 수정 유지',()=>onResolveDrafts060(scope,'local')),button('DB 내용 사용',()=>onResolveDrafts060(scope,'remote'))];
+    message.setAttribute('role','status');choices.append(...choiceButtons);actions.append(message,save,choices);
+    refreshCardSave307=()=>{
+      const summary=currentState?.manualDrafts060,keys=draftScope068({scope,items:summary?.items??[]}),items=(summary?.items??[]).filter(item=>keys.some(key=>key.type===item.type&&key.id===item.id)),dirty=items.some(item=>item.dirty===true),conflicted=items.some(item=>item.conflicts?.length);
+      const busy=Boolean(summary?.saving||summary?.submittedCount||currentState?.pending>0),blocked=Boolean(currentState?.error||['loading','error','conflict','invalid'].includes(currentState?.phase)),wrong=issues307.find(issue=>issue.id===scope.id&&scope.types.includes(issue.type));
+      const reason=!currentState?.canEdit?'편집 계정으로 로그인해 주세요.':busy?'저장 결과를 확인하고 있습니다.':blocked?'저장 오류나 DB 연결을 먼저 확인해 주세요.':conflicted?'이 카드의 DB 내용이 바뀌었습니다. 사용할 내용을 골라 주세요.':items.find(item=>item.structuralConflict)?.structuralConflict??wrong?.message??'';
+      save.disabled=Boolean(reason)||!dirty;save.title=reason;message.textContent=summary?.storageError||summary?.error||reason;choices.hidden=!conflicted||!onResolveDrafts060;for(const choice of choiceButtons)choice.disabled=busy||!currentState?.canEdit;
+    };
+    refreshCardSave307();return actions;
   }
   function openCard(card,{from=null,back=false}={}){
     const previous198=dialog?.open?Number(dialog.dataset.source):null;if(from)relationTrail198.push(from.source_id);else if(!back&&previous198!==card.source_id)relationTrail198=[];
@@ -417,7 +440,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       }});
   }
   function recoveryPanel307(host,state){
-    title(host,'이전 자료','예전 기기에 남은 편집본은 복구 보관소에 보존됩니다. 자동으로 게임 설정을 바꾸지 않습니다.');
+    title(host,'이전 자료');
     const kind=key=>key?.includes('starter')?'이전 시작 덱':key?.includes('character')?'이전 캐릭터 자료':key?.includes('review')?'이전 카드 검토':key?.includes('content')?'이전 원정 콘텐츠':'이전 덱과 편집본';
     const rows=state.recoveries??entities039(state).filter(e=>e.entity_type==='recovery_archive').map(e=>({id:e.entity_id,name:kind(e.content.source_key),status:`${Math.ceil((e.content.bytes??0)/1024).toLocaleString('ko-KR')}KB`,download:onRecoveryRead?()=>onRecoveryRead(e.entity_id):null}));
     for(const item of rows){const row=el('section',null,'au-panel');row.append(el('h2',item.name??'이전 편집본'),el('p',item.status??'보관됨'));if(item.download)row.append(button('원문 내려받기',item.download));host.append(row);}
@@ -438,7 +461,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
   function render(section,root,state,{force=false}={}){
     const previousRoot=currentRoot,previous=currentState,edit=quantityEdit276,sameOwner=previous?.user?.id===state.user?.id,priorCards=currentCards;quantityEdit276=null;
     if(deckDeletionDialog153?.open&&(section!=='decks'||!state.canEdit||!sameOwner))deckDeletionDialog153.close();
-    currentRoot=root;currentState={...state,section};currentCards=normalizeCatalog039(state);refreshManualControls060();
+    currentRoot=root;currentState={...state,section};currentCards=normalizeCatalog039(state);refreshCardSave307();
     const samePanel=previousRoot===root&&previous?.section===section&&previous?.canEdit===state.canEdit&&sameOwner;
     if(!samePanel){if(PLACE_SHEETS307.has(sheet307.key))sheet307.close();traitSheet307.close();}
     // One card more or less changes only its numbers: pictures, the search and the place in the lists stay.
@@ -489,14 +512,15 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       else if(section==='decks'){selected.set('decks',id);selected.set('deck-part',fields.length&&fields.every(key=>['name','deck_name','management_title','banlist_enabled'].includes(key))?'name':'cards');}
       else if(ITEM_TYPES307[section])selected.set(section,id);
     },
-    revealFields065(type,id,fields=[]){
+    lineupZones307:id=>currentState?lineupOf307(lineupRows307(),id)?.zones??[]:[],
+    // Goes to one wrong field. False when it is not on the page.
+    revealFields065(type,id,fields=[],{entryId=null,issue=null}={}){
       if(type==='category'||type==='category_group')categories307.open(type,id);
-      const prefix=entityKey039(type,id),roots=type.startsWith('card_')&&dialog?.open?[dialog]:/^category(_group)?$/.test(type)&&sheet307.key?[sheet307.root]:[currentRoot],labels=fields.map(key=>fieldLabel307(key,type)),controls=roots.flatMap(root=>[...root.querySelectorAll('[data-edit-key]')]);
-      let target=controls.find(node=>fields.some(key=>node.dataset.editKey===`${prefix}.${key}`||node.dataset.editKey.startsWith(`${prefix}.${key}.`)));
-      if(!target)target=roots.flatMap(root=>[...root.querySelectorAll('fieldset')]).find(node=>labels.includes(node.querySelector('legend')?.textContent));
-      if(!target)target=roots.flatMap(root=>[...root.querySelectorAll('h3')]).find(node=>labels.includes(node.textContent.trim()));
-      if(!target)return;for(let parent=target;parent&&parent!==currentRoot;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
-      const block=target.closest('.au-field')??target;block.classList.add('au-error-target065');if(!target.matches('input,select,textarea'))target.setAttribute('tabindex','-1');target.focus?.({preventScroll:true});block.scrollIntoView?.({block:'center',behavior:'instant'});
+      const wanted=issue??{type,id,fields,entryId},root=issueRoot307(type,id),labels=wanted.fields.map(key=>fieldLabel307(key,type));let target=issueFields307(wanted,root)[0]??null;
+      if(!target&&!issue?.typed)target=[...root?.querySelectorAll('fieldset,h3')??[]].map(node=>node.tagName==='H3'?node:node.querySelector('legend')).find(node=>labels.includes(node?.textContent.trim()))??null;
+      if(!target)return false;for(let parent=target;parent&&parent!==root;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+      const block=target.closest('.au-field')??target;if(!target.matches('input,select,textarea'))target.setAttribute('tabindex','-1');target.focus?.({preventScroll:true});block.scrollIntoView?.({block:'center',behavior:'instant'});return true;
     },
-    destroy(){manualControls060.clear();editing041.dispose();dialog?.remove();sheet307.destroy();traitSheet307.destroy();}};
+    mark307,
+    destroy(){editing041.dispose();dialog?.remove();sheet307.destroy();traitSheet307.destroy();}};
 }

@@ -1,9 +1,3 @@
-.au-app .au-compare-trigger276 {
-  width: 100%;
-  min-height: 46px;
-  font-size: 14px;
-  color: var(--au-cyan);
-}
 .au-app .au-compare-dialog276 {
   box-sizing: border-box;
   width: min(640px, calc(100% - 24px));

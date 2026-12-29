@@ -196,8 +196,8 @@ test('170 the undo stack groups steps and skips drafts that were saved or cancel
   assert.equal(stack.undo(can,undo),2);assert.deepEqual([...live.values()],[1,0]);
   live.set('deck:a',0);assert.equal(stack.available(can),false,'A saved draft is not rewound.');
 });
-test('170 되돌리기 and Ctrl+Z undo one unsaved step; 변경 취소 still discards everything',async t=>{
-  const m=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name'}),undoButton=()=>button041(m.root.querySelector('.au-manual-save060'),'되돌리기');
+test('170 되돌리기 and Ctrl+Z undo one unsaved step; 모두 취소 still discards everything',async t=>{
+  const m=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name'}),undoButton=()=>button041(m.root.querySelector('.s307-save'),'되돌리기');
   assert.equal(undoButton().disabled,true);
   let name=field041(m.root,'덱 이름');name.value='첫 번째';name.fire('input');await flush();name=field041(m.root,'덱 이름');name.value='두 번째';name.fire('input');await flush();
   assert.equal(undoButton().disabled,false);undoButton().click();await flush();
@@ -206,7 +206,7 @@ test('170 되돌리기 and Ctrl+Z undo one unsaved step; 변경 취소 still dis
   assert.equal(inField.prevented,undefined,'Text fields keep the browser\'s own undo.');assert.equal(m.shell.drafts060.summary().dirtyCount,1);
   const outside={key:'z',ctrlKey:true,target:m.document.body,preventDefault(){this.prevented=true;}};m.window.fire('keydown',outside);await flush();
   assert.equal(outside.prevented,true);assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(undoButton().disabled,true);
-  name=field041(m.root,'덱 이름');name.value='세 번째';name.fire('input');await flush();button041(m.root.querySelector('.au-manual-save060'),'변경 취소').click();await flush();
+  name=field041(m.root,'덱 이름');name.value='세 번째';name.fire('input');await flush();button041(m.root.querySelector('.s307-save'),'변경 비교').click();button041(m.root.querySelector('.au-compare-dialog276'),'모두 취소').click();await flush();
   assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(m.writes.length,0);
 });
 
@@ -221,9 +221,9 @@ test('170 a draft conflict shows my value and the DB value before 내 수정 유
   const m=await harness(t),search=field041(m.root,'카드 검색');search.value='시험 카드 4';search.fire('input');m.root.querySelectorAll('button').find(node=>node.getAttribute('aria-label')==='시험 카드 4 카드 정보').click();await flush();
   const dialog=m.document.querySelector('.au-card-dialog'),rarity=field041(dialog,'등급');rarity.value='R';rarity.fire('change');await flush();
   m.client.remoteEdit170('card_setting','4',{rarity:'SR'});await m.store.refresh(true);await flush();
-  const conflict=m.root.querySelector('.au-manual-conflict060');assert.ok(conflict,'The draft bar lists the conflict.');
+  const link=m.root.querySelector('.s307-save-link');assert.equal(link.textContent,'DB와 다름 1개','The save bar says so.');link.click();await flush();const conflict=m.document.querySelector('.s307-conflict');assert.ok(conflict,'It opens the two versions.');
   const cells=conflict.querySelector('table').querySelectorAll('td').map(cell=>cell.textContent);assert.deepEqual(cells,['R','SR']);assert.match(conflict.textContent,/등급/);
-  button041(conflict,'내 수정 유지').click();await flush();assert.equal(m.root.querySelector('.au-manual-conflict060'),null);assert.equal(m.shell.drafts060.summary().items[0].fields.rarity,'R');assert.equal(m.writes.length,0);
+  button041(conflict,'내 수정 유지').click();await flush();assert.equal(m.document.querySelector('.s307-conflict'),null);assert.equal(link.hidden,true);assert.equal(m.shell.drafts060.summary().items[0].fields.rarity,'R');assert.equal(m.writes.length,0);
 });
 
 // 7. Saved vs. in game
@@ -302,7 +302,7 @@ test('170 a bulk edit stages drafts through the shell and one 되돌리기 rever
   named041(m.root,'이 쪽 모두 고르기').click();await flush();
   const rarity=field041(m.root,'고른 카드 등급');rarity.value='SR';rarity.fire('change');await flush();
   assert.equal(m.shell.drafts060.summary().dirtyCount,24);assert.equal(m.writes.length,0);
-  button041(m.root.querySelector('.au-manual-save060'),'되돌리기').click();await flush();assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(m.writes.length,0);
+  button041(m.root.querySelector('.s307-save'),'되돌리기').click();await flush();assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(m.writes.length,0);
 });
 
 // 11. Deck list, export and import

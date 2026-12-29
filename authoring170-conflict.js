@@ -23,7 +23,7 @@ export function conflictRows170({type=null,id=null,fields=[],mine={},db={},text=
 }
 export function renderConflictTable170(doc,rows,{caption='바뀐 내용 비교'}={}){
   const el=(tag,text,cls)=>{const node=doc.createElement(tag);if(text!=null)node.textContent=String(text);if(cls)node.className=cls;return node;};
-  const table=el('table',null,'au-conflict-table170'),head=el('tr');table.append(el('caption',caption));
+  const table=el('table',null,'au-conflict-table170'),head=el('tr');if(caption)table.append(el('caption',caption));
   for(const text of ['항목','내 수정','현재 DB'])head.append(el('th',text));table.append(head);
   for(const row of rows){
     const tr=el('tr'),name=el('th',row.label),mine=el('td',row.mine,'au-conflict-mine170'),db=el('td',row.db,'au-conflict-db170');name.setAttribute('scope','row');

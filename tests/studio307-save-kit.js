@@ -57,7 +57,7 @@ export async function studio307(t,{zones={},decks=[deck307(),deck307('deck-b',2)
   await mount(`https://example.test/index.html${search}`);
   t.after(()=>{m.shell.destroy();m.store.stop();});
   return Object.assign(m,{
-    bar:()=>m.root.querySelector('.au-manual-save060'),sheet:()=>m.document.querySelectorAll('.s307-sheet').filter(node=>node.open).at(-1)??null,form:()=>m.root.querySelector('.s307-place'),notice:()=>m.root.querySelector('.au-notice'),
+    bar:()=>m.root.querySelector('.s307-save'),link:()=>{const node=m.root.querySelector('.s307-save-link');return node.hidden?'':node.textContent;},sheet:()=>m.document.querySelectorAll('.s307-sheet').filter(node=>node.open).at(-1)??null,form:()=>m.root.querySelector('.s307-place'),notice:()=>m.root.querySelector('.au-notice'),
     param:name=>new URL(m.window.location.href).searchParams.get(name),drafts:()=>m.shell.drafts060.summary(),view:(type,id)=>m.shell.drafts060.overlay(m.store.snapshot()).entities.find(row=>row.entity_type===type&&row.entity_id===id),
     async go(section,place={}){m.shell.navigate(section,place);await flush307();},
     async press(label,root=m.root){const node=button041(root,label);assert.ok(node,'Missing button '+label);node.click();await flush307();return node;},

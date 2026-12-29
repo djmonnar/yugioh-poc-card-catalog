@@ -5,7 +5,7 @@ import {MAP_FIELDS052,parseMapRules052,parseMapPatch052,validateMapDraft052,comp
 import {createAuthoringPanels039,publicEntities039,AUTHORING_SECTIONS039} from '../authoring039-panels.js';
 import {AuthoringStore039,normalizeBootstrap039,PROJECT039,IDENTITY039} from '../authoring039-store.js';
 import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
-import {studio307,seed307,flush307,until307,bar307,status307} from './studio307-harness.js';
+import {studio307,seed307,flush307,until307,bar307,status307,link307,follow307,conflicts307,discard307} from './studio307-harness.js';
 
 const config=()=>({schema:1,battle_percent:55,event_percent:20,shop_percent:15,rest_percent:10,elite_percent:24});
 const balanced=()=>({schema:1,battle_percent:40,event_percent:25,shop_percent:20,rest_percent:15,elite_percent:30});
@@ -65,12 +65,14 @@ test('map307 edits are ordinary drafts: the save bar opens, saved values stay vi
   assert.equal(m.writes[0].changes.length,1);assert.deepEqual(m.writes[0].changes[0].fields,patch(balanced()));assert.deepEqual(stored307(m),balanced());
   assert.equal(status307(m),'저장됨');assert.equal(note307(m,'전투'),'');
 });
-test('map307 a total other than 100% is kept as a draft but stops the whole save before anything is sent',async t=>{
+test('map307 a total other than 100% stays behind as a draft while everything else is saved',async t=>{
   const m=await map307(t);m.shell.drafts060.stage('deck','preview-deck-001',{deck_name:'함께 바꾼 덱'});
   await edit(m,'전투',50);save307(m).click();await flush307();
-  assert.equal(m.writes.length,0,'the deck is not saved ahead of a map that cannot be');const notice=m.root.querySelector('.au-notice');
-  assert.match(notice.textContent,/맵 분포/);assert.match(notice.textContent,/95%.*100%/);assert.equal(m.root.querySelector('.au-toast').hidden,true,'the reason is said once');assert.equal(status307(m),'입력 확인 필요');assert.equal(m.shell.drafts060.summary().dirtyCount,2);
-  m.shell.navigate('decks');await flush307();button041(m.root.querySelector('.au-notice'),'수정할 항목 열기').click();await flush307();
+  await until307(()=>m.writes.length===1&&!m.shell.drafts060.summary().saving,'the deck is saved');await flush307();
+  assert.deepEqual(m.writes[0].changes.map(row=>row.entity_type),['deck']);assert.equal(stored307(m).battle_percent,55);assert.deepEqual(m.shell.drafts060.summary().items.map(row=>row.type),['map_rules']);
+  assert.equal(link307(m),'확인 필요 1개');assert.match(m.root.querySelector('.s307-map-total').textContent,/5% 부족95%/);assert.equal(m.root.querySelector('.au-toast').hidden,true,'the reason is said once');
+  save307(m).click();await flush307();assert.equal(m.writes.length,1,'nothing is left that can be sent');
+  m.shell.navigate('decks');await flush307();await follow307(m);
   assert.match(m.window.location.href,/section=map/);assert.equal(m.document.activeElement,field041(m.root,'전투 (%)'));
   await edit(m,'이벤트',25);assert.doesNotMatch(status307(m),/저장됨|입력 확인/);save307(m).click();await until307(()=>m.writes.length===2&&!m.shell.drafts060.summary().saving,'both changes are saved');await flush307();
   assert.equal(stored307(m).battle_percent,50);assert.equal(stored307(m).event_percent,25);assert.equal(status307(m),'저장됨');
@@ -79,7 +81,7 @@ test('map307 an unfinished number is never dropped, never shown as saved and nev
   const m=await map307(t);
   for(const typed of ['','1.5','abc','101']){
     await edit(m,'휴식',typed);assert.doesNotMatch(status307(m),/저장됨/,typed);assert.equal(note307(m,'휴식'),'0~100 사이의 정수');
-    save307(m).click();await flush307();assert.equal(m.writes.length,0);assert.match(m.root.querySelector('.au-notice').textContent,/0~100 사이의 정수/);assert.equal(value307(m,'휴식'),typed);
+    save307(m).click();await flush307();assert.equal(m.writes.length,0);assert.equal(link307(m),'확인 필요 1개');assert.equal(note307(m,'휴식'),'0~100 사이의 정수');assert.equal(value307(m,'휴식'),typed);
   }
   await edit(m,'휴식','１０');assert.equal(status307(m),'저장됨','a full-width 10 is the saved 10');
 });
@@ -88,7 +90,7 @@ test('map307 drafts survive navigation, unrelated answers and a reload, and undo
   m.client.remoteEdit170('deck','preview-deck-003',{deck_name:'다른 창에서 바꾼 덱'});await m.store.refresh();await flush307();assert.equal(value307(m,'전투'),'40');
   await m.reload();assert.equal(value307(m,'전투'),'40');assert.match(status307(m),/저장 전 변경 1개/);assert.equal(m.writes.length,0);
   await edit(m,'상점',30);button041(bar307(m),'되돌리기').click();await flush307();assert.equal(value307(m,'상점'),'15');assert.equal(value307(m,'전투'),'40');
-  button041(bar307(m),'변경 취소').click();await flush307();assert.equal(value307(m,'전투'),'55');assert.equal(status307(m),'저장됨');assert.equal(m.writes.length,0);
+  await discard307(m);assert.equal(value307(m,'전투'),'55');assert.equal(status307(m),'저장됨');assert.equal(m.writes.length,0);
 });
 test('map307 a closed tab offers its map draft for restoring',async t=>{
   const first=await map307(t);await edit(first,'전투',40);first.backup.markClosed();
@@ -106,9 +108,9 @@ test('map052 mobile composition owns its input through ACK and unfinished text i
 });
 test('map307 the same share changed elsewhere needs an explicit choice before either value wins',async t=>{
   const m=await map307(t);await setBalanced(m);m.client.remoteEdit170('map_rules','main',{battle_percent:50,event_percent:25});await m.store.refresh();await flush307();
-  assert.equal(value307(m,'전투'),'40');assert.equal(save307(m).disabled,true);assert.match(bar307(m).textContent,/맵 분포.*전투/);assert.match(bar307(m).textContent,/40%/);assert.match(bar307(m).textContent,/50%/);
+  assert.equal(value307(m,'전투'),'40');assert.equal(save307(m).disabled,true);assert.equal(link307(m),'DB와 다름 1개');const sheet=await conflicts307(m);assert.match(sheet.textContent,/맵 분포.*전투/);assert.match(sheet.textContent,/40%/);assert.match(sheet.textContent,/50%/);
   save307(m).click();await flush307();assert.equal(m.writes.length,0);
-  button041(bar307(m),'DB 내용 사용').click();await flush307();assert.equal(value307(m,'전투'),'50');assert.equal(value307(m,'이벤트'),'25');assert.equal(value307(m,'상점'),'20','the other edits stay');assert.equal(m.writes.length,0);
+  button041(sheet,'DB 내용 사용').click();await flush307();assert.equal(sheet.open,false,'decided');assert.equal(value307(m,'전투'),'50');assert.equal(value307(m,'이벤트'),'25');assert.equal(value307(m,'상점'),'20','the other edits stay');assert.equal(m.writes.length,0);
 });
 test('map307 a number typed while the save is on its way stays a draft after the answer',async t=>{
   const m=await map307(t);let release;const rpc=m.client.rpc;m.client.rpc=async(name,args)=>{if(name==='poc_apply_intent039')await new Promise(resolve=>release=resolve);return rpc(name,args);};

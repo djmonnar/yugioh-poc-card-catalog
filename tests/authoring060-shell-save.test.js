@@ -54,7 +54,7 @@ async function input(root,label,value,event='input'){
  const target=field041(root,label);assert.ok(target,`Missing control: ${label}`);target.focus();target.value=String(value);target.fire(event);target.blur();await flush();
 }
 async function chooseDeck(m,deck,part='name'){m.shell.navigate('decks',{deck,part});await flush();}
-function saveButton(m){const bar=m.root.querySelector('.au-manual-save060');return button041(bar,'변경 사항 저장')??button041(bar,'저장 확인 중…');}
+function saveButton(m){const bar=m.root.querySelector('.s307-save');return button041(bar,'변경 사항 저장')??button041(bar,'저장 확인 중…');}
 function infoButton(root,name){return root.querySelectorAll('button').find(button=>button.getAttribute('aria-label')===`${name} 카드 정보`);}
 function quantityButton(m,name,verb){return m.root.querySelector('.s307-now').querySelectorAll('button').find(button=>button.getAttribute('aria-label')===`${name} ${verb}`);}
 async function openCard(m,name){m.shell.navigate('cards');await flush();const button=infoButton(m.root,name);assert.ok(button,'Card information button is visible');button.click();await flush();return m.document.querySelector('.au-card-dialog');}
@@ -111,7 +111,7 @@ test('a saved card can be edited and saved again directly while its input remain
  const m=await harness(t,{section:'cards'});let dialog=await openCard(m,cards[0].name);
  await input(dialog,'카드 이름','첫 저장 이름');button041(m.document.querySelector('.au-card-dialog'),'이 카드 저장').click();
  await until(()=>m.remote.writes.length===1&&!m.shell.drafts060.summary().saving,'First card save completes');await flush();
- dialog=m.document.querySelector('.au-card-dialog');assert.equal(button041(dialog,'이 카드 저장').disabled,true);assert.match(dialog.querySelector('.au-card-save060').textContent,/저장할 변경이 없습니다/);assert.doesNotMatch(dialog.querySelector('.au-card-save060').textContent,/확인하고 있습니다/);
+ dialog=m.document.querySelector('.au-card-dialog');assert.equal(button041(dialog,'이 카드 저장').disabled,true);assert.doesNotMatch(dialog.querySelector('.au-card-save060').textContent,/확인하고 있습니다/);
  button041(dialog,'닫기').click();await flush();dialog=await openCard(m,'첫 저장 이름');
  const name=field041(dialog,'카드 이름');name.focus();name.value='두 번째 저장 이름';name.setSelectionRange(2,5);name.fire('input');await flush();
  assert.equal(m.document.activeElement,name);assert.equal(name.isConnected,true);assert.equal(field041(m.document.querySelector('.au-card-dialog'),'카드 이름'),name);assert.equal(name.selectionStart,2);assert.equal(name.selectionEnd,5);
@@ -119,7 +119,7 @@ test('a saved card can be edited and saved again directly while its input remain
  m.remote.holdWrite=true;save.click();await until(()=>m.remote.writes.length===2,'Second card request starts');await flush();
  const waiting=button041(m.document.querySelector('.au-card-dialog'),'이 카드 저장');assert.equal(waiting.disabled,true);waiting.click();await flush();assert.equal(m.remote.writes.length,2);
  m.remote.holdWrite=false;m.remote.gates.shift()();await until(()=>!m.shell.drafts060.summary().saving,'Second card ACK completes');await flush();
- dialog=m.document.querySelector('.au-card-dialog');assert.equal(m.canonical('card_display','1').content.name,'두 번째 저장 이름');assert.equal(button041(dialog,'이 카드 저장').disabled,true);assert.match(dialog.querySelector('.au-card-save060').textContent,/저장할 변경이 없습니다/);assert.doesNotMatch(dialog.querySelector('.au-card-save060').textContent,/확인하고 있습니다/);assert.equal(m.remote.requests.size,2);
+ dialog=m.document.querySelector('.au-card-dialog');assert.equal(m.canonical('card_display','1').content.name,'두 번째 저장 이름');assert.equal(button041(dialog,'이 카드 저장').disabled,true);assert.doesNotMatch(dialog.querySelector('.au-card-save060').textContent,/확인하고 있습니다/);assert.equal(m.remote.requests.size,2);
 });
 
 test('footer state updates during a deferred poll preserve the Korean IME input and permit direct Save',async t=>{

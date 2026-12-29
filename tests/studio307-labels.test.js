@@ -4,7 +4,7 @@ import {TYPE_LABELS307,OPERATION_LABELS307,ROLE_LABELS307,fieldKnown307,fieldLab
 import {validateAuthoringChange066} from '../authoring066-validation.js';
 import {describeDbHistoryRow171,savedChanges307} from '../authoring170-history.js';
 import {stateText307} from '../studio307-values.js';
-import {studio307,seed307,flush307,bar307} from './studio307-harness.js';
+import {studio307,seed307,flush307,bar307,follow307,link307} from './studio307-harness.js';
 import {button041,field041} from './authoring041-test-dom.js';
 
 // Numbers the live DB gained after the capability fixture was frozen (relic lp_thrift203, event hot_spring193).
@@ -91,8 +91,8 @@ test('the save bar, the comparison and a refused save name the edited fields in 
   button041(bar307(m),'변경 비교').click();await flush307();
   const text=bar307(m).textContent;for(const word of ['가격','등급','일반 제한','스피드 제한','UR 확률'])assert.match(text,new RegExp(word));
   assertKorean(bar307(m),keys,'comparison');
-  button041(bar307(m),'닫기').click();button041(bar307(m),'변경 사항 저장').click();await flush307();await flush307();
-  const notice=m.root.querySelector('.au-notice');assert.match(notice.textContent,/UR 확률/);assertKorean(notice,keys,'refused save');
+  button041(bar307(m),'닫기').click();assert.match(link307(m),/^확인 필요 \d개$/);await follow307(m);
+  const form=m.root.querySelector('.s307-form');assert.match(form.querySelector('.s307-issue').textContent,/합계는 100이어야/);assertKorean(form,keys,'wrong field');
 });
 
 test('the change log names items and fields, for every field of every item type',async()=>{

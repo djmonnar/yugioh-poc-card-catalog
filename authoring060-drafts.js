@@ -25,13 +25,13 @@ function copyField(target,key,source){if(own(source,key))target[key]=clone(sourc
 export const draftKey060=(type,id)=>JSON.stringify([type,id]);
 
 export class AuthoringDrafts060 {
-  constructor({onSave,onSaveBatch=null,onChange=()=>{},storage=null,allowedKinds=['deck'],saveRank=()=>0,storagePrefix='poc-authoring060-drafts',maxItems=500,maxBytes=2000000}={}){
+  constructor({onSave,onSaveBatch=null,onChange=()=>{},onConfirmed=null,storage=null,allowedKinds=['deck'],saveRank=()=>0,storagePrefix='poc-authoring060-drafts',maxItems=500,maxBytes=2000000}={}){
     need(typeof onSave==='function','초안을 저장할 연결이 필요합니다.');need(typeof onChange==='function','초안 변경 연결을 확인해 주세요.');
     need(onSaveBatch===null||typeof onSaveBatch==='function','함께 저장할 연결을 확인해 주세요.');
     this.allowedKinds=new Set(allowedKinds);need(this.allowedKinds.size>0&&[...this.allowedKinds].every(kindValid),'초안 종류를 확인해 주세요.');
     this.saveRank=saveRank;need(typeof storagePrefix==='string'&&/^[A-Za-z0-9:_.-]{1,100}$/.test(storagePrefix),'초안 보관 키를 확인해 주세요.');
     need(Number.isSafeInteger(maxItems)&&maxItems>0&&maxItems<=1000&&Number.isSafeInteger(maxBytes)&&maxBytes>=1024&&maxBytes<=8000000,'초안 보관 한도를 확인해 주세요.');
-    Object.assign(this,{onSave,onSaveBatch,onChange,storage,storagePrefix,maxItems,maxBytes});this.owner=null;this.state=null;this.banks=new Map();
+    Object.assign(this,{onSave,onSaveBatch,onChange,onConfirmed,storage,storagePrefix,maxItems,maxBytes});this.owner=null;this.state=null;this.banks=new Map();
   }
   key(type,id){return draftKey060(type,id);}
   storageKey(owner=this.owner){return owner?`${this.storagePrefix}:${encodeURIComponent(owner)}`:null;}
@@ -83,8 +83,10 @@ export class AuthoringDrafts060 {
     if(record.operation==='patch'&&!row)return '이 항목이 DB에서 삭제되었습니다. 초안은 유지되며 자동으로 다시 만들지 않습니다.';
     return null;
   }
-  _finish(owner,record,submitted,row=null,{persist=true}={}){
+  _finish(owner,record,submitted,row=null,{persist=true,revision=null,wrote=true}={}){
     const bank=this._bank(owner),key=this.key(record.type,record.id);if(!bank||bank.records.get(key)!==record||record.submitted!==submitted)return;
+    // (307) What this save replaced is known only here; the DB log keeps new values alone.
+    if(wrote)this.onConfirmed?.({owner,type:record.type,id:record.id,operation:submitted.operation,fields:submitted.fields,before:submitted.baseContent,row,revision:revision??row?.version??null});
     const oldBase=clone(record.baseContent);if(row&&validNumber(row.version)&&object(row.content)){const latest=bank.latest.get(key);if(!latest||row.version>=latest.version)bank.latest.set(key,clone(row));}
     const current=this._row(bank,record),basis=current?.content??row?.content??{...record.baseContent,...submitted.fields};record.baseContent=clone(basis);record.baseVersion=current?.version??row?.version??record.baseVersion;
     // A scoped save can leave siblings in the same array dirty. Carry forward
@@ -193,7 +195,7 @@ export class AuthoringDrafts060 {
     need(result?.kind==='unified039-write-ack'||result?.kind==='already-current'&&result.alreadyCurrent===true,'저장 결과를 확인하지 못했습니다. 기존 요청을 먼저 확인해 주세요.');
     if(result?.kind==='already-current')need(result.entityType===record.type&&result.entityId===record.id,'저장 확인 항목이 초안과 다릅니다. 기존 요청을 먼저 확인해 주세요.');
     const row=result?.alreadyCurrent===true?result.entity:(result?.entities??[]).find(item=>item.entity_type===record.type&&item.entity_id===record.id&&!item.deleted);
-    this._finish(owner,record,submitted,row??null);bank.error=null;this._emit(owner);return result;
+    this._finish(owner,record,submitted,row??null,{revision:result.applied_revision??null,wrote:result.alreadyCurrent!==true});bank.error=null;this._emit(owner);return result;
   }
   saveAll({keys=null}={}){
     const bank=this._bank();need(bank,'편집 계정으로 로그인해 주세요.');if(bank.task)return bank.task.promise;
@@ -274,7 +276,7 @@ export class AuthoringDrafts060 {
         need(ack?.kind==='unified039-write-ack'||ack?.kind==='already-current-batch'&&ack.alreadyCurrent===true&&ack.batch068===true,'함께 저장한 결과를 확인하지 못했습니다. 기존 요청을 먼저 확인해 주세요.');
         const rows=prepared.map(({record})=>(ack.entities??[]).find(row=>row.entity_type===record.type&&row.entity_id===record.id&&!row.deleted));
         need(rows.every(row=>row&&validNumber(row.version)&&object(row.content)),'함께 저장한 모든 항목의 결과를 확인하지 못했습니다. 기존 요청을 먼저 확인해 주세요.');
-        prepared.forEach(({record,submitted},index)=>this._finish(owner,record,submitted,rows[index],{persist:false}));bank.error=null;this._persist(owner);this._emit(owner);
+        prepared.forEach(({record,submitted},index)=>this._finish(owner,record,submitted,rows[index],{persist:false,revision:ack.applied_revision??null,wrote:ack.alreadyCurrent!==true}));bank.error=null;this._persist(owner);this._emit(owner);
         return ack.kind==='already-current-batch'?{success:true,atomic068:true,saved:0,alreadyCurrent:alreadyCurrent+prepared.length}:{success:true,atomic068:true,saved:prepared.length,alreadyCurrent};
       }).catch(error=>{
         const uncertain=prepared.filter(({key,record,submitted})=>bank.records.get(key)===record&&record.submitted===submitted);

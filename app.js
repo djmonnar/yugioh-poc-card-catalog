@@ -34,7 +34,7 @@ async function start(){
     const draftBackup170=createDraftBackup170({session,local:storage});
     window.addEventListener('pagehide',()=>draftBackup170.markClosed());window.setInterval(()=>draftBackup170.heartbeat(),20000);
     const history170=createHistorySource170({storage});
-    mountAuthoringShell039({root,store,uploadAsset,manualSave:true,draftStorage:draftBackup170.storage,draftBackup170,history170,preview170:preview});await store.start();
+    mountAuthoringShell039({root,store,uploadAsset,manualSave:true,draftStorage:draftBackup170.storage,draftBackup170,savedStorage307:storage,history170,preview170:preview});await store.start();
   }catch(error){
     if(root.querySelector('.au-app'))return;
     const box=document.createElement('section');box.className='au-loading';const title=document.createElement('h1');title.textContent='원정 제작소';const message=document.createElement('p');message.textContent=error.message||'DB 연결을 확인해 주세요.';const retry=document.createElement('button');retry.type='button';retry.textContent='다시 연결';retry.onclick=()=>window.location.reload();box.append(title,message,retry);root.replaceChildren(box);

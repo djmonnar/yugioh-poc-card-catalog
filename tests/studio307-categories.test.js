@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
 import {categoryWrite307,saveRank307,withCategories307} from '../studio307-categories.js';
-import {studio307,seed307,flush307,until307,bar307} from './studio307-harness.js';
+import {studio307,seed307,flush307,until307,bar307,conflicts307} from './studio307-harness.js';
 import {Document041,fixture041,button041,field041,named041} from './authoring041-test-dom.js';
 
 const SUPPORT='category-group-support',RACE='category-group-race',OLD='category-group-old',wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -121,7 +121,7 @@ test('307 a group changed elsewhere meanwhile is a conflict to decide, not somet
   const m=await screen(t);named041(await openGroup(m,'종족'),'전사 빼기').click();await flush307();sheet(m).close();
   const now=m.store.snapshot(),live=now.entities.find(item=>item.entity_id===RACE);await m.client.rpc('poc_apply_intent039',{p_intent:{schema:1,request_id:'other-tab',expected_project_revision:now.bootstrap.project_revision,changes:[{entity_type:'category_group',entity_id:RACE,expected_entity_version:live.version,operation:'patch',fields:{categories:['드래곤']}}]}});
   await m.store.refresh(true);await flush307();const item=m.shell.drafts060.summary().items[0];assert.deepEqual(item.conflicts.map(field=>field.field??field),['categories']);assert.deepEqual(drafts(m)[`category_group:${RACE}`].categories,['드래곤','마법사'],'The local choice stays until it is decided.');assert.equal(button041(bar307(m),'변경 사항 저장').disabled,true);
-  button041(bar307(m),'DB 내용 사용').click();await flush307();assert.deepEqual(drafts(m),{});assert.deepEqual(chips(group(m,RACE).querySelector('.s307-cat-chips')?group(m,RACE):await expand(m,RACE)),['드래곤']);
+  button041(await conflicts307(m),'DB 내용 사용').click();await flush307();assert.deepEqual(drafts(m),{});assert.deepEqual(chips(group(m,RACE).querySelector('.s307-cat-chips')?group(m,RACE):await expand(m,RACE)),['드래곤']);
 });
 
 test('307 a refused write returns to the drafts; an unanswered one is asked again with the same request',async t=>{

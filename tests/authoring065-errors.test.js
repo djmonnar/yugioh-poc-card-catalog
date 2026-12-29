@@ -52,7 +52,7 @@ async function reject(m,fields={name:''},error={message:'unified039_validation',
  m.store.queue.push(queued);m.store.phase='pending';m.store.error=null;m.store.persist();m.store.emit();m.remote.rejectOnce=error;await m.store.drain();await flush();assert.equal(m.store.phase,'invalid');return {done};
 }
 async function input(m,label,value){const control=field041(m.root,label);assert.ok(control,`Missing ${label}`);control.focus();control.value=String(value);control.fire('input');control.blur();await flush();}
-const footer=m=>m.root.querySelector('.au-manual-save060');
+const footer=m=>m.root.querySelector('.s307-save');
 const save=m=>button041(footer(m),'변경 사항 저장');
 const addTrait=(m,at=0)=>addTrait307({root:m.root,sheet:()=>m.document.querySelectorAll('.s307-sheet').filter(node=>node.open).at(-1)},'lp_bonus',m.root,at);
 
