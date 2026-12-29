@@ -1,4 +1,4 @@
-// 덱: one list and one workspace. Everything about a deck is in its workspace: 카드, 배치, 시작 덱, 이름과 제한.
+// 덱: one list and one workspace. Everything about a deck is in its workspace: 카드, 편성, 시작 덱, 이름과 제한.
 import {copiedDeckName} from './ai-deck-core.js?v=20261115-deck-copy';
 import {deckChecker041,deckManagementTitle041,deckReadiness041,withReason307} from './authoring041-decks.js?v=20261028-043';
 import {deckExport170,deckFileName170,deckImport170,gameStatus170} from './authoring170-decks.js';
@@ -7,7 +7,7 @@ import {traitLines203} from './authoring203-trait-summary.js';
 import {deckLineups307,fold307,lineups307} from './studio307-lineup.js';
 import {icon307,withIcon307} from './studio307-ui.js';
 const n307=value=>value.toLocaleString('ko-KR'),total=rows=>(rows??[]).reduce((n,row)=>n+row.count,0);
-export const DECK_PARTS307=Object.freeze([['cards','카드'],['place','배치'],['starter','시작 덱'],['name','이름과 제한']]);
+export const DECK_PARTS307=Object.freeze([['cards','카드'],['place','편성'],['starter','시작 덱'],['name','이름과 제한']]);
 const EMPTY_LOADOUT=Object.freeze({lp:4000,gold:0,traits:[],relic_ids:[]});
 
 // What tells decks of one name apart: who uses them, and when that is not enough a card only one of them has.
@@ -83,7 +83,7 @@ export function createDecks307(kit){
     }
     const rows=sorted().map(deck=>listRow(deck,check));
     list.render(host,{key:'decks',label:'덱',rows,search:{label:'덱 검색',placeholder:'덱이나 캐릭터 이름'},tools,open,star:{has:id=>pref.favorites.has(id),toggle:id=>pref.toggle(id)},
-      scopes:[{key:'',label:'전체'},{key:'star',label:'즐겨찾기',test:row=>pref.favorites.has(row.id)},{key:'recent',label:'최근',test:row=>recent.includes(row.id),sort:(a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)},{key:'starter',label:'시작 덱',test:row=>Boolean(row.starter)},{key:'unused',label:'미배치',test:row=>!row.used&&!row.starter},{key:'issue',label:'확인 필요',test:row=>Boolean(row.warn)}],
+      scopes:[{key:'',label:'전체'},{key:'star',label:'즐겨찾기',test:row=>pref.favorites.has(row.id)},{key:'recent',label:'최근',test:row=>recent.includes(row.id),sort:(a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id)},{key:'starter',label:'시작 덱',test:row=>Boolean(row.starter)},{key:'unused',label:'편성 없음',test:row=>!row.used&&!row.starter},{key:'issue',label:'확인 필요',test:row=>Boolean(row.warn)}],
       pick:kit.canEdit()?{label:'덱 고르기',max:32,actions:[{label:'편성에 넣기',run:ids=>{kit.addLineups(ids);return false;}},{label:'삭제',run:ids=>{openDeletion(ids);return false;}}]}:null,empty:'아직 덱이 없습니다. 새 덱을 만들어 카드를 넣어 보세요.'});
   }
   function openStarterAdd(){
@@ -214,7 +214,7 @@ export function createDecks307(kit){
     input.onchange=async()=>{try{await switchStarter(id,input.checked);}catch(error){input.checked=!input.checked;onError(error);}};wrap.append(el('span','시작 덱으로 쓰기'),input);host.append(wrap);
     if(!ready.ready){
       const why=el('div',null,'s307-why');for(const issue of ready.issues)why.append(el('p',issue.message,'s307-warn'));if(entry)why.append(el('p','고칠 때까지 게임은 이전 시작 덱을 씁니다.','au-hint'));
-      if(!ready.limitsEnabled&&kit.canEdit())why.append(button('카드 제한 켜기',()=>kit.write('deck',id,{banlist_enabled:true})));host.append(why);
+      if(!ready.limitsEnabled&&kit.canEdit())why.append(button(entry?'카드 제한 켜기':'카드 제한을 켜고 시작 덱으로 쓰기',async()=>{await kit.write('deck',id,{banlist_enabled:true});if(!entry&&!full&&deckReadiness041(deckNow(id),kit.cards()).ready)await switchStarter(id,true);}));host.append(why);
     }else if(!entry&&full)host.append(el('p',`시작 덱은 ${kit.starterMax()}개까지 등록할 수 있습니다.`,'s307-warn'));
     if(!entry)return;
     const starterId=entry.starter_id,read=()=>starterList()?.content.entries?.find(row=>row.starter_id===starterId),save=change=>{const list=starterList(),mine=read();if(!mine)throw Error('시작 덱 목록이 바뀌었습니다. 다시 선택해 주세요.');return kit.write('starter_list',list.entity_id,{entries:list.content.entries.map(row=>row.starter_id===starterId?change(row):row)});};
@@ -244,8 +244,8 @@ export function createDecks307(kit){
     const id=deck.entity_id,value=deck.content;
     host.append(field('덱 이름',value.deck_name,{type:'string',maxLength:100,description:'게임에 보이는 이름입니다.'},deck_name=>{const now=deckNow(id).content,follow=Boolean(now.management_title?.trim())&&now.management_title.trim()===(now.deck_name??'').trim()?{management_title:deck_name.trim()}:{};return kit.write('deck',id,{deck_name,name:deck_name,...follow});},`deck:${id}.deck_name`),
       field('관리용 제목',value.management_title,{type:'string',maxLength:100,description:'제작소에서만 보입니다. 비우면 덱 이름을 씁니다.'},text=>kit.write('deck',id,{management_title:text.trim()}),`deck:${id}.management_title`));
-    const limit=field('카드 제한 적용',value.banlist_enabled,{type:'boolean'},banlist_enabled=>kit.write('deck',id,{banlist_enabled}),`deck:${id}.banlist_enabled`);limit.classList.add('s307-switch');host.append(limit,el('p','덱을 만들 때 금지와 제한 매수를 검사합니다. 시작 덱은 켜야 합니다. 상대에게 적용할지는 배치에서 정합니다.','au-hint'));
-    const game=gameStatus170(deck,{state:kit.state(),usages:book().users.has(id)||book().starters.has(id)?[1]:[]});if(game)host.append(el('p',game.detail,`s307-game s307-game-${game.kind}`));
+    const limit=field('카드 제한 적용',value.banlist_enabled,{type:'boolean'},banlist_enabled=>kit.write('deck',id,{banlist_enabled}),`deck:${id}.banlist_enabled`);limit.classList.add('s307-switch');host.append(limit,el('p','덱을 만들 때 금지와 제한 매수를 검사합니다. 시작 덱은 켜야 합니다. 상대에게 적용할지는 편성에서 정합니다.','au-hint'));
+    const game=gameStatus170(deck,{state:kit.state(),usages:book().users.has(id)||book().starters.has(id)?[1]:[]});if(game&&game.kind!=='live')host.append(el('p',game.detail,`s307-game s307-game-${game.kind}`));
     if(twins.length){const box=el('section',null,'s307-block');box.append(el('h3','카드가 같은 덱'));for(const twin of twins)box.append(button(label(twin.entity_id),()=>kit.onNavigate('decks',{deck:twin.entity_id}),'s307-quiet'));host.append(box);}
   }
 

@@ -35,7 +35,7 @@ test('one category in two groups has synchronized checkboxes but only one select
  choose(m.root,'덱-백룡',true,1);
  assert.equal(boxes(m.root,'덱-백룡').every(box=>box.checked),true);assert.deepEqual(m.writes.at(-1),['덱-백룡']);
  assert.equal(selectedChips(m.root).length,1);assert.match(m.root.querySelector('.au-category-selected-heading054').textContent,/1개/);
- const summaries=m.root.querySelectorAll('summary');assert.equal(summaries.filter(node=>node.textContent.includes('1개 선택')).length,2);
+ const summaries=m.root.querySelectorAll('summary');assert.equal(summaries.filter(node=>/1 \/ \d+/.test(node.textContent)).length,2);
  choose(m.root,'덱-백룡',false,0);assert.equal(boxes(m.root,'덱-백룡').some(box=>box.checked),false);assert.deepEqual(m.writes.at(-1),[]);assert.equal(selectedChips(m.root).length,0);
 });
 

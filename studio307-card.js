@@ -52,7 +52,8 @@ export function createCardWindow307(kit){
     box.append(description);
     if(official){const link=el('a','공식 카드 텍스트','au-official-card-text212');link.setAttribute('href',official);link.setAttribute('target','_blank');link.setAttribute('rel','noopener noreferrer');links.append(link);}
     if(kit.canEdit()){
-      const edit=el('details',null,'s307-fold');edit.append(el('summary','이름과 설명 고치기'));fold(edit,`card-text307:${card.source_id}`);
+      const edit=el('details',null,'s307-fold'),open=el('summary','이름과 설명 고치기');edit.append(open);fold(edit,`card-text307:${card.source_id}`);
+      open.addEventListener('click',()=>{if(!edit.open)doc.defaultView?.requestAnimationFrame?.(()=>box.scrollIntoView?.({block:'start'}));});
       for(const [name,label,wire,spec,own] of DISPLAY_FIELDS307)edit.append(field(label,card[own],spec,value=>kit.patch('card_display',card,{[wire]:value}),`card.${card.source_id}.${name}`));
       edit.append(el('p','설명을 바꾸어도 실제 효과 처리는 바뀌지 않습니다.','au-hint'));links.append(edit);
     }

@@ -283,7 +283,7 @@ export function mountAuthoringShell039({root,store,uploadAsset=null,manualSave=f
     content.setAttribute('aria-busy','false');
     // Public snapshots omit private deck rows. Keep a direct link intact across login.
     if(route.section==='decks'&&!state.canEdit&&!entities039(state).some(row=>row.entity_type==='deck'&&!row.deleted)){
-      content.replaceChildren(el('h1','덱'),el('p',state.user?'덱을 보려면 편집 권한이 있는 계정으로 로그인해 주세요.':'로그인하면 기존 덱과 연결된 캐릭터, 특성, 배치를 확인할 수 있습니다.','au-empty'));
+      content.replaceChildren(el('h1','덱'),el('p',state.user?'덱을 보려면 편집 권한이 있는 계정으로 로그인해 주세요.':'로그인하면 기존 덱과 연결된 캐릭터, 특성, 편성을 확인할 수 있습니다.','au-empty'));
       return;
     }
     if(!state.canEdit){notice.hidden=false;notice.append(el('p','저장된 자료를 보고 있습니다. 편집하려면 로그인해 주세요.'));}

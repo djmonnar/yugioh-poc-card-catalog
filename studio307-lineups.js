@@ -127,7 +127,7 @@ export function createLineups307(kit){
     }});return false;
   }
 
-  // The 배치 part of the deck screen.
+  // The 편성 part of the deck screen.
   function inDeck(host,deck){
     const mine=deckLineups307(all(),deck).sort(byName),id=`deck-lineup:${deck.entity_id}`,open=lineupOf307(mine,memory.get(id))??(mine.length===1?mine[0]:null);
     const add=kit.canEdit()?withIcon307(doc,button('',()=>openAdd({decks:[deck.entity_id]}),mine.length?'s307-quiet':'au-primary'),'plus','편성 추가'):null;

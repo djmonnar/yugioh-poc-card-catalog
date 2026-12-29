@@ -446,7 +446,8 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     title(host,'이전 자료');
     const kind=key=>key?.includes('starter')?'이전 시작 덱':key?.includes('character')?'이전 캐릭터 자료':key?.includes('review')?'이전 카드 검토':key?.includes('content')?'이전 원정 콘텐츠':'이전 덱과 편집본';
     const rows=state.recoveries??entities039(state).filter(e=>e.entity_type==='recovery_archive').map(e=>({id:e.entity_id,name:kind(e.content.source_key),status:`${Math.ceil((e.content.bytes??0)/1024).toLocaleString('ko-KR')}KB`,download:onRecoveryRead?()=>onRecoveryRead(e.entity_id):null}));
-    for(const item of rows){const row=el('section',null,'au-panel');row.append(el('h2',item.name??'이전 편집본'),el('p',item.status??'보관됨'));if(item.download)row.append(button('원문 내려받기',item.download));host.append(row);}
+    if(!rows.length)host.append(el('p','보관된 이전 자료가 없습니다.','au-empty'));
+    for(const item of rows){const row=el('section',null,'s307-archive');row.append(el('h2',item.name??'이전 편집본'),el('small',item.status??'보관됨'));if(item.download)row.append(button('원문 내려받기',item.download,'s307-quiet'));host.append(row);}
   }
   // Every section and the module that draws it. A screen that can change in place returns how.
   function drawSection307(section,host,state){

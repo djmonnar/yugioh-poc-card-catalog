@@ -62,15 +62,15 @@ export function createItems307(kit){
   function characterPage(host,row,head){
     const value=row.content,id=row.entity_id,schema=kit.schema(row);
     if(value.portrait){const img=el('img',null,'s307-detail-face');img.src=portraitUrl081(value.portrait);img.alt=value.name??'';img.onerror=()=>img.remove();head.children[0].after?.(img);if(!img.parentNode)head.append(img);}
-    pairs(host,row,['name'],schema);
+    pairs(host,row,['name'],schema);const face=el('div',null,'s307-face-tools');host.append(face);
     if(kit.upload&&kit.canEdit()){
       const file=el('input'),pick=button('그림 바꾸기',()=>file.click?.(),'s307-quiet');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true;file.setAttribute('aria-label','캐릭터 이미지 업로드');
-      file.onchange=async()=>{const chosen=file.files?.[0];if(!chosen)return;pick.disabled=true;try{const portrait=await kit.upload(chosen);await put(row,{portrait});}catch(error){kit.onError(error);}finally{file.value='';pick.disabled=!kit.canEdit();}};host.append(pick,file);
+      file.onchange=async()=>{const chosen=file.files?.[0];if(!chosen)return;pick.disabled=true;try{const portrait=await kit.upload(chosen);await put(row,{portrait});}catch(error){kit.onError(error);}finally{file.value='';pick.disabled=!kit.canEdit();}};face.append(pick,file);
     }
+    const path=input(row,'portrait',{schema});if(path){const more=el('details',null,'s307-fold');more.append(el('summary','그림 경로'),path);kit.bindFold(more,`character:${id}.path`);face.append(more);}
     traits.character(host,{value,latest:()=>live('character',id)?.content,change:fields=>put(row,fields),key:`character:${id}`,impact:profile=>kit.impact(id,profile)});
     const mine=kit.lineups().filter(item=>item.characterId===id);
     if(mine.length){const box=el('section',null,'s307-block'),head=el('h3','이 캐릭터의 편성 ');head.append(el('small',`${mine.length}개`));box.append(head);list.render(box,{key:`character-lineups:${id}`,label:`${value.name} 편성`,rows:mine.map(item=>({...kit.lineupRow(item),title:kit.deckLabel(item.deckId),sub:null,face:null})),open:entry=>kit.onNavigate('chapters',{entry})});host.append(box);}
-    const more=el('details',null,'s307-fold');more.append(el('summary','그림 경로'));kit.bindFold(more,`character:${id}.path`);const path=input(row,'portrait',{schema});if(path){more.append(path);host.append(more);}
   }
   function contentPage(host,row){
     const schema=kit.schema(row),texts=row.entity_type==='event'?['title','name','description','effect']:['name','description'];

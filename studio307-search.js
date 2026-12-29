@@ -52,7 +52,8 @@ export function createSearch307({document:doc=globalThis.document,getEntities,ge
   const run=fn=>{dialog?.close();try{Promise.resolve(fn()).catch(onError);}catch(error){onError(error);}};
   function option(row,kind){
     const b=el('button',null,'s307-hit'),words=el('span',null,'s307-hit-words');b.type='button';b.dataset.kind=kind;b.dataset.id=String(row.id);
-    if(row.image){const img=el('img',null,row.round?'s307-hit-face':'s307-hit-card');img.src=row.image;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();b.append(img);}else b.append(el('i',null,'s307-hit-blank'));
+    const blank=()=>el('i',null,row.round?'s307-hit-blank s307-hit-face':'s307-hit-blank');
+    if(row.image){const img=el('img',null,row.round?'s307-hit-face':'s307-hit-card');img.src=row.image;img.alt='';img.loading='lazy';img.onerror=()=>img.replaceWith(blank());b.append(img);}else b.append(blank());
     words.append(el('b',row.name));if(row.note)words.append(el('small',row.note));b.append(words);if(row.side)b.append(el('em',row.side));
     b.onclick=()=>run(()=>onOpen(kind,row.id,row));return b;
   }

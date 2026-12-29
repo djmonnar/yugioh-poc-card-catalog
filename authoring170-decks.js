@@ -63,7 +63,7 @@ export function gameStatus170(entity,{state,usages=[]}={}){
   }
   if((entity.issues??[]).length||entity.state==='saved_needs_review')reasons.push('DB 확인 필요');
   if(reasons.length)return {kind:'stale',label:'게임 미반영',detail:`DB에는 저장됐지만 게임은 마지막 정상 버전을 계속 씁니다. ${reasons.join(', ')}`};
-  if(entity.entity_type==='deck'&&!usages.length)return {kind:'unused',label:'게임에서 사용 안 함',detail:'배치나 시작 덱에 넣으면 게임에 나옵니다.'};
+  if(entity.entity_type==='deck'&&!usages.length)return {kind:'unused',label:'게임에서 사용 안 함',detail:'편성이나 시작 덱에 넣으면 게임에 나옵니다.'};
   const built=state?.bootstrap?.game?.authoring_revision;
   if(Number.isSafeInteger(built)&&Number.isSafeInteger(entity.version)&&entity.version>built)return {kind:'waiting',label:'게임 반영 확인 중',detail:'저장 내용이 게임 자료에 반영되는지 확인하고 있습니다.'};
   return {kind:'live',label:'게임 반영됨',detail:'게임이 이 저장 내용을 사용합니다.'};

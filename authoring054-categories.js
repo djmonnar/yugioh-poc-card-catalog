@@ -75,7 +75,7 @@ export function createCategoryPicker054({document:doc=globalThis.document,catego
     for(const row of selectedRows){const remove=el('button',`${row.name} ×`);remove.type='button';remove.setAttribute('aria-label',`${row.name} 선택 해제`);remove.onclick=()=>{toggle(row,false);const target=search.isConnected!==false?search:[...doc.querySelectorAll('[data-edit-key]')].find(node=>node.dataset.editKey===search.dataset.editKey);target?.focus({preventScroll:true});};selectedList.append(remove);}
     selectedList.hidden=selectedRows.length===0;
     for(const row of controls){row.input.checked=checked(row.item);}
-    for(const group of groups){const summary=[...groupsRoot.querySelectorAll('summary')].find(node=>node.dataset.group===group.key);if(summary){const count=group.items.filter(checked).length;summary.querySelector('small').textContent=count?`${count}개 선택 · ${group.items.length}개`:`${group.items.length}개`;}}
+    for(const group of groups){const summary=[...groupsRoot.querySelectorAll('summary')].find(node=>node.dataset.group===group.key);if(summary){const count=group.items.filter(checked).length;summary.querySelector('small').textContent=count?`${count} / ${group.items.length}`:`${group.items.length}`;}}
   }
   function renderGroups(){
     groupsRoot.replaceChildren();controls=[];const query=key054(search.value),positionQuery=positionSearchKey212(query);let matches=0;

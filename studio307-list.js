@@ -46,7 +46,9 @@ export function createList307({document:doc,el,button,memory,bind=()=>{}}){
     }
     function matches({scope=state.scope}={}){
       const query=fold(state.query),active=scopes.find(row=>row.key===scope),fits=row=>(!active?.test||active.test(row)||state.held.has(row.id))&&(!query||(row.search??fold(row.title)).includes(query))&&choices.every(choice=>!state.choices[choice.key]||choice.test(row,state.choices[choice.key]));
-      const rows=spec.rows.filter(fits);return active?.sort?[...rows].sort(active.sort):rows;
+      const rows=spec.rows.filter(fits);if(active?.sort)return [...rows].sort(active.sort);if(!query)return rows;
+      // The row that carries the typed name itself comes before rows that only mention it.
+      const near=row=>{const name=fold(row.title);return name===query?0:name.startsWith(query)?1:name.includes(query)?2:3;},order=new Map(rows.map(row=>[row,near(row)]));return [...rows].sort((a,b)=>order.get(a)-order.get(b));
     }
     function item(row){
       const li=el('li',null,'s307-item'),open=button('',()=>{if(state.picking){toggle(row.id,!state.picked.has(row.id));return;}return spec.open(row.id);},'s307-item-open'),art=el('span',null,'s307-item-art'),words=el('span',null,'s307-item-words'),name=el('strong',row.title);
