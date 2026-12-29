@@ -77,7 +77,8 @@ test('restriction labels appear on catalog cards, owned cards and card details',
   const owned=ui.root.querySelector('.au-deck-owned');assert.ok(owned.textContent.includes('스피드 제한 2'));assert.ok(owned.textContent.includes('제한'));
   const search=field041(ui.root,'카드 검색');input(search,String(card.code));
   const tile=ui.root.querySelectorAll('.au-card-tile').find(row=>row.textContent.includes(card.name_ko));assert.ok(tile?.textContent.includes('스피드 제한 2'));
-  ui.panels.openCard(card);const dialog=ui.doc.querySelector('dialog');assert.ok(dialog.textContent.includes('스피드 제한 2'));assert.ok(dialog.textContent.includes('제한'));
+  ui.panels.openCard(card);const dialog=ui.doc.querySelectorAll('dialog').find(node=>node.classList.contains('au-card-dialog')),chosen=label=>field041(dialog,label).selectedOptions[0].textContent;assert.match(chosen('일반 제한'),/^1장/);assert.match(chosen('스피드 제한'),/^2장/);
+  const guest={...state,canEdit:false};ui.panels.render('decks',ui.root,guest,{force:true});ui.panels.openCard(card);assert.ok(dialog.querySelector('.au-limit-badges').textContent.includes('스피드 제한 2'),'A viewer reads the same limits as labels.');
 });
 
 test('new deck is visible above the closed tool menu and opens a separate empty draft',async()=>{

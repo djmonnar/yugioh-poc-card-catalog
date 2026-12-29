@@ -55,7 +55,7 @@ test('card dialog lists every deck holding the card with deck-list names and ope
   assert.ok(expected.length>0);
   const ui=mount(state);ui.panels.render('cards',ui.root,state);ui.panels.openCard(card);
   const dialog=ui.doc.querySelector('dialog'),section=dialog.querySelector('.au-card-decks172'),links=dialog.querySelectorAll('.au-card-deck-link172');
-  assert.ok(section.textContent.includes(`들어 있는 덱 · ${expected.length}개`));
+  assert.ok(section.textContent.startsWith(`들어 있는 덱 ${expected.length}개`));
   assert.equal(links.length,Math.min(12,expected.length));
   const expectedIds=new Set(expected.map(row=>row.id));for(const link of links)assert.ok(expectedIds.has(link.dataset.deckId),link.dataset.deckId);
   assert.equal(new Set(links.map(link=>link.dataset.deckId)).size,links.length);

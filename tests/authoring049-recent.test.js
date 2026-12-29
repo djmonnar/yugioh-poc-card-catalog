@@ -104,19 +104,21 @@ function categoryState049({tags=['category-owned','내 카드군','긴 카테고
   const state=state049();state.canEdit=!readOnly;state.entities.push({entity_type:'category',entity_id:'category-owned',version:1,content:{name:'내 카드군'},state:'saved',issues:[]},{entity_type:'card_annotation',entity_id:'2494',version:1,content:{tags,links:[]},state:'saved',issues:[]});return state;
 }
 const categoryNames049=node=>node.querySelectorAll('li').map(n=>n.textContent);
+const chosenNames307=body=>body.querySelector('.au-category-selected054').querySelectorAll('button').map(n=>n.textContent.replace(/ ×$/,''));
 
 test('card tiles place current user categories immediately below the image and resolve both name and entity ID',t=>{
   const m=mounted(t,{state:categoryState049()});button041(m.root,'최근 추가').click();const tile=tiles(m)[0],labels=tile.querySelector('.au-card-categories');
   assert.equal(tile.children[0].className,'au-card-art');assert.equal(tile.children[1],labels);assert.equal(labels.getAttribute('aria-label'),'카테고리');assert.deepEqual(categoryNames049(labels),['내 카드군','긴 카테고리 이름도 모두 표시합니다']);assert.equal(labels.querySelectorAll('button').length,0);assert.equal(m.writes.length,0);
 });
 
-test('card details show the same categories below the art/header before restrictions and description',t=>{
-  const m=mounted(t,{state:categoryState049()});button041(m.root,'최근 추가').click();tiles(m)[0].querySelector('.au-card-art').click();const body=m.document.body.querySelector('.au-card-detail'),labels=body.querySelector('.au-card-categories');
-  assert.equal(body.children[0].textContent,'닫기');assert.equal(body.children[1].className,'au-card-heading');assert.equal(body.children[2],labels);assert.deepEqual(categoryNames049(labels),['내 카드군','긴 카테고리 이름도 모두 표시합니다']);assert.ok(body.children.indexOf(labels)<body.children.indexOf(body.querySelector('.au-card-description')));assert.ok(body.querySelectorAll('legend').some(n=>n.textContent==='카테고리'),'Existing category editing fieldset remains present.');assert.equal(m.writes.length,0);
+test('card details name the same categories once, among the edit fields and before the description',t=>{
+  const m=mounted(t,{state:categoryState049()});button041(m.root,'최근 추가').click();tiles(m)[0].querySelector('.au-card-art').click();const body=m.document.body.querySelector('.au-card-detail'),editor=body.querySelector('.s307-card-tags');
+  assert.equal(body.children[1].className,'au-card-heading');assert.deepEqual(chosenNames307(body).sort(),['긴 카테고리 이름도 모두 표시합니다','내 카드군']);assert.equal(Boolean(body.querySelector('.au-card-categories')),false,'The names stand once, as the chips of the editor.');
+  const order=['s307-card-values','s307-card-tags','s307-card-text','s307-card-related','au-card-decks172'].map(name=>body.children.findIndex(node=>node.classList.contains(name)));assert.ok(order.every(index=>index>1));assert.deepEqual(order,[...order].sort((a,b)=>a-b));assert.equal(editor.querySelector('legend').textContent,'카테고리');assert.equal(m.writes.length,0);
 });
 
 test('category-free cards do not acquire an invented default label in tiles or details',t=>{
-  const m=mounted(t,{state:categoryState049({tags:[]})});button041(m.root,'최근 추가').click();const tile=tiles(m)[0];assert.equal(tile.querySelector('.au-card-categories'),null);tile.querySelector('.au-card-art').click();assert.equal(m.document.body.querySelector('.au-card-detail').querySelector('.au-card-categories'),null);assert.equal(m.writes.length,0);
+  const m=mounted(t,{state:categoryState049({tags:[]})});button041(m.root,'최근 추가').click();const tile=tiles(m)[0];assert.equal(tile.querySelector('.au-card-categories'),null);tile.querySelector('.au-card-art').click();assert.deepEqual(chosenNames307(m.document.body.querySelector('.au-card-detail')),[]);assert.equal(m.writes.length,0);
 });
 
 test('read-only catalog viewers get the same plain category labels without an editing popup',t=>{
@@ -125,7 +127,7 @@ test('read-only catalog viewers get the same plain category labels without an ed
 
 test('updated category names are resolved from the new DB state in both an open detail and its tile',t=>{
   const m=mounted(t,{state:categoryState049({tags:['category-owned']})});button041(m.root,'최근 추가').click();tiles(m)[0].querySelector('.au-card-art').click();const next=structuredClone(m.state);next.entities.find(e=>e.entity_type==='category'&&e.entity_id==='category-owned').content.name='바뀐 카드군 이름';m.panels.render('cards',m.root,next,{force:true});
-  assert.deepEqual(categoryNames049(tiles(m)[0].querySelector('.au-card-categories')),['바뀐 카드군 이름']);assert.deepEqual(categoryNames049(m.document.body.querySelector('.au-card-detail').querySelector('.au-card-categories')),['바뀐 카드군 이름']);assert.equal(m.writes.length,0);
+  assert.deepEqual(categoryNames049(tiles(m)[0].querySelector('.au-card-categories')),['바뀐 카드군 이름']);assert.deepEqual(chosenNames307(m.document.body.querySelector('.au-card-detail')),['바뀐 카드군 이름']);assert.equal(m.writes.length,0);
 });
 
 test('custom category text remains text and cannot create markup below the card art',t=>{
