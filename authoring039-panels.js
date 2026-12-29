@@ -252,7 +252,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     return box;
   }
   function picture(card,{full=false}={}){const img=el('img'),thumb=full?null:thumbnailUrl170(card.image);let fallback=Boolean(thumb);img.src=thumb??card.image;img.alt=card.name_ko??'';img.loading='lazy';img.decoding='async';img.width=160;img.height=232;img.onerror=()=>{if(fallback){fallback=false;img.src=card.image;return;}img.classList.add('au-image-missing');if(card.source_id!=null)missingImages170.add(card.source_id);};return img;}
-  function title(host,name,description){host.append(el('h1',name));if(description)host.append(el('p',description,'au-lead'));}
+  function title(host,name){host.append(el('h1',name));}
   function categoryGroups055(){const rows=entities039(currentState).filter(row=>row.entity_type==='category_group');return rows.length||currentState.bootstrap?.category_groups055?.schema===1?rows:undefined;}
   function categoryGroupOrder056(){return entities039(currentState).find(row=>row.entity_type==='category_group_order'&&row.entity_id==='main');}
   function categoryEntities212(){

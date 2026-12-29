@@ -8,9 +8,9 @@
 }
 :is(.au-app,.au-card-dialog) summary{display:list-item;align-content:center}
 /* A closed fold is its own button: the whole box is the target, not a line inside a padded box. */
-.au-app :is(.au-trait-editor,.au-deck-settings,.au-category-group054):not([open]){padding-block:0}
+
 .au-app .au-brand{align-content:center}
-.au-app .au-category-option054>input{margin-block:auto}
+
 /* iOS zooms the page into any field under 16px. */
 @media(max-width:900px){:is(.au-app,.au-card-dialog,.au-login) :is(input,select,textarea){font-size:16px!important}}
 
@@ -58,13 +58,6 @@
 .au-deck-delete-info153 .au-deck-delete-current307{color:var(--au-cyan)}
 
 /* 변경 이력: one saved revision, item by item */
-.s307-saved{margin:12px 0 0;padding-left:14px;border-left:2px solid var(--au-line)}
-.s307-saved h4{margin:14px 0 6px;font-size:14px;color:var(--au-text)}
-.s307-saved h4>small{margin-left:8px;font-size:13px;font-weight:400;color:var(--au-muted)}
-.s307-saved h4:first-child{margin-top:0}
-.s307-saved dl{display:grid;grid-template-columns:fit-content(130px) minmax(0,1fr);gap:4px 16px;margin:0;font-size:14px;line-height:1.6}
-.s307-saved dt{color:var(--au-muted)}
-.s307-saved dd{margin:0;overflow-wrap:anywhere}
 
 /* ---- 이동: 머리글, 아래 탭, 옆 메뉴 ---- */
 /* Gold means "you are here" and "this is the button". Everything else steps back. */
@@ -134,7 +127,7 @@
  .au-app .s307-tabs:not([hidden]){display:flex;gap:4px;padding:0 10px;border-bottom:1px solid #1d3648;overflow-x:auto;scrollbar-width:none}
  .au-app .s307-tabs>button{flex:none;min-height:var(--s307-touch);padding:0 12px;border:0;border-radius:0;background:none;color:var(--au-muted);font-size:16px;white-space:nowrap}
  .au-app .s307-tabs>button.active{color:var(--au-text);font-weight:700;box-shadow:inset 0 -3px 0 var(--au-gold)}
- .au-app .au-navigation.s307-nav,.au-app:is(.au-is-editing,.au-editing,:has(input:not([type=checkbox]):focus,textarea:focus)) .s307-nav{position:fixed;inset:auto 0 0;top:auto;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;height:auto;padding:0 4px env(safe-area-inset-bottom);background:#081a29;border:0;border-top:1px solid #1d3648;overflow:visible}
+ .au-app .au-navigation.s307-nav,.au-app:is(.au-editing,:has(input:not([type=checkbox]):focus,textarea:focus)) .s307-nav{position:fixed;inset:auto 0 0;top:auto;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;height:auto;padding:0 4px env(safe-area-inset-bottom);background:#081a29;border:0;border-top:1px solid #1d3648;overflow:visible}
  .au-app .s307-nav-group{min-width:0}
  .au-app .s307-nav-group[data-group=record],.au-app .s307-nav .s307-nav-subs{display:none}
  .au-app .s307-nav .s307-nav-main{flex-direction:column;justify-content:center;gap:3px;min-height:var(--s307-bar);padding:0;border-radius:0;font-size:12px;white-space:nowrap}
