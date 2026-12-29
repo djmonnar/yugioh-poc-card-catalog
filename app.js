@@ -28,7 +28,7 @@ async function start(){
     }
     const store=new AuthoringStore039({client,storage,cacheScope});
     const loadingMessage=root.querySelector('.au-loading p');if(loadingMessage)loadingMessage.textContent='저장된 카드와 편집 자료를 불러오고 있습니다…';
-    const uploadAsset=async image=>{if(!store.snapshot().canEdit)throw Error('편집 계정으로 로그인해 주세요.');if(!image||image.size>3*1024*1024||!['image/png','image/jpeg','image/webp'].includes(image.type))throw Error('PNG·JPEG·WebP, 3MB 이하 이미지를 골라 주세요.');const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[image.type],path=`portraits/${crypto.randomUUID()}.${ext}`,bucket=client.storage.from('poc-story-assets'),reply=await bucket.upload(path,image,{contentType:image.type,upsert:false});if(reply.error)throw reply.error;return bucket.getPublicUrl(path).data.publicUrl;};
+    const uploadAsset=async image=>{if(!store.canEdit083())throw Error('편집 계정으로 로그인해 주세요.');if(!image||image.size>3*1024*1024||!['image/png','image/jpeg','image/webp'].includes(image.type))throw Error('PNG·JPEG·WebP, 3MB 이하 이미지를 골라 주세요.');const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[image.type],path=`portraits/${crypto.randomUUID()}.${ext}`,bucket=client.storage.from('poc-story-assets'),reply=await bucket.upload(path,image,{contentType:image.type,upsert:false});if(reply.error)throw reply.error;return bucket.getPublicUrl(path).data.publicUrl;};
     let session=null;try{session=window.sessionStorage;}catch{/* Unsaved edits remain in memory when session storage is unavailable. */}
     // Live drafts stay per tab (sessionStorage); a per-tab copy in localStorage lets a closed tab offer a restore.
     const draftBackup170=createDraftBackup170({session,local:storage});

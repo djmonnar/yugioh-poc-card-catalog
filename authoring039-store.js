@@ -6,6 +6,7 @@ import {completeEventText066,validateAuthoringChange066} from './authoring066-va
 import {gameIdentityAccepts302} from './authoring302-identity.js?v=synchro-warrior302-a3613b5b414f';
 import {createAuthoringCache256,readAuthoringCache256} from './authoring256-cache.js';
 import {decodeAuthoringParts256,encodeAuthoringParts256,knownAuthoringParts256,mergeAuthoringParts256,sha256256 as digest} from './authoring256-sync.js';
+import {freezeDeep307} from './authoring307-frozen.js';
 import {batchChanges068,batchFields068,batchWriteState068,restoreBatch068,enqueueBatch068,drainBatch068,getRejectedBatch068 as readRejectedBatch068,releaseRejectedBatch068 as releaseBatch068,resolveBatchConflict068} from './authoring068-batch.js?v=20261102-068';
 export const PROJECT039 = 'ygoclassic-expedition';
 export const IDENTITY039 = Object.freeze({base_catalog_sha256:'b73dd51c78aeab8c9beebf936b46e4cac16040e70df3a7980dec38c40db21e09',catalog035_sha256:'b5f1e9749cec0c1497c5fdcbfb2dc9c64895dcd859f083ec0ec4014580f05308',native_manifest_sha256:'4674de031c9e3044c86b90fcd402d9533d9353347802f268863746bf3bd7e4d7'});
@@ -26,13 +27,8 @@ const HASH = /^[a-f0-9]{64}$/;
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const KINDS = new Set(['card_display','card_setting','card_annotation','card_limit','category','category_group','category_group_order','character','deck','chapter_role','starter_list','relic','event','shop_rules','map_rules','meta_pack','meta_score','recovery_archive']);
 const clone = value => structuredClone(value);
-function freezeView039(value) {
-  if(value!==null&&typeof value==='object'&&!Object.isFrozen(value)){
-    Object.freeze(value);
-    for(const child of Object.values(value))freezeView039(child);
-  }
-  return value;
-}
+// A new outer object or list over the same contents.
+const shell307 = value => Array.isArray(value)?[...value]:object(value)?{...value}:value;
 const equal = (a,b) => {
   if(a===b)return true;
   if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((value,i)=>equal(value,b[i]));
@@ -133,12 +129,12 @@ export async function normalizeBootstrap039(raw,crypto=globalThis.crypto) {
   for (const row of rows) { validEntity(row); const k=key(row.entity_type,row.entity_id); need(!seen.has(k),'DB에 중복된 제작 항목이 있어.'); seen.add(k); }
   // Detach the incoming wire data once. Cloning raw, then authoring, then rows
   // used to traverse the entire editable graph three times on every refresh.
-  const source={...raw};
+  // (307) The game envelope is kept out of that copy: it carries the 4 MB
+  // payload text, which is immutable and used to be copied twice here.
+  const {game:_wire,...source}=raw,{payload_json,...envelope}=env;
   if(raw.authoring||categoryGroups055.length||categoryGroupOrder056.length)source.authoring={...raw.authoring,entities:rows};
-  const normalized={...clone(source),mapRules052,gamePayload:payload};
-  normalized.gameEnvelope=normalized.game;
-  normalized.game={...clone(env),...payload};
-  return normalized;
+  return {...clone(source),mapRules052,gamePayload:payload,
+    gameEnvelope:{...clone(envelope),payload_json},game:{...clone(envelope),payload_json,...payload}};
 }
 
 const BATCH068={HASH,UUID,PROJECT039,clone,equal,key,integer,object,need,safe,validEntity,categoryGroupRows055,categoryGroupOrderRows056,validateAuthoringChange066,rejectionReason065,validationInfo065};
@@ -204,7 +200,10 @@ export class AuthoringStore039 {
     const readOnly={game,gameEnvelope,gamePayload,game_payload,catalog};
     const stored=this.viewGame039;
     if(!stored||Object.keys(readOnly).some(key=>readOnly[key]!==stored.source[key]))
-      this.viewGame039={source:readOnly,copy:freezeView039(clone(readOnly))};
+      // (307) Only normalizeBootstrap039 creates these values and nothing
+      // changes what is inside them. Share the contents and freeze them where
+      // they are, instead of copying the whole catalog and both payload texts.
+      this.viewGame039={source:readOnly,copy:freezeDeep307(Object.fromEntries(Object.entries(readOnly).map(([name,value])=>[name,shell307(value)])))};
     if(!immutableRows)return {...clone(editable),...this.viewGame039.copy};
     const source=this.bootstrap;
     // ACKs replace rows and advance the revision in place. An unchanged
@@ -212,20 +211,25 @@ export class AuthoringStore039 {
     const prior=this.renderView276,{authoring,...metadata}=editable;
     if(prior?.source===source&&prior.game===this.viewGame039&&prior.revision===source.project_revision&&prior.permissions===source.permissions&&
        prior.map===source.mapRules052&&prior.mapWire===source.map_rules052&&prior.authoring===authoring)return prior.view;
-    const view={...clone(metadata),...this.viewGame039.copy};
+    const {authoring044,...small}=metadata,view={...clone(small),...this.viewGame039.copy};
+    // (307) Row contents were detached from the wire when the response or ACK
+    // arrived, and a later change replaces the whole row. So the view shares
+    // the contents and freezes them in place: an in-place edit throws instead
+    // of leaking into the screen. Permissions, map rules and other small
+    // fields can change in place and stay copied.
+    if(authoring044!==undefined)view.authoring044=shell307(authoring044);
     if(authoring){
       const {entities,...fields}=authoring;
-      // Validated rows are never mutated by an ACK. Keep a detached frozen
-      // copy for each row and share it until that row is replaced.
+      // Keep one frozen row object until that row is replaced.
       const cache=this.rowCopies276??=new WeakMap();
       view.authoring={...clone(fields),entities:(entities??[]).map(row=>{
         let copy=cache.get(row);
-        if(!copy){copy=freezeView039(clone(row));cache.set(row,copy);}
+        if(!copy){copy=freezeDeep307({...row});cache.set(row,copy);}
         return copy;
       })};
     }else if(Object.hasOwn(source,'authoring'))view.authoring=authoring;
     this.renderView276={source,game:this.viewGame039,revision:source.project_revision,permissions:source.permissions,map:source.mapRules052,
-      mapWire:source.map_rules052,authoring,view:freezeView039(view)};
+      mapWire:source.map_rules052,authoring,view:freezeDeep307(view)};
     return view;
   }
   snapshot({readOnlyGame=false,readOnlyEntities=false}={}) {
@@ -243,7 +247,7 @@ export class AuthoringStore039 {
     const head=this.queue[0],primary=head?batchChanges068(head)[0]:null,batchState=batchWriteState068(head),writeFields=batchFields068(head),writeState=head?{entityType:primary.type,entityId:primary.id,operation:primary.operation,fields:writeFields,phase:this.phase,rejected:head.rejected===true,uncertain:this.phase==='error'&&Boolean(head.body),...batchState,...(head.rejected?{validation:{...validationInfo065(head.rejectionReason,writeFields),...batchState}}:{}),...(this.phase==='conflict'&&this.conflictInfo?{conflict:clone(this.conflictInfo)}:{})}:null;
     // Rendering and validation share a detached immutable game projection. The
     // regular snapshot stays fully detached for consumers that edit a copy.
-    if(readOnlyEntities)freezeView039(entities);
+    if(readOnlyEntities)freezeDeep307(entities);
     return {bootstrap,entities,gamePayload:bootstrap?.gamePayload??null,phase:this.phase,status,error:this.error,writeState,user:this.user?{id:this.user.id,email:this.user.email}:null,canEdit:this.canEdit083(),pending:this.queue.length,
       sync083:{checking:!!this.refreshTask&&this.refreshTask.generation===this.generation,checkedAt:this.checkedAt083,savedAt:this.savedAt083,readError:this.readError083}};
   }

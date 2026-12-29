@@ -34,6 +34,7 @@ import {deckDeletionChanges153,deckDeletionPlan174,deckDeletionSteps174,openDeck
 import {cardDeckUsages172,cardDeckCountText172,deckHref172} from './authoring172-card-decks.js';import {cardRelations198,cardHref198} from './authoring198-card-relations.js';import {CATALOG_PARAMS170,CATALOG_FLAGS170,pageNumber170,thumbnailUrl170,createCardProblems170,cardFlagsMatch170,bulkCardPatches170,selectRange170} from './authoring170-catalog.js';
 import {deckMatches170,deckExport170,deckFileName170,deckImport170,gameStatus170} from './authoring170-decks.js';
 import {renderHistoryPanel170} from './authoring170-history.js';
+import {freezeDeep307} from './authoring307-frozen.js';
 
 export const AUTHORING_SECTIONS039=[['cards','카드 도감'],['decks','덱 만들기'],['chapters','장별 적 편성'],['map','맵 분포'],['starters','시작 덱'],['characters','캐릭터'],['relics','유물'],['events','이벤트'],['shop','상점'],['packs','카드팩'],['balance','점수·보상'],['recovery','이전 자료'],['history','변경 이력']];
 const clone=structuredClone,own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),text=v=>String(v??'');
@@ -41,15 +42,25 @@ const RACES039=['전사족','마법사족','천사족','악마족','언데드족
 const ATTR039={1:'땅',2:'물',4:'화염',8:'바람',16:'빛',32:'어둠',64:'신'};
 const PARAM_LABELS039={amount:'수량',atk:'공격력 증가',atk_cost:'공격력 감소',battles:'필요 전투 수',charges:'사용 횟수',choices:'선택 카드 수',count:'수량',damage:'데미지',damage_limit:'데미지 기준',def:'수비력 증가',discount_percent:'할인율 (%)',draw:'드로우 수',elite_wins:'엘리트 승리 수',enemy_lp:'상대 LP',extra_choices:'추가 선택지',floors:'적용 층 수',free_refreshes:'무료 새로고침 수',gold:'골드',heal:'회복량',heal_bonus:'추가 회복량',heal_per_monster:'몬스터당 회복량',level:'레벨',levels:'레벨 증가',lp:'LP',material_copies:'소재별 카드 수',max_heal:'최대 회복량',max_level:'최대 레벨',max_lp:'최대 LP',max_lp_cost:'최대 LP 비용',multiplier:'배율',n_gold:'N 유물 비용',opening_draw:'시작 드로우',opening_penalty:'시작 페널티',purchases:'필요 구매 횟수',r_gold:'R 유물 비용',remove_count:'제거할 카드 수',rerolls_per_reward:'보상 재선택 횟수',reward_count:'보상 수',skip_gold:'건너뛰기 골드',spell_limit:'마법 카드 제한',sr_gold:'SR 유물 비용',threshold:'발동 기준',tributes:'릴리스 수',ur_percent:'UR 확률 (%)',uses_per_battle:'전투당 사용 횟수',waivers_per_chapter:'장마다 면제 횟수'};
 const names={name:'이름',name_english:'영문 이름',description:'설명',description_ko:'설명',effect:'선택 결과 설명',enabled:'사용',shopEnabled:'상점 판매',weight:'등장 가중치',price:'가격',rarity:'등급',rewardRarity:'보상 등급',amount:'수량',count:'수량',uses:'사용 횟수',heal:'회복량',gold:'골드',damage:'데미지',attack:'공격력',defense:'수비력',lp_bonus:'추가 LP',fields:'선택 가능한 필드',params:'효과 수치',floorScore:'층 통과 점수',battleScore:'일반 전투 점수',eliteScore:'엘리트 점수',bossScore:'보스 점수',chapterClearScore:'장 완료 점수',completionScore:'완주 점수',scorePerPoint:'포인트당 점수',packPrice:'팩 가격',packCards:'팩당 카드 수',urWeight:'UR 확률 가중치',srWeight:'SR 확률 가중치',rWeight:'R 확률 가중치',nWeight:'N 확률 가중치',ownershipMode:'카드 보유 방식',unlockedTypeCopies:'해금 카드 수량',title:'제목',stock:'상점 판매',draw_enabled:'전투 보상',portrait:'캐릭터 이미지',skills:'특성',skill_profiles:'특성 묶음',profile_id:'특성 이름',display_note:'표시 메모'};
+const SEARCH_DELAY307=120;
 export const entityKey039=(type,id)=>`${type}:${id}`;
 Object.assign(names,{deck_name:'덱 이름',management_title:'관리용 제목',profile_id:'연출 캐릭터',opening_draw_bonus:'시작 패 추가 장수',regular_card_count:'일반 카드 진열 수',relic_count:'유물 진열 수',reroll_base:'첫 새로고침 골드',reroll_step:'새로고침마다 추가 골드',fusion_pair_enabled:'융합 몬스터·소재 진열',ritual_pair_enabled:'의식 몬스터·의식 마법 진열',fixed_source_ids:'항상 진열할 카드',sourceIds:'수록 카드'});
 export function entities039(state){let rows=state.entities??state.bootstrap?.authoring?.entities??[];if(rows instanceof Map)rows=[...rows.values()];if(Array.isArray(rows)&&rows.length){if(state.canEdit===false&&rows.every(row=>['category_group','category_group_order'].includes(row.entity_type)))return [...publicEntities039(state),...rows];return rows;}if(state.canEdit===false)return publicEntities039(state);return [];}
 export function compositionMode044(state){return state.bootstrap?.capabilities?.deck_compositions044===true||state.bootstrap?.authoring044?.schema===1||state.authoring044?.schema===1||(state.entities??state.bootstrap?.authoring?.entities??[]).some?.(row=>row.entity_type==='chapter_role'&&row.content?.entries?.some(entry=>entry.encounter));}
+// (307) A guest's rows are derived from the loaded response. The store shares one frozen view of a response until the
+// next one arrives, so derive the rows once per view; every tile, list and dialog asks for them. States that are not
+// frozen (fixtures and tools may still edit them) are derived afresh each time.
+const guestRows307=new WeakMap();
 export function publicEntities039(state){
+  const boot=state.bootstrap;
+  if(!boot||!Object.isFrozen(boot)||state.gamePayload!=null&&state.gamePayload!==boot.gamePayload||state.authoring044&&!boot.authoring044)return derivePublicEntities039(state);
+  let rows=guestRows307.get(boot);if(!rows)guestRows307.set(boot,rows=freezeDeep307(derivePublicEntities039(state)));return rows;
+}
+function derivePublicEntities039(state){
   const game=state.gamePayload??state.bootstrap?.gamePayload??state.bootstrap?.game??{},rows=[],catalog=state.bootstrap?.catalog?.cards??game.catalog?.cards??game.catalog??[],bySource=new Map((Array.isArray(catalog)?catalog:[]).map(c=>[sourceId039(c),c]));
   const add=(entity_type,entity_id,content)=>rows.push({entity_type,entity_id,version:0,content,state:'saved',issues:[]});
   const refs=list=>{const counts=new Map();for(const id of list??[])counts.set(id,(counts.get(id)||0)+1);return [...counts].flatMap(([source_id,count])=>bySource.has(source_id)?[{source_id,identity_key:bySource.get(source_id).identity_key,count}]:[]);};
-  const graph=state.bootstrap?.authoring044??state.authoring044;if(graph?.schema===1){for(const row of [...(graph.decks??[]),...(graph.chapter_roles??[]),...(graph.starter_list?[graph.starter_list]:[])])if(row&&!row.deleted&&row.content)rows.push({...clone(row),version:0,state:'saved',issues:[]});}else{
+  const graph=state.bootstrap?.authoring044??state.authoring044;if(graph?.schema===1){for(const row of [...(graph.decks??[]),...(graph.chapter_roles??[]),...(graph.starter_list?[graph.starter_list]:[])])if(row&&!row.deleted&&row.content)rows.push({...(Object.isFrozen(row)&&Object.isFrozen(row.content)?row:clone(row)),version:0,state:'saved',issues:[]});}else{
   for(const d of game.opponents?.opponents??[])add('deck',d.id,{name:d.name,deck_name:d.deckName,profile_id:d.profileId,art_key:d.artKey,banlist_enabled:d.banlistEnabled,main:refs(d.main),extra:refs(d.extra),lp_bonus:d.lpBonus,opening_draw_bonus:d.openingDrawBonus,skills:d.skills??[]});
   for(const chapter of game.opponents?.chapters??[])for(const role of ['battle','elite','boss'])if(chapter[role])add('chapter_role',`${chapter.chapter}:${role}`,{chapter:chapter.chapter,role,lp_bonus:chapter[role].lpBonus,entries:chapter[role].entries.map(r=>({deck_id:r.opponentId,weight:r.weight}))});
   const starters=[];for(const s of game.starters?.starters??[]){const id=`public-starter-${s.id}`;add('deck',id,{name:s.name,deck_name:s.name,profile_id:'yugi',art_key:'',banlist_enabled:true,main:refs(s.main),extra:refs(s.extra),lp_bonus:0,opening_draw_bonus:0,skills:[]});starters.push({starter_id:s.id,name:s.name,deck_id:id});}if(starters.length)add('starter_list','main',{entries:starters});}
@@ -251,9 +262,17 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     if(!categoryStates054.has(key))categoryStates054.set(key,{});
     return createCategoryPicker054({document:doc,categories:categoryRows054(),groups:categoryGroups055(),groupOrder:categoryGroupOrder056()?.content.group_ids,selected:values,onChange,onError,memory:categoryStates054.get(key),editKey:key,mode,bindControl:control=>editing041.bind(control)});
   }
+  // (307) One lookup per rendered state for all tiles; the first row wins, as in the list order.
+  let categoriesFor307=null,categoryLookup307=null;
+  function knownCategories307(){
+    if(categoriesFor307===currentState)return categoryLookup307;
+    const names=new Set(),ids=new Map();
+    for(const {entity_type,entity_id,content} of entities039(currentState)){if(entity_type!=='category')continue;names.add(content.name);for(const id of [entity_id,content.id])if(!ids.has(id))ids.set(id,content.name);}
+    categoriesFor307=currentState;return categoryLookup307={names,ids};
+  }
   function cardCategoryLabels049(card){
-    const known=entities039(currentState).filter(e=>e.entity_type==='category').map(e=>({...e.content,entityId:e.entity_id})),labels=[];
-    for(const tag of card.tags??[]){if(typeof tag!=='string'||!tag.trim())continue;const category=known.find(c=>c.name===tag)??known.find(c=>c.entityId===tag||c.id===tag),name=category?.name??tag;if(typeof name==='string'&&name.trim()&&!labels.includes(name))labels.push(name);}
+    const known=knownCategories307(),labels=[];
+    for(const tag of card.tags??[]){if(typeof tag!=='string'||!tag.trim())continue;const name=(known.names.has(tag)?tag:known.ids.get(tag))??tag;if(typeof name==='string'&&name.trim()&&!labels.includes(name))labels.push(name);}
     if(!labels.length)return null;const list=el('ul',null,'au-card-categories');list.setAttribute('aria-label','카테고리');for(const name of labels)list.append(el('li',name));return list;
   }
   function latestState068(){return getLatestState068?.()??currentState;}
@@ -790,7 +809,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     const orderField=el('label',null,'au-catalog-order'),order=el('select');orderField.append(el('span','정렬'),order);order.setAttribute('aria-label','카드 정렬');for(const [value,label] of CARD_SORTS091){const option=el('option',label);option.value=value;order.append(option);}order.value=displaySort();order.onchange=()=>{state.sort=order.value;state.page=1;display();};browse.append(orderField);host.append(browse);
     const themeField=el('section',null,'au-addition-themes067'),themeLabel=el('h2','추가 카드 분류'),themeButtons=el('div');themeButtons.setAttribute('role','group');themeButtons.setAttribute('aria-label','추가 카드 분류');themeField.append(themeLabel,themeButtons);host.append(themeField);
     const toolbar=el('div',null,'au-catalog-tools au-catalog-toolbar'),searchRow=el('div',null,'au-catalog-search'),search=el('input');search.type='search';search.placeholder='이름·효과·조건 검색 (예: 전사족 빛속성)';search.setAttribute('aria-label','카드 검색');search.value=state.query;search.dataset.editKey=`${key}.search`;
-    const clear=button('검색 지우기',()=>{search.value='';state.query='';state.page=1;display();search.focus({preventScroll:true});},'au-search-clear');clear.hidden=!state.query;searchRow.append(search,clear);toolbar.append(searchRow);
+    let searchTimer307=null;const clear=button('검색 지우기',()=>{search.value='';state.query='';state.page=1;display();search.focus({preventScroll:true});},'au-search-clear');clear.hidden=!state.query;searchRow.append(search,clear);toolbar.append(searchRow);
     const flagRow170=el('div',null,'au-flags170'),flagInputs170=new Map();flagRow170.setAttribute('role','group');flagRow170.setAttribute('aria-label','목록 조건');
     for(const [flag,label,hint] of CATALOG_FLAGS170){const wrap=el('label',null,'au-flag170'),input=el('input');input.type='checkbox';input.setAttribute('aria-label',label);input.dataset.editKey=`${key}.flag170.${flag}`;wrap.title=hint;input.onchange=()=>{const set=new Set(filterValues091(state.flags170));if(input.checked)set.add(flag);else{set.delete(flag);if(flag==='recent'){recentCards170.delete(state.recent170??'latest');state.recent170=null;}}state.flags170=[...set];state.page=1;display();};wrap.append(input,el('span',label));flagRow170.append(wrap);flagInputs170.set(flag,input);}
     toolbar.append(flagRow170);
@@ -798,8 +817,11 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     flagRow170.hidden=Boolean(deck);
     // Refresh only the results, preserving the input node and its live IME session.
     // Android may keep a Korean word composing until space, Enter or blur.
-    const updateSearch=()=>{if(state.query===search.value)return;state.query=search.value;state.page=1;display();};
-    search.oninput=updateSearch;search.oncompositionend=updateSearch;search.onsearch=updateSearch;search.onchange=updateSearch;
+    // (307) Every key updates the query at once; the results are redrawn when typing rests for a moment. Composing text
+    // counts as typing, so results never wait for the end of a composition, and a composition that ends on the text
+    // already searched does not start another redraw. Enter and the clear button do not wait.
+    const updateSearch=()=>{if(state.query===search.value)return;state.query=search.value;state.page=1;clear.hidden=!state.query;redrawSearch307();};
+    search.oninput=updateSearch;search.oncompositionend=updateSearch;search.onchange=updateSearch;search.onsearch=()=>{updateSearch();if(searchTimer307!==null)display();};
     const choices=[['type','종류',[...new Set(currentCards.map(c=>c.type).filter(Boolean))]],['tier','등급',['N','R','SR','UR','L']],['race','종족',[...new Set(currentCards.map(c=>c.race).filter(Boolean))]],['attribute','속성',[...new Set(currentCards.map(c=>c.attribute).filter(Boolean))]],['limit','일반 금제',['0','1','2','3']],['speedLimit','스피드 금제',['0','1','2','3','unrestricted']],['status','판매·보상',['stock','reward']]];
     const details=el('details',null,'au-filter-details au-filter091'),filterSummary=el('summary','카드 필터'),filterControls=new Map();details.open=filters.get(`${key}.filter-open`)??false;details.ontoggle=()=>filters.set(`${key}.filter-open`,details.open);details.append(filterSummary);
     details.append(el('p','여러 개를 고를 수 있습니다. 같은 항목은 ‘또는’, 다른 항목은 ‘그리고’로 적용합니다.','au-hint au-filter-hint091'));
@@ -840,7 +862,13 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
     const bulkBox170=deck?null:el('section',null,'au-bulk170');if(bulkBox170){bulkBox170.setAttribute('aria-label','여러 카드 편집');host.append(bulkBox170);}
     const results=el('section',null,'au-catalog-results');results.setAttribute('aria-label','카드 검색 결과');host.append(results);
     function displaySort(){return state.sort??(state.browse==='recent'&&!state.query.trim()?'registered':'relevance');}
+    // A document without a window has no typing bursts (and no timers of its own): draw at once.
+    function redrawSearch307(){
+      const win=doc.defaultView;if(!win?.setTimeout){display();return;}
+      win.clearTimeout(searchTimer307);searchTimer307=win.setTimeout(()=>{searchTimer307=null;if(results.isConnected)display();},SEARCH_DELAY307);
+    }
     function display(){
+      if(searchTimer307!==null){doc.defaultView.clearTimeout(searchTimer307);searchTimer307=null;}
       const additions=catalogAdditions049(currentCards);if(state.sort&&!CARD_SORTS091.some(([value])=>value===state.sort))state.sort=null;if(state.browse==='recent'&&!additions.latest)state.browse='all';
       allCards.setAttribute('aria-pressed',String(state.browse!=='recent'));recentCards.setAttribute('aria-pressed',String(state.browse==='recent'));recentCards.disabled=!additions.latest;recentCards.title=additions.latest?`최근에 추가된 ${additions.latest.count.toLocaleString('ko-KR')}종 보기`:'아직 추가된 카드가 없습니다.';
       additionField.hidden=state.browse!=='recent';additionSelect.replaceChildren();for(const [index,group] of additions.groups.entries()){const option=el('option',`${group.label}${index===0?' (최근)':''} · ${group.count.toLocaleString('ko-KR')}종`);option.value=group.key;additionSelect.append(option);}if(additions.groups.length>1){const option=el('option',`추가 카드 전체 · ${additions.count.toLocaleString('ko-KR')}종`);option.value='all';additionSelect.append(option);}if(state.addition==='latest'||state.addition!=='all'&&!additions.groups.some(group=>group.key===state.addition))state.addition=additions.latest?.key??'latest';additionSelect.value=state.addition;order.value=displaySort();
@@ -851,7 +879,7 @@ export function createAuthoringPanels039({document:doc=globalThis.document,onCha
       const matchesCategories=categoryMatcher054(categoryRows054()),tokens=cardQueryTokens091(state.query),liveDeck=deck?(entities039(currentState).find(e=>e.entity_type==='deck'&&e.entity_id===deck.entity_id)??deck):null,pool=currentCards.filter(c=>(!deck||!c.special&&c.playable!==false)&&(state.browse!=='recent'||catalogAdditionMatches049(c,state.addition,additions)&&additionThemeMatches067(c,state.additionTheme,additions))&&matchesCategories(c.tags,state.tags,state.categoryMatch)&&cardFiltersMatch091({...c,special:deck?c.special:false},{...state,tags:[]},tokens)&&cardFlagsMatch170(c,flags170,flagContext170)),rows=sortCards091(pool,displaySort(),state.query),pageSize=24,pages=Math.max(1,Math.ceil(rows.length/pageSize));state.page=Math.min(Math.max(1,Number.isSafeInteger(state.page)?state.page:1),pages);if(!deck)catalogUrl170?.write?.(state);results.replaceChildren();const summary=el('p',`${rows.length.toLocaleString('ko-KR')}종${state.browse==='recent'?` · ${additionSelect.selectedOptions[0]?.textContent.split(' · ')[0]??'최근 추가'}${state.additionTheme!=='all'?` · ${themes.find(theme=>theme.key===state.additionTheme)?.label??''}`:''}`:''}${displaySort()!=='name'&&(displaySort()!=='relevance'||Boolean(state.query.trim()))?` · ${CARD_SORTS091.find(([value])=>value===displaySort())?.[1]??''}`:''}${deck?' · 카드 터치: 정보 / ＋: 덱에 추가':''}`,'au-card-results-summary');summary.setAttribute('role','status');results.append(summary);
       if(flags170.length){const names=flags170.map(flag=>CATALOG_FLAGS170.find(row=>row[0]===flag)?.[1]).filter(Boolean);summary.textContent+=` · ${names.join(' · ')}`;
         if(recent170){const result=recent170.result;if(recent170.loading)summary.textContent+=' (변경 기록 불러오는 중…)';else if(result?.ok)summary.textContent+=` (${result.title??'최근 기록'} 기준${result.partial?' · 일부 카드만':''})`;else{const note=el('p',`${result?.message??'변경 기록을 불러오지 못했습니다.'} ‘최근 변경’ 조건은 적용하지 않았습니다.`,'au-hint au-recent-error170');note.append(button('다시 시도',()=>{recentCards170.delete(state.recent170??'latest');display();},'au-text-button'));results.append(note);}}}
-      const pager=position=>{const nav=el('nav',null,'au-pagination');nav.setAttribute('aria-label','카드 페이지');const go=next=>{state.page=Math.min(Math.max(1,next),pages);display();};
+      const pager=position=>{const nav=el('nav',null,'au-pagination');nav.setAttribute('aria-label','카드 페이지');const go=next=>{if(searchTimer307===null)state.page=Math.min(Math.max(1,next),pages);display();};
         const first=button('처음',()=>go(1),'au-page-edge170'),prev=button('이전',()=>go(state.page-1)),next=button('다음',()=>go(state.page+1)),last=button('마지막',()=>go(pages),'au-page-edge170');first.disabled=prev.disabled=state.page<=1;next.disabled=last.disabled=state.page>=pages;
         const jump=el('span',null,'au-page-jump170'),input=el('input'),move=button('이동',()=>{const target=pageNumber170(input.value,pages);if(!target){input.setAttribute('aria-invalid','true');throw Error(`1~${pages} 사이의 페이지 번호를 입력해 주세요.`);}go(target);});
         input.type='number';input.min='1';input.max=String(pages);input.step='1';input.inputMode='numeric';input.placeholder='쪽';input.setAttribute('aria-label',`이동할 페이지 (1~${pages})`);input.dataset.editKey=`${key}.page170.${position}`;input.onkeydown=event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault?.();move.click();}};jump.append(input,move);

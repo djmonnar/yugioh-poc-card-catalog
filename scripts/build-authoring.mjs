@@ -1,4 +1,5 @@
-import {build} from 'esbuild';
+import {build,transform} from 'esbuild';
+import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -38,8 +39,31 @@ const result=await build({
 });
 if(Object.values(result.metafile.outputs).some(output=>output.imports.length))throw new Error('The authoring bundle must not request additional JavaScript modules.');
 
+// (307) index.html loads one stylesheet. This list is the cascade: later files
+// override earlier ones, so a new file goes where its <link> would have gone.
+// authoring039.css is also loaded by the old redirect pages; the sources stay.
+const stylesheets=['authoring039.css','authoring066.css','authoring067.css','authoring068.css','authoring071.css','authoring083.css',
+  'authoring091.css','authoring170.css','authoring203.css','authoring276.css','authoring276-encounter.css','authoring276-compare.css'];
+const cssPath='assets/authoring/app.css',sources=[];
+for(const file of stylesheets){
+  const source=await readFile(path.join(projectRoot,file),'utf8');
+  // The joined file lives in another folder and must not start more requests.
+  if(/@import|@charset|url\(/i.test(source))throw new Error(`${file} uses @import, @charset or url(), which the joined stylesheet does not support.`);
+  sources.push(source);
+}
+const css=await transform(sources.join('\n'),{loader:'css',minify:true,legalComments:'none',sourcefile:cssPath});
+if(css.warnings.length)throw new Error(`The authoring stylesheets have invalid CSS: ${css.warnings.map(w=>w.text).join(' / ')}`);
+const styles=Buffer.from(css.code);
+
+// The key follows the content, so a changed stylesheet always gets a new address.
+const pagePath=path.join(projectRoot,'index.html'),page=await readFile(pagePath,'utf8');
+const cssLink=/(<link rel="stylesheet" href="assets\/authoring\/app\.css\?v=)[\w-]*(">)/g;
+if(page.match(/<link rel="stylesheet"/g)?.length!==1||page.match(cssLink)?.length!==1)throw new Error(`index.html must load ${cssPath} as its only stylesheet.`);
+const keyedPage=page.replace(cssLink,`$1${createHash('sha256').update(styles).digest('hex').slice(0,12)}$2`);
+
 const license=await readFile(path.join(projectRoot,'assets/cloud/SUPABASE-LICENSE'));
-const outputs=[...result.outputFiles,{path:path.join(projectRoot,'assets/authoring/SUPABASE-LICENSE'),contents:license}];
+const outputs=[...result.outputFiles,{path:path.join(projectRoot,cssPath),contents:styles},{path:pagePath,contents:Buffer.from(keyedPage)},
+  {path:path.join(projectRoot,'assets/authoring/SUPABASE-LICENSE'),contents:license}];
 for(const output of outputs){
   if(check){
     let current;
@@ -51,4 +75,5 @@ for(const output of outputs){
   }
 }
 const bundle=result.outputFiles[0].contents;
-console.log(JSON.stringify({mode:check?'verified':'built',modules:Object.keys(result.metafile.inputs).length,javascriptRequests:1,bytes:bundle.length,gzipBytes:gzipSync(bundle).length,brotliBytes:brotliCompressSync(bundle).length}));
+console.log(JSON.stringify({mode:check?'verified':'built',modules:Object.keys(result.metafile.inputs).length,javascriptRequests:1,bytes:bundle.length,gzipBytes:gzipSync(bundle).length,brotliBytes:brotliCompressSync(bundle).length,
+  stylesheets:stylesheets.length,cssBytes:styles.length,cssGzipBytes:gzipSync(styles).length}));
