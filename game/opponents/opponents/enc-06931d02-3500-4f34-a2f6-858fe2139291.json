@@ -4,7 +4,7 @@
   "deckName": "프리드",
   "extra": [],
   "id": "enc-06931d02-3500-4f34-a2f6-858fe2139291",
-  "lpBonus": 0,
+  "lpBonus": 500,
   "main": [
     2654,
     2654,
@@ -30,7 +30,16 @@
   "name": "전우혁",
   "openingDrawBonus": 0,
   "profileId": "tristan",
-  "skills": [],
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 2619,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
   "templateId": "unified039:enc-06931d02-3500-4f34-a2f6-858fe2139291",
   "usesNativeRules035": true
 }

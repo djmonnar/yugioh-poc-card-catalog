@@ -30,7 +30,16 @@
   "name": "조이",
   "openingDrawBonus": 0,
   "profileId": "joey",
-  "skills": [],
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_hand",
+      "position": 0,
+      "sourceId": 81,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
   "templateId": "unified039:enc-0e82b03d-e1f0-4f5c-9b1f-6709147968db",
   "usesNativeRules035": true
 }

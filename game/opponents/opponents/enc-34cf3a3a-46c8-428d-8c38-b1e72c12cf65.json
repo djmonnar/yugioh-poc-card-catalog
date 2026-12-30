@@ -4,7 +4,7 @@
   "deckName": "아키 식물 초급",
   "extra": [],
   "id": "enc-34cf3a3a-46c8-428d-8c38-b1e72c12cf65",
-  "lpBonus": 0,
+  "lpBonus": 500,
   "main": [
     266,
     266,
@@ -35,7 +35,7 @@
       "entries": [],
       "kind": "start_field",
       "position": 0,
-      "sourceId": 329,
+      "sourceId": 2054,
       "threshold": 0,
       "value": 0
     }

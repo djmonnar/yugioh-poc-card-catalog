@@ -1,6 +1,6 @@
 {
-  "authoring_revision": 1218,
-  "game_revision": 1218,
+  "authoring_revision": 1219,
+  "game_revision": 1219,
   "identity": {
     "base_catalog_sha256": "b73dd51c78aeab8c9beebf936b46e4cac16040e70df3a7980dec38c40db21e09",
     "catalog035_sha256": "b5f1e9749cec0c1497c5fdcbfb2dc9c64895dcd859f083ec0ec4014580f05308",
@@ -122,9 +122,9 @@
   },
   "map_rules_revision": 1198,
   "metadata_revision": "1215",
-  "practice_decks_sha256": "f1db0094488ba18907031f0826d8e3c3e7b4e3f8c77fc79ebfce886130e780d7",
+  "practice_decks_sha256": "105082886159596678f0c9b96a4c2356e836a79d45edbfeba94fd639335b20dd",
   "project_id": "ygoclassic-expedition",
-  "project_revision": 1218,
+  "project_revision": 1219,
   "route": "poc_bootstrap302",
-  "source_fingerprint": "653cee640ee52f26139392f76c09da5b72ebeabcddc9f9ed240c076244203bf8"
+  "source_fingerprint": "45d6e5800d130118850112ffa6d21d1f9d5d3ed1bb7b7f1693696cb249d8e0b2"
 }

@@ -32,15 +32,10 @@
   "profileId": "kaiba",
   "skills": [
     {
-      "entries": [
-        {
-          "count": 1,
-          "sourceId": 210
-        }
-      ],
-      "kind": "start_grave",
+      "entries": [],
+      "kind": "start_field",
       "position": 0,
-      "sourceId": -1,
+      "sourceId": 331,
       "threshold": 0,
       "value": 0
     }

@@ -33,9 +33,9 @@
   "skills": [
     {
       "entries": [],
-      "kind": "start_field",
+      "kind": "destiny_draw",
       "position": 0,
-      "sourceId": 2650,
+      "sourceId": -1,
       "threshold": 0,
       "value": 0
     }
