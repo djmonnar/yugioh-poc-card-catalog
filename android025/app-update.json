@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.189",
-  "versionCode": 208,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.189/YGOClassicExpedition-0.18.189-arm64.apk",
-  "sizeBytes": 1354532013,
-  "sha256": "7ca916656c2df11fa76a4ced8e45237561c4d011cc0758c4a5071b6d7801f63c",
-  "releaseNotes": "새로운 AI 발동 조건과 장착 전략을 앱 재설치 없이 받을 수 있습니다. 진행 중인 전투는 시작할 때의 판단 설정을 유지합니다."
+  "versionName": "0.18.190",
+  "versionCode": 209,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.190/YGOClassicExpedition-0.18.190-arm64.apk",
+  "sizeBytes": 1374297727,
+  "sha256": "402b59bfca24da3a3bf9a2fa8d387b7a1a90b091b5c525b820503606e62eb2d4",
+  "releaseNotes": "타이틀, 탑 지도, 메뉴를 도트 화면으로 새로 단장하고 듀얼판과 어둠의 게임을 새로 꾸몄습니다. 연습전에서 같은 캐릭터의 같은 덱을 한 번만 보여 주고, 반룡과 여러 선택 효과의 AI 판단을 고쳤습니다."
 }
