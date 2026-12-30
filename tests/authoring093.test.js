@@ -52,7 +52,7 @@ test('093 Muto has three separate original portrait/cutin/defeat assets without 
  const hashes=new Set();for(const role of ['start','cutin','lose']){const image=fs.readFileSync(new URL(`../assets/actors/native093/yugi_muto/${role}.png`,import.meta.url));assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert(image.length>50000);hashes.add(sha(image));}assert.equal(hashes.size,3);
 });
 for(const section of ['cards','decks'])test(`093 ${section} exact wind-card names stay visible with attribute words in the actual picker`,t=>{
- const state=current093(),document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);const panel=createAuthoringPanels039({document,onChange:(...a)=>writes.push(a),onError:e=>{throw e;}});panel.render(section,root,state);t.after(()=>panel.destroy());
- for(const name of ['은혜의 바람','메마른 바람','촉촉한 바람']){const input=field041(root,'카드 검색');input.value=name;input.fire('input');const names=root.querySelector('.au-catalog-results').querySelectorAll('.au-card-tile').map(tile=>tile.querySelector('strong').textContent);assert(names.includes(name),name);}
+ const state=current093(),document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);const panel=createAuthoringPanels039({document,onChange:(...a)=>writes.push(a),onError:e=>{throw e;}});if(section==='decks')panel.openPlace307('decks',{deck:state.entities.find(row=>row.entity_type==='deck').entity_id},state);panel.render(section,root,state);t.after(()=>panel.destroy());
+ for(const name of ['은혜의 바람','메마른 바람','촉촉한 바람']){const input=field041(root,'카드 검색');input.value=name;input.fire('input');const names=root.querySelector('.au-catalog-results').querySelectorAll(section==='decks'?'.s307-pool-row':'.au-card-tile').map(tile=>tile.querySelector('strong').textContent);assert(names.includes(name),name);}
  assert.equal(writes.length,0);
 });

@@ -105,7 +105,7 @@ test('card dialog shows fusion materials and opens a related card in the same di
   const dialog=ui.dialog(),section=dialog.querySelector('.au-card-relations198');
   assert.ok(section.textContent.includes('관련 카드'));
   assert.deepEqual(groupKeys(dialog),['f']);
-  assert.ok(section.textContent.includes('융합 소재 · 2장'));
+  assert.ok(section.textContent.includes('융합 소재 2장'));
   assert.deepEqual(linkIds(dialog,'f'),[141,292]);
   const link=dialog.querySelectorAll('.au-card-relation-link198')[0],target=cards.find(row=>row.source_id===141);
   assert.ok(link.textContent.includes(target.name_ko));
@@ -113,7 +113,7 @@ test('card dialog shows fusion materials and opens a related card in the same di
   link.fire('click',{button:0});
   assert.equal(dialog.open,true);assert.equal(dialog.dataset.source,'141');
   assert.deepEqual(groupKeys(dialog),['b']);assert.deepEqual(linkIds(dialog,'b'),[14]);
-  const back=button041(dialog,`← ${cards.find(row=>row.source_id===14).name_ko}`);
+  const back=dialog.querySelector('.au-card-back198');assert.equal(back.getAttribute('aria-label'),`이전 카드 ${cards.find(row=>row.source_id===14).name_ko}`);assert.equal(dialog.querySelector('h2').textContent,target.name_ko,'the strip names the card that is open');
   back.click();
   assert.equal(dialog.dataset.source,'14');
   assert.equal(dialog.querySelectorAll('.au-card-back198').length,0);
@@ -124,7 +124,7 @@ test('ritual monsters and ritual spells link to each other',()=>{
   const state=fixture041(),cards=normalizeCatalog039(state),ui=mount(state);
   open(ui,cards,363);
   assert.deepEqual(groupKeys(ui.dialog()),['rs']);assert.deepEqual(linkIds(ui.dialog(),'rs'),[669]);
-  assert.ok(ui.dialog().textContent.includes('의식 소환 마법 · 1장'));
+  assert.ok(ui.dialog().textContent.includes('의식 소환 마법 1장'));
   open(ui,cards,669);
   assert.deepEqual(groupKeys(ui.dialog()),['rm']);assert.deepEqual(linkIds(ui.dialog(),'rm'),[363]);
   assert.equal(ui.dialog().querySelectorAll('.au-card-back198').length,0,'opening from the catalog starts a fresh trail');
@@ -159,7 +159,7 @@ test('long reverse lists page by twelve and cards without relations show no sect
   open(ui,cards,34);
   const dialog=ui.dialog(),expected=CARD_RELATIONS198[34].b.filter(id=>present.has(id));
   assert.ok(expected.length>12);
-  assert.ok(dialog.textContent.includes(`이 카드를 지칭하는 카드 · ${expected.length}장`));
+  assert.ok(dialog.textContent.includes(`이 카드를 지칭하는 카드 ${expected.length}장`));
   assert.deepEqual(linkIds(dialog,'b'),expected.slice(0,12));
   button041(dialog,'더 보기').click();
   assert.deepEqual(linkIds(dialog,'b'),expected);

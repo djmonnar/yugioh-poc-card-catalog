@@ -24,16 +24,16 @@ function fixture(){
 test('comparison shows only changed deck counts, the relevant shared placements and effective LP/hand before and after',()=>{
   const options=fixture(),before=structuredClone(options.base);
   const [deck,character,role]=compareRows276(options);
-  assert.equal(deck.heading,'덱 · 조이 전사덱');
-  assert.deepEqual(deck.changes,[{label:'메인 덱 · 선봉 대장',previous:'2장',current:'1장'},
-    {label:'메인 덱 · 마도사의 힘',previous:'0장',current:'2장'}]);
+  assert.equal(deck.heading,'덱 조이 전사덱');
+  assert.deepEqual(deck.changes,[{label:'메인 덱 선봉 대장',previous:'2장',current:'1장'},
+    {label:'메인 덱 마도사의 힘',previous:'0장',current:'2장'}]);
   assert.match(deck.related,/2곳/);
   assert.match(character.related,/1곳/);
   assert.doesNotMatch(character.related,/보스/);
   assert.match(character.changes[0].current,/600 LP/);
-  assert.match(role.heading,/1장 · 엘리트/);
-  assert.match(role.changes[0].previous,/LP 4,500 · 첫패 4장/);
-  assert.match(role.changes[0].current,/LP 4,800 · 첫패 6장/);
+  assert.match(role.heading,/1장 엘리트/);
+  assert.match(role.changes[0].previous,/LP 4,500, 첫패 4장/);
+  assert.match(role.changes[0].current,/LP 4,800, 첫패 6장/);
   assert.deepEqual(options.base,before);
 });
 

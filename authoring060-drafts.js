@@ -25,13 +25,13 @@ function copyField(target,key,source){if(own(source,key))target[key]=clone(sourc
 export const draftKey060=(type,id)=>JSON.stringify([type,id]);
 
 export class AuthoringDrafts060 {
-  constructor({onSave,onSaveBatch=null,onChange=()=>{},storage=null,allowedKinds=['deck'],storagePrefix='poc-authoring060-drafts',maxItems=500,maxBytes=2000000}={}){
+  constructor({onSave,onSaveBatch=null,onChange=()=>{},onConfirmed=null,storage=null,allowedKinds=['deck'],saveRank=()=>0,storagePrefix='poc-authoring060-drafts',maxItems=500,maxBytes=2000000}={}){
     need(typeof onSave==='function','초안을 저장할 연결이 필요합니다.');need(typeof onChange==='function','초안 변경 연결을 확인해 주세요.');
     need(onSaveBatch===null||typeof onSaveBatch==='function','함께 저장할 연결을 확인해 주세요.');
     this.allowedKinds=new Set(allowedKinds);need(this.allowedKinds.size>0&&[...this.allowedKinds].every(kindValid),'초안 종류를 확인해 주세요.');
-    need(typeof storagePrefix==='string'&&/^[A-Za-z0-9:_.-]{1,100}$/.test(storagePrefix),'초안 보관 키를 확인해 주세요.');
+    this.saveRank=saveRank;need(typeof storagePrefix==='string'&&/^[A-Za-z0-9:_.-]{1,100}$/.test(storagePrefix),'초안 보관 키를 확인해 주세요.');
     need(Number.isSafeInteger(maxItems)&&maxItems>0&&maxItems<=1000&&Number.isSafeInteger(maxBytes)&&maxBytes>=1024&&maxBytes<=8000000,'초안 보관 한도를 확인해 주세요.');
-    Object.assign(this,{onSave,onSaveBatch,onChange,storage,storagePrefix,maxItems,maxBytes});this.owner=null;this.state=null;this.banks=new Map();
+    Object.assign(this,{onSave,onSaveBatch,onChange,onConfirmed,storage,storagePrefix,maxItems,maxBytes});this.owner=null;this.state=null;this.banks=new Map();
   }
   key(type,id){return draftKey060(type,id);}
   storageKey(owner=this.owner){return owner?`${this.storagePrefix}:${encodeURIComponent(owner)}`:null;}
@@ -83,8 +83,10 @@ export class AuthoringDrafts060 {
     if(record.operation==='patch'&&!row)return '이 항목이 DB에서 삭제되었습니다. 초안은 유지되며 자동으로 다시 만들지 않습니다.';
     return null;
   }
-  _finish(owner,record,submitted,row=null,{persist=true}={}){
+  _finish(owner,record,submitted,row=null,{persist=true,revision=null,wrote=true}={}){
     const bank=this._bank(owner),key=this.key(record.type,record.id);if(!bank||bank.records.get(key)!==record||record.submitted!==submitted)return;
+    // (307) What this save replaced is known only here; the DB log keeps new values alone.
+    if(wrote)this.onConfirmed?.({owner,type:record.type,id:record.id,operation:submitted.operation,fields:submitted.fields,before:submitted.baseContent,row,revision:revision??row?.version??null});
     const oldBase=clone(record.baseContent);if(row&&validNumber(row.version)&&object(row.content)){const latest=bank.latest.get(key);if(!latest||row.version>=latest.version)bank.latest.set(key,clone(row));}
     const current=this._row(bank,record),basis=current?.content??row?.content??{...record.baseContent,...submitted.fields};record.baseContent=clone(basis);record.baseVersion=current?.version??row?.version??record.baseVersion;
     // A scoped save can leave siblings in the same array dirty. Carry forward
@@ -151,11 +153,11 @@ export class AuthoringDrafts060 {
     need(Array.isArray(changes)&&changes.length>0&&changes.length<=32,'함께 준비할 초안은 1~32개여야 합니다.');
     need(!this.staging071,'초안을 준비하고 있습니다.');
     const seen=new Set(),bank=this._bank();need(bank&&this.owner&&this.state?.canEdit,'편집 계정으로 로그인해 주세요.');
-    need(!bank.task&&![...bank.records.values()].some(record=>record.submitted),'기존 DB 저장 확인이 끝난 뒤 여러 구역의 초안을 준비해 주세요.');
     for(const change of changes){this._check(change.type,change.id);const key=this.key(change.type,change.id);need(!seen.has(key),'같은 초안을 두 번 준비할 수 없습니다.');seen.add(key);this._fields(change.fields);}
-    const before=new Map([...bank.records].map(([key,value])=>[key,clone(value)])),error=bank.error;this.staging071=true;
+    // A request on its way keeps the very records it was made from: a failed step puts back their fields, not copies.
+    const before=new Map(bank.records),kept=[...seen].filter(key=>before.has(key)).map(key=>{const record=before.get(key);return [record,clone({operation:record.operation,baseVersion:record.baseVersion,baseContent:record.baseContent,fields:record.fields,history:record.history})];}),error=bank.error;this.staging071=true;
     try{for(const change of changes)this.stage(change.type,change.id,change.fields,{operation:change.operation??'patch'});}
-    catch(failure){bank.records=before;bank.error=error;throw failure;}
+    catch(failure){for(const [record,value] of kept)Object.assign(record,value);bank.records=before;bank.error=error;throw failure;}
     finally{this.staging071=false;}
     this._persist();this._emit();return {staged:true,keys:changes.map(({type,id})=>({type,id}))};
   }
@@ -193,13 +195,15 @@ export class AuthoringDrafts060 {
     need(result?.kind==='unified039-write-ack'||result?.kind==='already-current'&&result.alreadyCurrent===true,'저장 결과를 확인하지 못했습니다. 기존 요청을 먼저 확인해 주세요.');
     if(result?.kind==='already-current')need(result.entityType===record.type&&result.entityId===record.id,'저장 확인 항목이 초안과 다릅니다. 기존 요청을 먼저 확인해 주세요.');
     const row=result?.alreadyCurrent===true?result.entity:(result?.entities??[]).find(item=>item.entity_type===record.type&&item.entity_id===record.id&&!item.deleted);
-    this._finish(owner,record,submitted,row??null);bank.error=null;this._emit(owner);return result;
+    this._finish(owner,record,submitted,row??null,{revision:result.applied_revision??null,wrote:result.alreadyCurrent!==true});bank.error=null;this._emit(owner);return result;
   }
   saveAll({keys=null}={}){
     const bank=this._bank();need(bank,'편집 계정으로 로그인해 주세요.');if(bank.task)return bank.task.promise;
     const selected=this._keys(keys,bank);if(!selected.length)return Promise.resolve({saved:0,alreadyCurrent:0});need(!this._blocked(bank),this._blocked(bank));
     const plans=[];let alreadyCurrent=0;
     for(const key of selected){const record=bank.records.get(key);this._clean(bank,record);if(!bank.records.has(key)){alreadyCurrent++;continue;}const row=this._row(bank,record),structural=this._structural(bank,record,row);need(!structural,structural);const conflicts=this._conflicts(record,row);need(!conflicts.length,'DB에서 같은 필드가 바뀌었습니다. 초안을 유지할지 DB 내용을 사용할지 선택해 주세요.');plans.push({key,record,fields:clone(record.fields),operation:record.operation});}
+    // What others refer to goes first; the sort is stable, so equal ranks keep the order they were edited in.
+    plans.sort((a,b)=>this.saveRank(a.record)-this.saveRank(b.record));
     this._persist();if(!plans.length){this._emit();return Promise.resolve({saved:0,alreadyCurrent});}
     const owner=this.owner;let leaveOwner;const left=new Promise(resolve=>leaveOwner=()=>resolve({ownerChanged:true})),task={leaveOwner,promise:null};bank.task=task;bank.error=null;
     task.promise=Promise.resolve().then(async()=>{
@@ -272,7 +276,7 @@ export class AuthoringDrafts060 {
         need(ack?.kind==='unified039-write-ack'||ack?.kind==='already-current-batch'&&ack.alreadyCurrent===true&&ack.batch068===true,'함께 저장한 결과를 확인하지 못했습니다. 기존 요청을 먼저 확인해 주세요.');
         const rows=prepared.map(({record})=>(ack.entities??[]).find(row=>row.entity_type===record.type&&row.entity_id===record.id&&!row.deleted));
         need(rows.every(row=>row&&validNumber(row.version)&&object(row.content)),'함께 저장한 모든 항목의 결과를 확인하지 못했습니다. 기존 요청을 먼저 확인해 주세요.');
-        prepared.forEach(({record,submitted},index)=>this._finish(owner,record,submitted,rows[index],{persist:false}));bank.error=null;this._persist(owner);this._emit(owner);
+        prepared.forEach(({record,submitted},index)=>this._finish(owner,record,submitted,rows[index],{persist:false,revision:ack.applied_revision??null,wrote:ack.alreadyCurrent!==true}));bank.error=null;this._persist(owner);this._emit(owner);
         return ack.kind==='already-current-batch'?{success:true,atomic068:true,saved:0,alreadyCurrent:alreadyCurrent+prepared.length}:{success:true,atomic068:true,saved:prepared.length,alreadyCurrent};
       }).catch(error=>{
         const uncertain=prepared.filter(({key,record,submitted})=>bank.records.get(key)===record&&record.submitted===submitted);

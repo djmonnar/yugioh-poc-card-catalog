@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {TRAIT_KINDS184} from '../authoring184-traits.js';
 import {TRAIT_KINDS199} from '../authoring199-traits.js';
 import {traitLabel203, traitValues203} from '../authoring203-trait-summary.js';
-import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
-import {Document041, fixture041, field041, button041} from './authoring041-test-dom.js';
+import {fixture041} from './authoring041-test-dom.js';
+import {TRAIT_PLACES307, traitPlace307, panels307, offers307, addTrait307, adders307} from './studio307-kit.js';
 import {TRAIT_KINDS196, TRAIT_KINDS197, TRAIT_KINDS203} from '../scripts/trait-definitions.mjs';
 import {traitsAt} from './traits307.js';
 const {STARTER_KINDS: STARTER_KINDS199, CHARACTER_KINDS: CHARACTER_KINDS199, traitKindOffered: traitKindOffered199} = traitsAt(199);
@@ -22,19 +22,6 @@ function withTraits203(state){state.bootstrap.capabilities.trait_form.kinds.push
 function character(state,skills=[],skill_profiles=[]){
   state.entities.push({entity_type:'character',entity_id:CHAR,version:3,state:'saved',issues:[],content:{name:'특성 확인 캐릭터',portrait:'',skills,skill_profiles}});
 }
-function mounted(t,state,section,id){
-  const document=new Document041(),root=document.createElement('main'),writes=[],errors=[];document.body.append(root);
-  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(structuredClone(args)),onError:error=>errors.push(error)});
-  panels.selectEntity065(section,id);if(section==='decks')panels.selectDeck(id);panels.render(section,root,state);t.after(()=>panels.destroy());
-  if(section==='characters')for(const selector of ['.au-character-traits','.au-character-trait-profile'])for(const disclosure of root.querySelectorAll(selector)){disclosure.open=true;disclosure.fire('toggle',{bubbles:false});}
-  return {root,writes,errors,panels};
-}
-const open=disclosure=>{disclosure.open=true;disclosure.fire('toggle',{bubbles:false});};
-const tick=()=>new Promise(resolve=>setImmediate(resolve));
-const addSelects=root=>root.querySelectorAll('select').filter(node=>node.getAttribute('aria-label')==='추가할 특성');
-const optionKinds=select=>select.options.map(option=>option.value);
-const addButtonFor=select=>select.parentNode.querySelectorAll('button').find(node=>node.textContent==='특성 추가');
-
 test('203 module: two parameter-free kinds after the 199 lists, with the contract labels and help',()=>{
   assert.deepEqual([...TRAIT_KIND_IDS203],['lp_barrier','highlander']);
   assert.deepEqual(TRAIT_KINDS203.map(row=>row.label),['LP배리어','하이랜더']);
@@ -63,42 +50,16 @@ test('203 trait summary: name from the DB definition, the fallback name without 
   }
 });
 
-test('203 deck editor offers both kinds and writes the typed rows',async t=>{
-  const state=withTraits203(fixture041()),deck=state.entities.find(e=>e.entity_type==='deck');deck.content.skills=[];
-  let ui=mounted(t,state,'decks',deck.entity_id),select=addSelects(ui.root)[0];
-  for(const kind of TRAIT_KIND_IDS203)assert(optionKinds(select).includes(kind),kind);
-  select.value='lp_barrier';select.fire('change');button041(ui.root,'특성 추가').click();await tick();
-  let [type,id,fields]=ui.writes.at(-1);
-  assert.deepEqual([type,id,fields],['deck',deck.entity_id,{skills:[typed('lp_barrier')]}]);
-  assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  deck.content.skills=[typed('lp_barrier')];ui.panels.render('decks',ui.root,state);
-  select=addSelects(ui.root)[0];
-  assert(!optionKinds(select).includes('lp_barrier')&&optionKinds(select).includes('highlander'),'a kind is offered once');
-  select.value='highlander';select.fire('change');button041(ui.root,'특성 추가').click();await tick();
-  [type,id,fields]=ui.writes.at(-1);
-  assert.deepEqual(fields,{skills:[typed('lp_barrier'),typed('highlander')]});
-  assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  assert.deepEqual(ui.errors,[]);
-});
-
-test('203 starter editor offers the 199 starter kinds and the two 203 kinds and writes {kind}',async t=>{
-  const state=withTraits203(fixture041());state.bootstrap.capabilities.starter_loadout={lp_max:1000000,gold_max:1000000,relics_max:70};
-  const starters=state.entities.find(row=>row.entity_type==='starter_list'),first=starters.content.entries[0];
-  const ui=mounted(t,state,'starters',starters.entity_id),config=()=>ui.root.querySelector('.au-starter-loadout');
-  open(config());
-  let select=field041(config(),'추가할 특성');
-  assert.deepEqual(optionKinds(select),[...STARTER_KINDS203]);
-  select.value='highlander';select.fire('change');button041(config(),'특성 추가').click();await tick();
-  let [type,id,fields]=ui.writes.at(-1);
-  assert.deepEqual(fields.entries.find(row=>row.starter_id===first.starter_id).start_loadout.traits,[{kind:'highlander'}]);
-  assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  first.start_loadout={lp:4000,gold:0,relic_ids:[],traits:[{kind:'highlander'}]};
-  ui.panels.render('starters',ui.root,state);open(config());
-  select=field041(config(),'추가할 특성');select.value='lp_barrier';select.fire('change');button041(config(),'특성 추가').click();await tick();
-  [type,id,fields]=ui.writes.at(-1);
-  assert.deepEqual(fields.entries.find(row=>row.starter_id===first.starter_id).start_loadout.traits,[{kind:'highlander'},{kind:'lp_barrier'}]);
-  assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  assert.deepEqual(ui.errors,[]);
+for(const where of TRAIT_PLACES307)test(`203 ${where} editor offers both kinds once and writes ${where==='opponent'?'the typed rows':'{kind}'}`,async t=>{
+  const state=withTraits203(fixture041()),ui=traitPlace307(t,state,where),row=kind=>where==='opponent'?typed(kind):{kind};
+  const list=()=>{const {kinds,close}=offers307(ui,ui.box());close();return kinds.map(item=>item.kind);};
+  if(where==='starter')assert.deepEqual(list(),[...STARTER_KINDS203]);else for(const kind of TRAIT_KIND_IDS203)assert(list().includes(kind),kind);
+  await addTrait307(ui,'lp_barrier',ui.box());
+  assert.deepEqual(ui.skills(),[row('lp_barrier')]);
+  assert(!list().includes('lp_barrier')&&list().includes('highlander'),'a kind is offered once');
+  await addTrait307(ui,'highlander',ui.box());
+  assert.deepEqual(ui.skills(),[row('lp_barrier'),row('highlander')]);
+  assert.equal(ui.writes.length,2);assert.deepEqual(ui.errors,[]);
 });
 
 test('203 starter check refuses the 203 kinds when the database list does not offer them (before the 203 migration)',()=>{
@@ -109,79 +70,33 @@ test('203 starter check refuses the 203 kinds when the database list does not of
   assert.throws(()=>validateAuthoringChange066(state,'starter_list',starters.entity_id,{entries}));
 });
 
-test('203 character shared traits offer both kinds and write {kind}',async t=>{
+test('203 the basic set and a named set of one character are written apart',async t=>{
   const state=withTraits203(fixture041());character(state,[{kind:'destiny_draw'}],[{profile_id:'p203',name:'묶음',skills:[]}]);
-  const ui=mounted(t,state,'characters',CHAR),selects=addSelects(ui.root);
-  assert.equal(selects.length,2);
-  for(const select of selects)for(const kind of TRAIT_KIND_IDS203)assert(optionKinds(select).includes(kind),kind);
-  selects[0].value='lp_barrier';selects[0].fire('change');addButtonFor(selects[0]).click();await tick();
+  const ui=panels307(t,state,'characters',{item:CHAR});assert.equal(adders307(ui.root).length,2);
+  await addTrait307(ui,'lp_barrier',ui.root,0);
   let [type,id,fields]=ui.writes.at(-1);
-  assert.deepEqual([type,id],['character',CHAR]);
-  assert.deepEqual(fields.skills,[{kind:'destiny_draw'},{kind:'lp_barrier'}]);
+  assert.deepEqual([type,id],['character',CHAR]);assert.deepEqual(fields.skills,[{kind:'destiny_draw'},{kind:'lp_barrier'}]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  selects[1].value='highlander';selects[1].fire('change');addButtonFor(selects[1]).click();await tick();
+  await addTrait307(ui,'highlander',ui.root,1);
   [type,id,fields]=ui.writes.at(-1);
   assert.deepEqual(fields.skill_profiles,[{profile_id:'p203',name:'묶음',skills:[{kind:'highlander'}]}]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
   assert.deepEqual(ui.errors,[]);
 });
 
-test('an unapplied trait choice survives a same-character refresh and stays separate for each group',async t=>{
-  const state=withTraits203(fixture041());
-  character(state,[],[{profile_id:'p203',name:'묶음',skills:[]}]);
-  const ui=mounted(t,state,'characters',CHAR);
-  const [common,profile]=addSelects(ui.root);
-  common.value='lp_barrier';common.fire('change');
-  profile.value='highlander';profile.fire('change');
-
-  ui.panels.render('characters',ui.root,state);
-  const [refreshedCommon,refreshedProfile]=addSelects(ui.root);
-  assert.notEqual(refreshedCommon,common);
-  assert.equal(refreshedCommon.value,'lp_barrier');
-  assert.equal(refreshedProfile.value,'highlander');
-  addButtonFor(refreshedProfile).click();await tick();
-  assert.deepEqual(ui.writes.at(-1)[2].skill_profiles,[{profile_id:'p203',name:'묶음',skills:[{kind:'highlander'}]}]);
+for(const where of TRAIT_PLACES307)test(`a redraw before the native toggle arrives keeps the open trait of the ${where} editor open`,t=>{
+  const state=withTraits203(fixture041()),ui=traitPlace307(t,state,where,{skills:[where==='opponent'?typed('lp_barrier'):{kind:'lp_barrier'}]}),line=()=>ui.root.querySelector('.s307-trait');
+  assert.equal(line().open,false,'closed until it is asked for');
+  // A details element changes at once; its toggle event comes later, perhaps after a redraw.
+  if(where==='profile')ui.root.querySelector('.s307-set').open=true;
+  line().open=true;ui.draw();assert.equal(line().open,true);
+  if(where==='profile')assert.equal(ui.root.querySelector('.s307-set').open,true);
+  line().open=false;ui.draw();assert.equal(line().open,false);
+  assert.deepEqual(ui.writes,[]);
 });
 
-test('a remount before native toggle delivery preserves an open section and its trait rows',t=>{
-  const state=withTraits203(fixture041());character(state,[{kind:'lp_barrier'}]);
-  const ui=mounted(t,state,'characters',CHAR);
-  const section=()=>ui.root.querySelector('.au-character-traits');
-  const trait=()=>section().querySelector('.au-trait-row203');
-  trait().open=true;
-  ui.panels.render('characters',ui.root,state);
-  assert.equal(trait().open,true);
-
-  section().open=false;
-  ui.panels.render('characters',ui.root,state);
-  assert.equal(section().open,false);
-
-  section().open=true;
-  ui.panels.render('characters',ui.root,state);
-  assert.equal(section().open,true);
-  assert.equal(trait().open,true);
+test('a new trait opens by itself so its value can be set right away',async t=>{
+  const state=withTraits203(fixture041()),ui=traitPlace307(t,state,'opponent');
+  await addTrait307(ui,'heal_once',ui.box());
+  assert.equal(ui.root.querySelector('.s307-trait').open,true);
 });
-
-for(const section of ['starters','decks']){
-  test(`rebuilding a ${section} trait pane keeps it open and preserves its unapplied choice`,t=>{
-    const state=withTraits203(fixture041());
-    state.bootstrap.capabilities.starter_loadout={lp_max:1000000,gold_max:1000000,relics_max:70};
-    const target=state.entities.find(row=>row.entity_type===(section==='starters'?'starter_list':'deck'));
-    const ui=mounted(t,state,section,target.entity_id);
-    const selectors=section==='starters'
-      ? ['.au-starter-fold203','.au-starter-loadout','.au-starter-traits203']
-      : ['.au-deck-settings','.au-trait-editor'];
-    for(const selector of selectors){
-      const disclosure=ui.root.querySelector(selector);
-      if(selector==='.au-starter-loadout')open(disclosure);
-      else disclosure.open=true;
-    }
-    const pane=()=>ui.root.querySelector(selectors.at(-1));
-    const select=field041(pane(),'추가할 특성');
-    select.value='highlander';select.fire('change');
-
-    ui.panels.render(section,ui.root,state);
-    for(const selector of selectors)assert.equal(ui.root.querySelector(selector).open,true,selector);
-    assert.equal(field041(pane(),'추가할 특성').value,'highlander',section);
-  });
-}

@@ -52,8 +52,8 @@ if(unlisted.length)throw new Error(`Studio stylesheets missing from the page: ${
 const cssPath='assets/authoring/app.css',sources=[];
 for(const file of STUDIO_STYLES){
   const source=await readFile(path.join(projectRoot,file),'utf8');
-  // The joined file lives in another folder and must not start more requests.
-  if(/@import|@charset|url\(/i.test(source))throw new Error(`${file} uses @import, @charset or url(), which the joined stylesheet does not support.`);
+  // The joined file lives in another folder and must not start more requests. An inline data: icon does neither.
+  if(/@import|@charset|url\((?!["']?data:)/i.test(source))throw new Error(`${file} uses @import, @charset or an external url(), which the joined stylesheet does not support.`);
   sources.push(source);
 }
 const css=await transform(sources.join('\n'),{loader:'css',minify:true,legalComments:'none',sourcefile:cssPath});

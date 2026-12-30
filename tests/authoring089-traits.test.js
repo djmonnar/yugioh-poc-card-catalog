@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {traitCardMatches089,sharedTraitRefMatches089} from '../authoring089-traits.js';
-import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
+import {normalizeCatalog039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {fixture041,field041,button041,named041} from './authoring041-test-dom.js';
+import {opponent307,panels307,offers307,addTrait307} from './studio307-kit.js';
 
 const CHAR='traits089-character',PROFILE='saved-profile',read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 const ref=card=>({slot:card.slot,internal_id:card.source_id,identity_key:card.identity_key,name_ko:card.name_ko});
@@ -18,14 +19,7 @@ function character(state,skills=[],skill_profiles=[]){
   const row={entity_type:'character',entity_id:CHAR,version:17,state:'saved',issues:[],content:{name:'사용자가 저장한 캐릭터 이름',portrait:'',skills,skill_profiles}};
   state.entities.push(row);return row;
 }
-function mounted(t,state,section='characters',id=CHAR,{openTraits=true}={}){
-  const document=new Document041(),root=document.createElement('main'),writes=[],errors=[];document.body.append(root);
-  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(structuredClone(args)),onError:error=>errors.push(error)});
-  panels.selectEntity065(section,id);if(section==='decks')panels.selectDeck(id);panels.render(section,root,state);t.after(()=>panels.destroy());
-  if(section==='characters'&&openTraits)for(const panel of root.querySelectorAll('.au-character-traits'))open(panel);
-  if(section==='characters'&&openTraits)for(const profile of root.querySelectorAll('.au-character-trait-profile'))open(profile);
-  return {root,writes,errors,panels};
-}
+const mounted=(t,state)=>panels307(t,state,'characters',{item:CHAR});
 function open(disclosure){disclosure.open=true;disclosure.fire('toggle',{bubbles:false});}
 function picker(root,key){const input=root.querySelectorAll('input').find(node=>node.dataset.editKey===key);assert(input,`missing picker ${key}`);return input.parentElement;}
 function searchCard(box,query){const input=field041(box,'대상 카드 검색');input.value=query;input.fire('input');return box.querySelectorAll('.au-card-pick');}
@@ -35,70 +29,44 @@ function validate(state,skills,profiles=[]){return validateAuthoringChange066(st
 function profile(skills){return {profile_id:PROFILE,name:'사용자가 저장한 묶음',skills};}
 const eligible=card=>card.playable!==false&&!card.special&&!card.token&&Number.isSafeInteger(card.native_type)&&Boolean(card.native_type&7)&&!(card.native_type&(0x40|0x2000|0x800000|0x4000000|0x4000));
 
-test('character traits start closed and remember only the panels opened while editing',t=>{
+test('a character opens on its names and traits, and a named set shows its values only while it is open',t=>{
   const state=fixture089();
   character(state,[{kind:'heal_once',value:800}],[profile([{kind:'heal_once',value:1000}])]);
-  const {root,panels,writes}=mounted(t,state,'characters',CHAR,{openTraits:false});
-  const sections=()=>root.querySelectorAll('.au-character-traits');
-  const profileRow=()=>root.querySelector('.au-character-trait-profile');
-  assert.deepEqual(sections().map(row=>row.open),[false,false]);
-  assert.equal(root.querySelectorAll('.au-folded-form-content').length,0);
-  open(sections()[1]);
-  assert.equal(profileRow().open,false);
-  assert.equal(field041(root,'특성 묶음 이름'),undefined);
-  open(profileRow());
-  assert.equal(field041(root,'특성 묶음 이름').value,'사용자가 저장한 묶음');
-  panels.render('characters',root,state,{force:true});
-  assert.deepEqual(sections().map(row=>row.open),[false,true]);
-  assert.equal(profileRow().open,true);
-  assert.deepEqual(writes,[]);
+  const ui=mounted(t,state),row=()=>ui.root.querySelector('.s307-set');
+  assert.equal(row().open,false);
+  assert.deepEqual(row().querySelector('summary').children.map(node=>node.textContent),['사용자가 저장한 묶음','LP 회복 1회 (1,000 LP)'],'the closed row already says what is in it');
+  assert(ui.root.querySelectorAll('.s307-trait').every(node=>!node.open));
+  open(row());ui.draw();
+  assert.equal(row().open,true);
+  assert.equal(field041(row(),'특성 묶음 이름').value,'사용자가 저장한 묶음');
+  assert.deepEqual(ui.writes,[]);
 });
 
 test('starter settings edit only the selected starter and preserve saved settings across edits',async t=>{
   const state=fixture089();
   const starters=state.entities.find(row=>row.entity_type==='starter_list'),first=starters.content.entries[0];
-  const otherEntries=structuredClone(starters.content.entries.slice(1));
-  const {root,panels,writes}=mounted(t,state,'starters',starters.entity_id);
-  assert.equal(root.querySelector('.au-starter-loadout'),null);
+  const otherEntries=structuredClone(starters.content.entries.slice(1)),place={deck:first.deck_id,part:'starter'};
+  assert.equal(field041(panels307(t,state,'decks',place).root,'시작 LP'),undefined,'a DB without starter settings offers none');
   state.bootstrap.capabilities.starter_loadout={lp_max:1000000,gold_max:1000000,relics_max:70};
   const effect='첫 턴에 상대 패를 확인합니다.';
   state.entities.push({entity_id:'sight-test',entity_type:'relic',content:{id:'sight-test',name:'간파의 눈',description:effect}});
-  panels.render('starters',root,state,{force:true});
-  const findConfig=()=>root.querySelector('.au-starter-loadout');
-  const sync=()=>{
-    const [type,id,fields]=writes.at(-1);
-    assert.deepEqual([type,id],['starter_list',starters.entity_id]);
-    validateAuthoringChange066(state,type,id,fields);
-    starters.content={...starters.content,...fields};
-    panels.render('starters',root,state,{force:true});
-    return fields.entries.find(row=>row.starter_id===first.starter_id).start_loadout;
-  };
-  assert.equal(findConfig().open,false);
-  open(findConfig());
-  const lp=field041(findConfig(),'시작 LP');
-  assert.equal(lp.value,'4000');
-  lp.value='5200';lp.fire('input');
-  assert.deepEqual(sync(),{lp:5200,gold:0,traits:[],relic_ids:[]});
-  const gold=field041(findConfig(),'시작 골드');gold.value='250';gold.fire('input');
-  assert.equal(sync().gold,250);
-  const relicPicker=findConfig().querySelector('.au-starter-relic-picker');
-  open(relicPicker);
-  const relicSearch=field041(relicPicker,'유물 이름 또는 효과 검색');relicSearch.value='상대패';relicSearch.fire('input');
-  const relicOption=relicPicker.querySelector('.au-starter-relic-row');
-  assert.equal(relicOption.querySelector('p').textContent,effect);
-  button041(relicOption,'추가').click();
-  await tick();
-  assert.deepEqual(sync().relic_ids,['sight-test']);
-  assert.equal(findConfig().querySelector('.au-starter-relic-row').querySelector('p').textContent,effect);
-  const trait=field041(findConfig(),'추가할 특성');
-  assert(!trait.options.some(option=>option.value==='lp_bonus'));
-  trait.value='opening_draw';button041(findConfig(),'특성 추가').click();
-  await tick();
-  const latest=sync();
-  assert.deepEqual(latest,{lp:5200,gold:250,relic_ids:['sight-test'],traits:[{kind:'opening_draw',value:1}]});
-  assert.deepEqual(starters.content.entries.slice(1),otherEntries);
+  const ui=panels307(t,state,'decks',place,{apply:true}),loadout=()=>starters.content.entries.find(row=>row.starter_id===first.starter_id).start_loadout,type=(label,value)=>{const input=field041(ui.root,label);input.value=value;input.fire('input');};
+  assert.equal(field041(ui.root,'시작 LP').value,'4000');
+  type('시작 LP','5200');assert.deepEqual(loadout(),{lp:5200,gold:0,traits:[],relic_ids:[]});
+  type('시작 골드','250');assert.equal(loadout().gold,250);
+  button041(ui.root,'유물 추가').click();
+  const find=ui.sheet().querySelector('input');find.value='상대패';find.fire('input');
+  const options=ui.sheet().querySelectorAll('.s307-kind');assert.equal(options.length,1);assert.equal(options[0].querySelector('small').textContent,effect);
+  options[0].click();await tick();
+  assert.deepEqual(loadout().relic_ids,['sight-test']);
+  assert.equal(ui.root.querySelector('.s307-held').querySelector('small').textContent,effect);
+  named041(ui.sheet(),'닫기').click();
+  const {kinds,close}=offers307(ui);assert(!kinds.some(row=>row.kind==='lp_bonus'));close();
+  await addTrait307(ui,'opening_draw');
+  assert.deepEqual(loadout(),{lp:5200,gold:250,relic_ids:['sight-test'],traits:[{kind:'opening_draw',value:1}]});
+  assert.deepEqual(starters.content.entries.slice(1),otherEntries);assert.deepEqual(ui.errors,[]);
   assert.throws(()=>validateAuthoringChange066(state,'starter_list',starters.entity_id,{
-    entries:[{...first,start_loadout:{...latest,relic_ids:['sight-test','sight-test']}}]
+    entries:[{...first,start_loadout:{...loadout(),relic_ids:['sight-test','sight-test']}}]
   }),/시작 유물/);
 });
 
@@ -164,8 +132,8 @@ for(const id of [2404,2623])for(const inProfile of [false,true])test(`089 actual
 
 test('089 adding a shared field trait can initialize from a catalog containing only native additions',async t=>{
   const state=fixture089();state.bootstrap.catalog.cards=state.bootstrap.catalog.cards.filter(c=>[2404,2623].includes(c.source_id));character(state);
-  const first=normalizeCatalog039(state)[0],before=JSON.stringify(state),ui=mounted(t,state);field041(ui.root,'추가할 특성').value='start_field';button041(ui.root,'특성 추가').click();await tick();
-  assert.equal(ui.writes.length,1);assert.deepEqual(ui.writes[0][2],{skills:[{kind:'start_field',card:ref(first)}]});assert.doesNotThrow(()=>validateAuthoringChange066(state,...ui.writes[0]));unchanged(state,before,ui);
+  const first=normalizeCatalog039(state)[0],before=JSON.stringify(state),ui=mounted(t,state);await addTrait307(ui,'start_field');
+  assert.equal(ui.writes.length,1);assert.deepEqual(ui.writes[0][2].skills,[{kind:'start_field',card:ref(first)}]);assert.doesNotThrow(()=>validateAuthoringChange066(state,...ui.writes[0]));unchanged(state,before,ui);
 });
 
 test('089 actual shared grave picker appends a new card without changing existing quantities or profiles',async t=>{
@@ -175,12 +143,12 @@ test('089 actual shared grave picker appends a new card without changing existin
   assert.deepEqual(ui.writes[0][2],{skills:[{kind:'start_grave',entries:[{card:ref(blue),count:3},{card:ref(shard),count:1}]}]});assert.doesNotThrow(()=>validateAuthoringChange066(state,...ui.writes[0]));unchanged(state,before,ui);
 });
 
-for(const kind of ['start_field','start_hand','start_grave'])test(`089 actual direct deck ${kind} picker emits compiled source IDs for a new spell`,async t=>{
-  const state=fixture089(),cards=normalizeCatalog039(state),shard=cards.find(c=>c.source_id===2623),town=cards.find(c=>c.source_id===2404),deck=state.entities.find(e=>e.entity_type==='deck'),defaults=state.bootstrap.capabilities.trait_form.compiled.defaults;
-  const initial={...structuredClone(defaults),kind,...(kind==='start_grave'?{entries:[{sourceId:town.source_id,count:2}]}:{sourceId:town.source_id})},healing={...structuredClone(defaults),kind:'heal_once',value:600};deck.content.skills=[initial,healing];
-  const before=JSON.stringify(state),ui=mounted(t,state,'decks',deck.entity_id),key=`${deck.entity_id}.skills.0.${kind==='start_grave'?'grave.add':'card'}`;pick(picker(ui.root,key),shard);await tick();assert.equal(ui.writes.length,1);
-  const [type,id,fields]=ui.writes[0],expected={...initial,...(kind==='start_grave'?{entries:[...initial.entries,{sourceId:shard.source_id,count:1}]}:{sourceId:shard.source_id})};
-  assert.equal(type,'deck');assert.equal(id,deck.entity_id);assert.deepEqual(fields,{skills:[expected,healing]});assert.equal(Object.hasOwn(fields.skills[0],'card'),false);assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));unchanged(state,before,ui);
+for(const kind of ['start_field','start_hand','start_grave'])test(`089 actual opponent ${kind} picker emits compiled source IDs for a new spell`,async t=>{
+  const state=fixture089(),cards=normalizeCatalog039(state),shard=cards.find(c=>c.source_id===2623),town=cards.find(c=>c.source_id===2404),defaults=state.bootstrap.capabilities.trait_form.compiled.defaults;
+  const initial={...structuredClone(defaults),kind,...(kind==='start_grave'?{entries:[{sourceId:town.source_id,count:2}]}:{sourceId:town.source_id})},healing={...structuredClone(defaults),kind:'heal_once',value:600};
+  const ui=opponent307(t,state,{encounter:{skills:[initial,healing]}});pick(picker(ui.root,`lineup.enc-main.skills.0.${kind==='start_grave'?'grave.add':'card'}`),shard);await tick();assert.equal(ui.writes.length,1);
+  const [type,id,fields]=ui.writes[0],expected={...initial,...(kind==='start_grave'?{entries:[...initial.entries,{sourceId:shard.source_id,count:1}]}:{sourceId:shard.source_id})},{skills}=ui.written();
+  assert.deepEqual(skills,[expected,healing]);assert.equal(Object.hasOwn(skills[0],'card'),false);assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));unchanged(state,ui.before,ui);
 });
 
 test('089 unfiltered picker exposes every eligible card through more, reports counts and resets paging on normalized searches',t=>{

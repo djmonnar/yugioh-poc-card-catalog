@@ -2,10 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {AuthoringStore039,normalizeBootstrap039,IDENTITY039,PROJECT039} from '../authoring039-store.js';
-import {mountAuthoringShell039} from '../authoring039-shell.js';
-import {entities039,createAuthoringPanels039} from '../authoring039-panels.js';
+import {entities039} from '../authoring039-panels.js';
 import {groupCategories054} from '../authoring054-categories.js';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {fixture041} from './authoring041-test-dom.js';
 const clone=structuredClone;
 const ids=['category-group-a','category-group-b'];
 const group=(id,name)=>({entity_type:'category_group',entity_id:id,version:3,content:{name,categories:['지원-공용'],archived:false},state:'saved',issues:[]});
@@ -53,21 +52,4 @@ test('uncertain order writes keep the same request identity and a remote order c
  const m=await setup(t);m.remote.once=()=>({error:{message:'response lost'}});const done=m.store.patch('category_group_order','main',{group_ids:[ids[1],ids[0]]});await m.store.drain();assert.equal(m.store.phase,'error');const request=m.store.queue[0].body.request_id;await m.store.drain();await done;
  assert.equal(m.remote.calls.filter(call=>call.name==='poc_apply_intent039')[1].args.p_intent.request_id,request);
  const pending=m.store.patch('category_group_order','main',{group_ids:[ids[0],ids[1]]});m.remote.order={...order([ids[1]],m.remote.revision+1)};m.remote.revision++;await m.store.drain();assert.equal(m.store.phase,'conflict');assert.equal(m.store.snapshot().pending,1);m.store.resolveConflict('remote');await pending;assert.deepEqual(m.store.getRow('category_group_order','main').content.group_ids,[ids[1]]);
-});
-test('shell refreshes a group form for a transport-only rejection instead of leaving the save button locked',async t=>{
- const doc=new Document041(),root=doc.createElement('main');doc.body.append(root);let state=fixture041(),listener;
- state.user={id:'shell-editor'};state.entities.push(group(ids[0],'첫 묶음'));state.bootstrap.capabilities.entities.category_group={operations:['create','patch']};
- const store={snapshot:()=>clone(state),subscribe(fn){listener=fn;fn(clone(state));return()=>{};},patch(type,id,fields){const row=state.entities.find(row=>row.entity_type===type&&row.entity_id===id);row.content={...row.content,...fields};row.pending=true;state.pending=1;state.phase='pending';state.writeState={entityType:type,entityId:id,operation:'patch',phase:'pending',rejected:false,uncertain:false};listener(clone(state));return new Promise(()=>{});}};
- const win={location:{href:'https://example.test/index.html?section=cards'},history:{pushState(){}},addEventListener(){},removeEventListener(){},setTimeout,clearTimeout,scrollTo(){}};
- const shell=mountAuthoringShell039({root,store,document:doc,window:win});t.after(()=>shell.destroy());assert.equal(root.querySelector('.au-brand').querySelector('small').textContent,'원정 제작소');
- root.querySelector('.au-category-manager055').open=true;root.querySelector('.au-category-manager055').fire('toggle');let choice=field041(root,'편집할 카테고리 묶음');choice.value=ids[0];choice.fire('change');const name=field041(root,'묶음 이름');name.value='새 이름';name.fire('input');button041(root,'변경 사항 저장').click();
- assert.equal(field041(root,'묶음 이름').disabled,true);state.phase='invalid';state.error='서버가 저장을 거부했습니다.';state.writeState={...state.writeState,phase:'invalid',rejected:true};listener(clone(state));assert.equal(field041(root,'묶음 이름').disabled,false);assert.ok(root.textContent.includes(state.error));
-});
-test('an immediate editor-account change reloads an identical shared snapshot and clears the previous unsaved group name',t=>{
- const doc=new Document041(),root=doc.createElement('main');doc.body.append(root);let state=fixture041(),listener;state.user={id:'editor-a'};state.bootstrap.capabilities.entities.category_group={operations:['create','patch']};
- const store={snapshot:()=>clone(state),subscribe(fn){listener=fn;fn(clone(state));return()=>{};},patch(){throw Error('A draft must not be saved');}};
- const win={location:{href:'https://example.test/index.html?section=cards'},history:{pushState(){}},addEventListener(){},removeEventListener(){},setTimeout,clearTimeout,scrollTo(){}};
- const shell=mountAuthoringShell039({root,store,document:doc,window:win});t.after(()=>shell.destroy());const manager=root.querySelector('.au-category-manager055');manager.open=true;manager.fire('toggle');const name=field041(root,'묶음 이름');name.focus();name.value='이전 계정의 미저장 초안';name.fire('input');
- const next=clone(state);listener({...clone(state),user:{id:'editor-b'},bootstrap:null,entities:[],canEdit:false,phase:'loading'});state={...next,user:{id:'editor-b'}};listener(clone(state));
- assert.ok(root.querySelector('.au-category-manager055'),'The new ready snapshot must replace the temporary loading view');assert.equal(field041(root,'묶음 이름').value,'');assert.ok(!root.textContent.includes('이전 계정의 미저장 초안'));
 });

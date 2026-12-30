@@ -22,7 +22,7 @@ export class Node041 {
   focus(){if(this.disabled)return;const doc=this.ownerDocument,previous=doc.activeElement;if(previous===this)return;doc.activeElement=this;previous?.fire('blur',{relatedTarget:this});previous?.fire('focusout',{relatedTarget:this});this.fire('focus',{relatedTarget:previous});this.fire('focusin',{relatedTarget:previous});}
   blur(){this.ownerDocument.body.focus();}click(){if(this.disabled)return;this.focus();this.fire('click');}setSelectionRange(start,end){this.selectionStart=start;this.selectionEnd=end;}
   showModal(){this.open=true;}close(){this.open=false;this.fire('close');}
-  matches(selector){return selector.split(',').some(raw=>{const value=raw.trim();if(value==='[data-edit-key]')return this.dataset.editKey!==undefined;if(value==='input:checked')return this.tagName==='INPUT'&&this.checked;const attr=/^\[([\w-]+)(?:=["']?(.*?)["']?)?\]$/.exec(value);if(attr)return attr[2]===undefined?this.hasAttribute(attr[1]):this.getAttribute(attr[1])===attr[2];if(value.startsWith('.'))return this.classList.contains(value.slice(1));if(value.startsWith('#'))return this.id===value.slice(1);return this.tagName===value.toUpperCase();});}
+  matches(selector){return selector.split(',').some(raw=>{const value=raw.trim();if(value==='[data-edit-key]')return this.dataset.editKey!==undefined;if(value==='input:checked')return this.tagName==='INPUT'&&this.checked;const attr=/^\[([\w-]+)(?:=["']?(.*?)["']?)?\]$/.exec(value);if(attr&&attr[1].startsWith('data-')){const held=this.dataset[attr[1].slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())];return attr[2]===undefined?held!==undefined:String(held)===attr[2];}if(attr)return attr[2]===undefined?this.hasAttribute(attr[1]):this.getAttribute(attr[1])===attr[2];if(value.startsWith('.'))return this.classList.contains(value.slice(1));if(value.startsWith('#'))return this.id===value.slice(1);return this.tagName===value.toUpperCase();});}
   closest(selector){for(let node=this;node;node=node.parentNode)if(node.matches?.(selector))return node;return null;}
   querySelectorAll(selector){return this.children.flatMap(child=>[...(child.matches(selector)?[child]:[]),...child.querySelectorAll(selector)]);}querySelector(selector){return this.querySelectorAll(selector)[0]??null;}
 }
@@ -33,17 +33,17 @@ export class Document041 extends Node041 {
 export const field041=(root,label)=>root.querySelectorAll('input,select,textarea').find(node=>node.getAttribute('aria-label')===label);
 export const button041=(root,label)=>root.querySelectorAll('button').find(node=>node.textContent===label);
 export function openCharacterTraits041(root){
-  for(const selector of ['.au-character-traits','.au-character-trait-profile']){
+  for(const selector of ['.s307-own-traits','.s307-set']){
     for(const disclosure of root.querySelectorAll(selector)){
       disclosure.open=true;disclosure.fire('toggle',{bubbles:false});
     }
   }
 }
-// 170 deck picker: a searchable button list replaces the long native dropdown.
-export const deckOptions170=root=>root.querySelectorAll('button').filter(node=>node.classList.contains('au-deck-option170'));
-export const activeDeck170=root=>deckOptions170(root).find(node=>node.getAttribute('aria-current')==='true')?.getAttribute('data-deck-id')??null;
-export function deckOption170(root,id){
-  const find=()=>deckOptions170(root).find(node=>node.getAttribute('data-deck-id')===id);
-  if(!find()){const search=field041(root,'편집할 덱 검색');if(search){search.value=id;search.fire('input');}}
-  return find();
-}
+// 307 card filters: every condition is a button in one sheet, named "묶음 값"; what is on also stands on the page as "묶음 값 해제".
+export const named041=(root,label)=>root.querySelectorAll('button').find(node=>node.getAttribute('aria-label')===label);
+export function filters307(m){const root=m.root??m,sheet=()=>root.ownerDocument.querySelector('.s307-sheet');if(!sheet()?.open)root.querySelector('.s307-filter-open').click();return sheet();}
+export function filter307(m,label){const choice=named041(filters307(m),label);if(!choice)throw Error('No filter '+label);choice.click();return choice;}
+export const filterOn307=(m,label)=>named041(filters307(m),label)?.getAttribute('aria-pressed')==='true';
+// The card pool stands in an opened deck, one row per card; the card section shows pictures.
+export function poolDeck307(panels,section,state){if(section==='decks')panels.openPlace307('decks',{deck:state.entities.find(row=>row.entity_type==='deck').entity_id},state);}
+export const poolCards307=root=>{const box=root.querySelector('.au-catalog-results');return [...box.querySelectorAll('.au-card-tile'),...box.querySelectorAll('.s307-pool-row')];};

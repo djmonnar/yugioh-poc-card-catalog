@@ -53,7 +53,7 @@ function explain(error,{writing=false,saved=false}={}) {
     return (saved?'저장은 완료됐습니다. ':'')+'최신 자료를 불러오는 시간이 초과됐습니다. 다시 연결을 눌러 주세요.';
   }
   if(/unified039_duplicate_deck/.test(message+' '+String(error?.details??'')))return '같은 카드 구성의 덱이 이미 있습니다. 기존 덱을 선택해 주세요.';
-  if(/unified039_encounter_settings_belong_to_chapter/.test(message+' '+String(error?.details??'')))return '상대 LP와 특성은 장별 적 편성에서 수정해 주세요. 화면을 새로고침하면 새 편집기를 사용할 수 있습니다.';
+  if(/unified039_encounter_settings_belong_to_chapter/.test(message+' '+String(error?.details??'')))return '상대 LP와 특성은 장별 편성에서 수정해 주세요. 화면을 새로고침하면 새 편집기를 사용할 수 있습니다.';
   if(/unified039_editor_required/.test(message))return '편집 권한을 확인하지 못했어. 편집 계정으로 다시 로그인해줘.';
   if(/unified039_(validation|invalid)/.test(message))return validationInfo065(rejectionReason065(error)).message;
   return message;

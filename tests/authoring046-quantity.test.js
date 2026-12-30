@@ -51,7 +51,7 @@ async function mounted(t,{main=[[BLUE,1]],ex=[],banlist=false,editable=true,conf
   const shell=mountAuthoringShell039({root,store,document,window});t.after(()=>{shell.destroy();store.stop();});
   return {root,document,store,remote,deck,search:field041(root,'카드 검색'),cards,byName};
 }
-function scope(m,surface){return m.root.querySelector(surface==='owned'?'.au-deck-owned':'.au-catalog-results');}
+function scope(m,surface){return m.root.querySelector(surface==='owned'?'.s307-now':'.au-catalog-results');}
 function control(m,name,action,surface='owned'){
   const button=scope(m,surface).querySelectorAll('button').find(node=>node.getAttribute('aria-label')===`${name} ${action==='plus'?'추가':'빼기'}`);
   assert.ok(button,`${surface}: ${name} ${action} control is present`);return button;
@@ -60,18 +60,20 @@ function quantity(m,name,surface='owned'){return Number(control(m,name,'minus',s
 function expectBoth(m,name,count){for(const surface of ['owned','search'])assert.equal(quantity(m,name,surface),count,surface);}
 function focusSearch(m,name=BLUE){m.search.focus();m.search.value=String(m.byName(name).code);m.search.fire('input');}
 function liveDeck(m){return m.store.snapshot().entities.find(row=>row.entity_id===m.deck.entity_id);}
-function ownRow(m,name){return scope(m,'owned').querySelectorAll('.au-deck-row').find(row=>row.querySelector('strong').textContent===name);}
+function ownRow(m,name){return scope(m,'owned').querySelectorAll('.s307-now-item').find(row=>row.querySelector('strong').textContent===name);}
+const summary=m=>m.root.querySelector('.s307-now-sum');
 function expectCounts(m,monster,spell,trap){
-  const counts=m.root.querySelector('.au-deck-counts');assert.ok(counts);assert.equal(counts.getAttribute('role'),'status');assert.equal(counts.getAttribute('aria-label'),'메인 덱 카드 구성');
-  assert.deepEqual(counts.querySelectorAll('span').map(node=>node.textContent),[`몬스터 ${monster}장`,`마법 ${spell}장`,`함정 ${trap}장`]);
+  const counts=summary(m);assert.ok(counts);assert.equal(counts.getAttribute('role'),'status');assert.equal(counts.getAttribute('aria-label'),'덱 구성');
+  assert.deepEqual(counts.children.slice(2).map(node=>node.textContent),[`몬스터 ${monster}`,`마법 ${spell}`,`함정 ${trap}`]);
 }
-function expectTotal(m,total){assert.equal(m.root.querySelector('.au-deck-tabs').querySelectorAll('button').find(node=>node.dataset.mode==='deck').textContent,`내 덱 · ${total}장`);}
+// Below twenty the count names what is missing; from twenty on it names the limit.
+function expectTotal(m,total){assert.equal(summary(m).children[0].textContent,`메인 ${total}/${total<20?20:30}`);}
 
 test('owned main and extra rows expose labelled minus, quantity and plus controls',async t=>{
   const m=await mounted(t,{ex:[[FUSION,1]],small:true});
   for(const name of [BLUE,FUSION]){
     const minus=control(m,name,'minus'),plus=control(m,name,'plus');assert.equal(minus.textContent,'−');assert.equal(plus.textContent,'＋');
-    assert.equal(minus.disabled,false);assert.equal(plus.disabled,false);assert.equal(quantity(m,name),1);assert.ok(plus.closest('.au-deck-quantity'));
+    assert.equal(minus.disabled,false);assert.equal(plus.disabled,false);assert.equal(quantity(m,name),1);assert.ok(plus.closest('.s307-now-item'));
   }
 });
 
@@ -132,15 +134,15 @@ test('repeated owned clicks use pending snapshots and survive an older in-flight
 
 test('main composition counters count copies by native card kind and exclude extra-deck monsters',async t=>{
   const m=await mounted(t,{main:[[BLUE,2],[EFFECT,1],[SPELL,3],[TRAP,1]],ex:[[FUSION,2]],small:true});
-  expectCounts(m,3,3,1);expectTotal(m,7);assert.ok(m.root.querySelectorAll('.au-deck-zone').find(zone=>zone.querySelector('h2').textContent==='EX · 2 / 15장'));
+  expectCounts(m,3,3,1);expectTotal(m,7);assert.equal(summary(m).children[1].textContent,'EX 2/15');
 });
 
-test('owned deck rows show monster stats without empty rows for spells and traps',async t=>{
+test('the pressed card of the deck shows its monster stats, without empty rows for spells and traps',async t=>{
   const m=await mounted(t,{
     main:[[BLUE,1],[SPELL,1],[TRAP,1]],ex:[[FUSION,1]],small:true,
     configure:({byName})=>{byName(BLUE).attack=0;byName(BLUE).defense=-2;}
   });
-  const stats=name=>ownRow(m,name).querySelector('.au-deck-monster-stats');
+  const stats=name=>{ownRow(m,name).querySelector('.s307-now-art').click();const box=m.root.querySelector('.s307-now-card');assert.equal(box.querySelector('strong').textContent,name);return box.querySelector('.au-deck-monster-stats');};
   assert.deepEqual(stats(BLUE).querySelectorAll('small').map(item=>item.textContent),
     ['레벨 8','드래곤족','빛','공격력 0','수비력 ?']);
   assert.deepEqual(stats(FUSION).querySelectorAll('small').map(item=>item.textContent),

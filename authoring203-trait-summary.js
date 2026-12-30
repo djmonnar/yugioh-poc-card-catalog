@@ -62,8 +62,8 @@ export function traitValues203(row,{definitions=[],cardName=()=>null}={}){
       const entries=Array.isArray(row.entries)?row.entries:[],total=entries.reduce((n,entry)=>n+(Number.isSafeInteger(entry?.count)?entry.count:0),0);
       const names=entries.map(entry=>`${cardText(cardName,entry?.card?.internal_id??entry?.sourceId,entry?.card)} ${number(entry?.count??0)}장`);
       if(!names.length)values.push('카드 미선택');
-      else if(names.length>3)values.push(`${names.slice(0,3).join(', ')} 외 ${names.length-3}종 · 합계 ${number(total)}장`);
-      else values.push(names.length>1?`${names.join(', ')} · 합계 ${number(total)}장`:names[0]);
+      else if(names.length>3)values.push(`${names.slice(0,3).join(', ')} 외 ${names.length-3}종, 합계 ${number(total)}장`);
+      else values.push(names.length>1?`${names.join(', ')}, 합계 ${number(total)}장`:names[0]);
     }
   }
   return values;
@@ -72,7 +72,7 @@ export function traitValues203(row,{definitions=[],cardName=()=>null}={}){
 // "LP 회복 1회 (1,000 LP)" — the name with its values in parentheses.
 export function traitLine203(row,options={}){
   const label=traitLabel203(row,options.definitions),values=traitValues203(row,options);
-  return values.length?`${label} (${values.join(' · ')})`:label;
+  return values.length?`${label} (${values.join(', ')})`:label;
 }
 export function traitLines203(rows,options={}){return (Array.isArray(rows)?rows:[]).map(row=>traitLine203(row,options));}
 
@@ -84,16 +84,4 @@ export function sharedTraitSource203(value,characters=[]){
   const profiles=character.profile?.skill_profiles??[],profile=value.shared_skill_profile_id?profiles.find(row=>row.profile_id===value.shared_skill_profile_id)??null:null;
   if(value.shared_skill_profile_id&&!profile)return {character,profileName:null,rows:[],missing:'연결한 특성 묶음을 찾을 수 없음'};
   return {character,profileName:profile?.name??'기본 특성',rows:profile?.skills??character.profile?.skills??[]};
-}
-
-// One line for a deck or an encounter: its shared traits (named by character and set) and its own traits.
-// "공용 카이바 · 기본 특성: LP 회복 1회 (1,000 LP), 융합회수 · 직접: LP 회복 1회 (500 LP)"
-export function encounterTraitText203(value,{characters=[],...options}={}){
-  const parts=[],shared=sharedTraitSource203(value,characters),own=traitLines203(value?.skills,options);
-  if(shared){
-    if(shared.missing)parts.push(`공용 특성 (${shared.missing})`);
-    else{const lines=traitLines203(shared.rows,options);parts.push(`공용 ${shared.character.profile?.name??'캐릭터'} · ${shared.profileName}: ${lines.length?lines.join(', '):'특성 없음'}`);}
-  }
-  if(own.length)parts.push(`${shared?'직접':'특성'}: ${own.join(', ')}`);
-  return parts.length?parts.join(' · '):'특성 없음';
 }

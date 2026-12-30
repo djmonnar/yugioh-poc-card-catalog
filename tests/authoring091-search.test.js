@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {CARD_SORTS091,sortCards091,cardFiltersMatch091,cardQueryMatches091,cardQueryTokens091} from '../authoring091-search.js';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filters307,filter307,poolCards307,poolDeck307} from './authoring041-test-dom.js';
 
 function current(){const state=fixture041();for(const v of ['049','053','067','081','084','088','090'])state.bootstrap.catalog.cards.push(...JSON.parse(fs.readFileSync(new URL('../data/native-expansion'+v+'.json',import.meta.url),'utf8')).cards.map(c=>({...c,source_id:c.sourceId,web_slot:c.slot,native_type:c.type,type_name:c.typeName,stock:true,draw_enabled:true})));return state;}
 const rows=normalizeCatalog039(current());
-function mounted(t,section,state=current()){const before=JSON.stringify(state),document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);const panel=createAuthoringPanels039({document,onChange:(...a)=>writes.push(a),onError:e=>{throw e;}});panel.render(section,root,state);t.after(()=>panel.destroy());return{state,before,document,root,writes};}
+function mounted(t,section,state=current()){const before=JSON.stringify(state),document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);const panel=createAuthoringPanels039({document,onChange:(...a)=>writes.push(a),onError:e=>{throw e;}});poolDeck307(panel,section,state);panel.render(section,root,state);t.after(()=>panel.destroy());return{state,before,document,root,writes};}
 function choose(m,label,value){const control=field041(m.root,label);assert(control,label);control.value=value;control.fire('change');return control;}
-const names=m=>m.root.querySelector('.au-catalog-results').querySelectorAll('.au-card-tile').map(tile=>tile.querySelector('strong').textContent);
+const names=m=>poolCards307(m.root).map(tile=>tile.querySelector('strong').textContent);
 const monster=c=>Boolean(c.native_type&1);
 test('091 actual1693 cards: all10 sorts preserve identity and put missing stats last in both directions',()=>{
  assert.equal(rows.length,1693);const before=JSON.stringify(rows);
@@ -66,7 +66,7 @@ test('catalog attribute text includes spell and trap effects while the attribute
  }
  assert(cardQueryMatches091(spell,'빛 마법'));
  assert(cardQueryMatches091(trapCard,'함정 빛'));
- choose(m,'속성','빛');
+ filter307(m,'속성 빛');
  assert.deepEqual(names(m),[monsterName]);
  assert.equal(m.writes.length,0);
 });
@@ -86,14 +86,14 @@ for(const section of ['cards','decks'])test(section+':091 real UI sorts all resu
  assert.equal(select.value,'relevance');
  assert.deepEqual(select.options.map(o=>o.value),CARD_SORTS091.map(([v])=>v));
  for(const [sort] of CARD_SORTS091){choose(m,'카드 정렬',sort);const sorted=sortCards091(eligible,sort);assert.deepEqual(names(m),sorted.slice(0,24).map(c=>c.name_ko));button041(m.root,'다음').click();assert.deepEqual(names(m),sorted.slice(24,48).map(c=>c.name_ko));}
- choose(m,'종족','전사족');choose(m,'종족','마법사족');choose(m,'속성','빛');choose(m,'속성','어둠');choose(m,'등급','SR');choose(m,'등급','UR');
- assert(button041(m.root,'전사족 해제'));assert(button041(m.root,'마법사족 해제'));
+ for(const name of ['종족 전사족','종족 마법사족','속성 빛','속성 어둠','등급 SR','등급 UR'])filter307(m,name);
+ const chip=name=>named041(m.root,name+' 해제');assert(chip('종족 전사족'));assert(chip('종족 마법사족'));
  const filtered=eligible.filter(c=>monster(c)&&['전사족','마법사족'].includes(c.race)&&['빛','어둠'].includes(c.attribute)&&['SR','UR'].includes(c.rarity));assert(filtered.length>0);
  choose(m,'카드 정렬','defense-asc');assert.deepEqual(names(m),sortCards091(filtered,'defense-asc').slice(0,24).map(c=>c.name_ko));
  const input=field041(m.root,'카드 검색');input.focus();input.fire('compositionstart');input.value='전사족 빛속성';input.fire('input',{isComposing:true});
- assert.equal(m.document.activeElement,input);assert.deepEqual(names(m),sortCards091(filtered.filter(c=>c.race==='전사족'&&c.attribute==='빛'),'defense-asc').slice(0,24).map(c=>c.name_ko));assert(button041(m.root,'마법사족 해제'));
- button041(m.root,'검색 지우기').click();button041(m.root,'마법사족 해제').click();assert.equal(m.document.activeElement,field041(m.root,'종족'));assert(!button041(m.root,'마법사족 해제'));assert(button041(m.root,'전사족 해제'));
- button041(m.root,'종족 선택 해제').click();assert(!button041(m.root,'전사족 해제'));assert(button041(m.root,'빛 해제'));
+ assert.equal(m.document.activeElement,input);assert.deepEqual(names(m),sortCards091(filtered.filter(c=>c.race==='전사족'&&c.attribute==='빛'),'defense-asc').slice(0,24).map(c=>c.name_ko));assert(chip('종족 마법사족'));
+ button041(m.root,'검색 지우기').click();chip('종족 마법사족').click();assert.equal(m.document.activeElement,m.root.querySelector('.s307-filter-open'));assert(!chip('종족 마법사족'));assert(chip('종족 전사족'));
+ chip('종족 전사족').click();assert(!chip('종족 전사족'));assert(chip('속성 빛'));
  button041(m.root,'필터 초기화').click();assert.equal(field041(m.root,'카드 정렬').value,'relevance');assert.deepEqual(names(m),sortCards091(eligible).slice(0,24).map(c=>c.name_ko));
  input.value='푸른 눈의 백룡';input.fire('input');assert.equal(names(m)[0],'푸른 눈의 백룡');assert.equal(m.writes.length,0);assert.equal(JSON.stringify(m.state),m.before);
 });

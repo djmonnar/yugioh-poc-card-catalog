@@ -54,8 +54,8 @@ test('recent081 selection exposes15 cards and13/2 themes while preserving user n
   assert.equal(index.groups.find(g=>g.key==='Cards067').count,37);assert.deepEqual(cards.find(c=>c.source_id===2588).tags,['내 분류']);
   assert.equal(JSON.stringify(state),before);assert.equal(ADDITION_BATCHES081[0].themes.flatMap(t=>t.members).length,15);
   const document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args),onError:error=>{throw error;}});panels.render('cards',root,state);t.after(()=>panels.destroy());
-  button041(root,'최근 추가').click();assert.equal(field041(root,'추가 묶음').value,'Cards081');assert.match(root.querySelector('.au-card-results-summary').textContent,/15종.*인조인간·의식마인/);
-  const theme=root.querySelector('.au-addition-themes067').querySelectorAll('button').find(b=>b.dataset.theme==='의식마인');theme.click();assert.match(root.querySelector('.au-card-results-summary').textContent,/2종.*의식마인/);assert.equal(writes.length,0);
+  button041(root,'최근 추가').click();assert.equal(field041(root,'추가 묶음').value,'Cards081');assert.match(root.querySelector('.au-card-results-summary').textContent,/^15종/);assert.match(field041(root,'추가 묶음').selectedOptions[0].textContent,/인조인간·의식마인/);
+  const theme=root.querySelector('.au-addition-themes067').querySelectorAll('button').find(b=>b.dataset.theme==='의식마인');theme.click();assert.match(root.querySelector('.au-card-results-summary').textContent,/^2종/);assert.equal(writes.length,0);
 });
 test('Esper original images remain exact and local aliases never overwrite custom or empty portraits',()=>{
   const pins={start:'983991e4c9fc687898944ca6eaf6fe0cbf1e236ca78611ad83a9781f3e5a18b3',cutin:'7ada675eb1e2d177df9d94d385356e43c00476d3665dcd788e711aeb2a90bb43',lose:'8b4c5f5b36078b1804f462a0367d78c49083259ba801f8774f6b218828e1a5fd'};

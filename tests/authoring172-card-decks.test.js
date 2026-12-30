@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
-import {cardDeckUsages172,cardDeckCountText172,deckHref172} from '../authoring172-card-decks.js';
+import {cardDeckUsages172,deckHref172} from '../authoring172-card-decks.js';
 import {CATALOG_PARAMS170} from '../authoring170-catalog.js';
 import {Document041,fixture041,button041} from './authoring041-test-dom.js';
 
@@ -22,12 +22,6 @@ test('usages count main and EX copies per deck and skip deleted decks, other ent
   assert.deepEqual(rows,[{id:'a',main:2,extra:0,total:2},{id:'b',main:0,extra:1,total:1},{id:'f',main:1,extra:0,total:1}]);
   assert.deepEqual(cardDeckUsages172(null,card),[]);
   assert.deepEqual(cardDeckUsages172([deck('a',[{source_id:10,count:1}])],{source_id:null}),[]);
-});
-
-test('count text names only the zones that hold the card',()=>{
-  assert.equal(cardDeckCountText172({main:2,extra:0}),'메인 2장');
-  assert.equal(cardDeckCountText172({main:0,extra:1}),'EX 1장');
-  assert.equal(cardDeckCountText172({main:1,extra:2}),'메인 1장 · EX 2장');
 });
 
 test('deck link drops catalog search conditions and the hash but keeps other parameters',()=>{
@@ -55,17 +49,24 @@ test('card dialog lists every deck holding the card with deck-list names and ope
   assert.ok(expected.length>0);
   const ui=mount(state);ui.panels.render('cards',ui.root,state);ui.panels.openCard(card);
   const dialog=ui.doc.querySelector('dialog'),section=dialog.querySelector('.au-card-decks172'),links=dialog.querySelectorAll('.au-card-deck-link172');
-  assert.ok(section.textContent.includes(`들어 있는 덱 · ${expected.length}개`));
+  assert.ok(section.textContent.startsWith(`들어 있는 덱 ${expected.length}개`));
   assert.equal(links.length,Math.min(12,expected.length));
   const expectedIds=new Set(expected.map(row=>row.id));for(const link of links)assert.ok(expectedIds.has(link.dataset.deckId),link.dataset.deckId);
   assert.equal(new Set(links.map(link=>link.dataset.deckId)).size,links.length);
   const first=links[0],usage=expected.find(row=>row.id===first.dataset.deckId);
-  assert.ok(first.textContent.includes(cardDeckCountText172(usage)));
+  assert.ok(first.textContent.includes(`메인 ${usage.main}장`));assert.doesNotMatch(first.textContent,/EX|·/,'only the part of the deck that holds the card, without dot chains');
   assert.match(first.href,/section=decks/);assert.match(first.href,new RegExp(`deck=${encodeURIComponent(first.dataset.deckId)}`));
   first.fire('click',{button:0});
   assert.equal(dialog.open,false);
-  assert.deepEqual(ui.navigations,[['decks',first.dataset.deckId]]);
+  assert.deepEqual(ui.navigations.map(([section,place])=>[section,{...place}]),[['decks',{deck:first.dataset.deckId}]]);
   assert.deepEqual(ui.errors,[]);
+});
+
+test('a card in both parts of a deck names both counts',()=>{
+  const state=fixture041(),deck=state.entities.find(row=>row.entity_type==='deck'),line=deck.content.main[0];deck.content.extra=[{...line,count:2}];
+  const ui=mount(state);ui.panels.render('cards',ui.root,state);ui.panels.openCard(normalizeCatalog039(state).find(row=>row.source_id===line.source_id));
+  const link=ui.doc.querySelector('dialog').querySelectorAll('.au-card-deck-link172').find(node=>node.dataset.deckId===deck.entity_id);
+  assert.match(link.textContent,/메인 1장/);assert.match(link.textContent,/EX 2장/);
 });
 
 test('modified clicks keep the browser default so the deck can open in a new tab',()=>{

@@ -66,5 +66,5 @@ export function auraSummary199(aura, spec = STAT_AURA_DEFINITION199.fields.aura)
   const stats = [];
   if (aura.atk) stats.push(`공격력 ${signed(aura.atk)}`);
   if (aura.def) stats.push(`수비력 ${signed(aura.def)}`);
-  return [parts.length ? parts.join(' · ') : '모든 몬스터', ...stats].join(' · ');
+  return [parts.length ? parts.join(', ') : '모든 몬스터', ...stats].join(', ');
 }

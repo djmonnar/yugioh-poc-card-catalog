@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
 import {catalogAdditions049,catalogAdditionMatches049,sortCatalogRegistered049} from '../authoring049-recent.js';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filters307,filter307,poolCards307,poolDeck307} from './authoring041-test-dom.js';
 
 const expansion=JSON.parse(fs.readFileSync(new URL('../data/native-expansion049.json',import.meta.url),'utf8')).cards;
 function state049(){
@@ -16,10 +16,10 @@ function state049(){
 }
 function mounted(t,{section='cards',state=state049()}={}){
   const document=new Document041(),root=document.createElement('main'),writes=[];document.body.append(root);
-  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args),onError:error=>{throw error;}});panels.render(section,root,state);t.after(()=>panels.destroy());
+  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args),onError:error=>{throw error;}});poolDeck307(panels,section,state);panels.render(section,root,state);t.after(()=>panels.destroy());
   return {document,root,state,panels,writes,section,search:field041(root,'카드 검색')};
 }
-const tiles=m=>m.root.querySelector('.au-catalog-results').querySelectorAll('.au-card-tile');
+const tiles=m=>poolCards307(m.root);
 const firstName=m=>tiles(m)[0]?.querySelector('strong').textContent;
 const summary=m=>m.root.querySelector('.au-card-results-summary').textContent;
 const expectedNewest=m=>sortCatalogRegistered049(normalizeCatalog039(m.state))[0].name_ko;
@@ -51,23 +51,23 @@ for(const section of ['cards','decks'])test(`${section}: latest additions are on
   const m=mounted(t,{section}),all=button041(m.root,'전체 카드'),recent=button041(m.root,'최근 추가');
   assert.equal(all.getAttribute('aria-pressed'),'true');assert.equal(recent.getAttribute('aria-pressed'),'false');assert.equal(field041(m.root,'카드 정렬').value,'relevance');
   recent.click();assert.equal(all.getAttribute('aria-pressed'),'false');assert.equal(recent.getAttribute('aria-pressed'),'true');assert.equal(field041(m.root,'카드 정렬').value,'registered');
-  assert.equal(firstName(m),expectedNewest(m));assert.match(summary(m),/^75종 · 암흑계·젬나이트 추가 \(최근\) · 최근 등록순/);assert.equal(tiles(m).length,24);
-  assert.equal(field041(m.root,'추가 묶음').selectedOptions[0].textContent,'암흑계·젬나이트 추가 (최근) · 75종');assert.equal(m.writes.length,0);
+  assert.equal(firstName(m),expectedNewest(m));assert.match(summary(m),/^75종/);assert.equal(tiles(m).length,24);
+  assert.equal(field041(m.root,'추가 묶음').selectedOptions[0].textContent,'암흑계·젬나이트 추가 (최근), 75종');assert.equal(m.writes.length,0);
 });
 
 test('latest, previous and all addition batches share the same current catalog',t=>{
   const m=mounted(t);button041(m.root,'최근 추가').click();const batch=field041(m.root,'추가 묶음');
-  batch.value='Cards035';batch.fire('change');assert.match(summary(m),/^30종 · 사이버·앤틱 기어 추가/);assert.equal(firstName(m),normalizeCatalog039(m.state).find(c=>c.source_id===2419).name_ko);
-  batch.value='all';batch.fire('change');assert.match(summary(m),/^105종 · 추가 카드 전체/);assert.equal(firstName(m),expectedNewest(m));
+  batch.value='Cards035';batch.fire('change');assert.match(summary(m),/^30종/);assert.match(batch.selectedOptions[0].textContent,/^사이버·앤틱 기어 추가/);assert.equal(firstName(m),normalizeCatalog039(m.state).find(c=>c.source_id===2419).name_ko);
+  batch.value='all';batch.fire('change');assert.match(summary(m),/^105종/);assert.match(batch.selectedOptions[0].textContent,/^추가 카드 전체/);assert.equal(firstName(m),expectedNewest(m));
   button041(m.root,'전체 카드').click();assert.match(summary(m),/^1,531종/);assert.equal(batch.parentElement.hidden,true);assert.equal(field041(m.root,'카드 정렬').value,'relevance');assert.equal(m.writes.length,0);
 });
 
 test('search, category and type intersect the addition scope without replacing the Korean input',t=>{
-  const m=mounted(t);button041(m.root,'최근 추가').click();const category=field041(m.root,'테스트 추가'),type=field041(m.root,'종류');
-  category.checked=true;category.fire('change');type.value='일반 마법';type.fire('change');
+  const m=mounted(t);button041(m.root,'최근 추가').click();const category=field041(filters307(m),'테스트 추가');
+  category.checked=true;category.fire('change');filter307(m,'마법·함정 종류 일반 마법');
   m.search.focus();m.search.fire('compositionstart');m.search.value='융합';m.search.fire('input',{isComposing:true});
   assert.equal(field041(m.root,'카드 검색'),m.search);assert.equal(m.document.activeElement,m.search);assert.ok(tiles(m).length>0);assert.ok(tiles(m).every(tile=>tile.querySelector('.au-card-kind').textContent==='일반 마법'));
-  assert.match(summary(m),/암흑계·젬나이트 추가/);assert.ok(m.root.querySelector('.au-category-selected054').textContent.includes('테스트 추가'));assert.equal(m.writes.length,0);
+  assert.match(field041(m.root,'추가 묶음').selectedOptions[0].textContent,/암흑계·젬나이트 추가/);assert.ok(named041(m.root,'카테고리 테스트 추가 해제'));assert.equal(m.writes.length,0);
 });
 
 test('search clear preserves addition selection, and empty-result reset restores the normal whole-catalog view',t=>{
@@ -87,12 +87,12 @@ test('sorting and addition changes reset pagination while card dialogs still use
 test('deferred DB refresh discovers a future batch while retaining the selected actual batch and live search field',t=>{
   const m=mounted(t);button041(m.root,'최근 추가').click();m.search.focus();m.search.fire('compositionstart');
   const next=structuredClone(m.state),template=next.bootstrap.catalog.cards.at(-1);next.bootstrap.catalog.cards.push({...template,source_id:2500,sourceId:2500,internal_id:2500,web_slot:1532,slot:1532,art_key:'Cards050/2500',artKey:'Cards050/2500',identity_key:'d'.repeat(64),name:'다음 추가 카드'});
-  assert.equal(m.panels.render('cards',m.root,next),false);assert.equal(field041(m.root,'카드 검색'),m.search);assert.equal(m.document.activeElement,m.search);assert.match(summary(m),/^75종 · 암흑계·젬나이트 추가/);assert.equal(field041(m.root,'추가 묶음').value,'Cards049');assert.equal(firstName(m),expectedNewest(m));assert.equal(m.writes.length,0);
+  assert.equal(m.panels.render('cards',m.root,next),false);assert.equal(field041(m.root,'카드 검색'),m.search);assert.equal(m.document.activeElement,m.search);assert.match(summary(m),/^75종/);assert.equal(field041(m.root,'추가 묶음').value,'Cards049');assert.equal(firstName(m),expectedNewest(m));assert.equal(m.writes.length,0);
 });
 
 test('read-only viewers can combine recent additions with categories from that same public catalog',t=>{
   const state=state049();state.canEdit=false;state.entities=state.entities.filter(e=>e.entity_type!=='category');const m=mounted(t,{state});button041(m.root,'최근 추가').click();
-  const category=field041(m.root,'테스트 추가');assert.ok(category);category.checked=true;category.fire('change');assert.match(summary(m),/^75종/);assert.equal(m.writes.length,0);
+  const category=field041(filters307(m),'테스트 추가');assert.ok(category);category.checked=true;category.fire('change');assert.match(summary(m),/^75종/);assert.equal(m.writes.length,0);
 });
 
 test('a catalog with no expansion cards keeps normal browsing and honestly disables recent additions',t=>{
@@ -104,19 +104,21 @@ function categoryState049({tags=['category-owned','내 카드군','긴 카테고
   const state=state049();state.canEdit=!readOnly;state.entities.push({entity_type:'category',entity_id:'category-owned',version:1,content:{name:'내 카드군'},state:'saved',issues:[]},{entity_type:'card_annotation',entity_id:'2494',version:1,content:{tags,links:[]},state:'saved',issues:[]});return state;
 }
 const categoryNames049=node=>node.querySelectorAll('li').map(n=>n.textContent);
+const chosenNames307=body=>body.querySelector('.au-category-selected054').querySelectorAll('button').map(n=>n.textContent.replace(/ ×$/,''));
 
 test('card tiles place current user categories immediately below the image and resolve both name and entity ID',t=>{
   const m=mounted(t,{state:categoryState049()});button041(m.root,'최근 추가').click();const tile=tiles(m)[0],labels=tile.querySelector('.au-card-categories');
   assert.equal(tile.children[0].className,'au-card-art');assert.equal(tile.children[1],labels);assert.equal(labels.getAttribute('aria-label'),'카테고리');assert.deepEqual(categoryNames049(labels),['내 카드군','긴 카테고리 이름도 모두 표시합니다']);assert.equal(labels.querySelectorAll('button').length,0);assert.equal(m.writes.length,0);
 });
 
-test('card details show the same categories below the art/header before restrictions and description',t=>{
-  const m=mounted(t,{state:categoryState049()});button041(m.root,'최근 추가').click();tiles(m)[0].querySelector('.au-card-art').click();const body=m.document.body.querySelector('.au-card-detail'),labels=body.querySelector('.au-card-categories');
-  assert.equal(body.children[0].textContent,'닫기');assert.equal(body.children[1].className,'au-card-heading');assert.equal(body.children[2],labels);assert.deepEqual(categoryNames049(labels),['내 카드군','긴 카테고리 이름도 모두 표시합니다']);assert.ok(body.children.indexOf(labels)<body.children.indexOf(body.querySelector('.au-card-description')));assert.ok(body.querySelectorAll('legend').some(n=>n.textContent==='카테고리'),'Existing category editing fieldset remains present.');assert.equal(m.writes.length,0);
+test('card details name the same categories once, among the edit fields and before the description',t=>{
+  const m=mounted(t,{state:categoryState049()});button041(m.root,'최근 추가').click();tiles(m)[0].querySelector('.au-card-art').click();const body=m.document.body.querySelector('.au-card-detail'),editor=body.querySelector('.s307-card-tags');
+  assert.equal(body.children[1].className,'au-card-heading');assert.deepEqual(chosenNames307(body).sort(),['긴 카테고리 이름도 모두 표시합니다','내 카드군']);assert.equal(Boolean(body.querySelector('.au-card-categories')),false,'The names stand once, as the chips of the editor.');
+  const order=['s307-card-values','s307-card-tags','s307-card-text','s307-card-related','au-card-decks172'].map(name=>body.children.findIndex(node=>node.classList.contains(name)));assert.ok(order.every(index=>index>1));assert.deepEqual(order,[...order].sort((a,b)=>a-b));assert.equal(editor.querySelector('legend').textContent,'카테고리');assert.equal(m.writes.length,0);
 });
 
 test('category-free cards do not acquire an invented default label in tiles or details',t=>{
-  const m=mounted(t,{state:categoryState049({tags:[]})});button041(m.root,'최근 추가').click();const tile=tiles(m)[0];assert.equal(tile.querySelector('.au-card-categories'),null);tile.querySelector('.au-card-art').click();assert.equal(m.document.body.querySelector('.au-card-detail').querySelector('.au-card-categories'),null);assert.equal(m.writes.length,0);
+  const m=mounted(t,{state:categoryState049({tags:[]})});button041(m.root,'최근 추가').click();const tile=tiles(m)[0];assert.equal(tile.querySelector('.au-card-categories'),null);tile.querySelector('.au-card-art').click();assert.deepEqual(chosenNames307(m.document.body.querySelector('.au-card-detail')),[]);assert.equal(m.writes.length,0);
 });
 
 test('read-only catalog viewers get the same plain category labels without an editing popup',t=>{
@@ -125,7 +127,7 @@ test('read-only catalog viewers get the same plain category labels without an ed
 
 test('updated category names are resolved from the new DB state in both an open detail and its tile',t=>{
   const m=mounted(t,{state:categoryState049({tags:['category-owned']})});button041(m.root,'최근 추가').click();tiles(m)[0].querySelector('.au-card-art').click();const next=structuredClone(m.state);next.entities.find(e=>e.entity_type==='category'&&e.entity_id==='category-owned').content.name='바뀐 카드군 이름';m.panels.render('cards',m.root,next,{force:true});
-  assert.deepEqual(categoryNames049(tiles(m)[0].querySelector('.au-card-categories')),['바뀐 카드군 이름']);assert.deepEqual(categoryNames049(m.document.body.querySelector('.au-card-detail').querySelector('.au-card-categories')),['바뀐 카드군 이름']);assert.equal(m.writes.length,0);
+  assert.deepEqual(categoryNames049(tiles(m)[0].querySelector('.au-card-categories')),['바뀐 카드군 이름']);assert.deepEqual(chosenNames307(m.document.body.querySelector('.au-card-detail')),['바뀐 카드군 이름']);assert.equal(m.writes.length,0);
 });
 
 test('custom category text remains text and cannot create markup below the card art',t=>{

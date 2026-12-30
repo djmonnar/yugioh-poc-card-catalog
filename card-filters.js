@@ -9,8 +9,8 @@ function bound(value) {
 export function conditionError(condition) {
   if (condition.field === 'level') return '';
   const min = bound(condition.min), max = bound(condition.max);
-  if (Number.isNaN(min) || Number.isNaN(max)) return '0 이상의 정수를 입력해줘.';
-  return min != null && max != null && min > max ? '최솟값은 최댓값보다 클 수 없어.' : '';
+  if (Number.isNaN(min) || Number.isNaN(max)) return '0 이상의 정수를 입력해 주세요.';
+  return min != null && max != null && min > max ? '최솟값은 최댓값보다 클 수 없습니다.' : '';
 }
 
 export function statConditionsMatch(card, conditions) {
@@ -48,7 +48,7 @@ export function createStatFilters(root, onChange) {
     return result;
   };
   const heading = node('h3', '능력치 조건');
-  const hint = node('p', '추가한 조건은 모두 적용돼. 별은 여러 개 선택할 수 있어.', 'muted');
+  const hint = node('p', '추가한 조건은 모두 적용됩니다.', 'muted');
   const rows = node('div', null, 'stat-condition-list');
   const controls = node('div', null, 'stat-condition-add');
   const select = node('select'); select.id = 'stat-condition-kind'; select.setAttribute('aria-label', '추가할 능력치 조건');
@@ -67,7 +67,7 @@ export function createStatFilters(root, onChange) {
     if (!Object.hasOwn(LABELS, field) || conditions.has(field)) return;
     const condition = field === 'level' ? {field, levels: []} : {field, min: '', max: ''};
     conditions.set(field, condition);
-    const box = node('fieldset', null, 'stat-condition');
+    const box = node('fieldset', null, 'stat-condition'); box.dataset.field = field;
     box.append(node('legend', field === 'level' ? '레벨(별) · 복수 선택' : `${LABELS[field]} 범위`));
     const remove = node('button', '삭제', 'text-button'); remove.type = 'button'; remove.setAttribute('aria-label', `${LABELS[field]} 조건 삭제`);
     remove.addEventListener('click', () => {conditions.delete(field); box.remove(); updateChoices(); add.focus(); onChange();});
@@ -103,6 +103,8 @@ export function createStatFilters(root, onChange) {
   return {
     values: () => [...conditions.values()],
     summary: () => [...conditions.values()].map(statConditionSummary).filter(Boolean),
+    list: () => [...conditions.values()].map(condition => ({field: condition.field, summary: statConditionSummary(condition)})),
+    remove: field => {if (!conditions.delete(field)) return; for (const box of rows.querySelectorAll('fieldset')) if (box.dataset.field === field) box.remove(); updateChoices(); onChange();},
     reset: () => {conditions.clear(); rows.replaceChildren(); updateChoices();}
   };
 }

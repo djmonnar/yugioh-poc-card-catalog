@@ -7,11 +7,12 @@ import {TRAIT_DEFAULTS196, traitDefault196, traitFieldLabel196} from '../authori
 import {TRAIT_KINDS184,traitHelp184} from '../authoring184-traits.js';
 import {thumbnailUrl170} from '../authoring170-catalog.js';
 import {normalizeBootstrap039, PROJECT039} from '../authoring039-store.js';
-import {changeDeckCard039, createAuthoringPanels039, normalizeCatalog039} from '../authoring039-panels.js';
+import {changeDeckCard039, normalizeCatalog039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
 import {catalogAdditions049} from '../authoring049-recent.js';
 import {additionThemes067} from '../authoring067-themes.js';
-import {Document041, fixture041, button041} from './authoring041-test-dom.js';
+import {fixture041} from './authoring041-test-dom.js';
+import {opponent307, panels307, offers307, addTrait307, adders307, trait307, help307} from './studio307-kit.js';
 import {TRAIT_KINDS196} from '../scripts/trait-definitions.mjs';
 import {traitsAt} from './traits307.js';
 const {GAME_IDENTITY: GAME_IDENTITY152} = packAt(152);
@@ -161,16 +162,6 @@ function withTraits196(state){state.bootstrap.capabilities.trait_form.kinds.push
 function character(state,skills=[],skill_profiles=[]){
   state.entities.push({entity_type:'character',entity_id:CHAR,version:3,state:'saved',issues:[],content:{name:'특성 확인 캐릭터',portrait:'',skills,skill_profiles}});
 }
-function mounted(t,state,section,id){
-  const document=new Document041(),root=document.createElement('main'),writes=[],errors=[];document.body.append(root);
-  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(structuredClone(args)),onError:error=>errors.push(error)});
-  panels.selectEntity065(section,id);if(section==='decks')panels.selectDeck(id);panels.render(section,root,state);t.after(()=>panels.destroy());
-  if(section==='characters')for(const selector of ['.au-character-traits','.au-character-trait-profile'])for(const disclosure of root.querySelectorAll(selector)){disclosure.open=true;disclosure.fire('toggle',{bubbles:false});}
-  return {root,writes,errors};
-}
-const addSelects=root=>root.querySelectorAll('select').filter(node=>node.getAttribute('aria-label')==='추가할 특성');
-const optionKinds=select=>select.options.map(option=>option.value);
-
 test('196 trait module: union_power with a Korean label, help, range 100..3000 and the studio default 300',()=>{
   assert.deepEqual(TRAIT_KIND_IDS196,['union_power']);
   const [row]=TRAIT_KINDS196;
@@ -201,68 +192,29 @@ test('196 validation: decks accept union_power 100..3000 once the database offer
   assert.throws(()=>validateAuthoringChange066(state,'character',CHAR,{skills:[{kind:'union_power',value:300}],skill_profiles:[]}),/현재 지원하지 않는 특성/);
 });
 
-test('196 deck editor: the add list offers 유니온의 힘 with help, and adding it writes the typed row with 300',async t=>{
-  const state=withTraits196(fixture041()),deck=state.entities.find(e=>e.entity_type==='deck');deck.content.skills=[];
-  const before=JSON.stringify(state),ui=mounted(t,state,'decks',deck.entity_id),selects=addSelects(ui.root);
-  assert.equal(selects.length,1);const select=selects[0];
-  assert.equal(optionKinds(select).at(-1),'union_power');
-  assert.equal(select.options.at(-1).textContent,'유니온의 힘');
-  select.value='union_power';select.fire('change');
-  const help=ui.root.querySelectorAll('p').filter(node=>node.className.includes('au-trait-help184'));
-  assert(help.some(node=>!node.hidden&&node.textContent===TRAIT_KINDS196[0].help),'help of the selected kind');
-  button041(ui.root,'특성 추가').click();await new Promise(resolve=>setImmediate(resolve));
+test('196 opponent editor: the add list offers 유니온의 힘 with help, and adding it writes the typed row with 300 to that opponent only',async t=>{
+  const state=withTraits196(fixture041()),ui=opponent307(t,state),{kinds,close}=offers307(ui);
+  assert.deepEqual([kinds.at(-1).kind,kinds.at(-1).label,kinds.at(-1).help],['union_power','유니온의 힘',TRAIT_KINDS196[0].help]);
+  close();await addTrait307(ui,'union_power');
   assert.equal(ui.writes.length,1);const [type,id,fields]=ui.writes[0];
-  assert.equal(type,'deck');assert.equal(id,deck.entity_id);assert.deepEqual(fields,{skills:[typed('union_power',300)]});
+  assert.deepEqual(ui.written().skills,[typed('union_power',300)]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  assert.equal(JSON.stringify(state),before);assert.deepEqual(ui.errors,[]);
+  assert.equal(JSON.stringify(state),ui.before);assert.deepEqual(ui.errors,[]);
 });
 
-test('196 deck editor: a saved union_power shows its label, help and the ATK/DEF value field',t=>{
-  const state=withTraits196(fixture041()),deck=state.entities.find(e=>e.entity_type==='deck');deck.content.skills=[typed('union_power',500)];
-  const ui=mounted(t,state,'decks',deck.entity_id);
-  assert(ui.root.querySelectorAll('legend').some(node=>node.textContent==='유니온의 힘'));
-  assert(ui.root.querySelectorAll('p').some(node=>node.className.includes('au-trait-help184')&&node.textContent===TRAIT_KINDS196[0].help));
-  const caption=ui.root.querySelectorAll('span').filter(node=>node.textContent==='공격력·수비력 상승');
+test('196 opponent editor: a saved union_power shows its label, help and the ATK/DEF value field',t=>{
+  const state=withTraits196(fixture041()),ui=opponent307(t,state,{encounter:{skills:[typed('union_power',500)]}}),row=trait307(ui.root,'유니온의 힘');
+  assert(row);assert.equal(help307(row),TRAIT_KINDS196[0].help);
+  const caption=row.querySelectorAll('span').filter(node=>node.textContent==='공격력·수비력 상승');
   assert.equal(caption.length,1,'the value field is named for ATK/DEF, not draw count');
-  assert(!ui.root.querySelectorAll('span').some(node=>node.textContent==='드로우 장수'));
+  assert(!row.querySelectorAll('span').some(node=>node.textContent==='드로우 장수'));
   assert.equal(caption[0].parentNode.querySelectorAll('input')[0].value,'500');
   assert.deepEqual(ui.errors,[]);
 });
 
 test('196 character shared traits do not offer union_power',t=>{
   const state=withTraits196(fixture041());character(state,[{kind:'heal_once',value:800}],[{profile_id:'p196',name:'묶음',skills:[]}]);
-  const ui=mounted(t,state,'characters',CHAR),selects=addSelects(ui.root);
-  assert(selects.length>=1,'character trait add lists');
-  for(const select of selects)assert(!optionKinds(select).includes('union_power'),'shared list offers union_power');
+  const ui=panels307(t,state,'characters',{item:CHAR});assert.equal(adders307(ui.root).length,2);
+  for(const at of [0,1]){const {kinds,close}=offers307(ui,ui.root,at);assert(kinds.length&&!kinds.some(row=>row.kind==='union_power'),'shared list offers union_power');close();}
   assert.deepEqual(ui.errors,[]);
-});
-
-// 운영은 장별 편성의 상대(deck_compositions044)에 특성을 저장한다: 상대 편집 창도 union_power를 보이고 기본 300으로 그 상대에만 쓴다.
-function encounterFixture196(){
-  const state=withTraits196(fixture041());state.bootstrap.capabilities.deck_compositions044=true;
-  const source=state.entities.find(row=>row.entity_type==='deck'&&row.content.main.reduce((n,r)=>n+r.count,0)===20),deck=structuredClone(source);
-  deck.entity_id='shared-deck';deck.content={...deck.content,name:'공유 덱',deck_name:'공유 덱',profile_id:'yugi',art_key:'CharacterPresentation012/images/yugi/start',banlist_enabled:false,lp_bonus:0,opening_draw_bonus:0,skills:[],shared_character_id:null,shared_skill_profile_id:null,use_shared_skills:false};
-  const encounter={...structuredClone(source.content),name:'유니온 상대',deck_name:'유니온 상대',lp_bonus:0,banlist_enabled:false,skills:[],shared_character_id:null,shared_skill_profile_id:null,use_shared_skills:false};delete encounter.main;delete encounter.extra;
-  const role={entity_type:'chapter_role',entity_id:'1:battle',version:1,state:'saved',issues:[],content:{chapter:1,role:'battle',lp_bonus:0,entries:[{entry_id:'enc-union',deck_id:deck.entity_id,weight:1,encounter},{entry_id:'enc-other',deck_id:deck.entity_id,weight:1,encounter:structuredClone(encounter)}]}};
-  const starter={entity_type:'starter_list',entity_id:'main',version:1,state:'saved',issues:[],content:{entries:[{starter_id:'lineage-original',name:'시작 덱',deck_id:deck.entity_id}]}};
-  state.entities=state.entities.filter(row=>!['deck','chapter_role','starter_list'].includes(row.entity_type));state.entities.push(deck,role,starter);
-  return {state,role};
-}
-
-test('196 chapter encounter editor offers union_power and writes the typed trait with 300 on that encounter only',async t=>{
-  const {state}=encounterFixture196(),doc=new Document041(),root=doc.createElement('main'),changes=[],errors=[];doc.body.append(root);
-  const panels=createAuthoringPanels039({document:doc,onChange:(...args)=>{changes.push(structuredClone(args));return Promise.resolve();},onError:e=>errors.push(e.message),onNavigate:()=>{}});t.after(()=>panels.destroy());
-  panels.render('chapters',root,state);root.querySelectorAll('.au-entry-pick066')[0].click();
-  const editor=root.querySelector('.au-encounter-editor066');assert(editor,'encounter editor');
-  const selects=addSelects(editor);assert(selects.length>=1);
-  for(const select of selects)assert(optionKinds(select).includes('union_power'));
-  const select=selects.at(-1);select.value='union_power';select.fire('change');
-  assert(editor.querySelectorAll('p').some(node=>node.className.includes('au-trait-help184')&&!node.hidden&&node.textContent===TRAIT_KINDS196[0].help));
-  const add=editor.querySelectorAll('button').filter(node=>node.textContent==='특성 추가').at(-1);add.click();await new Promise(resolve=>setTimeout(resolve,0));
-  assert.equal(changes.length,1);const [type,id,fields]=changes[0];
-  assert.equal(type,'chapter_role');assert.equal(id,'1:battle');
-  assert.deepEqual(fields.entries[0].encounter.skills,[typed('union_power',300)]);
-  assert.deepEqual(fields.entries[1].encounter.skills,[]);
-  assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  assert.deepEqual(errors,[]);
 });

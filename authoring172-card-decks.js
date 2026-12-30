@@ -18,10 +18,6 @@ export function cardDeckUsages172(decks,card){
   return rows;
 }
 
-export function cardDeckCountText172({main=0,extra=0}={}){
-  return [main?`메인 ${main}장`:null,extra?`EX ${extra}장`:null].filter(Boolean).join(' · ');
-}
-
 // 덱 편집 화면 주소. 카드 도감 검색 조건은 덱 화면과 상관없으므로 빼고, 미리보기 같은 다른 조건은 그대로 둔다.
 export function deckHref172(href,deckId,catalogParams=[]){
   const url=new URL(href);

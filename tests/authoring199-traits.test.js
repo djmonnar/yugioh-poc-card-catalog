@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TRAIT_KINDS184} from '../authoring184-traits.js';
 import {TRAIT_KINDS199, TRAIT_KIND_IDS199, STAT_AURA_DEFINITION199, AURA_KEYS199, AURA_DEFAULT199, auraMask199, auraOptions199, auraValid199, auraSummary199} from '../authoring199-traits.js';
-import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
-import {Document041, fixture041, field041, button041} from './authoring041-test-dom.js';
+import {fixture041, field041} from './authoring041-test-dom.js';
+import {opponent307, panels307, offers307, addTrait307, adders307, trait307, tick307 as tick} from './studio307-kit.js';
 import {TRAIT_KINDS196, TRAIT_KINDS197} from '../scripts/trait-definitions.mjs';
 import {traitsAt} from './traits307.js';
 const {STARTER_KINDS: STARTER_KINDS197, CHARACTER_KINDS: CHARACTER_KINDS197} = traitsAt(197);
@@ -23,19 +23,6 @@ function withTraits197(state){state.bootstrap.capabilities.trait_form.kinds.push
 function character(state,skills=[],skill_profiles=[]){
   state.entities.push({entity_type:'character',entity_id:CHAR,version:3,state:'saved',issues:[],content:{name:'특성 확인 캐릭터',portrait:'',skills,skill_profiles}});
 }
-function mounted(t,state,section,id){
-  const document=new Document041(),root=document.createElement('main'),writes=[],errors=[];document.body.append(root);
-  const panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(structuredClone(args)),onError:error=>errors.push(error)});
-  panels.selectEntity065(section,id);if(section==='decks')panels.selectDeck(id);panels.render(section,root,state);t.after(()=>panels.destroy());
-  if(section==='characters')for(const selector of ['.au-character-traits','.au-character-trait-profile'])for(const disclosure of root.querySelectorAll(selector)){disclosure.open=true;disclosure.fire('toggle',{bubbles:false});}
-  return {root,writes,errors,panels};
-}
-const open=disclosure=>{disclosure.open=true;disclosure.fire('toggle',{bubbles:false});};
-const tick=()=>new Promise(resolve=>setImmediate(resolve));
-const addSelects=root=>root.querySelectorAll('select').filter(node=>node.getAttribute('aria-label')==='추가할 특성');
-const optionKinds=select=>select.options.map(option=>option.value);
-const addButtonFor=select=>select.parentNode.querySelectorAll('button').find(node=>node.textContent==='특성 추가');
-const box=(root,label)=>root.querySelectorAll('legend').find(node=>node.textContent===label)?.parentNode;
 const checkbox=(root,label)=>root.querySelectorAll('input').find(node=>node.getAttribute('aria-label')===label);
 
 test('199 module: four kinds (start_deck, stat_aura, destiny_draw, opening_reload) after the 197 lists, with the contract masks',()=>{
@@ -70,9 +57,9 @@ test('199 stat_aura check: exact keys, masks, ranges, 100 steps and not both zer
 });
 
 test('199 stat_aura summary names the conditions and the signed changes',()=>{
-  assert.equal(auraSummary199(sample),'어둠 · 드래곤족 · 공격력 +300');
-  assert.equal(auraSummary199({types:0,attributes:0,races:0,levels:0,atk:0,def:-500}),'모든 몬스터 · 수비력 −500');
-  assert.equal(auraSummary199({types:16|4096,attributes:0,races:1|2,levels:(1<<4)|(1<<12),atk:1200,def:200}),'일반·튜너 · 전사족·마법사족 · 레벨 4·레벨 12 · 공격력 +1,200 · 수비력 +200');
+  assert.equal(auraSummary199(sample),'어둠, 드래곤족, 공격력 +300');
+  assert.equal(auraSummary199({types:0,attributes:0,races:0,levels:0,atk:0,def:-500}),'모든 몬스터, 수비력 −500');
+  assert.equal(auraSummary199({types:16|4096,attributes:0,races:1|2,levels:(1<<4)|(1<<12),atk:1200,def:200}),'일반·튜너, 전사족·마법사족, 레벨 4·레벨 12, 공격력 +1,200, 수비력 +200');
   assert.equal(auraSummary199(undefined),'조건 미설정');
 });
 
@@ -96,34 +83,29 @@ test('199 validation: decks, characters and starters take the three kinds once t
   assert.throws(()=>validateAuthoringChange066(state,'starter_list',starters.entity_id,withTraits([{kind:'union_power',value:300}])),/현재 지원하지 않는 특성/,'union_power stays off starter decks');
 });
 
-test('199 deck editor: a saved stat_aura shows its condition chips and values; a chip or a value changes only that aura',async t=>{
-  const state=withTraits199(fixture041()),deck=state.entities.find(e=>e.entity_type==='deck');deck.content.skills=[typedAura(),typed('destiny_draw')];
-  const before=JSON.stringify(state),ui=mounted(t,state,'decks',deck.entity_id);
-  const aura=box(ui.root,'공격력·수비력 조정 (조건)');assert(aura,'stat_aura legend');
-  assert(aura.querySelectorAll('p').some(node=>node.textContent==='조건 · 어둠 · 드래곤족 · 공격력 +300'),'summary');
-  assert.deepEqual(aura.querySelectorAll('legend').map(node=>node.textContent).slice(1),['종류','속성','종족','레벨']);
+test('199 opponent editor: a saved stat_aura shows its condition chips and values; a chip or a value changes only that aura',async t=>{
+  const state=withTraits199(fixture041()),ui=opponent307(t,state,{encounter:{skills:[typedAura(),typed('destiny_draw')]}}),aura=trait307(ui.root,'공격력·수비력 조정 (조건)');assert(aura,'stat_aura row');
+  assert.equal(aura.querySelector('.s307-aura-sum').textContent,'어둠, 드래곤족, 공격력 +300');
+  assert.deepEqual(aura.querySelectorAll('legend').map(node=>node.textContent),['종류','속성','종족','레벨']);
   assert.equal(aura.querySelectorAll('input').filter(node=>node.type==='checkbox').length,10+7+26+12);
   assert.equal(checkbox(aura,'속성 어둠').checked,true);assert.equal(checkbox(aura,'종족 드래곤족').checked,true);assert.equal(checkbox(aura,'종족 전사족').checked,false);
-  const destiny=box(ui.root,'데스티니 드로우');assert(destiny,'destiny_draw legend');assert.equal(destiny.querySelectorAll('input').length,0,'no field');
+  const destiny=trait307(ui.root,'데스티니 드로우');assert(destiny,'destiny_draw row');assert.equal(destiny.querySelectorAll('input').length,0,'no field');
   const warrior=checkbox(aura,'종족 전사족');warrior.checked=true;warrior.fire('change');await tick();
-  assert.equal(ui.writes.length,1);let [type,id,fields]=ui.writes[0];
-  assert.deepEqual([type,id],['deck',deck.entity_id]);
-  assert.deepEqual(fields,{skills:[typedAura({...sample,races:8192|1}),typed('destiny_draw')]});
+  assert.equal(ui.writes.length,1);const [type,id,fields]=ui.writes[0];
+  assert.deepEqual(ui.written().skills,[typedAura({...sample,races:8192|1}),typed('destiny_draw')]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
   const atk=field041(aura,'공격력 조정');assert.equal(atk.value,'300');assert.equal(atk.step,'100');assert.equal(String(atk.min),'-3000');
   atk.value='-500';atk.fire('input');await tick();
-  [type,id,fields]=ui.writes.at(-1);
-  assert.deepEqual(fields.skills[0].aura,{...sample,atk:-500});
-  assert.equal(JSON.stringify(state),before);assert.deepEqual(ui.errors,[]);
+  assert.deepEqual(ui.written().skills[0].aura,{...sample,atk:-500});
+  assert.equal(JSON.stringify(state),ui.before);assert.deepEqual(ui.errors,[]);
 });
 
-test('199 deck editor: adding stat_aura writes the typed row with the default aura (+300 ATK, every monster)',async t=>{
-  const state=withTraits199(fixture041()),deck=state.entities.find(e=>e.entity_type==='deck');deck.content.skills=[];
-  const ui=mounted(t,state,'decks',deck.entity_id),select=addSelects(ui.root)[0];
-  for(const kind of TRAIT_KIND_IDS199)assert(optionKinds(select).includes(kind),kind);
-  select.value='stat_aura';select.fire('change');button041(ui.root,'특성 추가').click();await tick();
+test('199 opponent editor: adding stat_aura writes the typed row with the default aura (+300 ATK, every monster)',async t=>{
+  const state=withTraits199(fixture041()),ui=opponent307(t,state),{kinds,close}=offers307(ui);
+  for(const kind of TRAIT_KIND_IDS199)assert(kinds.some(row=>row.kind===kind),kind);
+  close();await addTrait307(ui,'stat_aura');
   const [type,id,fields]=ui.writes.at(-1);
-  assert.deepEqual(fields,{skills:[typedAura(AURA_DEFAULT199)]});
+  assert.deepEqual(ui.written().skills,[typedAura(AURA_DEFAULT199)]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
   assert.deepEqual(ui.errors,[]);
 });
@@ -131,17 +113,14 @@ test('199 deck editor: adding stat_aura writes the typed row with the default au
 test('199 starter editor offers the starter kinds with the three new ones and writes the shared shapes',async t=>{
   const state=withTraits199(fixture041());state.bootstrap.capabilities.starter_loadout={lp_max:1000000,gold_max:1000000,relics_max:70};
   const starters=state.entities.find(row=>row.entity_type==='starter_list'),first=starters.content.entries[0];
-  const ui=mounted(t,state,'starters',starters.entity_id),config=()=>ui.root.querySelector('.au-starter-loadout');
-  open(config());
-  let select=field041(config(),'추가할 특성');
-  assert.deepEqual(optionKinds(select),[...STARTER_KINDS199]);
-  select.value='stat_aura';select.fire('change');button041(config(),'특성 추가').click();await tick();
+  const ui=panels307(t,state,'decks',{deck:first.deck_id,part:'starter'}),{kinds,close}=offers307(ui);
+  assert.deepEqual(kinds.map(row=>row.kind),[...STARTER_KINDS199]);
+  close();await addTrait307(ui,'stat_aura');
   let [type,id,fields]=ui.writes.at(-1);
   assert.deepEqual(fields.entries.find(row=>row.starter_id===first.starter_id).start_loadout.traits,[{kind:'stat_aura',aura:{...AURA_DEFAULT199}}]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
-  first.start_loadout={lp:4000,gold:0,relic_ids:[],traits:[{kind:'stat_aura',aura:sample}]};
-  ui.panels.render('starters',ui.root,state);open(config());
-  select=field041(config(),'추가할 특성');select.value='opening_reload';select.fire('change');button041(config(),'특성 추가').click();await tick();
+  first.start_loadout={lp:4000,gold:0,relic_ids:[],traits:[{kind:'stat_aura',aura:sample}]};ui.draw();
+  await addTrait307(ui,'opening_reload');
   [type,id,fields]=ui.writes.at(-1);
   assert.deepEqual(fields.entries.find(row=>row.starter_id===first.starter_id).start_loadout.traits,[{kind:'stat_aura',aura:sample},{kind:'opening_reload'}]);
   assert.doesNotThrow(()=>validateAuthoringChange066(state,type,id,fields));
@@ -150,11 +129,11 @@ test('199 starter editor offers the starter kinds with the three new ones and wr
 
 test('199 character shared traits offer the three kinds; adding stat_aura to a profile writes {kind,aura}',async t=>{
   const state=withTraits199(fixture041());character(state,[{kind:'destiny_draw'}],[{profile_id:'p199',name:'묶음',skills:[]}]);
-  const ui=mounted(t,state,'characters',CHAR),selects=addSelects(ui.root);
-  assert.equal(selects.length,2);
-  assert(!optionKinds(selects[0]).includes('destiny_draw')&&optionKinds(selects[0]).includes('stat_aura')&&optionKinds(selects[0]).includes('opening_reload'));
-  for(const kind of TRAIT_KIND_IDS199)assert(optionKinds(selects[1]).includes(kind),kind);
-  selects[1].value='stat_aura';selects[1].fire('change');addButtonFor(selects[1]).click();await tick();
+  const ui=panels307(t,state,'characters',{item:CHAR});assert.equal(adders307(ui.root).length,2);
+  const [basic,named]=[0,1].map(at=>{const {kinds,close}=offers307(ui,ui.root,at);close();return kinds.map(row=>row.kind);});
+  assert(!basic.includes('destiny_draw')&&basic.includes('stat_aura')&&basic.includes('opening_reload'));
+  for(const kind of TRAIT_KIND_IDS199)assert(named.includes(kind),kind);
+  await addTrait307(ui,'stat_aura',ui.root,1);
   const [type,id,fields]=ui.writes.at(-1);
   assert.deepEqual([type,id],['character',CHAR]);
   assert.deepEqual(fields.skill_profiles,[{profile_id:'p199',name:'묶음',skills:[{kind:'stat_aura',aura:{...AURA_DEFAULT199}}]}]);
@@ -162,21 +141,10 @@ test('199 character shared traits offer the three kinds; adding stat_aura to a p
   assert.deepEqual(ui.errors,[]);
 });
 
-test('199 encounter bound to a character: the shared trait preview names the aura condition and the parameter-free kinds',t=>{
-  const state=withTraits199(fixture041());state.bootstrap.capabilities.deck_compositions044=true;
-  const source=state.entities.find(row=>row.entity_type==='deck'&&row.content.main.reduce((n,r)=>n+r.count,0)===20),deck=structuredClone(source);
-  deck.entity_id='shared-deck';deck.content={...deck.content,name:'공유 덱',deck_name:'공유 덱',profile_id:'yugi',art_key:'CharacterPresentation012/images/yugi/start',banlist_enabled:false,lp_bonus:0,opening_draw_bonus:0,skills:[],shared_character_id:null,shared_skill_profile_id:null,use_shared_skills:false};
-  const yugi=state.bootstrap.characters.find(row=>row.id==='fixture-character-yugi');
+test('199 opponent with a linked character: the shared traits name the aura condition and the parameter-free kinds',t=>{
+  const state=withTraits199(fixture041()),yugi=state.bootstrap.characters.find(row=>row.id==='fixture-character-yugi');
   yugi.profile={...yugi.profile,skills:[{kind:'stat_aura',aura:sample},{kind:'destiny_draw'},{kind:'opening_reload'}],skill_profiles:[]};
-  const encounter={...structuredClone(source.content),name:'오라 상대',deck_name:'오라 상대',lp_bonus:0,banlist_enabled:false,skills:[],shared_character_id:yugi.id,shared_skill_profile_id:null,use_shared_skills:true};delete encounter.main;delete encounter.extra;
-  const role={entity_type:'chapter_role',entity_id:'1:battle',version:1,state:'saved',issues:[],content:{chapter:1,role:'battle',lp_bonus:0,entries:[{entry_id:'enc-aura',deck_id:deck.entity_id,weight:1,encounter}]}};
-  const starter={entity_type:'starter_list',entity_id:'main',version:1,state:'saved',issues:[],content:{entries:[{starter_id:'lineage-original',name:'시작 덱',deck_id:deck.entity_id}]}};
-  state.entities=state.entities.filter(row=>!['deck','chapter_role','starter_list'].includes(row.entity_type));state.entities.push(deck,role,starter);
-  const doc=new Document041(),root=doc.createElement('main'),errors=[];doc.body.append(root);
-  const panels=createAuthoringPanels039({document:doc,onChange:()=>Promise.resolve(),onError:e=>errors.push(e.message),onNavigate:()=>{}});t.after(()=>panels.destroy());
-  panels.render('chapters',root,state);root.querySelectorAll('.au-entry-pick066')[0].click();
-  const preview=root.querySelector('.au-encounter-editor066')?.querySelector('.au-shared-traits-preview');
-  assert(preview,'shared trait preview');
-  assert.deepEqual(preview.querySelectorAll('li').map(node=>node.textContent),['공격력·수비력 조정 (조건) · 어둠 · 드래곤족 · 공격력 +300','데스티니 드로우','리로드']);
-  assert.deepEqual(errors,[]);
+  const ui=opponent307(t,state,{encounter:{shared_character_id:yugi.id,use_shared_skills:true}});
+  assert.deepEqual(ui.root.querySelector('.s307-shared').querySelectorAll('li').map(node=>node.children.map(part=>part.textContent)),[['공격력·수비력 조정 (조건)','어둠, 드래곤족, 공격력 +300'],['데스티니 드로우'],['리로드']]);
+  assert.deepEqual(ui.errors,[]);
 });

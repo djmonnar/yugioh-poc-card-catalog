@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deckDeletionBlocks153,deckDeletionChanges153,deckDeletionPlan174,deckDeletionSteps174,openDeckDeletion153} from '../authoring153-deck-delete.js';
-import {Document041,button041,field041,fixture041} from './authoring041-test-dom.js';
+import {deckDeletionBlocks153,deckDeletionChanges153,deckDeletionPlan174,deckDeletionSteps174,openDeckDeletion307} from '../authoring153-deck-delete.js';
+import {createSheet307} from '../studio307-ui.js';
+import {Document041,button041,field041,fixture041,named041} from './authoring041-test-dom.js';
 import {createAuthoringPanels039} from '../authoring039-panels.js';
 
 const deck=(id,title,version=1)=>({entity_type:'deck',entity_id:id,version,content:{name:title,deck_name:title}});
@@ -23,47 +24,37 @@ test('only unaffected canonical versions may be deleted, even if a local placeme
   assert.throws(()=>deckDeletionChanges153([option('one','하나',0)],rows,drafts),/바뀌었습니다/);
 });
 
-test('checkbox search preserves selections and deletion requires explicit confirmation',()=>{
-  const doc=new Document041();
-  const el=(tag,value,cls)=>{const node=doc.createElement(tag);if(value!=null)node.textContent=value;if(cls)node.className=cls;return node;};
-  const button=(label,action)=>{const node=el('button',label);node.onclick=action;return node;};
-  const rows=[option('a','알파'),option('b','베타'),option('c','참조')],writes=[];
-  const dialog=openDeckDeletion153({document:doc,el,button,rows,getBlocks:()=>new Map([['c',new Set(['시작 덱'])]]),onDelete:chosen=>writes.push(chosen)});
-  assert.equal(dialog.open,true);
-  assert.equal(dialog.querySelectorAll('.au-deck-delete-row153').at(-1).querySelector('input').disabled,true);
-  const search=field041(dialog,'삭제할 덱 검색');
-  search.value='알 파';search.fire('input');
-  const first=dialog.querySelectorAll('.au-deck-delete-row153')[0].querySelector('input');
-  first.checked=true;first.fire('change');
-  search.value='베타';search.fire('input');
-  button041(dialog,'검색 결과 선택').click();
-  button041(dialog,'선택 확인').click();
-  assert.equal(writes.length,0);
-  assert.match(dialog.textContent,/알파베타/);
-  assert.equal(search.hidden,true);
-  button041(dialog,'이전으로').click();
-  assert.equal(dialog.querySelectorAll('input:checked').length,1);
-  button041(dialog,'선택 확인').click();
-  button041(dialog,'2개 삭제').click();
-  assert.deepEqual(writes[0].map(row=>row.id),['a','b']);
-  assert.equal(dialog.open,false);
+const ask=(rows,plan,writes,onDelete=chosen=>{writes.push(chosen);})=>{
+  const doc=new Document041(),el=(tag,value,cls)=>{const node=doc.createElement(tag);if(value!=null)node.textContent=value;if(cls)node.className=cls;return node;},button=(label,action,cls)=>{const node=el('button',label,cls);node.onclick=action;return node;},sheet=createSheet307({document:doc});
+  openDeckDeletion307(sheet,{el,button,rows,getBlocks:()=>plan,onDelete});const root=()=>doc.querySelector('.s307-sheet');return {root,row:id=>root().querySelectorAll('li').find(node=>node.dataset.id===id),box(id){return this.row(id).querySelector('input');}};
+};
+test('only what stays ticked is deleted, a deck in use cannot be ticked, and nothing goes before the last button',()=>{
+  const writes=[],m=ask([option('a','알파'),option('b','베타'),option('d','델타'),option('c','참조')],new Map([['c',new Set(['시작 덱'])]]),writes);
+  assert.equal(m.root().open,true);assert.equal(m.box('c').disabled,true);assert.equal(m.box('c').checked,false);assert.match(m.row('c').textContent,/삭제할 수 없음: 시작 덱/);assert.equal(writes.length,0);
+  m.box('d').checked=false;m.box('d').fire('change');assert.deepEqual(['a','b','d','c'].map(id=>m.box(id).checked),[true,true,false,false]);assert.equal(writes.length,0);
+  button041(m.root(),'2개 삭제').click();assert.deepEqual(writes[0].map(row=>row.id),['a','b']);assert.equal(m.root().open,false);
+  const refused=ask([option('a','알파')],new Map(),writes,()=>{throw Error('선택한 덱의 DB 내용이 바뀌었습니다.');});button041(refused.root(),'삭제').click();assert.equal(refused.root().open,true);assert.match(refused.root().textContent,/DB 내용이 바뀌었습니다/);
 });
 
-test('Deck Builder exposes deletion beside the normal deck controls',()=>{
+const pickRow=(root,id)=>{const box=root.querySelectorAll('.s307-item').find(row=>row.dataset.id===id).querySelector('input');box.checked=true;box.fire('change');};
+test('decks chosen in the list and the deck that is open are asked for by name, already ticked, and no other deck is',()=>{
   const doc=new Document041(),root=doc.createElement('main'),state=fixture041(),writes=[];
-  state.user={id:'editor'};
+  state.user={id:'editor'};state.entities.find(row=>row.entity_type==='starter_list').content.entries=[];
   doc.body.append(root);
   const panels=createAuthoringPanels039({document:doc,onChange:()=>{},onDeleteDecks153:rows=>writes.push(rows)});
   panels.render('decks',root,state);
-  const entry=button041(root,'덱 삭제');
-  assert.ok(entry.closest('.au-deck-files276'));
-  assert.equal(entry.closest('.au-toolbar').contains(button041(root,'새 덱')),false);
-  entry.click();
-  assert.equal(doc.querySelector('.au-deck-delete153').open,true);
+  const ids=state.entities.filter(row=>row.entity_type==='deck').slice(20,22).map(row=>row.entity_id),asked=()=>doc.querySelectorAll('.s307-sheet').find(node=>node.open&&node.dataset.sheet==='deck-delete'),ticked=()=>asked().querySelectorAll('input:checked').length;
+  assert.equal(button041(root,'삭제').closest('.s307-list-bulk').hidden,true,'nothing to delete until decks are chosen');
+  named041(root,'덱 고르기').click();const search=field041(root,'덱 검색');
+  for(const [at,id] of ids.entries()){search.value=id;search.fire('input');pickRow(root,ids[at]);}
+  button041(root,'삭제').click();
+  assert.ok(asked());assert.equal(ticked(),2);
   panels.render('decks',root,{...state,canEdit:false,user:null});
-  assert.equal(doc.querySelector('.au-deck-delete153'),null);
-  assert.equal(button041(root,'덱 삭제').disabled,true);
-  assert.equal(writes.length,0);
+  assert.equal(asked(),undefined,'signing out closes it');
+  assert.equal(named041(root,'덱 고르기'),undefined);
+  panels.openPlace307('decks',{deck:ids[0]},state);panels.render('decks',root,state);
+  named041(root,'덱 관리').click();button041(doc,'덱 삭제').click();
+  assert.equal(asked().querySelectorAll('.s307-pick-row').length,1);assert.equal(button041(asked(),'삭제').disabled,false);assert.equal(writes.length,0,'nothing is deleted before it is confirmed');
 });
 
 // (174) 대표님 제보 2026-11-20: 편성에 들어 있거나 저장 전 변경이 있는 덱도 창에서 바로 지울 수 있어야 한다.
@@ -74,9 +65,9 @@ test('a deck used by an opponent pool or with an unsaved draft can be deleted: p
     pool('1:boss','boss',[{deck_id:'solo'}]),
     {entity_type:'starter_list',entity_id:'main',version:1,content:{entries:[{deck_id:'starter'}]}}];
   const drafts=[{type:'deck',id:'loid2'}],plans=deckDeletionPlan174(rows,drafts);
-  assert.deepEqual([...plans.get('loid1').fix],['1장 일반 전투 편성에서 빠져요']);
+  assert.deepEqual([...plans.get('loid1').fix],['1장 일반 전투 편성에서 빠집니다']);
   assert.equal(plans.get('loid1').hard.size,0);
-  assert.deepEqual([...plans.get('loid2').fix],['저장 전 변경은 취소돼요']);
+  assert.deepEqual([...plans.get('loid2').fix],['저장 전 변경은 취소됩니다']);
   assert.match([...plans.get('solo').hard][0],/유일한 상대/);
   assert.match([...plans.get('starter').hard][0],/시작 덱 목록/);
   const steps=deckDeletionSteps174([option('loid1','로이드 초급'),option('loid2','로이드 중급')],rows,drafts);
@@ -93,23 +84,10 @@ test('a deck used by an opponent pool or with an unsaved draft can be deleted: p
   assert.match([...deckDeletionPlan174(rows,[{type:'chapter_role',id:'1:battle'}]).get('loid1').hard][0],/저장 전 변경/);
 });
 
-test('fixable decks are checkable and the review says the pool goes first',()=>{
-  const doc=new Document041();
-  const el=(tag,value,cls)=>{const node=doc.createElement(tag);if(value!=null)node.textContent=value;if(cls)node.className=cls;return node;};
-  const button=(label,action)=>{const node=el('button',label);node.onclick=action;return node;};
-  const rows=[option('loid1','로이드 초급'),option('solo','혼자')],writes=[];
-  const plan=new Map([['loid1',{hard:new Set(),fix:new Set(['1장 일반 전투 편성에서 빠져요'])}],['solo',{hard:new Set(['1장 보스의 유일한 상대예요']),fix:new Set()}]]);
-  const dialog=openDeckDeletion153({document:doc,el,button,rows,getBlocks:()=>plan,onDelete:chosen=>writes.push(chosen)});
-  const [first,second]=dialog.querySelectorAll('.au-deck-delete-row153').map(row=>row.querySelector('input'));
-  assert.equal(first.disabled,false);
-  assert.equal(second.disabled,true);
-  assert.match(dialog.textContent,/삭제하면 · 1장 일반 전투 편성에서 빠져요/);
-  assert.match(dialog.textContent,/삭제할 수 없음 · 1장 보스의 유일한 상대예요/);
-  first.checked=true;first.fire('change');
-  button041(dialog,'선택 확인').click();
-  assert.match(dialog.textContent,/편성에서 먼저 빼고 삭제합니다/);
-  button041(dialog,'1개 삭제').click();
-  assert.deepEqual(writes[0].map(row=>row.id),['loid1']);
+test('a deck that leaves its zones on the way can be deleted and says so; the only opponent of a zone cannot',()=>{
+  const writes=[],m=ask([option('loid1','로이드 초급'),option('solo','혼자')],new Map([['loid1',{hard:new Set(),fix:new Set(['1장 일반 전투 편성에서 빠집니다'])}],['solo',{hard:new Set(['1장 보스의 유일한 상대입니다']),fix:new Set()}]]),writes);
+  assert.equal(m.box('loid1').disabled,false);assert.equal(m.box('loid1').checked,true);assert.equal(m.box('solo').disabled,true);assert.match(m.row('loid1').textContent,/1장 일반 전투 편성에서 빠집니다/);assert.match(m.row('solo').textContent,/삭제할 수 없음: 1장 보스의 유일한 상대입니다/);
+  button041(m.root(),'삭제').click();assert.deepEqual(writes[0].map(row=>row.id),['loid1']);
 });
 
 test('Deck Builder removes the deck from its pools, waits for that save, then deletes it',async()=>{
@@ -125,19 +103,14 @@ test('Deck Builder removes the deck from its pools, waits for that save, then de
     return Promise.resolve({ok:true});
   };
   const panels=createAuthoringPanels039({document:doc,onChange:()=>{},onDeleteDecks153});
-  panels.render('decks',root,state);
-  button041(root,'덱 삭제').click();
-  const dialog=doc.querySelector('.au-deck-delete153'),search=field041(dialog,'삭제할 덱 검색');
-  const label=dialog.querySelectorAll('.au-deck-delete-row153').find(row=>row.textContent.includes('일반 전투 편성에서 빠져요'));
-  assert.ok(label,'a pooled deck is offered with what happens to its pools');
-  const check=label.querySelector('input');assert.equal(check.disabled,false);
-  check.checked=true;check.fire('change');
-  button041(dialog,'선택 확인').click();
-  button041(dialog,'1개 삭제').click();
+  panels.openPlace307('decks',{deck:target.entity_id},state);panels.render('decks',root,state);
+  named041(root,'덱 관리').click();button041(doc,'덱 삭제').click();
+  const dialog=doc.querySelectorAll('.s307-sheet').find(node=>node.open&&node.dataset.sheet==='deck-delete');
+  assert.match(dialog.textContent,/일반 전투 편성에서 빠집니다/,'a pooled deck is offered with what happens to its pools');assert.equal(writes.length,0);
+  button041(dialog,'삭제').click();
   await new Promise(resolve=>setTimeout(resolve,0));
   assert.equal(writes.length,2);
   assert.ok(writes[0].every(entry=>entry.startsWith('patch:chapter_role:')));
   assert.equal(writes[1].length,1);
-  assert.match(writes[1][0],/^delete:deck:/);
-  void search;
+  assert.equal(writes[1][0],`delete:deck:${target.entity_id}`);
 });

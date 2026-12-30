@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {START_DECK_DEFINITION199, TRAIT_KINDS199, TRAIT_KIND_IDS199} from '../authoring199-traits.js';
 import {normalizeBootstrap039, PROJECT039, IDENTITY039} from '../authoring039-store.js';
-import {createAuthoringPanels039} from '../authoring039-panels.js';
 import {validateAuthoringChange066} from '../authoring066-validation.js';
-import {Document041, fixture041} from './authoring041-test-dom.js';
+import {fixture041} from './authoring041-test-dom.js';
+import {opponent307, trait307} from './studio307-kit.js';
 import {traitsAt} from './traits307.js';
 const {STARTER_KINDS: STARTER_KINDS197, CHARACTER_KINDS: CHARACTER_KINDS197} = traitsAt(197);
 const {STARTER_KINDS: STARTER_KINDS199, CHARACTER_KINDS: CHARACTER_KINDS199, traitKindOffered: traitKindOffered199} = traitsAt(199);
@@ -42,18 +42,12 @@ test('199 validation: decks take start_deck once the database offers it (12-card
   assert.throws(()=>validateAuthoringChange066(before,'deck',beforeDeck.entity_id,{skills:[typedDeck([{sourceId:source,count:1}])]}),/현재 지원하지 않는 특성/,'before the migration the database list has no start_deck');
 });
 
-test('199 deck editor shows the saved start_deck with its own label and the 12-card total',t=>{
-  const state=withDeck199(fixture041()),deck=state.entities.find(e=>e.entity_type==='deck');
-  const source=deck.content.main?.[0];
-  deck.content.skills=[typedDeck([{sourceId:source,count:2}])];
-  const document=new Document041(),root=document.createElement('main'),errors=[];document.body.append(root);
-  const panels=createAuthoringPanels039({document,onChange:()=>{},onError:error=>errors.push(error)});
-  panels.selectEntity065('decks',deck.entity_id);panels.selectDeck(deck.entity_id);panels.render('decks',root,state);t.after(()=>panels.destroy());
-  const legend=root.querySelectorAll('legend').find(node=>node.textContent==='시작 덱에 카드 추가');
-  assert(legend,'legend');
-  assert(legend.parentNode.querySelectorAll('p').some(node=>node.textContent==='시작 덱에 카드 추가 · 2/12장'),'the counted list uses the trait label');
-  assert(!legend.parentNode.querySelectorAll('p').some(node=>node.textContent.startsWith('시작 묘지')),'not the 시작 묘지 label');
-  assert.deepEqual(errors,[]);
+test('199 opponent editor shows the saved start_deck with its own label and the 12-card total',t=>{
+  const state=withDeck199(fixture041()),source=state.entities.find(e=>e.entity_type==='deck').content.main[0].source_id;
+  const ui=opponent307(t,state,{encounter:{skills:[typedDeck([{sourceId:source,count:2}])]}}),row=trait307(ui.root,'시작 덱에 카드 추가');
+  assert(row,'the trait has its own label, not the 시작 묘지 label');
+  assert.equal(row.querySelector('.s307-counted-total').textContent,'합계 2 / 12장');
+  assert.deepEqual(ui.errors,[]);
 });
 
 // Store: a category group may hold up to 512 categories (the database check moves from 128 to 512 in the same migration).

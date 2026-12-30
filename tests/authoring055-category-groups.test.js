@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {groupCategories054,createCategoryPicker054} from '../authoring054-categories.js';
 import {normalizeBootstrap039,AuthoringStore039,PROJECT039,IDENTITY039} from '../authoring039-store.js';
-import {Document041,field041,button041} from './authoring041-test-dom.js';
-import {createCategoryGroupManager055} from '../authoring055-category-groups.js';
+import {Document041,field041,button041,filters307} from './authoring041-test-dom.js';
 import {createAuthoringPanels039,normalizeCatalog039,entities039} from '../authoring039-panels.js';
 import {fixture041} from './authoring041-test-dom.js';
 
@@ -36,7 +35,7 @@ test('one category in two groups has synchronized checkboxes but only one select
  choose(m.root,'덱-백룡',true,1);
  assert.equal(boxes(m.root,'덱-백룡').every(box=>box.checked),true);assert.deepEqual(m.writes.at(-1),['덱-백룡']);
  assert.equal(selectedChips(m.root).length,1);assert.match(m.root.querySelector('.au-category-selected-heading054').textContent,/1개/);
- const summaries=m.root.querySelectorAll('summary');assert.equal(summaries.filter(node=>node.textContent.includes('1개 선택')).length,2);
+ const summaries=m.root.querySelectorAll('summary');assert.equal(summaries.filter(node=>/1 \/ \d+/.test(node.textContent)).length,2);
  choose(m.root,'덱-백룡',false,0);assert.equal(boxes(m.root,'덱-백룡').some(box=>box.checked),false);assert.deepEqual(m.writes.at(-1),[]);assert.equal(selectedChips(m.root).length,0);
 });
 
@@ -230,125 +229,9 @@ test('a restored pre-fix rename receipt drains without resurrecting a destinatio
  assert.deepEqual(JSON.parse(storage.getItem('poc-authoring039-outbox:groups-editor')).items,[]);
 });
 
-test('category rename waits for an explicit save through deletions, Korean input composition and blur',async t=>{
- const document=new Document041(),root=document.createElement('main'),state=fixture041(),writes=[];
- document.body.append(root);state.entities.push(categoryRow(fromRename));
- const panels=createAuthoringPanels039({document,onChange:(...args)=>{writes.push(args);}});t.after(()=>panels.destroy());
- panels.render('cards',root,state);
- const name=root.querySelectorAll('input').find(input=>input.dataset.editKey===`category.${fromRename}.name`);
- const save=root.querySelector(`[aria-label="${fromRename} 이름 저장"]`);
- name.focus();name.value='-리크루터';name.fire('input',{inputType:'deleteContentBackward'});
- name.fire('compositionstart');name.value='소-리크루터';name.fire('input',{isComposing:true});
- assert.equal(save.disabled,true);
- name.fire('compositionend');name.blur();
- assert.deepEqual(writes,[]);
- name.focus();name.fire('compositionstart');name.value=toRename;name.fire('input',{isComposing:true});name.fire('compositionend');
- assert.equal(save.disabled,false);save.click();await flush();
- assert.deepEqual(writes,[['category',fromRename,{name:toRename},{operation:'patch'}]]);
-});
-
-function mountManager({canEdit=true,canWrite=true,onSave}={}){
- const document=new Document041(),host=document.createElement('main'),writes=[],errors=[],state={owner:'owner-1',canEdit,canWrite,groups:[groupRow(),groupRow('category-group-dragons',1,{name:'드래곤 지원',categories:['덱-백룡'],archived:false})],categories:[{name:'덱-백룡',archived:false},{name:'면역-파괴',archived:false},{name:'예전-보관',archived:true}]};document.body.append(host);
- const persist=(type,id,fields,options)=>{writes.push(clone({type,id,fields,options}));if(onSave)return onSave(type,id,fields,options);const index=state.groups.findIndex(row=>row.entity_id===id),old=state.groups[index],next=groupRow(id,(old?.version??0)+1,{...(old?.content??{}),...clone(fields)});if(index<0)state.groups.push(next);else state.groups[index]=next;return Promise.resolve();};
- const manager=createCategoryGroupManager055({document,getState:()=>state,onSave:persist,onError:error=>errors.push(error),newId:()=> 'category-group-custom-created'});manager.render(host);return {document,host,state,writes,errors,manager};
-}
-function selectGroup(m,id){const control=field041(m.host,'편집할 카테고리 묶음');control.value=id;control.fire('change');}
-function typeName(m,name){const control=field041(m.host,'묶음 이름');control.value=name;control.fire('input');return control;}
-function member(m,name,value){const box=field041(m.host,`묶음에 포함: ${name}`);assert.ok(box,name);box.checked=value;box.fire('change');return box;}
-
-test('group manager creates one shared DB group and edits its own memberships without changing the same category in another group',async()=>{
- const m=mountManager();typeName(m,'공격 보조');member(m,'덱-백룡',true);member(m,'면역-파괴',true);assert.equal(m.writes.length,0);
- button041(m.host,'묶음 만들기').click();await flush();
- assert.deepEqual(m.writes[0],{type:'category_group',id:'category-group-custom-created',fields:{name:'공격 보조',categories:['덱-백룡','면역-파괴'],archived:false},options:{operation:'create'}});
- assert.equal(field041(m.host,'편집할 카테고리 묶음').value,'category-group-custom-created');assert.equal(field041(m.host,'묶음 이름').value,'공격 보조');
- member(m,'덱-백룡',false);button041(m.host,'변경 사항 저장').click();await flush();assert.deepEqual(m.state.groups.find(row=>row.entity_id==='category-group-custom-created').content.categories,['면역-파괴']);
- assert.deepEqual(m.state.groups.find(row=>row.entity_id==='category-group-dragons').content.categories,['덱-백룡']);assert.equal(m.errors.length,0);
-});
-
-test('group manager preserves separate unsaved drafts when switching groups and only saves after the explicit action',()=>{
- const m=mountManager();selectGroup(m,'category-group-favorites');typeName(m,'고치는 중');member(m,'면역-파괴',true);selectGroup(m,'category-group-dragons');typeName(m,'다른 초안');
- selectGroup(m,'category-group-favorites');assert.equal(field041(m.host,'묶음 이름').value,'고치는 중');assert.equal(field041(m.host,'묶음에 포함: 면역-파괴').checked,true);assert.equal(m.writes.length,0);
- button041(m.host,'편집 취소').click();assert.equal(field041(m.host,'묶음 이름').value,'즐겨찾기');assert.equal(field041(m.host,'묶음에 포함: 면역-파괴').checked,false);
- selectGroup(m,'category-group-dragons');assert.equal(field041(m.host,'묶음 이름').value,'다른 초안');
-});
-
-test('group manager refuses duplicate names and preserves the recoverable draft after a failed save',async()=>{
- const m=mountManager({onSave:()=>Promise.reject(Error('연결 실패'))});typeName(m,'  즐겨찾기  ');button041(m.host,'묶음 만들기').click();await flush();assert.equal(m.writes.length,0);assert.match(m.host.textContent,/같은 이름/);
- typeName(m,'새 사용자 묶음');member(m,'덱-백룡',true);button041(m.host,'묶음 만들기').click();await flush();assert.equal(m.writes.length,1);assert.equal(m.errors.length,1);
- assert.equal(field041(m.host,'묶음 이름').value,'새 사용자 묶음');assert.equal(field041(m.host,'묶음에 포함: 덱-백룡').checked,true);assert.equal(button041(m.host,'묶음 만들기').disabled,false);assert.match(m.host.textContent,/연결 실패/);
-});
-
-test('group manager detects remote version changes before overwriting a local draft and can reload the current DB group',()=>{
- const m=mountManager();selectGroup(m,'category-group-favorites');typeName(m,'내 초안');m.state.groups[0]=groupRow('category-group-favorites',2,{name:'다른 창의 이름',categories:['면역-파괴'],archived:false});m.manager.render(m.host);
- button041(m.host,'변경 사항 저장').click();assert.equal(m.writes.length,0);assert.equal(field041(m.host,'묶음 이름').value,'내 초안');assert.match(m.host.textContent,/저장 기준과 최신 내용/);
- button041(m.host,'최신 내용 불러오기').click();assert.equal(field041(m.host,'묶음 이름').value,'다른 창의 이름');assert.equal(field041(m.host,'묶음에 포함: 면역-파괴').checked,true);assert.equal(field041(m.host,'묶음에 포함: 덱-백룡').checked,false);
-});
-
-test('group manager archives and restores groups while retaining archived category references until explicitly removed',async()=>{
- const m=mountManager();m.state.groups[0].content.categories=['덱-백룡','예전-보관'];selectGroup(m,'category-group-favorites');
- assert.equal(field041(m.host,'묶음에 포함: 예전-보관'),undefined);assert.ok(button041(m.host,'예전-보관 제외'));typeName(m,'보관 연결 유지');button041(m.host,'변경 사항 저장').click();await flush();
- assert.deepEqual(m.writes.at(-1).fields.categories,['덱-백룡','예전-보관']);button041(m.host,'묶음 보관').click();await flush();assert.equal(m.state.groups[0].content.archived,true);
- button041(m.host,'보관 연결 유지 복원').click();await flush();assert.equal(m.state.groups[0].content.archived,false);assert.deepEqual(m.state.groups[0].content.categories,['덱-백룡','예전-보관']);
-});
-
-test('group manager read-only controls cannot save and changing editor accounts clears unfinished private drafts',()=>{
- const viewer=mountManager({canEdit:false});assert.equal(field041(viewer.host,'묶음 이름').disabled,true);assert.equal(button041(viewer.host,'묶음 만들기').disabled,true);button041(viewer.host,'묶음 만들기').click();assert.equal(viewer.writes.length,0);
- const noContract=mountManager({canWrite:false});assert.equal(button041(noContract.host,'묶음 만들기').disabled,true);
- const m=mountManager();typeName(m,'이전 계정의 초안');m.state.owner='owner-2';m.manager.render(m.host);assert.equal(field041(m.host,'묶음 이름').value,'');assert.ok(!m.host.textContent.includes('이전 계정의 초안'));assert.equal(m.writes.length,0);
-});
-
-test('group membership search keeps Korean composition focus and checked values while filtering choices',()=>{
- const m=mountManager();selectGroup(m,'category-group-favorites');const search=field041(m.host,'묶음에 넣을 카테고리 검색');search.focus();search.fire('compositionstart');search.value='파괴';search.setSelectionRange(2,2);search.fire('input',{isComposing:true});
- assert.equal(field041(m.host,'묶음에 넣을 카테고리 검색'),search);assert.equal(m.document.activeElement,search);assert.equal(search.selectionStart,2);assert.equal(field041(m.host,'묶음에 포함: 덱-백룡'),undefined);
- member(m,'면역-파괴',true);search.fire('compositionend');search.value='';search.fire('input');assert.equal(field041(m.host,'묶음에 포함: 덱-백룡').checked,true);assert.equal(field041(m.host,'묶음에 포함: 면역-파괴').checked,true);assert.equal(m.writes.length,0);
-});
-
 test('guest group-only projections retain public deck, starter and chapter data and expose unused grouped categories',t=>{
  const state=fixture041();state.canEdit=false;state.entities=[groupRow('category-group-unused',1,{name:'아직 미사용',categories:['미사용-카테고리'],archived:false})];state.bootstrap.category_groups055={schema:1,groups:clone(state.entities)};
  const all=entities039(state);assert.ok(all.some(row=>row.entity_type==='deck'));assert.ok(all.some(row=>row.entity_type==='chapter_role'));assert.ok(all.some(row=>row.entity_type==='starter_list'));
  const document=new Document041(),host=document.createElement('main');document.body.append(host);const writes=[],panels=createAuthoringPanels039({document,onChange:(...args)=>writes.push(args)});t.after(()=>panels.destroy());panels.render('cards',host,state);
- assert.equal(boxes(host,'미사용-카테고리').length,1);choose(host,'미사용-카테고리',true);assert.equal(writes.length,0);assert.match(host.querySelector('.au-card-results-summary').textContent,/^0종/);assert.equal(normalizeCatalog039(state).length,state.bootstrap.catalog.cards.length);
-});
-
-async function mountManagerStore(t,{rows=[]}={}){
- const backend=await storeFixture(t,{rows}),document=new Document041(),host=document.createElement('main'),errors=[];document.body.append(host);
- const manager=createCategoryGroupManager055({document,getState:()=>{const state=backend.store.snapshot();return {owner:state.user?.id,canEdit:state.canEdit,canWrite:true,groups:state.entities.filter(row=>row.entity_type==='category_group'),categories:[{name:'덱-백룡',archived:false},{name:'면역-파괴',archived:false}],writeState:state.writeState,phase:state.phase,error:state.error};},onSave:(...args)=>backend.store.patch(...args),onError:error=>errors.push(error),newId:()=> 'category-group-real-create'});
- const unsubscribe=backend.store.subscribe(()=>manager.render(host));t.after(unsubscribe);return {...backend,document,host,errors,manager};
-}
-
-test('the real serial store can reject a group create, unlock its manager draft and correct the same pending creation once',async t=>{
- const m=await mountManagerStore(t);m.remote.once=()=>({error:{message:'unified039_validation'}});
- typeName(m,'거부된 묶음');member(m,'덱-백룡',true);button041(m.host,'묶음 만들기').click();await m.store.drain();await flush();
- assert.equal(m.store.phase,'invalid');assert.equal(m.store.snapshot().writeState.entityId,'category-group-real-create');assert.equal(m.store.snapshot().writeState.rejected,true);
- assert.equal(field041(m.host,'묶음 이름').disabled,false);assert.equal(field041(m.host,'묶음 이름').value,'거부된 묶음');assert.equal(m.store.queue.length,1);assert.equal(m.remote.rows.length,0);
- typeName(m,'바로잡은 묶음');member(m,'면역-파괴',true);button041(m.host,'묶음 만들기').click();await m.store.drain();await flush();
- assert.equal(m.store.queue.length,0);assert.equal(m.remote.rows.length,1);assert.equal(m.remote.rows[0].entity_id,'category-group-real-create');assert.equal(m.remote.rows[0].content.name,'바로잡은 묶음');assert.deepEqual(m.remote.rows[0].content.categories,['덱-백룡','면역-파괴']);
- assert.equal(field041(m.host,'편집할 카테고리 묶음').value,'category-group-real-create');assert.equal(field041(m.host,'묶음 이름').value,'바로잡은 묶음');assert.equal(m.remote.calls.filter(call=>call.name==='poc_apply_intent039').length,2);
-});
-
-test('an uncertain network result keeps the real group manager locked while the same idempotent request is retried',async t=>{
- const m=await mountManagerStore(t),rpc=m.client.rpc;let loseResponse=true;
- m.client.rpc=async(name,args)=>{const result=await rpc(name,args);if(name==='poc_apply_intent039'&&loseResponse){loseResponse=false;throw new TypeError('response lost');}return result;};
- typeName(m,'응답 대기 묶음');member(m,'덱-백룡',true);button041(m.host,'묶음 만들기').click();await m.store.drain();await flush();
- assert.equal(m.store.phase,'error');assert.equal(m.store.snapshot().writeState.uncertain,true);assert.equal(m.remote.rows.length,1);assert.equal(field041(m.host,'묶음 이름').disabled,true);assert.equal(button041(m.host,'묶음 만들기').disabled,true);
- const first=m.remote.calls.find(call=>call.name==='poc_apply_intent039').args.p_intent;await m.store.drain();await flush();
- const writes=m.remote.calls.filter(call=>call.name==='poc_apply_intent039');assert.deepEqual(writes[1].args.p_intent,first);assert.equal(m.remote.rows.length,1);assert.equal(m.store.queue.length,0);assert.equal(field041(m.host,'묶음 이름').value,'응답 대기 묶음');assert.equal(field041(m.host,'묶음 이름').disabled,false);
-});
-
-test('real-store archive and restore refusals expose a retry that corrects the same queued patch without losing members',async t=>{
- const m=await mountManagerStore(t,{rows:[groupRow()]});selectGroup(m,'category-group-favorites');m.remote.once=()=>({error:{message:'unified039_validation'}});
- button041(m.host,'묶음 보관').click();await m.store.drain();await flush();assert.equal(m.store.phase,'invalid');assert.equal(m.remote.rows[0].content.archived,false);
- let retry=button041(m.host,'저장 요청 다시 시도');assert.equal(retry.hidden,false);assert.equal(retry.disabled,false);retry.click();await m.store.drain();await flush();
- assert.equal(m.store.queue.length,0);assert.equal(m.remote.rows[0].content.archived,true);assert.deepEqual(m.remote.rows[0].content.categories,['덱-백룡']);
- m.remote.once=()=>({error:{message:'unified039_validation'}});button041(m.host,'즐겨찾기 복원').click();await m.store.drain();await flush();assert.equal(m.store.phase,'invalid');assert.equal(m.remote.rows[0].content.archived,true);
- retry=button041(m.host,'저장 요청 다시 시도');assert.equal(retry.hidden,false);assert.equal(retry.disabled,false);retry.click();await m.store.drain();await flush();
- assert.equal(m.store.queue.length,0);assert.equal(m.remote.rows[0].content.archived,false);assert.deepEqual(m.remote.rows[0].content.categories,['덱-백룡']);assert.equal(m.remote.rows.length,1);
-});
-
-test('real-store conflict resolution can discard the queued write and return to the current DB membership',async t=>{
- const m=await mountManagerStore(t,{rows:[groupRow()]});selectGroup(m,'category-group-favorites');member(m,'면역-파괴',true);
- m.remote.rows[0]=groupRow('category-group-favorites',2,{name:'즐겨찾기',categories:[],archived:false});m.remote.revision++;
- button041(m.host,'변경 사항 저장').click();await m.store.drain();await flush();assert.equal(m.store.phase,'conflict');assert.equal(field041(m.host,'묶음 이름').disabled,true);assert.match(m.host.textContent,/충돌/);
- m.store.resolveConflict('remote');await flush();assert.equal(m.store.queue.length,0);assert.deepEqual(m.remote.rows[0].content.categories,[]);assert.equal(field041(m.host,'묶음 이름').disabled,false);assert.match(m.host.textContent,/취소/);
- button041(m.host,'편집 취소').click();assert.equal(field041(m.host,'묶음에 포함: 덱-백룡').checked,false);assert.equal(field041(m.host,'묶음에 포함: 면역-파괴').checked,false);
+ const sheet=filters307(host);assert.equal(boxes(sheet,'미사용-카테고리').length,1);choose(sheet,'미사용-카테고리',true);assert.equal(writes.length,0);assert.match(host.querySelector('.au-card-results-summary').textContent,/^0종/);assert.equal(normalizeCatalog039(state).length,state.bootstrap.catalog.cards.length);
 });

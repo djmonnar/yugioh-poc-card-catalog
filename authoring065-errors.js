@@ -25,7 +25,7 @@ const reasons={
   unified039_forbidden:{fields:[],message:'이 항목을 저장할 권한이 없습니다. 편집 계정을 확인해 주세요.'},
   unified039_unauthorized:{fields:[],message:'로그인 정보를 확인하지 못했습니다. 다시 로그인해 주세요.'},
   unified039_duplicate_deck:{fields:['main','extra'],message:'같은 카드 구성의 덱이 이미 있습니다. 기존 덱을 선택해 주세요.'},
-  unified039_encounter_settings_belong_to_chapter:{fields:[],message:'상대 LP와 특성은 장별 적 편성에서 수정해 주세요.'}
+  unified039_encounter_settings_belong_to_chapter:{fields:[],message:'상대 LP와 특성은 장별 편성에서 수정해 주세요.'}
 };
 export function validationInfo065(reason,fields=[]){
   const known=reasons[reason],related=known?.fields?.filter(field=>fields.includes(field));

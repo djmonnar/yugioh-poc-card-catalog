@@ -10,16 +10,18 @@ import {createAuthoringPanels039,changeDeckCard039,normalizeCatalog039,AUTHORING
 import {pageNumber170,writeCatalogParams170,readCatalogParams170,thumbnailUrl170,createCardProblems170,cardFlagsMatch170,bulkCardPatches170,selectRange170} from '../authoring170-catalog.js';
 import {parseCommits170,cardIdsFromFiles170,cardIdsFromSummary170,createHistorySource170} from '../authoring170-history.js';
 import {createDraftBackup170,createUndoStack170,BACKUP_PREFIX170} from '../authoring170-drafts.js';
-import {conflictRows170,formatConflictValue170} from '../authoring170-conflict.js';
+import {conflictRows170} from '../authoring170-conflict.js';
+import {stateText307} from '../studio307-values.js';
 import {deckExport170,deckImport170,gameStatus170,deckFileName170} from '../authoring170-decks.js';
 import {localPreview170,createPreviewClient170,PREVIEW_USER170} from '../authoring170-preview.js';
 import {previewSeed170} from '../scripts/preview170-seed.mjs';
-import {Document041,fixture041,field041,button041,deckOptions170,activeDeck170,deckOption170} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filter307,filterOn307} from './authoring041-test-dom.js';
 
 const repo=fileURLToPath(new URL('../',import.meta.url));
 const copy=structuredClone,hash=value=>createHash('sha256').update(value).digest('hex');
 const tick=()=>new Promise(resolve=>setImmediate(resolve)),flush=async()=>{for(let n=0;n<4;n++)await tick();};
 class Mem170{constructor(){this.map=new Map();}get length(){return this.map.size;}key(i){return [...this.map.keys()][i]??null;}getItem(k){return this.map.has(k)?this.map.get(k):null;}setItem(k,v){this.map.set(k,String(v));}removeItem(k){this.map.delete(k);}}
+const deckRow=(root,id)=>root.querySelectorAll('.s307-item').find(node=>node.dataset.id===id);
 const inputs=(root,prefix)=>root.querySelectorAll('input').filter(node=>node.getAttribute('aria-label')?.startsWith(prefix));
 
 // ---------- small synthetic project served by the local preview client ----------
@@ -96,7 +98,7 @@ test('170 catalog state round-trips through URL parameters and ignores unsafe va
 });
 test('170 the shell restores search, conditions and page from the address and keeps it updated',async t=>{
   const m=await harness(t,{href:'https://example.test/index.html?section=cards&q=%EC%8B%9C%ED%97%98&only=uncategorized&page=1'});
-  assert.equal(field041(m.root,'카드 검색').value,'시험');assert.equal(field041(m.root,'분류 없음').checked,true);
+  assert.equal(field041(m.root,'카드 검색').value,'시험');assert.ok(named041(m.root,'분류 없음 해제'));
   const search=field041(m.root,'카드 검색');search.value='시험 카드 2';search.fire('input');
   const url=new URL(m.window.location.href);assert.equal(url.searchParams.get('q'),'시험 카드 2');assert.deepEqual(url.searchParams.getAll('only'),['uncategorized']);
   await m.shell.navigate('decks');const away=new URL(m.window.location.href);assert.equal(away.searchParams.get('section'),'decks');assert.equal(away.searchParams.get('q'),null);assert.equal(away.searchParams.get('only'),null);
@@ -117,18 +119,18 @@ test('170 list conditions find uncategorized, imageless, problematic and recentl
 test('170 the 분류 없음 and 문제 있음 toggles filter the catalog grid',t=>{
   const state=fixture041();state.entities.push({entity_type:'card_annotation',entity_id:'0',version:1,state:'saved',issues:['db'],content:{tags:['드래곤'],links:[]}});
   const m=panelsHarness(t,{state}),total=()=>Number(/^([\d,]+)종/.exec(m.root.querySelector('.au-card-results-summary').textContent)[1].replace(/,/g,''));
-  const all=total(),problem=field041(m.root,'문제 있음');problem.checked=true;problem.fire('change');
-  assert.equal(total(),1);assert.match(m.root.querySelector('.au-card-results-summary').textContent,/문제 있음/);
-  problem.checked=false;problem.fire('change');const none=field041(m.root,'분류 없음');none.checked=true;none.fire('change');assert.equal(total(),all-1);
+  const all=total();filter307(m,'문제 있음');
+  assert.equal(total(),1);assert.ok(named041(m.root,'문제 있음 해제'));
+  filter307(m,'문제 있음');filter307(m,'분류 없음');assert.equal(total(),all-1);
 });
 test('170 최근 변경 loads the public history once and fails soft when GitHub is unavailable',async t=>{
   const history=fakeHistory({ids:[0,1,2]}),m=panelsHarness(t,{history});
-  const recent=field041(m.root,'최근 변경');recent.checked=true;recent.fire('change');
+  filter307(m,'최근 변경');
   assert.match(m.root.querySelector('.au-card-results-summary').textContent,/불러오는 중/);await flush();
-  assert.match(m.root.querySelector('.au-card-results-summary').textContent,/^3종 · 최근 변경 \(웹 DB 개정 9 기준\)/);assert.deepEqual(history.calls,['changed:latest']);
+  assert.match(m.root.querySelector('.au-card-results-summary').textContent,/^3종.*웹 DB 개정 9 기준/);assert.deepEqual(history.calls,['changed:latest']);
   const failing=fakeHistory({fail:true}),f=panelsHarness(t,{history:failing}),before=f.root.querySelector('.au-card-results-summary').textContent;
-  const toggle=field041(f.root,'최근 변경');toggle.checked=true;toggle.fire('change');await flush();
-  assert.match(f.root.textContent,/GitHub 조회 한도.*조건은 적용하지 않았습니다/);assert.equal(f.root.querySelector('.au-card-results-summary').textContent.split(' · ')[0],before.split(' · ')[0]);
+  filter307(f,'최근 변경');await flush();
+  assert.match(f.root.textContent,/GitHub 조회 한도.*조건은 적용하지 않았습니다/);assert.equal(f.root.querySelector('.au-card-results-summary').textContent,before);
 });
 test('170 history parsing reads commit titles, summary lines and changed catalog files',()=>{
   const [commit]=parseCommits170([{sha:'c'.repeat(40),html_url:'https://github.com/o/r/commit/ccc',parents:[{sha:'d'.repeat(40)}],commit:{message:'웹 DB 개정 875 (이전 기록 845)\n\n- 카드 (game/catalog) · 변경 2: 0 푸른 눈의 백룡, 11 아마조네스 / 추가 1: 3000 새 카드\n- 유물 (game/content022/relics) · 변경 1: a 앙크',committer:{date:'2026-11-18T05:17:00Z'}}},{sha:'not-a-sha'}]);
@@ -165,16 +167,16 @@ test('170 draft backups mirror the tab copy and are offered only from closed or 
   a.storage.setItem('poc-authoring060-drafts:editor',text);a.storage.removeItem('poc-authoring060-drafts:editor');assert.equal([...local.map.keys()].filter(key=>key.startsWith(BACKUP_PREFIX170)).length,0);
 });
 test('170 a closed tab restores its drafts only after the editor chooses to, and nothing is sent',async t=>{
-  const local=new Mem170(),first=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a',local});
+  const local=new Mem170(),first=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name',local});
   const name=field041(first.root,'덱 이름');name.value='닫기 전 이름';name.fire('input');await flush();
   assert.equal(first.shell.drafts060.summary().dirtyCount,1);first.backup.markClosed();first.shell.destroy();
-  const second=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a',local});
+  const second=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name',local});
   const prompt=second.root.querySelector('.au-restore170');assert.equal(prompt.hidden,false);assert.match(prompt.textContent,/저장하지 않은 변경이 이 기기에 남아 있습니다.*항목 1개/);
   assert.equal(second.shell.drafts060.summary().dirtyCount,0,'Nothing is restored before the choice.');
   button041(prompt,'초안 복원').click();await flush();
   assert.equal(second.shell.drafts060.summary().dirtyCount,1);assert.equal(field041(second.root,'덱 이름').value,'닫기 전 이름');assert.equal(second.root.querySelector('.au-restore170').hidden,true);
   assert.equal(first.writes.length+second.writes.length,0,'Restoring never creates a DB request.');
-  const third=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a',local});
+  const third=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name',local});
   assert.equal(third.root.querySelector('.au-restore170').hidden,true,'The restored copy now belongs to the live tab.');
 });
 test('170 an unconfirmed request from a closed tab comes back as an editable draft',async t=>{
@@ -194,8 +196,8 @@ test('170 the undo stack groups steps and skips drafts that were saved or cancel
   assert.equal(stack.undo(can,undo),2);assert.deepEqual([...live.values()],[1,0]);
   live.set('deck:a',0);assert.equal(stack.available(can),false,'A saved draft is not rewound.');
 });
-test('170 되돌리기 and Ctrl+Z undo one unsaved step; 변경 취소 still discards everything',async t=>{
-  const m=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a'}),undoButton=()=>button041(m.root.querySelector('.au-manual-save060'),'되돌리기');
+test('170 되돌리기 and Ctrl+Z undo one unsaved step; 모두 취소 still discards everything',async t=>{
+  const m=await harness(t,{href:'https://example.test/index.html?section=decks&deck=a&part=name'}),undoButton=()=>button041(m.root.querySelector('.s307-save'),'되돌리기');
   assert.equal(undoButton().disabled,true);
   let name=field041(m.root,'덱 이름');name.value='첫 번째';name.fire('input');await flush();name=field041(m.root,'덱 이름');name.value='두 번째';name.fire('input');await flush();
   assert.equal(undoButton().disabled,false);undoButton().click();await flush();
@@ -204,24 +206,24 @@ test('170 되돌리기 and Ctrl+Z undo one unsaved step; 변경 취소 still dis
   assert.equal(inField.prevented,undefined,'Text fields keep the browser\'s own undo.');assert.equal(m.shell.drafts060.summary().dirtyCount,1);
   const outside={key:'z',ctrlKey:true,target:m.document.body,preventDefault(){this.prevented=true;}};m.window.fire('keydown',outside);await flush();
   assert.equal(outside.prevented,true);assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(undoButton().disabled,true);
-  name=field041(m.root,'덱 이름');name.value='세 번째';name.fire('input');await flush();button041(m.root.querySelector('.au-manual-save060'),'변경 취소').click();await flush();
+  name=field041(m.root,'덱 이름');name.value='세 번째';name.fire('input');await flush();button041(m.root.querySelector('.s307-save'),'변경 비교').click();button041(m.root.querySelector('.au-compare-dialog276'),'모두 취소').click();await flush();
   assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(m.writes.length,0);
 });
 
 // 6. Conflict comparison
 test('170 conflict rows format card lists, booleans and text side by side',()=>{
-  const index=new Map(cards.map(card=>[card.source_id,{...card,name_ko:card.name}]));
-  const rows=conflictRows170({fields:['main','stock','deck_name'],labels:{main:'메인 덱',stock:'상점 판매',deck_name:'덱 이름'},cards:index,mine:{main:[{source_id:1,count:2},{source_id:2,count:1}],stock:true,deck_name:'내 이름'},db:{main:[{source_id:1,count:2},{source_id:3,count:1}],stock:false,deck_name:''}});
-  assert.deepEqual(rows.map(row=>[row.label,row.mine,row.db]),[['메인 덱','시험 카드 1 ×2, 시험 카드 2','시험 카드 1 ×2, 시험 카드 3'],['상점 판매','예','아니요'],['덱 이름','내 이름','(비어 있음)']]);
-  assert.deepEqual(rows[0].diff,{onlyMine:['시험 카드 2'],onlyDb:['시험 카드 3']});assert.equal(formatConflictValue170(null),'기본값');assert.equal(formatConflictValue170(undefined),'값 없음');
+  const text=stateText307({entities:[]},{cards:()=>cards.map(card=>({...card,name_ko:card.name}))});
+  const rows=conflictRows170({fields:['main','stock','deck_name'],text,mine:{main:[{source_id:1,count:2},{source_id:2,count:1}],stock:true,deck_name:'내 이름'},db:{main:[{source_id:1,count:2},{source_id:3,count:1}],stock:false,deck_name:''}});
+  assert.deepEqual(rows.map(row=>[row.label,row.mine,row.db]),[['메인 덱','시험 카드 1 ×2, 시험 카드 2','시험 카드 1 ×2, 시험 카드 3'],['상점 판매','예','아니요'],['덱 이름','내 이름','없음']]);
+  assert.deepEqual(rows[0].diff,{onlyMine:['시험 카드 2'],onlyDb:['시험 카드 3']});assert.deepEqual(conflictRows170({type:'card_limit',fields:['normal_limit','speed_limit'],mine:{normal_limit:null,speed_limit:-1},db:{normal_limit:0,speed_limit:2},text}).map(row=>[row.label,row.mine,row.db]),[['일반 제한','기본값','금지'],['스피드 제한','제한 없음','2장']]);
 });
 test('170 a draft conflict shows my value and the DB value before 내 수정 유지 / DB 내용 사용',async t=>{
   const m=await harness(t),search=field041(m.root,'카드 검색');search.value='시험 카드 4';search.fire('input');m.root.querySelectorAll('button').find(node=>node.getAttribute('aria-label')==='시험 카드 4 카드 정보').click();await flush();
   const dialog=m.document.querySelector('.au-card-dialog'),rarity=field041(dialog,'등급');rarity.value='R';rarity.fire('change');await flush();
   m.client.remoteEdit170('card_setting','4',{rarity:'SR'});await m.store.refresh(true);await flush();
-  const conflict=m.root.querySelector('.au-manual-conflict060');assert.ok(conflict,'The draft bar lists the conflict.');
+  const link=m.root.querySelector('.s307-save-link');assert.equal(link.textContent,'DB와 다름 1개','The save bar says so.');link.click();await flush();const conflict=m.document.querySelector('.s307-conflict');assert.ok(conflict,'It opens the two versions.');
   const cells=conflict.querySelector('table').querySelectorAll('td').map(cell=>cell.textContent);assert.deepEqual(cells,['R','SR']);assert.match(conflict.textContent,/등급/);
-  button041(conflict,'내 수정 유지').click();await flush();assert.equal(m.root.querySelector('.au-manual-conflict060'),null);assert.equal(m.shell.drafts060.summary().items[0].fields.rarity,'R');assert.equal(m.writes.length,0);
+  button041(conflict,'내 수정 유지').click();await flush();assert.equal(m.document.querySelector('.s307-conflict'),null);assert.equal(link.hidden,true);assert.equal(m.shell.drafts060.summary().items[0].fields.rarity,'R');assert.equal(m.writes.length,0);
 });
 
 // 7. Saved vs. in game
@@ -231,21 +233,22 @@ test('170 deck badges separate DB saves from what the game serves',()=>{
   assert.equal(gameStatus170(base,{state,usages:[{}]}).kind,'live');
   assert.equal(gameStatus170({...base,version:6},{state,usages:[{}]}).kind,'waiting');
   assert.equal(gameStatus170(base,{state,usages:[]}).kind,'unused');
-  const short=gameStatus170({...base,content:{...base.content,main:base.content.main.slice(0,12)}},{state,usages:[{}]});assert.equal(short.kind,'stale');assert.match(short.detail,/마지막 정상 버전.*메인 12\/20장/);
+  const short=gameStatus170({...base,content:{...base.content,main:base.content.main.slice(0,12)}},{state,usages:[{}]});assert.equal(short.kind,'stale');assert.match(short.detail,/마지막 정상 버전.*메인 12장, 20장 필요/);
   assert.equal(gameStatus170({...base,content:{...base.content,deck_name:' '}},{state,usages:[{}]}).kind,'stale');
   assert.equal(gameStatus170({...base,localDraft060:true},{state}),null);assert.equal(gameStatus170(base,{state:{canEdit:false}}),null);
 });
-test('170 the deck editor shows 게임 미반영 for a saved deck the game cannot use yet',t=>{
+test('170 the deck says when the game keeps an older version of it, and the list marks it for a check',t=>{
   const state=fixture041(),short=state.entities.find(row=>row.entity_id==='fixture-deck-000');short.content.main=short.content.main.slice(0,12);
-  const m=panelsHarness(t,{state,section:'decks'});m.panels.selectDeck('fixture-deck-000');m.render(state,'decks');
-  const status=m.root.querySelector('.au-entity-status');assert.equal(status.dataset.gameStatus,'stale');assert.match(status.textContent,/DB에 저장됨.*게임 미반영/);
-  m.panels.selectDeck('fixture-deck-129');m.render(state,'decks');assert.equal(m.root.querySelector('.au-entity-status').dataset.gameStatus,'unused');
-  m.panels.selectDeck('fixture-deck-001');m.render(state,'decks');assert.equal(m.root.querySelector('.au-entity-status').dataset.gameStatus,'live');
+  const m=panelsHarness(t,{state,section:'decks'}),note=id=>{m.panels.openPlace307('decks',{deck:id},state);m.render(state,'decks');return m.root.querySelector('.s307-deck-head').querySelector('small');};
+  assert.equal(deckRow(m.root,'fixture-deck-000').querySelector('.s307-warn').textContent,'메인 덱 12장, 20~30장 필요');
+  let line=note('fixture-deck-000');assert.match(line.textContent,/DB에는 저장됐지만 게임은 마지막 정상 버전.*메인 12장, 20장 필요/);assert.equal(line.className,'s307-warn');
+  line=note('fixture-deck-129');assert.equal(line.textContent,'쓰는 곳 없음');assert.equal(line.className,'');
+  line=note('fixture-deck-001');assert.equal(line.hidden,true,'a deck the game uses needs no words');
 });
 
 // 8. Header and section list
 test('170 the header uses a neutral studio label and the history section is listed',async t=>{
-  const m=await harness(t);const brand=m.root.querySelector('.au-brand');assert.equal(brand.querySelector('small').textContent,'원정 제작소');assert.equal(brand.href,'index.html');
+  const m=await harness(t);const brand=m.root.querySelector('.au-brand');assert.equal(brand.textContent,'원정 제작소');assert.equal(brand.href,'index.html');
   assert.ok(AUTHORING_SECTIONS039.some(([key,label])=>key==='history'&&label==='변경 이력'));
 });
 
@@ -285,29 +288,32 @@ test('170 bulk patches follow the single editor rarity and category rules',()=>{
   assert.deepEqual([...selectRange170(new Set([1]),[1,2,3,4,5],2,4,true)],[1,2,3,4]);assert.deepEqual([...selectRange170(new Set([1,2,3,4]),[1,2,3,4,5],4,2,false)],[1]);
 });
 test('170 bulk edit selects with checkboxes and shift-click, then patches each card in one group',t=>{
-  const m=panelsHarness(t);button041(m.root,'여러 카드 편집').click();
+  const m=panelsHarness(t);named041(m.root,'여러 장 고르기').click();
   const checks=()=>m.root.querySelectorAll('input').filter(node=>node.classList.contains('au-bulk-check170'));assert.equal(checks().length,24);
   const [first,,,fourth]=checks();first.checked=true;first.fire('click');fourth.checked=true;fourth.fire('click',{shiftKey:true});
-  assert.equal(checks().filter(node=>node.checked).length,4);assert.match(m.root.querySelector('.au-bulk-count170').textContent,/선택 4장/);
-  const rarity=field041(m.root,'바꿀 등급');rarity.value='UR';rarity.fire('change');button041(m.root,'선택한 카드에 적용').click();
+  assert.equal(checks().filter(node=>node.checked).length,4);assert.match(m.root.querySelector('.s307-bulk').textContent,/^4장/);
+  const rarity=field041(m.root,'고른 카드 등급');rarity.value='UR';rarity.fire('change');
   const ids=checks().slice(0,4).map(node=>node.getAttribute('data-bulk-id')),cardsById=new Map(normalizeCatalog039(m.state).map(card=>[String(card.source_id),card])),expected=ids.filter(id=>cardsById.get(id).rarity!=='UR');
   assert.deepEqual(m.writes.map(args=>[args[0],args[1],args[2]]).sort((a,b)=>Number(a[1])-Number(b[1])),expected.sort((a,b)=>Number(a)-Number(b)).map(id=>['card_setting',id,{rarity:'UR'}]));assert.ok(expected.length>0);assert.equal(m.groups.length,1);
-  assert.match(m.root.querySelector('.au-bulk-count170').textContent,/변경 \d+건을 준비했습니다/);
+  assert.match(m.root.querySelector('.s307-bulk-note').textContent,/^\d+장을 바꿨습니다/);
 });
 test('170 a bulk edit stages drafts through the shell and one 되돌리기 reverts the whole batch',async t=>{
-  const m=await harness(t);button041(m.root,'여러 카드 편집').click();await flush();
-  button041(m.root,'현재 페이지 선택').click();await flush();
-  const rarity=field041(m.root,'바꿀 등급');rarity.value='SR';rarity.fire('change');button041(m.root,'선택한 카드에 적용').click();await flush();
+  const m=await harness(t);named041(m.root,'여러 장 고르기').click();await flush();
+  named041(m.root,'이 쪽 모두 고르기').click();await flush();
+  const rarity=field041(m.root,'고른 카드 등급');rarity.value='SR';rarity.fire('change');await flush();
   assert.equal(m.shell.drafts060.summary().dirtyCount,24);assert.equal(m.writes.length,0);
-  button041(m.root.querySelector('.au-manual-save060'),'되돌리기').click();await flush();assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(m.writes.length,0);
+  button041(m.root.querySelector('.s307-save'),'되돌리기').click();await flush();assert.equal(m.shell.drafts060.summary().dirtyCount,0);assert.equal(m.writes.length,0);
 });
 
 // 11. Deck list, export and import
-test('170 the deck list searches every deck and shows how many match',t=>{
-  const m=panelsHarness(t,{section:'decks'});assert.match(m.root.querySelector('.au-deck-count170').textContent,/^130개 중 130개 · 40개 표시$/);assert.equal(deckOptions170(m.root).length,40);
-  button041(m.root,'덱 더 보기').click();assert.equal(deckOptions170(m.root).length,80);
-  const search=field041(m.root,'편집할 덱 검색');search.value='fixture-deck-120';search.fire('input');assert.equal(deckOptions170(m.root).length,1);const option=deckOption170(m.root,'fixture-deck-120');assert.ok(option);option.click();assert.deepEqual(m.navigations.at(-1),['decks','fixture-deck-120']);
-  m.render(m.state,'decks');assert.equal(activeDeck170(m.root),'fixture-deck-120');assert.match(m.root.querySelector('.au-deck-current170').textContent,/^편집 중 · /);
+test('170 the deck list searches every deck and shows how many match',async t=>{
+  const m=panelsHarness(t,{section:'decks'}),rows=()=>m.root.querySelectorAll('.s307-item-open'),count=()=>m.root.querySelector('.s307-list-count').textContent;
+  assert.equal(m.root.querySelectorAll('button').find(node=>node.dataset.scope==='').textContent,'전체130');assert.equal(rows().length,40);
+  m.root.querySelector('.s307-more').click();assert.equal(rows().length,80);
+  const search=field041(m.root,'덱 검색');search.value='fixture-deck-120';search.fire('input');assert.equal(rows().length,1);assert.equal(count(),'1개');
+  deckRow(m.root,'fixture-deck-120').querySelector('.s307-item-open').click();assert.deepEqual([m.navigations.at(-1)[0],{...m.navigations.at(-1)[1]}],['decks',{deck:'fixture-deck-120'}]);
+  m.panels.openPlace307('decks',{deck:'fixture-deck-120'},m.state);m.render(m.state,'decks');assert.equal(m.root.querySelectorAll('h1').length,1);assert.match(m.root.querySelector('h1').textContent,/121/);
+  m.panels.openPlace307('decks',{},m.state);m.render(m.state,'decks');assert.equal(field041(m.root,'덱 검색').value,'fixture-deck-120','coming back keeps the search');
 });
 test('170 deck files export the composition and import through the editor deck rule',async t=>{
   const state=fixture041(),list=normalizeCatalog039(state),deck=state.entities.find(row=>row.entity_id==='fixture-deck-003');
@@ -321,20 +327,21 @@ test('170 deck files export the composition and import through the editor deck r
   const big=copy(file);big.deck.main=list.filter(card=>!card.special&&card.playable!==false&&!(card.native_type&(0x40|0x2000|0x800000|0x4000000))&&card.deck_limit>=3).slice(0,31).map(card=>({source_id:card.source_id,identity_key:card.identity_key,count:1}));
   assert.throws(()=>deckImport170(JSON.stringify(big),{cards:list,changeDeckCard:changeDeckCard039}),/30장/);
   assert.throws(()=>deckImport170('{"kind":"other"}',{cards:list,changeDeckCard:changeDeckCard039}),/내보낸 덱 파일이 아닙니다/);
-  const m=panelsHarness(t,{state,section:'decks'});m.panels.selectDeck('fixture-deck-003');m.render(state,'decks');button041(m.root,'덱 파일 내보내기').click();
+  const m=panelsHarness(t,{state,section:'decks'});m.panels.openPlace307('decks',{deck:'fixture-deck-003'},state);m.render(state,'decks');named041(m.root,'덱 관리').click();button041(m.document,'덱 파일 내보내기').click();
+  m.panels.openPlace307('decks',{},state);m.render(state,'decks');
   assert.equal(m.downloads.length,1);assert.equal(JSON.parse(m.downloads[0].text).source_deck_id,'fixture-deck-003');
   const input=m.root.querySelectorAll('input').find(node=>node.getAttribute('aria-label')==='덱 파일 선택');input.files=[{size:1000,text:async()=>JSON.stringify(file)}];input.onchange();await flush();
-  const created=m.writes.find(args=>args[0]==='deck'&&args[3]?.operation==='create');assert.ok(created,'Import stages a new deck through the normal create path.');assert.deepEqual(created[2].main,deck.content.main);assert.match(m.navigations.at(-1)[1],/^deck-/);
+  const created=m.writes.find(args=>args[0]==='deck'&&args[3]?.operation==='create');assert.ok(created,'Import stages a new deck through the normal create path.');assert.deepEqual(created[2].main,deck.content.main);assert.match(m.navigations.at(-1)[1].deck,/^deck-/);
 });
 
 // 12. History panel
 test('170 the 변경 이력 panel lists public history commits with links and fails soft',async t=>{
   const history=fakeHistory(),m=panelsHarness(t,{history,section:'history'});await flush();
-  const item=m.root.querySelector('.au-history-item170');assert.match(item.textContent,/웹 DB 개정 9.*카드 · 변경 2/);
-  const links=item.querySelectorAll('a');assert.deepEqual(links.map(a=>a.textContent),['커밋 보기','이전 기록과 비교']);assert.equal(links[1].href,`https://github.com/x/y/compare/${'b'.repeat(40)}...${'a'.repeat(40)}`);assert.ok(links.every(a=>a.rel.includes('noopener')));
-  button041(item,'바뀐 카드 보기').click();assert.deepEqual(m.navigations.at(-1),['cards']);
-  m.render(m.state,'cards');assert.equal(field041(m.root,'최근 변경').checked,true);await flush();assert.deepEqual(history.calls.at(-1),`changed:${'a'.repeat(40)}`);
-  const offline=panelsHarness(t,{history:fakeHistory({fail:true}),section:'history'});await flush();assert.match(offline.root.textContent,/오프라인.*편집에는 영향이 없습니다/);
+  const item=m.root.querySelector('.s307-log-save');assert.match(item.textContent,/카드 변경 2/);assert.match(m.root.querySelector('.s307-log-day').textContent,/11월 18일/);
+  const links=item.querySelectorAll('a');assert.deepEqual(links.map(a=>a.textContent),['원본 비교']);assert.equal(links[0].href,`https://github.com/x/y/compare/${'b'.repeat(40)}...${'a'.repeat(40)}`);assert.ok(links.every(a=>a.rel.includes('noopener')));
+  button041(item,'바뀐 카드 보기').click();assert.equal(m.navigations.at(-1)[0],'cards');
+  m.render(m.state,'cards');assert.ok(named041(m.root,'최근 변경 해제'));await flush();assert.deepEqual(history.calls.at(-1),`changed:${'a'.repeat(40)}`);
+  const offline=panelsHarness(t,{history:fakeHistory({fail:true}),section:'history'});await flush();assert.match(offline.root.textContent,/오프라인/);assert.equal(offline.errors.length,0);assert.ok(button041(offline.root,'다시 불러오기'));
 });
 
 // Local preview stays local

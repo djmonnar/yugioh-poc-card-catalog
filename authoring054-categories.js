@@ -59,7 +59,6 @@ export function createCategoryPicker054({document:doc=globalThis.document,catego
   const el=createEl(doc);
   const root=el('div',null,'au-category-picker054');root.dataset.mode=mode;
   const search=el('input');search.type='search';search.placeholder='카테고리 찾기';search.setAttribute('aria-label',mode==='filter'?'카테고리 필터 검색':'카테고리 검색');search.dataset.editKey=`${editKey}.search`;search.value=memory.query??'';bindControl(search);
-  if(mode!=='filter')root.append(el('p','묶음을 펼쳐 선택하세요. 같은 카테고리는 어느 묶음에서 골라도 함께 선택됩니다.','au-category-help054'));
   const selectedHead=el('p',null,'au-category-selected-heading054'),selectedList=el('div',null,'au-category-selected054'),groupsRoot=el('div',null,'au-category-groups054'),empty=el('p','일치하는 카테고리가 없습니다.','au-category-empty054');
   selectedHead.setAttribute('role','status');selectedHead.setAttribute('aria-live','polite');selectedList.setAttribute('aria-label','선택한 카테고리');root.append(search,selectedHead,selectedList,groupsRoot,empty);
   let values=new Set(canonicalPositionCategories212(selected)),groups=groupCategories054(categories,selected,customGroups,groupOrder),controls=[],generation=0;
@@ -76,7 +75,7 @@ export function createCategoryPicker054({document:doc=globalThis.document,catego
     for(const row of selectedRows){const remove=el('button',`${row.name} ×`);remove.type='button';remove.setAttribute('aria-label',`${row.name} 선택 해제`);remove.onclick=()=>{toggle(row,false);const target=search.isConnected!==false?search:[...doc.querySelectorAll('[data-edit-key]')].find(node=>node.dataset.editKey===search.dataset.editKey);target?.focus({preventScroll:true});};selectedList.append(remove);}
     selectedList.hidden=selectedRows.length===0;
     for(const row of controls){row.input.checked=checked(row.item);}
-    for(const group of groups){const summary=[...groupsRoot.querySelectorAll('summary')].find(node=>node.dataset.group===group.key);if(summary){const count=group.items.filter(checked).length;summary.querySelector('small').textContent=count?`${count}개 선택 · ${group.items.length}개`:`${group.items.length}개`;}}
+    for(const group of groups){const summary=[...groupsRoot.querySelectorAll('summary')].find(node=>node.dataset.group===group.key);if(summary){const count=group.items.filter(checked).length;summary.querySelector('small').textContent=count?`${count} / ${group.items.length}`:`${group.items.length}`;}}
   }
   function renderGroups(){
     groupsRoot.replaceChildren();controls=[];const query=searchKey(search.value),positionQuery=positionSearchKey212(query);let matches=0;

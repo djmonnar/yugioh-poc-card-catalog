@@ -11,7 +11,7 @@ import {createAuthoringPanels039,normalizeCatalog039,publicEntities039} from '..
 import {cardFiltersMatch091,cardQueryTokens091,sortCards091} from '../authoring091-search.js';
 import {SITE_URL307,thumbnailUrl170} from '../authoring170-catalog.js';
 import {STUDIO_STYLES,unlistedStudioStyles} from '../scripts/studio-styles.mjs';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filters307,filter307,poolDeck307,poolCards307} from './authoring041-test-dom.js';
 
 const repo=new URL('../',import.meta.url),render={readOnlyGame:true,readOnlyEntities:true};
 const row=(entity_type,entity_id,content)=>({entity_type,entity_id,version:1,state:'saved',issues:[],content});
@@ -120,13 +120,14 @@ function typing(t,section,keep=card=>[0,81,297,1002].includes(card.source_id),{o
   document.defaultView={setTimeout:(run,delay)=>{timers.set(++serial,{run,at:now+delay});return serial;},clearTimeout:id=>timers.delete(id)};
   if(drawMs!==null){let reads=0;document.defaultView.performance={now:()=>reads++%2?now+m.drawMs:now};}
   const m={drawMs},panels=createAuthoringPanels039({document,onChange,onError:error=>{throw error;}});
-  panels.render(section,root,state);t.after(()=>panels.destroy());
-  const search=field041(root,'카드 검색'),results=()=>root.querySelector('.au-catalog-results');let marker=results().children[0];
+  poolDeck307(panels,section,state);panels.render(section,root,state);t.after(()=>panels.destroy());
+  // Untouched cards keep their nodes in a redraw; the line that counts the results is always written again.
+  const search=field041(root,'카드 검색'),drawn=()=>root.querySelector('.au-card-results-summary').children[0];let marker=drawn();
   Object.assign(m,{root,panels,state,search,timers,
-    names:()=>results().querySelectorAll('.au-card-tile').map(tile=>tile.querySelector('strong').textContent).sort(),
+    names:()=>poolCards307(root).map(tile=>tile.querySelector('strong').textContent).sort(),
     advance(ms){now+=ms;for(const [id,timer] of [...timers])if(timer.at<=now){timers.delete(id);timer.run();}},
     type(value,event='input',isComposing=false){search.value=value;search.fire(event,{isComposing});},
-    redrawn(){const changed=results().children[0]!==marker;marker=results().children[0];return changed;}});
+    redrawn(){const changed=drawn()!==marker;marker=drawn();return changed;}});
   search.focus();return m;
 }
 const BLUE='푸른 눈의 백룡',FLAME='푸른 화염의 검사',RED='붉은 눈의 흑룡',TRAP='함정 속으로';
@@ -135,7 +136,7 @@ for(const section of ['cards','decks'])test(`307 ${section}: one redraw follows 
   const m=typing(t,section),all=[BLUE,FLAME,RED,TRAP].sort();assert.deepEqual(m.names(),all);
   m.search.fire('compositionstart');
   for(const text of ['ㅍ','푸','풀','푸르','푸른','푸른 ','푸른 ㄴ','푸른 누','푸른 눈']){m.type(text,'input',true);m.advance(60);assert.equal(m.redrawn(),false,`${text} must wait for the next key.`);}
-  assert.deepEqual(m.names(),all);assert.equal(button041(m.root,'검색 지우기').hidden,false);
+  assert.deepEqual(m.names(),all);assert.equal(named041(m.root,'검색 지우기').hidden,false);
   m.advance(60);assert.equal(m.redrawn(),true);assert.deepEqual(m.names(),[BLUE],'The text being composed is searched.');
   assert.equal(field041(m.root,'카드 검색'),m.search);assert.equal(m.root.ownerDocument.activeElement,m.search);
   // Android sends compositionend later, often on blur, with the same text.
@@ -159,12 +160,16 @@ for(const section of ['cards','decks'])test(`307 ${section}: results follow ever
 test('307 Enter, clearing and filters never show results of an older search',t=>{
   const m=typing(t,'cards');
   m.type('붉은');m.search.fire('search');assert.deepEqual(m.names(),[RED]);assert.equal(m.timers.size,0,'Enter draws once.');
-  m.type('푸른');button041(m.root,'검색 지우기').click();assert.equal(m.names().length,4);assert.equal(m.timers.size,0);assert.equal(m.search.value,'');
-  m.type('푸른');const rarity=field041(m.root,'등급');rarity.value='SR';rarity.fire('change');assert.deepEqual(m.names(),[FLAME]);assert.equal(m.timers.size,0);
-  button041(m.root,'필터 초기화').click();assert.equal(m.names().length,4);
+  m.type('푸른');named041(m.root,'검색 지우기').click();assert.equal(m.names().length,4);assert.equal(m.timers.size,0);assert.equal(m.search.value,'');
+  m.type('푸른');filter307(m,'등급 SR');assert.deepEqual(m.names(),[FLAME]);assert.equal(m.timers.size,0);
+  button041(filters307(m),'필터 초기화').click();assert.equal(m.names().length,4);
+  // The filter sheet counts the cards of the text in the search box, and a filter keeps that text.
+  button041(filters307(m),'4종 보기').click();
+  m.type('푸른');assert.equal(m.timers.size,1);const sheet=filters307(m);assert.equal(m.timers.size,0);assert.deepEqual(m.names(),[BLUE,FLAME].sort());assert.ok(button041(sheet,'2종 보기'));button041(sheet,'2종 보기').click();
+  m.type('');m.advance(120);assert.equal(m.names().length,4);
   // A redraw of the whole page takes the text along and drops the old timer.
   m.type('함정');m.panels.render('cards',m.root,{...m.state},{force:true});assert.deepEqual(m.names(),[TRAP]);
-  const shown=m.root.querySelector('.au-catalog-results').children[0];m.advance(500);assert.equal(m.root.querySelector('.au-catalog-results').children[0],shown);
+  m.redrawn();m.advance(500);assert.equal(m.redrawn(),false);
 });
 
 test('307 a page button pressed before the redraw opens the first page of the new search',t=>{
@@ -176,12 +181,12 @@ test('307 a page button pressed before the redraw opens the first page of the ne
 });
 
 // The results on screen are older than the search box until the redraw. The bulk buttons used to take that old list.
-for(const [label,size] of [['검색 결과 전체 선택',Infinity],['현재 페이지 선택',24]])for(const drawMs of [null,20])test(`307 ${label} pressed right after typing selects the cards of the text in the search box (${drawMs===null?'waiting':'quick'} redraw)`,t=>{
+for(const [label,size] of [['검색 결과 모두 고르기',Infinity],['이 쪽 모두 고르기',24]])for(const drawMs of [null,20])test(`307 ${label} pressed right after typing selects the cards of the text in the search box (${drawMs===null?'waiting':'quick'} redraw)`,t=>{
   const writes=[],m=typing(t,'cards',()=>true,{drawMs,onChange:(...args)=>{writes.push(args);}}),cards=normalizeCatalog039(m.state);
   const found=text=>sortCards091(cards.filter(card=>cardFiltersMatch091(card,{query:text},cardQueryTokens091(text))),'relevance',text).slice(0,size).map(card=>card.source_id);
-  const checks=()=>m.root.querySelectorAll('input').filter(node=>node.classList.contains('au-bulk-check170')),count=()=>Number(/^선택 (\d+)장/.exec(m.root.querySelector('.au-bulk-count170').textContent)[1]);
-  const press=text=>button041(m.root,text).click(),clear=()=>press('선택 해제');
-  press('여러 카드 편집');
+  const checks=()=>m.root.querySelectorAll('input').filter(node=>node.classList.contains('au-bulk-check170')),count=()=>Number(/^(\d+)장/.exec(m.root.querySelector('.s307-bulk').textContent)[1]);
+  const press=text=>named041(m.root,text).click(),clear=()=>press('고른 카드 모두 해제');
+  press('여러 장 고르기');
   for(const [text,composing] of [['푸른 눈의 백룡',false],['드래곤',true]])for(const delay of [0,80,119,120]){
     m.type('전사');m.advance(120);clear();assert.equal(count(),0);
     m.type(text,'input',composing);if(composing)m.type(text,'compositionend');
@@ -192,7 +197,7 @@ for(const [label,size] of [['검색 결과 전체 선택',Infinity],['현재 페
     assert.deepEqual(checks().map(node=>Number(node.getAttribute('data-bulk-id'))),expected.slice(0,24));assert.ok(checks().every(node=>node.checked));
     assert.equal(m.timers.size,0);
     // Only those cards are changed.
-    const rarity=field041(m.root,'바꿀 등급');rarity.value='N';rarity.fire('change');writes.length=0;press('선택한 카드에 적용');
+    writes.length=0;const rarity=field041(m.root,'고른 카드 등급');rarity.value='N';rarity.fire('change');
     assert.deepEqual(writes.map(args=>Number(args[1])).sort((a,b)=>a-b),expected.filter(id=>cards.find(card=>card.source_id===id).rarity!=='N').sort((a,b)=>a-b));assert.ok(writes.length);
   }
 });
@@ -224,15 +229,15 @@ test('307 every native card front has a thumbnail',()=>{
   }
 });
 
-test('307 one stylesheet holds the twelve sources in cascade order under a key made from its content',()=>{
+test('307 one stylesheet holds its thirteen sources in cascade order under a key made from its content',()=>{
   const read=file=>readFileSync(new URL(file,repo),'utf8'),page=read('index.html'),css=readFileSync(new URL('assets/authoring/app.css',repo));
   const links=[...page.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(match=>match[1]);
   assert.deepEqual(links,['assets/authoring/app.css?v='+createHash('sha256').update(css).digest('hex').slice(0,12)]);
   assert.ok(page.indexOf(links[0])<page.indexOf('<script type="module"'));
-  assert.deepEqual(STUDIO_STYLES,['039','066','067','068','071','083','091','170','203','276','276-encounter','276-compare'].map(name=>`authoring${name}.css`));
+  assert.deepEqual(STUDIO_STYLES,['039','066','067','068','071','083','091','170','203','276','276-encounter','276-compare'].map(name=>`authoring${name}.css`).concat('studio307.css'));
   // A new studio stylesheet has to join the list: the build stops at one that is only a file.
   const files=readdirSync(repo);assert.deepEqual(unlistedStudioStyles(files),[]);
-  assert.deepEqual(unlistedStudioStyles([...files,'studio307.css','authoring999-new.css','campaign999.css','studio307.js']),['authoring999-new.css','studio307.css']);
+  assert.deepEqual(unlistedStudioStyles([...files,'studio999.css','authoring999-new.css','campaign999.css','studio999.js']),['authoring999-new.css','studio999.css']);
   // The old addresses only forward, and still load the first source by itself.
   for(const file of ['ai-decks','campaign164','card-packs','characters','expedition-content','native035','starters026'])assert.match(read(file+'.html'),/href="authoring039\.css/,file);
   execFileSync(process.execPath,[fileURLToPath(new URL('scripts/build-authoring.mjs',repo)),'--check'],{stdio:'pipe'});

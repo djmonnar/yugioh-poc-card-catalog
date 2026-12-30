@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {groupCategories054,createCategoryPicker054,categoryMatcher054} from '../authoring054-categories.js';
 import {createAuthoringPanels039,normalizeCatalog039} from '../authoring039-panels.js';
 import {readCatalogParams170,writeCatalogParams170} from '../authoring170-catalog.js';
-import {Document041,fixture041,field041,button041} from './authoring041-test-dom.js';
+import {Document041,fixture041,field041,button041,named041,filters307} from './authoring041-test-dom.js';
 
 const categoryNames=['효과-공격력 상승','덱-백룡','면역-파괴','발동-리버스','소환-묘지','지원-드래곤','파괴-전투','내 분류'];
 function mountPicker(options={}){const document=new Document041(),writes=[],errors=[],picker=createCategoryPicker054({document,categories:categoryNames,onChange:next=>writes.push(next),onError:error=>errors.push(error),...options});document.body.append(picker.root);return {document,writes,errors,...picker};}
@@ -100,31 +100,31 @@ test('card detail edits emit the existing typed annotation patch and retain inde
 
 test('public category mode switches results, preserves chosen categories and resets without a DB write',t=>{
  const m=mountPanels(t,{canEdit:false}),summary=()=>m.root.querySelector('.au-card-results-summary').textContent;
- const all=field041(m.root,'모두 포함'),any=field041(m.root,'하나라도 포함'),unfiltered=summary();
- assert.equal(all.checked,true);
- choose(m.root,'덱-백룡');choose(m.root,'면역-파괴');
+ const sheet=filters307(m),all=button041(sheet,'모두 포함'),any=button041(sheet,'하나라도 포함'),on=button=>button.getAttribute('aria-pressed')==='true',unfiltered=summary();
+ assert.equal(on(all),true);
+ choose(sheet,'덱-백룡');choose(sheet,'면역-파괴');
  assert.match(summary(),/^1종/);
- any.checked=true;any.fire('change');
- assert.equal(all.checked,false);assert.match(summary(),/^2종/);
- assert.equal(checkbox(m.root,'덱-백룡').checked,true);
+ any.click();
+ assert.equal(on(all),false);assert.match(summary(),/^2종/);
+ assert.equal(checkbox(sheet,'덱-백룡').checked,true);
  const search=field041(m.root,'카드 검색');search.value='홀리 엘프';search.fire('input');
  assert.match(summary(),/^1종/);
- all.checked=true;all.fire('change');
+ all.click();
  assert.match(summary(),/^0종/);
- button041(m.root,'덱-백룡 ×').click();
- assert.equal(checkbox(m.root,'덱-백룡').checked,false);
- assert.equal(checkbox(m.root,'면역-파괴').checked,true);assert.match(summary(),/^1종/);
- any.checked=true;any.fire('change');
- button041(m.root,'필터 초기화').click();
- assert.equal(all.checked,true);assert.equal(any.checked,false);
- assert.equal(checkbox(m.root,'면역-파괴').checked,false);
+ named041(m.root,'카테고리 덱-백룡 해제').click();
+ assert.equal(checkbox(sheet,'덱-백룡').checked,false);
+ assert.equal(checkbox(sheet,'면역-파괴').checked,true);assert.match(summary(),/^1종/);
+ any.click();
+ button041(sheet,'필터 초기화').click();
+ assert.equal(on(all),true);assert.equal(on(any),false);
+ assert.equal(checkbox(sheet,'면역-파괴').checked,false);
  assert.equal(summary(),unfiltered);assert.equal(m.writes.length,0);
 });
 
 test('the actual catalog finds legacy category-ID annotations under the named checkbox without rewriting stored tags',t=>{
  const m=mountPanels(t,{canEdit:false}),category=m.state.entities.find(row=>row.entity_type==='category'&&row.entity_id==='덱-백룡');category.entity_id='category-blue';
  const blue=m.state.bootstrap.catalog.cards.find(card=>card.source_id===0);blue.categories=['category-blue','면역-파괴'];m.panels.render('cards',m.root,m.state,{force:true});
- choose(m.root,'덱-백룡');choose(m.root,'면역-파괴');assert.match(m.root.querySelector('.au-card-results-summary').textContent,/^1종/);assert.deepEqual(blue.categories,['category-blue','면역-파괴']);assert.equal(m.writes.length,0);
+ const sheet=filters307(m);choose(sheet,'덱-백룡');choose(sheet,'면역-파괴');assert.match(m.root.querySelector('.au-card-results-summary').textContent,/^1종/);assert.deepEqual(blue.categories,['category-blue','면역-파괴']);assert.equal(m.writes.length,0);
 });
 
 const positionEffect212='효과-표시 형식 변경',positionTrigger212='발동-표시 형식 변경 시',positionSupport212='지원-표시 형식 변경',cycle212='효과-사이클 리버스';
