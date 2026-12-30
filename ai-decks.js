@@ -411,7 +411,7 @@ function setEngine038(next,{writeUrl=true}={}){
   $('deck-name').maxLength=engine==='unity'?100:80;
   $('online-status').textContent=engine==='unity'&&!nativeSession?.loaded?(nativeError||'Unity 온라인 목록을 확인하지 못했어. 목록 새로고침으로 다시 연결해줘.'):onlineFlowMessage038(engine);
   $('deck-banlist').parentElement.lastChild.textContent=engine==='unity'?' 카드 제한 적용 · 시작 덱으로도 쓸 덱은 필수':'AI 금제 예외 · 금제 표시는 플레이어 기준';
-  const link=document.querySelector('.online-decks>a');link.href=engine==='unity'?`native035.html?deck=${encodeURIComponent(active)}#chapters`:'story.html';link.textContent=engine==='unity'?'장별 적 편성에서 이 덱 사용하기 →':'스토리에서 이 덱 사용하기 →';
+  const link=document.querySelector('.online-decks>a');link.hidden=engine!=='unity';link.href=`native035.html?deck=${encodeURIComponent(active)}#chapters`;link.textContent='장별 적 편성에서 이 덱 사용하기 →';
   document.querySelector('.online-decks>p').textContent=engine==='unity'?'선택한 덱만 Unity 원정 목록에 저장해. 다른 덱·시작 덱·장별 편성·카드 설정은 유지돼.':'새 덱·복제 덱은 별도로 추가돼. 기존 상대 덱을 고르면 해당 덱에 저장돼.';
   document.querySelector('.local-drafts>p').textContent=engine==='unity'?'Unity 편집본은 기존 게임의 편집본과 별도로 보관돼.':'기존 편집본은 모두 보존돼. 온라인 저장한 덱을 스토리에서 쓸 수 있어.';
   if(writeUrl){const url=new URL(location.href);url.searchParams.set('engine',engine);url.searchParams.delete('recipe');history.replaceState(null,'',url.pathname+url.search+url.hash);}
