@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4072",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-제외",
+    "발동-소환 시",
+    "발동-일반 소환 시",
+    "효과-제외",
+    "발동-반전 소환 시"
+  ],
+  "code": 57139487,
+  "defense": 0,
+  "description": "공격력 1000 이하의 몬스터가 일반 소환 / 반전 소환 / 특수 소환했을 때 발동할 수 있다. 그 몬스터를 게임에서 제외하고, 다시 상대는 패와 덱에서 제외한 카드와 같은 이름의 카드를 전부 게임에서 제외한다. 그 후 덱을 셔플한다.",
+  "draw_enabled": true,
+  "identity_key": "9127448de3a555509436a20b2c20b91994aa192f86e4e363939d048de14f88ba",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4072.jpg",
+  "level": 0,
+  "links": [],
+  "name": "연쇄 제외",
+  "name_english": "Chain Disappearance",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "연쇄 제외",
+    "Chain Disappearance"
+  ],
+  "source_id": 4072,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3104
+}

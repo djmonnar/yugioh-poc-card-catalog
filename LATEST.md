@@ -1,7 +1,13 @@
 # 최근 변경
 
-웹 DB 개정 1219 (이전 기록 1218)
+웹 DB 개정 1224 (이전 기록 1219)
 
+- content-profiles (content-profiles) · 변경 1: content-profiles
+- game (game) · 변경 1: starter_loadouts153
+- 카드 (game/catalog) · 추가 34: 4049 이차원 제트 아이언호, 4050 철의 거인 아이언해머, 4051 봉왕수 가이르다, 4052 야수전사 퓨먼, 4053 프리마의 빛, 4054 이차원 에스퍼 스타 로빈, 4055 어둠의 후작 베리얼, 4056 다크니스 디스트로이어 …
+- game/deck_rules035 (game/deck_rules035) · 변경 1: _rest
+- 덱 금제 (game/deck_rules035/rows) · 추가 34: 4049, 4050, 4051, 4052, 4053, 4054, 4055, 4056 …
 - game/opponents (game/opponents) · 변경 1: _rest
-- 상대 편성 (game/opponents/opponents) · 변경 33: enc044_1_battle_ch1_battle_329242fc66dbf3b173c19a25 조이, enc044_1_boss_ch1_boss_78189e0173633857a1db759c 마해룡, enc044_1_boss_ch1_boss_a35abc113a535f4273ec6c3d 어둠의 유희, enc044_1_boss_ch1_boss_e1b5adfee3fd0a027e34a7ff 카이바, enc044_1_elite_ch1_elite_087a104b911f0803e614a8c1 해골수스, enc044_1_elite_ch1_elite_0c05ae8cb19f5866d631e9be 밴디트키스, enc044_1_elite_ch1_elite_24d1d7a377142361d7ff489a 어둠의 유희, enc044_1_elite_ch1_elite_572496ddbe849982a4c3e8a9 메이 쿠자쿠 … / 삭제 1: enc-1dc37798-478e-4e3d-8a98-bff2bc0619ec 이시즈 이슈타르
-- 연습 덱 (practice-decks) · 변경 1: _rest / 삭제 1: deck-2b0cf391-f293-460e-9e63-efd8106d5f34 습지초원
+- 상대 편성 (game/opponents/opponents) · 추가 2: enc-6331abb7-9ce3-4049-81f3-b641466efa4e 카이바, enc-fde8d169-4c46-4b7e-ae4f-e3c50ac8351f 카이바
+- 시작 덱 (game/starters/starters) · 추가 1: unified039:deck-291bbca5-5f56-4d09-968c-6b84a6277204 어둠 빛 드래곤
+- 연습 덱 (practice-decks) · 변경 1: _rest / 추가 1: deck-291bbca5-5f56-4d09-968c-6b84a6277204 어둠 빛 드래곤

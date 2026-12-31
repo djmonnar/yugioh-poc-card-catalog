@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4074",
+  "attack": 1400,
+  "attribute": 2,
+  "categories": [
+    "지원-어류족",
+    "지원-해룡족",
+    "지원-물족",
+    "발동-릴리즈",
+    "효과-파괴",
+    "파괴-마법",
+    "파괴-함정"
+  ],
+  "code": 95231062,
+  "defense": 0,
+  "description": "필드 위에 이 카드 이외의 어류족 / 해룡족 / 물족 몬스터가 존재할 경우에 이 카드를 릴리스하고 발동할 수 있다. 필드 위의 마법 / 함정 카드 1장을 선택하고 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "8180fc934279953a80dcf42b7793c87dcd11ac0c9c22ccb5e641fa88269bc46d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4074.jpg",
+  "level": 3,
+  "links": [],
+  "name": "로스트 블루 브레이커",
+  "name_english": "Lost Blue Breaker",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 262144,
+  "rarity": "R",
+  "search_aliases": [
+    "로스트 블루 브레이커",
+    "Lost Blue Breaker"
+  ],
+  "source_id": 4074,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3106
+}

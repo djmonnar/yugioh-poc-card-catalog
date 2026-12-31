@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4059",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-빛 속성",
+    "지원-제외",
+    "발동-LP 지불",
+    "효과-제외샐비지"
+  ],
+  "code": 2362787,
+  "defense": 0,
+  "description": "①: 800 LP를 지불하고, 제외되어 있는 자신의 빛 속성 몬스터 1장을 대상으로 하여 발동할 수 있다. 그 몬스터를 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "d22b1b30320838cc59610c5c4637218934966c45057c35643d47af4b8f2c3914",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4059.jpg",
+  "level": 0,
+  "links": [],
+  "name": "구원광",
+  "name_english": "Light of Redemption",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "구원광",
+    "Light of Redemption"
+  ],
+  "source_id": 4059,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 3091
+}

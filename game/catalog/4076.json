@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4076",
+  "attack": 1400,
+  "attribute": 2,
+  "categories": [
+    "지원-바다",
+    "발동-묘지로 보내기",
+    "효과-묘지로 보내기"
+  ],
+  "code": 65496056,
+  "defense": 1200,
+  "description": "자신 필드 위에 앞면 표시로 존재하는 \"바다\"를 묘지로 보내고 발동할 수 있다. 상대 필드 위의 카드를 2장까지 선택하고 묘지로 보낸다.",
+  "draw_enabled": true,
+  "identity_key": "32fab5401a0d07748f931a6bfc17515cb6d7db6f31f01d4df051253a1b8d457b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4076.jpg",
+  "level": 4,
+  "links": [],
+  "name": "코다로스",
+  "name_english": "Codarus",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 262144,
+  "rarity": "SR",
+  "search_aliases": [
+    "코다로스",
+    "Codarus"
+  ],
+  "source_id": 4076,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3108
+}

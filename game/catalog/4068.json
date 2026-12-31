@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4068",
+  "attack": 5000,
+  "attribute": 32,
+  "categories": [
+    "지원-융합",
+    "지원-드래곤족",
+    "소환-엑스트라 덱에서",
+    "소환제약",
+    "보호-전투 파괴"
+  ],
+  "code": 99267150,
+  "defense": 5000,
+  "description": "드래곤족 몬스터 × 5\n이 카드는 융합 소환으로밖에 특수 소환할 수 없다.\n①: 이 카드는 어둠 / 땅 / 물 / 화염 / 바람 속성 몬스터와의 전투로는 파괴되지 않는다.",
+  "draw_enabled": true,
+  "identity_key": "3883db096a35a3666232f553c7dec64c4e241966104d92918fbda9ef062dc637",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4068.jpg",
+  "level": 12,
+  "links": [],
+  "name": "F·G·D",
+  "name_english": "Five-Headed Dragon",
+  "native_type": 97,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8192,
+  "rarity": "UR",
+  "search_aliases": [
+    "F·G·D",
+    "Five-Headed Dragon",
+    "FGD",
+    "F.G.D",
+    "파이브 갓 드래곤"
+  ],
+  "source_id": 4068,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "융합 몬스터",
+  "web_slot": 3100
+}

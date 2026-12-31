@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4071",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-어류족",
+    "지원-해룡족",
+    "지원-물족",
+    "효과-공격력 상승"
+  ],
+  "code": 7653207,
+  "defense": 0,
+  "description": "자신 필드 위의 어류족 / 해룡족 / 물족 몬스터 1장을 선택하고 발동할 수 있다. 선택한 몬스터의 공격력은 1000 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "daacbba9c46bcfac94efaa661c6dacae767c262158a3c48696acefbdc33fe685",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4071.jpg",
+  "level": 0,
+  "links": [],
+  "name": "아쿠아 제트",
+  "name_english": "Aqua Jet",
+  "native_type": 2,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "아쿠아 제트",
+    "Aqua Jet"
+  ],
+  "source_id": 4071,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 마법",
+  "web_slot": 3103
+}

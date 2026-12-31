@@ -1,0 +1,42 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4064",
+  "attack": 1700,
+  "attribute": 16,
+  "categories": [
+    "지원-카오스",
+    "지원-어둠 속성",
+    "지원-전개",
+    "소환-패에서",
+    "소환-제외 코스트",
+    "소환제약",
+    "발동-묘지로 보내졌을 때",
+    "발동-필드에서 묘지로 보내졌을 때",
+    "효과-덱샐비지"
+  ],
+  "code": 99234526,
+  "defense": 1800,
+  "description": "이 카드는 통상 소환할 수 없다. 자신 묘지에서 어둠 속성 몬스터 1장을 제외했을 경우에만 특수 소환할 수 있다. 이 방법에 의한 \"휘백룡 와이버스터\"의 특수 소환은 1턴에 1번밖에 할 수 없다.\n①: 이 카드가 필드에서 묘지로 보내졌을 경우에 발동할 수 있다. 덱에서 \"암흑룡 코라프서펜트\" 1장을 패에 넣는다.",
+  "draw_enabled": true,
+  "identity_key": "7d1b9bd40d0624c226d0c75cb6d21f98dfc477c2fb0fbb2b0d89652a30b8d0d2",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4064.jpg",
+  "level": 4,
+  "links": [],
+  "name": "휘백룡 와이버스터",
+  "name_english": "White Dragon Wyverburster",
+  "native_type": 33554465,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8192,
+  "rarity": "SR",
+  "search_aliases": [
+    "휘백룡 와이버스터",
+    "White Dragon Wyverburster"
+  ],
+  "source_id": 4064,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "특수 소환 몬스터",
+  "web_slot": 3096
+}

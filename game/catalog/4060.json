@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4060",
+  "attack": 1800,
+  "attribute": 16,
+  "categories": [
+    "지원-라이트로드",
+    "지원-묘지",
+    "효과-공격력 상승",
+    "발동-엔드 페이즈 시",
+    "효과-덱에서 묘지로 보내기"
+  ],
+  "code": 96235275,
+  "defense": 1200,
+  "description": "①: 이 카드가 상대 몬스터에 공격하는 데미지 스텝 동안, 이 카드의 공격력은 300 올린다.\n②: 자신 엔드 페이즈에 발동한다. 자신의 덱 위에서 카드를 2장 묘지로 보낸다.",
+  "draw_enabled": true,
+  "identity_key": "a7e9567f7a965d98590f52b90aab52f64a29f253155042f8b5b60991114a7d33",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4060.jpg",
+  "level": 4,
+  "links": [],
+  "name": "라이트로드 파라딘 제인",
+  "name_english": "Jain, Lightsworn Paladin",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "R",
+  "search_aliases": [
+    "라이트로드 파라딘 제인",
+    "Jain, Lightsworn Paladin"
+  ],
+  "source_id": 4060,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3092
+}

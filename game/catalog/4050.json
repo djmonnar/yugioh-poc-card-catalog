@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4050",
+  "attack": 900,
+  "attribute": 1,
+  "categories": [
+    "지원-스타 로빈",
+    "지원-전투",
+    "소환-패에서",
+    "제약-표시 형식 변경 불가",
+    "효과-직접공격"
+  ],
+  "code": 79185500,
+  "defense": 3500,
+  "description": "자신 필드 위에 \"이차원 에스퍼 스타 로빈\" \"야수전사 퓨먼\" \"봉왕수 가이르다\"가 존재할 경우, 이 카드는 패에서 특수 소환할 수 있다. 이 카드는 필드 위에 앞면 표시로 존재하는 한, 표시 형식을 변경할 수 없다. 또한, 1턴에 1번, 자신 필드 위의 몬스터 1장을 선택하고 발동할 수 있다. 이 턴에, 선택한 몬스터는 상대 플레이어에게 직접 공격할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "ce517e18e670a90a3ab4ab78f79e6e55a674a41c2847960c66f7103248dfe4d5",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4050.jpg",
+  "level": 8,
+  "links": [],
+  "name": "철의 거인 아이언해머",
+  "name_english": "Ironhammer the Giant",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 256,
+  "rarity": "R",
+  "search_aliases": [
+    "철의 거인 아이언해머",
+    "Ironhammer the Giant"
+  ],
+  "source_id": 4050,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3082
+}

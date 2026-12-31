@@ -1,0 +1,45 @@
+{
+  "artKey": "DuelUi011/legacy/kaiba_intro",
+  "banlistEnabled": false,
+  "deckName": "어둠 빛 드래곤",
+  "extra": [],
+  "id": "enc-6331abb7-9ce3-4049-81f3-b641466efa4e",
+  "lpBonus": 0,
+  "main": [
+    4067,
+    4067,
+    4066,
+    4066,
+    4065,
+    4065,
+    4065,
+    4064,
+    4064,
+    4064,
+    4059,
+    4059,
+    3785,
+    3785,
+    3786,
+    3786,
+    3045,
+    3045,
+    2752,
+    2752
+  ],
+  "name": "카이바",
+  "openingDrawBonus": 0,
+  "profileId": "kaiba",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "start_field",
+      "position": 0,
+      "sourceId": 331,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-6331abb7-9ce3-4049-81f3-b641466efa4e",
+  "usesNativeRules035": true
+}

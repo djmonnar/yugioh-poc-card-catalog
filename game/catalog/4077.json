@@ -1,0 +1,36 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4077",
+  "attack": 1000,
+  "attribute": 2,
+  "categories": [
+    "발동-전투 파괴 시",
+    "발동-배틀 페이즈 종료 시",
+    "효과-덱 위 공개"
+  ],
+  "code": 17559367,
+  "defense": 1100,
+  "description": "이 카드가 전투에 의해서 파괴되어 묘지로 보내진 배틀 페이즈 종료시, 덱에서 몬스터 1장을 고르고 덱의 맨 위에 놓는다.",
+  "draw_enabled": true,
+  "identity_key": "b72a8465d59a0441f9d8eb298c025f8854afd4acf08af86d4544b025bda4a68d",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4077.jpg",
+  "level": 3,
+  "links": [],
+  "name": "디프 다이버",
+  "name_english": "Deep Diver",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 64,
+  "rarity": "N",
+  "search_aliases": [
+    "디프 다이버",
+    "Deep Diver"
+  ],
+  "source_id": 4077,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3109
+}

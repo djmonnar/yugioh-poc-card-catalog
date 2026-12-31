@@ -1,0 +1,38 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4069",
+  "attack": 1000,
+  "attribute": 1,
+  "categories": [
+    "지원-자괴",
+    "발동-전투 파괴 시",
+    "효과-파괴",
+    "파괴-몬스터",
+    "보호-데미지"
+  ],
+  "code": 20586572,
+  "defense": 0,
+  "description": "①: 이 카드의 공격으로 발생하는 서로의 전투 데미지는 0 이 된다.\n②: 이 카드가 전투로 파괴되어 묘지로 보내졌을 경우에 발동한다. 이 카드를 파괴한 몬스터를 파괴한다.",
+  "draw_enabled": true,
+  "identity_key": "14fb177df72fb348c966c9c07c314de38314702448177b06c19322b00a36ccfa",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4069.jpg",
+  "level": 3,
+  "links": [],
+  "name": "폭탄 드래곤",
+  "name_english": "Exploder Dragon",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8192,
+  "rarity": "R",
+  "search_aliases": [
+    "폭탄 드래곤",
+    "Exploder Dragon"
+  ],
+  "source_id": 4069,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3101
+}

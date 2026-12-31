@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4080",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-패 버리기",
+    "효과-패 버리기",
+    "효과-드로우",
+    "효과-상대 드로우"
+  ],
+  "code": 69402394,
+  "defense": 0,
+  "description": "양쪽의 플레이어는 패를 2장 선택하여 버리고, 덱에서 카드를 2장 드로우한다. 상대는 패를 1장 버리고 이 카드의 효과를 무효로 할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "e3162018077f256292069ce85be2f19a5d7f7de9e7329cc809c42dd9be485b6e",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4080.jpg",
+  "level": 0,
+  "links": [],
+  "name": "암흑의 모략",
+  "name_english": "Dark Scheme",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "암흑의 모략",
+    "Dark Scheme"
+  ],
+  "source_id": 4080,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3112
+}

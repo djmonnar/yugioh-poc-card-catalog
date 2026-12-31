@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4056",
+  "attack": 2300,
+  "attribute": 32,
+  "categories": [
+    "지원-전투",
+    "소환제약",
+    "효과-관통",
+    "효과-추가공격"
+  ],
+  "code": 93709215,
+  "defense": 1800,
+  "description": "이 카드는 특수 소환할 수 없다. 이 카드가 수비 표시 몬스터를 공격했을 때, 그 수비력을 공격력이 넘었으면, 그 수치만큼 상대 라이프에 전투 데미지를 준다. 이 카드는 1번의 배틀 페이즈 중에 2회 공격할 수 있다.",
+  "draw_enabled": true,
+  "identity_key": "27d4658d7415408b1254749659d92f8f0311f9ffd1772b4718197a79a2167547",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4056.jpg",
+  "level": 7,
+  "links": [],
+  "name": "다크니스 디스트로이어",
+  "name_english": "Darkness Destroyer",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "R",
+  "search_aliases": [
+    "다크니스 디스트로이어",
+    "Darkness Destroyer"
+  ],
+  "source_id": 4056,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3088
+}

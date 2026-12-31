@@ -1,0 +1,37 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4073",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-물 속성",
+    "지원-저레벨",
+    "보호-전투 파괴",
+    "보호-효과 파괴"
+  ],
+  "code": 7935043,
+  "defense": 0,
+  "description": "이 턴의 엔드 페이즈시까지, 자신 필드 위의 모든 레벨 3 이하의 물 속성 몬스터는, 전투 및 카드의 효과로는 파괴되지 않는다.",
+  "draw_enabled": true,
+  "identity_key": "eae643a5e146339658d4c5911680dde85aeb1c514716e2f594e064d8ba680011",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4073.jpg",
+  "level": 0,
+  "links": [],
+  "name": "해룡신의 가호",
+  "name_english": "Aegis of the Ocean Dragon Lord",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "N",
+  "search_aliases": [
+    "해룡신의 가호",
+    "Aegis of the Ocean Dragon Lord"
+  ],
+  "source_id": 4073,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3105
+}

@@ -1,0 +1,54 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-291bbca5-5f56-4d09-968c-6b84a6277204",
+  "main": [
+    {
+      "count": 2,
+      "identity_key": "3e4174982acc9f53b260d407ad8a06b1e3d3844f5e0d830441399f9f375a8d77",
+      "source_id": 4067
+    },
+    {
+      "count": 2,
+      "identity_key": "d4cabc6a22558d4998a4ab2a0c924b7a0e1199d3e683681cb220d251a0a01590",
+      "source_id": 4066
+    },
+    {
+      "count": 3,
+      "identity_key": "b8b48476d474f6d174c4f3db09a2ecb3a40ba24bc3e366236ddeaa61dfb0a10b",
+      "source_id": 4065
+    },
+    {
+      "count": 3,
+      "identity_key": "7d1b9bd40d0624c226d0c75cb6d21f98dfc477c2fb0fbb2b0d89652a30b8d0d2",
+      "source_id": 4064
+    },
+    {
+      "count": 2,
+      "identity_key": "d22b1b30320838cc59610c5c4637218934966c45057c35643d47af4b8f2c3914",
+      "source_id": 4059
+    },
+    {
+      "count": 2,
+      "identity_key": "d804a23626501e5381405816617c7566244f694369828d888ae16a8e30d247bf",
+      "source_id": 3785
+    },
+    {
+      "count": 2,
+      "identity_key": "3ac0e2d252823dbaae57f4d7e3f1adb4fea08fd0ba46fad0946e89d11df2da43",
+      "source_id": 3786
+    },
+    {
+      "count": 2,
+      "identity_key": "21e61f074467db6cef2ab853eb76a2da7bde4671b0561cebf98770b28e2d8065",
+      "source_id": 3045
+    },
+    {
+      "count": 2,
+      "identity_key": "cffcb6bd726660938bc915b9d18711875550e30241c885237d7b83cf424c2b75",
+      "source_id": 2752
+    }
+  ],
+  "name": "어둠 빛 드래곤",
+  "version": 1224
+}

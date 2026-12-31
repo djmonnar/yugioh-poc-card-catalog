@@ -1,0 +1,41 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4054",
+  "attack": 3000,
+  "attribute": 16,
+  "categories": [
+    "지원-스타 로빈",
+    "지원-전개",
+    "소환-묘지",
+    "보호-공격 대상 제외",
+    "보호-효과 대상",
+    "발동-묘지에서",
+    "발동-공격 선언 시"
+  ],
+  "code": 80208158,
+  "defense": 1500,
+  "description": "이 카드가 필드 위에 앞면 표시로 존재하는 한, 다른 자신의 몬스터를 상대는 카드 효과의 대상으로 할 수 없으며, 공격 대상으로도 할 수 없다. 또한, 이 카드가 묘지에 존재할 경우, 상대 몬스터의 직접 공격 선언시에 발동할 수 있다. 이 카드를 묘지에서 앞면 수비 표시로 특수 소환한다. 이 효과로 특수 소환한 이 카드는, 필드 위에서 벗어났을 경우 게임에서 제외된다. \"이차원 에스퍼 스타 로빈\"은 필드 위에 1장밖에 앞면 표시로 존재할 수 없다.",
+  "draw_enabled": true,
+  "identity_key": "84a6b447e4cb5259f1e8638e8d606bc0ac3c080290f49d1ea20b6d83d1b07685",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4054.jpg",
+  "level": 10,
+  "links": [],
+  "name": "이차원 에스퍼 스타 로빈",
+  "name_english": "D.D. Esper Star Sparrow",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 1,
+  "rarity": "SR",
+  "search_aliases": [
+    "이차원 에스퍼 스타 로빈",
+    "D.D. Esper Star Sparrow",
+    "스타 로빈"
+  ],
+  "source_id": 4054,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3086
+}

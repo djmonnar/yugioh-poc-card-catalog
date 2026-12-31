@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4079",
+  "attack": 0,
+  "attribute": 0,
+  "categories": [
+    "지원-묘지",
+    "효과-덱으로 되돌리기"
+  ],
+  "code": 46652477,
+  "defense": 0,
+  "description": "①: 서로 묘지의 카드를 합계 2장 대상으로 하고 발동할 수 있다. 그 카드를 주인의 덱으로 되돌린다.",
+  "draw_enabled": true,
+  "identity_key": "1aa93187db72c8dbb2f5a42fc59bfd4f9c035243c36a7aeac83a5fff7601e095",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4079.jpg",
+  "level": 0,
+  "links": [],
+  "name": "전생의 예언",
+  "name_english": "The Transmigration Prophecy",
+  "native_type": 4,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 0,
+  "rarity": "R",
+  "search_aliases": [
+    "전생의 예언",
+    "The Transmigration Prophecy"
+  ],
+  "source_id": 4079,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "일반 함정",
+  "web_slot": 3111
+}

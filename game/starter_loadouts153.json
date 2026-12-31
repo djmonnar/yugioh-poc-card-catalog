@@ -183,6 +183,15 @@
       }
     ]
   },
+  "unified039_1f0ccd8e676cde3acf504da5ec2d87a8ee522271": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [
+      "wise_burial"
+    ],
+    "skills": []
+  },
   "unified039_20ccc4b5c61e66bf64b2a896f698d9a2a55c9d80": {
     "gold": 0,
     "lp": 4000,

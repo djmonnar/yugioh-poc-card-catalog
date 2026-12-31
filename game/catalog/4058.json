@@ -1,0 +1,40 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4058",
+  "attack": 2200,
+  "attribute": 32,
+  "categories": [
+    "지원-악마족",
+    "지원-표시 형식 변경",
+    "제약-표시 형식 변경 불가",
+    "효과-앞면표시",
+    "효과-표시 형식 변경",
+    "발동-패 공개",
+    "효과-공격력 상승"
+  ],
+  "code": 37955049,
+  "defense": 2000,
+  "description": "이 카드가 필드 위에 앞면 표시로 존재하는 한, 필드 위에 존재하는 몬스터는 전부 앞면 공격 표시가 되고, 표시 형식을 변경할 수 없다. 이때, 리버스 효과 몬스터의 효과는 발동하지 않는다. 또한, 1턴에 1번, 패의 악마족 몬스터를 임의의 매수만큼 보여주는 것으로, 이 카드의 공격력은 엔드 페이즈시까지, 보여준 매수 × 300 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "33b96d8a1f194d9a7cd694bf6fb38a6adcff21f8bfdde8f7019eb3c524ade222",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4058.jpg",
+  "level": 6,
+  "links": [],
+  "name": "군신 가프",
+  "name_english": "Gaap the Divine Soldier",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 8,
+  "rarity": "R",
+  "search_aliases": [
+    "군신 가프",
+    "Gaap the Divine Soldier"
+  ],
+  "source_id": 4058,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3090
+}

@@ -1,0 +1,35 @@
+{
+  "alias": 0,
+  "art_key": "Cards309/4051",
+  "attack": 2500,
+  "attribute": 8,
+  "categories": [
+    "지원-스타 로빈",
+    "효과-공격력 상승"
+  ],
+  "code": 43791861,
+  "defense": 1200,
+  "description": "이 카드는 상대 몬스터에 공격할 경우, 데미지 스텝 동안 공격력은 300 포인트 올린다.",
+  "draw_enabled": true,
+  "identity_key": "74dbf87e13026c4b116e94be4b832944343680287e5c13e88faf17971092298b",
+  "image_url": "https://djmonnar.github.io/yugioh-poc-card-catalog/assets/native309/cards/4051.jpg",
+  "level": 6,
+  "links": [],
+  "name": "봉왕수 가이르다",
+  "name_english": "Phoenix Beast Gairuda",
+  "native_type": 33,
+  "normal_limit": 3,
+  "playable": true,
+  "race": 512,
+  "rarity": "N",
+  "search_aliases": [
+    "봉왕수 가이르다",
+    "Phoenix Beast Gairuda"
+  ],
+  "source_id": 4051,
+  "speed_limit": null,
+  "stock": true,
+  "token": false,
+  "type_name": "효과 몬스터",
+  "web_slot": 3083
+}
