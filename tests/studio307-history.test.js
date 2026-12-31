@@ -13,7 +13,7 @@ async function open307(t,history,{change:edit=()=>{},...options}={}){const seed=
 
 test('307 the log is grouped by day and one press of 저장 by the same person reads as one',async t=>{
   const m=await open307(t,seed=>[save(1,at(17),[change('relic',seed.rows.find(row=>row.entity_type==='relic').entity_id,{price:90})],{actor:'other@example.invalid'}),save(2,at(18),[change('card_setting',1,{rarity:'R'})]),save(3,at(18),[change('card_limit',1,{speed_limit:1}),change('shop_rules','main',{relic_count:3})]),save(4,at(19,4),[],{kind:'management-additive-websync161',actor:null})]);
-  assert.deepEqual(log307(m).querySelectorAll('.s307-log-day').map(day=>[day.querySelector('h2').textContent.replace(/ .요일$/,''),day.querySelectorAll('.s307-log-save').length]),[['11월 19일',1],['11월 18일',1],['11월 17일',1]]);
+  assert.deepEqual(log307(m).querySelectorAll('.s307-log-day').map(day=>[day.querySelector('h2').textContent.replace(/^2026년 /,'').replace(/ .요일$/,''),day.querySelectorAll('.s307-log-save').length]),[['11월 19일',1],['11월 18일',1],['11월 17일',1]]);
   const [management,mine,other]=saves307(m),card=m.store.snapshot().bootstrap.catalog.cards.find(row=>row.source_id===1).name;
   assert.match(management.textContent,/관리 작업으로 반영/);assert.deepEqual(items307(mine),[card+'카드','상점'],'the two card rows are one card');assert.match(mine.textContent,/스피드 제한, 등급/);assert.doesNotMatch(mine.textContent,/preview@localhost|rarity|speed_limit/);assert.match(other.textContent,/other@example\.invalid/);
   assert.equal(mine.querySelector('time').textContent,'03:00');assert.equal(m.writes.length,0);
