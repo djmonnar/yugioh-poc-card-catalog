@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.191",
-  "versionCode": 210,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.191/YGOClassicExpedition-0.18.191-arm64.apk",
-  "sizeBytes": 1374674910,
-  "sha256": "0bfa8364ee288d565c43526bd55df06b323f132c363f75a6c68592cfa4fa22d5",
-  "releaseNotes": "게임 실행과 시작 덱 고르기의 로딩을 줄였습니다. 손패가 흔들리던 문제와 의식·융합·특수 소환 때 놓을 자리가 빛나지 않던 문제를 고치고, 카드 파괴음을 새로 만들었습니다."
+  "versionName": "0.18.192",
+  "versionCode": 211,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.192/YGOClassicExpedition-0.18.192-arm64.apk",
+  "sizeBytes": 1395682384,
+  "sha256": "27ec515dba77d480bab31cb0a1c9c2309f457ea209c4b86e9ab1a501fcdc0ca5",
+  "releaseNotes": "다크 암드 드래곤, 라이트펄서 드래곤, F·G·D, 이차원 에스퍼 스타 로빈 등 새 카드 34장을 추가했습니다. 새 카드를 쓰는 상대의 판단도 함께 넣었습니다."
 }
