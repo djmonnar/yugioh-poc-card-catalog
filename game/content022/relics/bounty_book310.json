@@ -1,0 +1,19 @@
+{
+  "description": "엘리트와의 전투에서 승리할 때마다 60골드를 얻는다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/bounty_book310",
+  "id": "bounty_book310",
+  "kind": "bounty_book310",
+  "name": "현상금 수첩",
+  "params": {
+    "gold": 60
+  },
+  "price": 150,
+  "rarity": "R",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

@@ -1,0 +1,19 @@
+{
+  "description": "모래시계를 든 시험관이 길을 막는다. 빨리 이길수록 귀한 상을 준다.",
+  "effect": "내 턴 5번 안에 승리 SR 3장 중 1장 · 3번 안에 승리 UR 3장 중 1장",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "speed_trial310",
+  "kind": "speed_trial310",
+  "name": "다음 전투를 빨리 끝내고 카드 얻기",
+  "params": {
+    "choices": 3,
+    "sr_turns": 5,
+    "ur_turns": 3
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "속전속결 시험",
+  "weight": 1
+}

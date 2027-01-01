@@ -1,0 +1,20 @@
+{
+  "description": "도박꾼이 동전을 튕기며 웃는다. 이기면 상금이 두 배, 지면 빈손이다.",
+  "effect": "LP 300이면 50골드, LP 600이면 100골드에서 시작 · 이길 때마다 2배, 최대 400골드",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "double_or_nothing310",
+  "kind": "double_or_nothing310",
+  "name": "LP를 걸고 상금을 두 배씩 올리기",
+  "params": {
+    "gold": 50,
+    "lp": 300,
+    "max_gold": 400,
+    "percent": 50
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "두 배 아니면 빈손",
+  "weight": 1
+}

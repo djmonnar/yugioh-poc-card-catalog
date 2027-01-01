@@ -1,0 +1,19 @@
+{
+  "description": "듀얼마다 1번, 함정 카드를 세트한 턴에 발동할 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/hidden_trigger310",
+  "id": "hidden_trigger310",
+  "kind": "hidden_trigger310",
+  "name": "숨겨진 방아쇠",
+  "params": {
+    "uses_per_battle": 1
+  },
+  "price": 300,
+  "rarity": "UR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

@@ -1,0 +1,20 @@
+{
+  "description": "석판에 손을 대면 마음에 둔 카드의 이름이 떠오른다. 대가를 치르면 그 카드가 손에 들어온다.",
+  "effect": "N·R 100골드 · SR 200골드 · UR 300골드와 최대 LP 500",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "wish_tablet310",
+  "kind": "wish_tablet310",
+  "name": "내 카드풀에서 원하는 카드 1장 고르기",
+  "params": {
+    "gold": 100,
+    "sr_gold": 200,
+    "ur_gold": 300,
+    "ur_max_lp": 500
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "소원의 석판",
+  "weight": 1
+}

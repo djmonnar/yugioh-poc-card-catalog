@@ -1,0 +1,19 @@
+{
+  "description": "듀얼마다 1번, 내 메인 페이즈에 사용할 수 있다. 이 턴에 패의 몬스터 1장을 어드밴스 소환할 때 필요한 릴리스가 1장 줄어든다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/king_stairs310",
+  "id": "king_stairs310",
+  "kind": "king_stairs310",
+  "name": "왕의 계단",
+  "params": {
+    "uses_per_battle": 1
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

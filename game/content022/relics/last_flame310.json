@@ -1,0 +1,20 @@
+{
+  "description": "내 LP가 1000 이하인 동안, 내 몬스터의 공격력이 500 올라간다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/last_flame310",
+  "id": "last_flame310",
+  "kind": "last_flame310",
+  "name": "마지막 불꽃",
+  "params": {
+    "atk": 500,
+    "threshold": 1000
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

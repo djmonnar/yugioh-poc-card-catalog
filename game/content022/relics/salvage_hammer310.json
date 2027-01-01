@@ -1,0 +1,21 @@
+{
+  "description": "장마다 2번, 지도·상점·휴식에서 카드함의 카드 3장을 부수고 내 카드풀의 카드 3장 중 1장을 얻을 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/salvage_hammer310",
+  "id": "salvage_hammer310",
+  "kind": "salvage_hammer310",
+  "name": "해체용 망치",
+  "params": {
+    "cards": 3,
+    "choices": 3,
+    "uses": 2
+  },
+  "price": 150,
+  "rarity": "R",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

@@ -1,0 +1,19 @@
+{
+  "description": "듀얼마다 1번, 상대 턴에 속공 마법 카드를 패에서 발동할 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/thunder_grimoire310",
+  "id": "thunder_grimoire310",
+  "kind": "thunder_grimoire310",
+  "name": "번개 주문첩",
+  "params": {
+    "uses_per_battle": 1
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

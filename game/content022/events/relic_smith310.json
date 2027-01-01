@@ -1,0 +1,20 @@
+{
+  "description": "세공사가 덱을 훑어보더니 어울리는 유물만 꺼내 놓는다.",
+  "effect": "R 75골드 · SR 150골드 · UR 최대 LP 1,000, 각각 3개 중 1개",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "relic_smith310",
+  "kind": "relic_smith310",
+  "name": "내 덱에 맞는 유물 사기",
+  "params": {
+    "choices": 3,
+    "max_lp_cost": 1000,
+    "r_gold": 75,
+    "sr_gold": 150
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "유물 세공사",
+  "weight": 2
+}

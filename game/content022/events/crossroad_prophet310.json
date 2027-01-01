@@ -1,0 +1,18 @@
+{
+  "description": "예언자가 눈을 감고 앞으로 만날 카드를 읽어 준다.",
+  "effect": "다음 카드 보상 3번 동안 후보 +1 · 100골드면 그 후보가 SR 이상",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "crossroad_prophet310",
+  "kind": "crossroad_prophet310",
+  "name": "다음 카드 보상에 내 카드풀 후보 추가",
+  "params": {
+    "gold": 100,
+    "rewards": 3
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "갈림길의 예언자",
+  "weight": 2
+}

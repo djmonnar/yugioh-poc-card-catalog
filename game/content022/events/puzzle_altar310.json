@@ -1,0 +1,18 @@
+{
+  "description": "제단의 홈에 카드가 꼭 들어맞는다. 빈 홈을 채울 카드가 빛나기 시작한다.",
+  "effect": "빠진 카드 1장 무료 · 전부 120골드",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "puzzle_altar310",
+  "kind": "puzzle_altar310",
+  "name": "융합·의식 조합의 빠진 카드 얻기",
+  "params": {
+    "choices": 3,
+    "gold": 120
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "조각 맞추기 제단",
+  "weight": 1
+}

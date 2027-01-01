@@ -1,0 +1,20 @@
+{
+  "description": "장인이 쓰지 않는 카드를 녹여 새 카드를 찍어 낸다. 재료가 많을수록 귀한 카드가 나온다.",
+  "effect": "카드 2장 → R · 3장 → SR · 5장 → UR, 각각 3장 중 1장",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "card_workshop310",
+  "kind": "card_workshop310",
+  "name": "안 쓰는 카드를 재료로 바치고 내 카드풀의 카드 얻기",
+  "params": {
+    "choices": 3,
+    "r_cards": 2,
+    "sr_cards": 3,
+    "ur_cards": 5
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "카드 장인의 공방",
+  "weight": 2
+}

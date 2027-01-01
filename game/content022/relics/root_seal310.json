@@ -1,0 +1,19 @@
+{
+  "description": "전투 카드 보상의 무작위 후보 1장이 내 카드풀의 카드로 바뀐다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/root_seal310",
+  "id": "root_seal310",
+  "kind": "root_seal310",
+  "name": "뿌리의 인장",
+  "params": {
+    "count": 1
+  },
+  "price": 150,
+  "rarity": "R",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

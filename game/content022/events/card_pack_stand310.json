@@ -1,0 +1,22 @@
+{
+  "description": "노점 주인이 봉투에 든 카드 팩을 늘어놓았다. 뜯은 카드는 모두 내 것이다.",
+  "effect": "내 주제 팩 3장 80골드 · 범용 팩 2장 80골드 · 수수께끼 팩 4장 50골드",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "card_pack_stand310",
+  "kind": "card_pack_stand310",
+  "name": "카드 팩을 사서 나온 카드를 모두 갖기",
+  "params": {
+    "mystery_cards": 4,
+    "mystery_gold": 50,
+    "staple_cards": 2,
+    "staple_gold": 80,
+    "theme_cards": 3,
+    "theme_gold": 80
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "카드 팩 노점",
+  "weight": 2
+}

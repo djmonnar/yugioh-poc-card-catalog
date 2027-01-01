@@ -1,0 +1,21 @@
+{
+  "description": "모든 상대의 LP가 1000 늘어난다. 전투에서 승리하면 50골드를 얻고, 카드 보상에 내 카드풀의 후보가 1장 늘어난다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/duelist_mark310",
+  "id": "duelist_mark310",
+  "kind": "duelist_mark310",
+  "name": "결투광의 증표",
+  "params": {
+    "choices": 1,
+    "gold": 50,
+    "lp": 1000
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

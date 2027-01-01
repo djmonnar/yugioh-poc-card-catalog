@@ -1,0 +1,19 @@
+{
+  "description": "듀얼마다 1번, 내 메인 페이즈에 사용할 수 있다. 이 턴에 일반 소환을 1번 더 할 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/swift_boots310",
+  "id": "swift_boots310",
+  "kind": "swift_boots310",
+  "name": "신속의 장화",
+  "params": {
+    "uses_per_battle": 1
+  },
+  "price": 300,
+  "rarity": "UR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

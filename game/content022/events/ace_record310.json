@@ -1,0 +1,18 @@
+{
+  "description": "벽에 지금까지의 결투가 새겨져 있다. 맨 위에 가장 활약한 카드의 이름이 있다.",
+  "effect": "공격력 +200 · 또는 그 카드와 이어지는 카드 3장 중 1장",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "ace_record310",
+  "kind": "ace_record310",
+  "name": "이번 원정에서 가장 활약한 카드 키우기",
+  "params": {
+    "atk": 200,
+    "choices": 3
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "에이스의 기록",
+  "weight": 1
+}

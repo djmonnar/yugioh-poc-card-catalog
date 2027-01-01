@@ -1,0 +1,18 @@
+{
+  "description": "그림자 속 상인은 골드를 받지 않는다. 유물은 카드로, 카드는 유물로 바꿔 준다.",
+  "effect": "유물 1개 → 한 등급 위 카드 3장 중 1장 · SR 이상 카드 2장 → SR 유물 3개 중 1개",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "shadow_trader310",
+  "kind": "shadow_trader310",
+  "name": "유물과 카드를 맞바꾸기",
+  "params": {
+    "cards": 2,
+    "choices": 3
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "그림자 교환상",
+  "weight": 1
+}

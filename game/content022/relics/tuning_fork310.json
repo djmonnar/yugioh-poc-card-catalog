@@ -1,0 +1,20 @@
+{
+  "description": "듀얼마다 1번, 내 메인 페이즈에 내 앞면 표시 몬스터 1장의 레벨을 턴 종료 시까지 1 올리거나 내릴 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/tuning_fork310",
+  "id": "tuning_fork310",
+  "kind": "tuning_fork310",
+  "name": "조율의 소리굽쇠",
+  "params": {
+    "levels": 1,
+    "uses_per_battle": 1
+  },
+  "price": 150,
+  "rarity": "R",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

@@ -1,12 +1,12 @@
 {
-  "description": "세 전설의 그림자가 제단 위에 나타난다. 지금 덱의 일부를 내어주고 한 전설의 힘을 받아보자.",
-  "effect": "덱 카드 정확히 2매 제거 · 붉은 눈/푸른 눈/블랙 매지션 중 선택한 테마의 무작위 카드 3매 획득 · 메인 최소 20장 유지",
+  "description": "제단 위로 내 덱의 기억이 떠오른다. 카드를 내어주면 고른 주제의 힘을 받는다.",
+  "effect": "보유한 카드 2장 제거 · 내 덱의 주제 하나를 골라 그 주제의 무작위 카드 3장 획득 · 메인 덱 20장 이상 유지",
   "enabled": true,
   "encounterId": null,
   "iconKey": "Art/event",
   "id": "deck_transform",
   "kind": "deck_transform",
-  "name": "덱 카드 2장을 바치고 테마 카드 3장 획득",
+  "name": "카드 2장을 바치고 내 덱 주제의 카드 3장 획득",
   "params": {
     "count": 3,
     "remove_count": 2

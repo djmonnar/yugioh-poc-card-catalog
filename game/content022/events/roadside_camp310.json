@@ -1,0 +1,19 @@
+{
+  "description": "누군가 피워 둔 모닥불이 아직 따뜻하다. 잠시 머물며 하나만 할 수 있다.",
+  "effect": "LP 30% 회복 · 몬스터 1장 공격력 +100 · 내 카드풀 3장 중 1장",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "roadside_camp310",
+  "kind": "roadside_camp310",
+  "name": "쉬거나 훈련하거나 카드를 찾기",
+  "params": {
+    "atk": 100,
+    "choices": 3,
+    "percent": 30
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "길가의 야영지",
+  "weight": 2
+}

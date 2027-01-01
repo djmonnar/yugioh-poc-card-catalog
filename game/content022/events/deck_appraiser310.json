@@ -1,0 +1,21 @@
+{
+  "description": "낡은 돋보기를 쓴 감정사가 덱을 펼쳐 보라고 한다. 어떤 주제를 키울지 정하면 알맞은 카드를 꺼내 준다.",
+  "effect": "무료 3장 중 1장 · 50골드 5장 중 1장 · 100골드 SR 이상 3장 중 1장",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "deck_appraiser310",
+  "kind": "deck_appraiser310",
+  "name": "내 덱의 주제를 골라 그 주제의 카드 얻기",
+  "params": {
+    "choices": 3,
+    "gold": 50,
+    "gold_choices": 5,
+    "sr_choices": 3,
+    "sr_gold": 100
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "떠돌이 덱 감정사",
+  "weight": 2
+}

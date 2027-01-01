@@ -1,0 +1,19 @@
+{
+  "description": "듀얼마다 1번, 내가 융합 소환에 성공했을 때 상대 필드의 카드 1장을 파괴할 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/fusion_flame310",
+  "id": "fusion_flame310",
+  "kind": "fusion_flame310",
+  "name": "융합의 불꽃",
+  "params": {
+    "uses_per_battle": 1
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

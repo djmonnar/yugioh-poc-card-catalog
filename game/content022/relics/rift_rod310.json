@@ -1,0 +1,19 @@
+{
+  "description": "듀얼마다 1번, 내 메인 페이즈에 제외되어 있는 내 카드 1장을 패에 넣을 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/rift_rod310",
+  "id": "rift_rod310",
+  "kind": "rift_rod310",
+  "name": "차원의 낚싯대",
+  "params": {
+    "uses_per_battle": 1
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

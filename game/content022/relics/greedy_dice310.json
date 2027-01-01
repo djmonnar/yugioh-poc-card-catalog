@@ -1,0 +1,19 @@
+{
+  "description": "장마다 1번, 이벤트에서 선택지를 고른 뒤 남은 선택지를 하나 더 고를 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/greedy_dice310",
+  "id": "greedy_dice310",
+  "kind": "greedy_dice310",
+  "name": "탐욕의 주사위",
+  "params": {
+    "uses": 1
+  },
+  "price": 300,
+  "rarity": "UR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

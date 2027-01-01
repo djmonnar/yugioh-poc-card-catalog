@@ -1,0 +1,19 @@
+{
+  "description": "첫 패가 2장 늘어난다. 내가 받는 전투 데미지가 2배가 된다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/glass_crown310",
+  "id": "glass_crown310",
+  "kind": "glass_crown310",
+  "name": "유리 왕관",
+  "params": {
+    "opening_draw": 2
+  },
+  "price": 300,
+  "rarity": "UR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

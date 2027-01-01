@@ -1,0 +1,18 @@
+{
+  "description": "서로의 카드를 걸자는 쪽지가 붙어 있다. 이기면 상대의 덱에서 카드를 가져온다.",
+  "effect": "상대 덱의 카드 5장 중 1장 · 상대 LP +1,000이면 2장",
+  "enabled": true,
+  "encounterId": null,
+  "iconKey": "Art/event",
+  "id": "ante_duel310",
+  "kind": "ante_duel310",
+  "name": "다음 전투에서 승리하면 상대 덱의 카드 얻기",
+  "params": {
+    "choices": 5,
+    "enemy_lp": 1000
+  },
+  "rewardRarity": null,
+  "supportStatus": "implemented",
+  "title": "앤티 결투",
+  "weight": 2
+}

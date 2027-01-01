@@ -1,0 +1,20 @@
+{
+  "description": "내가 상대에게 주는 효과 데미지가 200 늘어난다. 듀얼마다 5번까지 적용된다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/ember_pouch310",
+  "id": "ember_pouch310",
+  "kind": "ember_pouch310",
+  "name": "불씨 주머니",
+  "params": {
+    "damage": 200,
+    "uses": 5
+  },
+  "price": 150,
+  "rarity": "R",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

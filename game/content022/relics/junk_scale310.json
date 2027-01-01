@@ -1,0 +1,17 @@
+{
+  "description": "카드를 판매 가격의 2배로 팔 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/junk_scale310",
+  "id": "junk_scale310",
+  "kind": "junk_scale310",
+  "name": "고물상의 저울",
+  "params": {},
+  "price": 100,
+  "rarity": "N",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

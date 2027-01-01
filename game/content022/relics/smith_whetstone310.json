@@ -1,0 +1,19 @@
+{
+  "description": "장착 카드를 장착한 내 몬스터의 공격력이 200 올라간다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/smith_whetstone310",
+  "id": "smith_whetstone310",
+  "kind": "smith_whetstone310",
+  "name": "장인의 숫돌",
+  "params": {
+    "atk": 200
+  },
+  "price": 150,
+  "rarity": "R",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

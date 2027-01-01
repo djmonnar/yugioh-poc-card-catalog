@@ -1,0 +1,19 @@
+{
+  "description": "찾는 카드를 2장까지 정할 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/scout_lens310",
+  "id": "scout_lens310",
+  "kind": "scout_lens310",
+  "name": "탐색꾼의 돋보기",
+  "params": {
+    "slots": 2
+  },
+  "price": 100,
+  "rarity": "N",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

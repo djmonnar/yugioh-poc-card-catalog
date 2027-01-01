@@ -1,0 +1,19 @@
+{
+  "description": "전투 카드 보상에서 이미 가지고 있는 카드를 고르면 같은 카드를 1장 더 얻는다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/twin_album310",
+  "id": "twin_album310",
+  "kind": "twin_album310",
+  "name": "쌍둥이 카드첩",
+  "params": {
+    "count": 1
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

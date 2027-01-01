@@ -1,0 +1,19 @@
+{
+  "description": "내 덱의 주제를 하나 정한다. 그 주제에 속한 내 덱의 몬스터는 공격력이 200 올라간다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/theme_crest310",
+  "id": "theme_crest310",
+  "kind": "theme_crest310",
+  "name": "주제의 문장",
+  "params": {
+    "atk": 200
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

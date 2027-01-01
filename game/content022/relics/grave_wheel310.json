@@ -1,0 +1,21 @@
+{
+  "description": "듀얼마다 1번, 내 메인 페이즈에 내 묘지의 카드 2장을 덱으로 되돌리고 카드를 1장 드로우할 수 있다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/grave_wheel310",
+  "id": "grave_wheel310",
+  "kind": "grave_wheel310",
+  "name": "묘지의 물레",
+  "params": {
+    "cards": 2,
+    "draw": 1,
+    "uses_per_battle": 1
+  },
+  "price": 150,
+  "rarity": "R",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}

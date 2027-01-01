@@ -1,0 +1,19 @@
+{
+  "description": "듀얼마다 1번, 내가 의식 소환에 성공하면 내 묘지의 의식 마법 카드 1장을 패에 넣는다.",
+  "enabled": true,
+  "fields": [],
+  "iconIndex": 0,
+  "iconKey": "Relics/Content310/ritual_candle310",
+  "id": "ritual_candle310",
+  "kind": "ritual_candle310",
+  "name": "의식의 촛대",
+  "params": {
+    "uses_per_battle": 1
+  },
+  "price": 200,
+  "rarity": "SR",
+  "rewardRarity": null,
+  "shopEnabled": true,
+  "supportStatus": "implemented",
+  "weight": 1
+}
