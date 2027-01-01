@@ -1,0 +1,53 @@
+{
+  "artKey": "DuelUi011/legacy/kaiba_intro",
+  "banlistEnabled": false,
+  "deckName": "F.G.D",
+  "extra": [
+    4068,
+    4068
+  ],
+  "id": "enc-c2b7a47d-ba1e-45c1-95d6-a6e37fe53d4b",
+  "lpBonus": 0,
+  "main": [
+    4069,
+    4069,
+    4069,
+    615,
+    615,
+    615,
+    2631,
+    2631,
+    2631,
+    1904,
+    1904,
+    1904,
+    585,
+    585,
+    1930,
+    1930,
+    2639,
+    2639,
+    3972,
+    3972
+  ],
+  "name": "카이바",
+  "openingDrawBonus": 0,
+  "profileId": "kaiba",
+  "skills": [
+    {
+      "entries": [
+        {
+          "count": 1,
+          "sourceId": 210
+        }
+      ],
+      "kind": "start_grave",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-c2b7a47d-ba1e-45c1-95d6-a6e37fe53d4b",
+  "usesNativeRules035": true
+}

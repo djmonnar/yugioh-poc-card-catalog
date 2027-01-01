@@ -1,0 +1,55 @@
+{
+  "banlist_enabled": true,
+  "extra": [
+    {
+      "count": 2,
+      "identity_key": "3883db096a35a3666232f553c7dec64c4e241966104d92918fbda9ef062dc637",
+      "source_id": 4068
+    }
+  ],
+  "id": "deck-c6e86d42-faa8-4eeb-9251-824a475f3374",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "14fb177df72fb348c966c9c07c314de38314702448177b06c19322b00a36ccfa",
+      "source_id": 4069
+    },
+    {
+      "count": 3,
+      "identity_key": "8763558c2d9b44edd23608cfb17b6ed874a0d41cbc6777be9e553d5c544b4c9e",
+      "source_id": 615
+    },
+    {
+      "count": 3,
+      "identity_key": "2c67051d81dd98450e3672126771238edc33bf0726d628316199597423afa159",
+      "source_id": 2631
+    },
+    {
+      "count": 3,
+      "identity_key": "847c0f75550778e6ac35148031c74605cc98328541d728a4dadb8d6546011fb1",
+      "source_id": 1904
+    },
+    {
+      "count": 2,
+      "identity_key": "3cd01f3c117ba96ac9d32f2b5b062b18e68a61ecfb8cfbc0d82a4f37d4a8a184",
+      "source_id": 585
+    },
+    {
+      "count": 2,
+      "identity_key": "0a6bfcbb90b1857fd1ab17e602d557c33e59c36ffd0b0166b1b598b612eacc14",
+      "source_id": 1930
+    },
+    {
+      "count": 2,
+      "identity_key": "1c929a02a3c7d3fbe2caf8b50f980d878011de6315509a3c472b76ea2c17a73f",
+      "source_id": 2639
+    },
+    {
+      "count": 2,
+      "identity_key": "4da7c32d98e8ffaad7e9d0546d0c0207cd2deb42096a2333255984e33956bb65",
+      "source_id": 3972
+    }
+  ],
+  "name": "F.G.D",
+  "version": 1225
+}
