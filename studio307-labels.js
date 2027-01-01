@@ -55,13 +55,33 @@ const PARAM_LABELS307=Object.freeze({
   material_copies:'소재별 카드 수',max_heal:'최대 회복량',max_level:'최대 레벨',max_lp:'최대 LP',max_lp_cost:'최대 LP 비용',minimum:'최솟값',multiplier:'배율',
   n_gold:'N 유물 비용',opening_draw:'시작 드로우',opening_penalty:'시작 패 감소',percent:'비율 (%)',purchases:'필요 구매 횟수',r_gold:'R 유물 비용',remove_count:'제거할 카드 수',
   rerolls_per_reward:'보상 재선택 횟수',reward_count:'보상 수',skip_gold:'건너뛰기 골드',spell_limit:'마법 카드 제한',sr_gold:'SR 유물 비용',threshold:'발동 기준',
-  tributes:'릴리스 수',ur_percent:'UR 확률 (%)',uses_per_battle:'전투당 사용 횟수',waivers_per_chapter:'장마다 면제 횟수'
+  tributes:'릴리스 수',ur_percent:'UR 확률 (%)',uses_per_battle:'전투당 사용 횟수',waivers_per_chapter:'장마다 면제 횟수',
+  // (310) 새 유물 24종과 이벤트 14종
+  cards:'카드 수',gold_choices:'골드를 낼 때 후보 수',max_gold:'최대 상금',mystery_cards:'수수께끼 팩 카드 수',mystery_gold:'수수께끼 팩 가격',r_cards:'R 카드에 드는 카드 수',
+  rewards:'적용되는 카드 보상 수',slots:'찾는 카드 수',sr_cards:'SR 카드에 드는 카드 수',sr_choices:'SR 후보 수',sr_turns:'SR 보상 기한 (내 턴 수)',staple_cards:'범용 팩 카드 수',staple_gold:'범용 팩 가격',
+  theme_cards:'주제 팩 카드 수',theme_gold:'주제 팩 가격',ur_cards:'UR 카드에 드는 카드 수',ur_gold:'UR 비용',ur_max_lp:'UR의 최대 LP 비용',ur_turns:'UR 보상 기한 (내 턴 수)',uses:'사용 횟수'
 });
 // Where the general name would not say what the number does.
 const ITEM_PARAMS307=Object.freeze({
   hot_spring193:{percent:'최대 LP 회복 비율 (%)'},
   lp_thrift203:{amount:'줄어드는 LP 비용',minimum:'최소 LP 비용'},
-  card_enhancement:{amount:'공격력·수비력 증가'}
+  card_enhancement:{amount:'공격력·수비력 증가'},
+  salvage_hammer310:{uses:'장마다 사용 횟수',cards:'부수는 카드 수'},
+  greedy_dice310:{uses:'장마다 사용 횟수'},
+  ember_pouch310:{damage:'추가 효과 데미지',uses:'전투당 적용 횟수'},
+  grave_wheel310:{cards:'덱으로 되돌리는 카드 수'},
+  root_seal310:{count:'내 카드풀로 바뀌는 후보 수'},
+  twin_album310:{count:'더 얻는 카드 수'},
+  duelist_mark310:{lp:'상대 LP 증가',choices:'늘어나는 카드 후보 수'},
+  deck_appraiser310:{gold:'후보를 더 볼 때 비용',sr_gold:'SR 이상 후보 비용',choices:'무료 후보 수'},
+  wish_tablet310:{gold:'N·R 카드 비용',sr_gold:'SR 카드 비용',ur_gold:'UR 카드 비용'},
+  ante_duel310:{enemy_lp:'두 장을 걸 때 상대 LP 증가',choices:'상대 카드 후보 수'},
+  lost_pair310:{gold:'직접 고를 때 비용'},
+  crossroad_prophet310:{gold:'SR 이상 예언 비용'},
+  puzzle_altar310:{gold:'모두 받을 때 비용',choices:'세트 후보 수'},
+  roadside_camp310:{percent:'LP 회복 비율 (%)'},
+  double_or_nothing310:{lp:'거는 LP',gold:'시작 상금',percent:'이길 확률 (%)'},
+  shadow_trader310:{cards:'바치는 카드 수'}
 });
 const ENUM_LABELS307=Object.freeze({ownershipMode:{0:'장수별 보유',1:'종류 해금'}});
 

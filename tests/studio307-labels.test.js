@@ -6,7 +6,9 @@ import {studio307,seed307,flush307,bar307,follow307,link307} from './studio307-h
 import {button041,field041} from './authoring041-test-dom.js';
 
 // Numbers the live DB gained after the capability fixture was frozen (relic lp_thrift203, event hot_spring193).
-const LATER_PARAMS=['percent','minimum'];
+const LATER_PARAMS=['percent','minimum',
+  'slots','uses','cards','damage','gold_choices','sr_choices','r_cards','sr_cards','ur_cards','ur_gold','ur_max_lp','theme_gold','theme_cards','staple_gold','staple_cards','mystery_gold','mystery_cards',
+  'rewards','max_gold','sr_turns','ur_turns'];
 const hangul=/[가-힣]/;
 // A key that could leak: everything the DB calls a field, an effect number, an item type, a trait or a chapter role.
 function rawKeys(seed){
