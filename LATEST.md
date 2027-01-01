@@ -1,8 +1,9 @@
 # 최근 변경
 
-웹 DB 개정 1227 (이전 기록 1226)
+웹 DB 개정 1234 (이전 기록 1227)
 
-- content-profiles (content-profiles) · 변경 1: content-profiles
-- 이벤트 (game/content022/events) · 변경 1: deck_transform 카드 2장을 바치고 내 덱 주제의 카드 3장 획득 / 추가 14: deck_appraiser310 내 덱의 주제를 골라 그 주제의 카드 얻기, card_workshop310 안 쓰는 카드를 재료로 바치고 내 카드풀의 카드 얻기, wish_tablet310 내 카드풀에서 원하는 카드 1장 고르기, ante_duel310 다음 전투에서 승리하면 상대 덱의 카드 얻기, lost_pair310 내 카드와 이어지는 카드 얻기, card_pack_stand310 카드 팩을 사서 나온 카드를 모두 갖기, crossroad_prophet310 다음 카드 보상에 내 카드풀 후보 추가, puzzle_altar310 융합·의식 조합의 빠진 카드 얻기 …
-- 유물 (game/content022/relics) · 추가 24: scout_lens310 탐색꾼의 돋보기, junk_scale310 고물상의 저울, root_seal310 뿌리의 인장, salvage_hammer310 해체용 망치, bounty_book310 현상금 수첩, twin_album310 쌍둥이 카드첩, greedy_dice310 탐욕의 주사위, smith_whetstone310 장인의 숫돌 …
-- 연습 덱 (practice-decks) · 변경 1: _rest
+- game (game) · 변경 1: starter_loadouts153
+- game/opponents (game/opponents) · 변경 1: _rest
+- 상대 편성 (game/opponents/opponents) · 추가 4: enc-60547de9-d399-4bf6-b04a-0daa4edbf412 만죠메 준, enc-62a601cf-d0f8-48f2-8e0b-594e6cfb82d6 만죠메 준, enc-3ff335ef-2b37-42c8-8bc7-b9292bf896fd 무토 유우기, enc-fee3869e-9010-4243-a507-464645836e59 무토 유우기
+- 시작 덱 (game/starters/starters) · 추가 2: unified039:deck-d69ef988-16fd-4e79-a7aa-99420fe67090 다크암드드래곤, unified039:deck-46dea4a9-c17f-4797-bf2d-ecc745fc189a 명왕룡 반달기온
+- 연습 덱 (practice-decks) · 변경 1: _rest / 추가 2: deck-46dea4a9-c17f-4797-bf2d-ecc745fc189a 명왕룡 반달기온, deck-d69ef988-16fd-4e79-a7aa-99420fe67090 다크암드드래곤

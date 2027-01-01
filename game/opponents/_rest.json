@@ -367,6 +367,10 @@
           {
             "opponentId": "enc-bd9a073c-08c5-48a3-8a38-23fac46467b8",
             "weight": 1
+          },
+          {
+            "opponentId": "enc-62a601cf-d0f8-48f2-8e0b-594e6cfb82d6",
+            "weight": 1
           }
         ],
         "lpBonus": 1500
@@ -920,6 +924,10 @@
           {
             "opponentId": "enc-9b4b2c1c-8c76-4196-8170-70fa49eed995",
             "weight": 1
+          },
+          {
+            "opponentId": "enc-3ff335ef-2b37-42c8-8bc7-b9292bf896fd",
+            "weight": 1
           }
         ],
         "lpBonus": 2000
@@ -1114,6 +1122,10 @@
           },
           {
             "opponentId": "enc-ca61d01b-e125-458b-9a1c-6d4488aafa38",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-60547de9-d399-4bf6-b04a-0daa4edbf412",
             "weight": 1
           }
         ],
@@ -1567,6 +1579,10 @@
           },
           {
             "opponentId": "enc-c2b7a47d-ba1e-45c1-95d6-a6e37fe53d4b",
+            "weight": 1
+          },
+          {
+            "opponentId": "enc-fee3869e-9010-4243-a507-464645836e59",
             "weight": 1
           }
         ],

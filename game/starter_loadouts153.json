@@ -63,6 +63,30 @@
       }
     ]
   },
+  "unified039_0b8479c6286dc91648a50665ffd44847a2cc1cb3": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [],
+    "skills": [
+      {
+        "aura": {
+          "atk": 100,
+          "attributes": 32,
+          "def": 0,
+          "levels": 0,
+          "races": 0,
+          "types": 0
+        },
+        "entries": [],
+        "kind": "stat_aura",
+        "position": 0,
+        "sourceId": -1,
+        "threshold": 0,
+        "value": 0
+      }
+    ]
+  },
   "unified039_13982b902d1445c71e454a448a321ee3b5e5f4f9": {
     "gold": 0,
     "lp": 4000,
@@ -691,6 +715,15 @@
         "value": 0
       }
     ]
+  },
+  "unified039_85866e2316345c218f2f1fab8222ef7a7dfaa9ca": {
+    "gold": 0,
+    "lp": 4000,
+    "openingDrawBonus": 0,
+    "relicIds": [
+      "ancient_fossil207"
+    ],
+    "skills": []
   },
   "unified039_8656ac69f55aa2649c7b9565e12fef5e7a3b0d38": {
     "gold": 0,

@@ -1,0 +1,45 @@
+{
+  "artKey": "Character093/images/yugi_muto/start",
+  "banlistEnabled": false,
+  "deckName": "명왕룡 반달기온",
+  "extra": [],
+  "id": "enc-3ff335ef-2b37-42c8-8bc7-b9292bf896fd",
+  "lpBonus": 0,
+  "main": [
+    3952,
+    3952,
+    3952,
+    2604,
+    2604,
+    3045,
+    3045,
+    3045,
+    2626,
+    2626,
+    2802,
+    2802,
+    3629,
+    3629,
+    521,
+    521,
+    101,
+    1160,
+    2757,
+    2757
+  ],
+  "name": "무토 유우기",
+  "openingDrawBonus": 0,
+  "profileId": "yugi_muto",
+  "skills": [
+    {
+      "entries": [],
+      "kind": "destiny_draw",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-3ff335ef-2b37-42c8-8bc7-b9292bf896fd",
+  "usesNativeRules035": true
+}

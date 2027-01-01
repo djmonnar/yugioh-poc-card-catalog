@@ -1,0 +1,50 @@
+{
+  "artKey": "Character178/manjoume_start",
+  "banlistEnabled": false,
+  "deckName": "다크암드드래곤",
+  "extra": [],
+  "id": "enc-62a601cf-d0f8-48f2-8e0b-594e6cfb82d6",
+  "lpBonus": 0,
+  "main": [
+    4061,
+    4061,
+    1113,
+    1113,
+    1113,
+    2710,
+    2710,
+    2710,
+    704,
+    705,
+    603,
+    603,
+    2752,
+    2752,
+    1914,
+    1914,
+    2711,
+    2711,
+    1930,
+    1930
+  ],
+  "name": "만죠메 준",
+  "openingDrawBonus": 0,
+  "profileId": "manjoume",
+  "skills": [
+    {
+      "entries": [
+        {
+          "count": 1,
+          "sourceId": 30
+        }
+      ],
+      "kind": "start_grave",
+      "position": 0,
+      "sourceId": -1,
+      "threshold": 0,
+      "value": 0
+    }
+  ],
+  "templateId": "unified039:enc-62a601cf-d0f8-48f2-8e0b-594e6cfb82d6",
+  "usesNativeRules035": true
+}

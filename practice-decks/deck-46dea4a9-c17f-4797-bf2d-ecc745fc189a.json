@@ -1,0 +1,59 @@
+{
+  "banlist_enabled": true,
+  "extra": [],
+  "id": "deck-46dea4a9-c17f-4797-bf2d-ecc745fc189a",
+  "main": [
+    {
+      "count": 3,
+      "identity_key": "124dcb6f0b242560921c203c3d3da368881d70c49e1f0a6381441649bf282287",
+      "source_id": 3952
+    },
+    {
+      "count": 2,
+      "identity_key": "856db37937bc4e8435ddf669e4de0d752b9bc9afcb5c54772cf95e28c47da525",
+      "source_id": 2604
+    },
+    {
+      "count": 3,
+      "identity_key": "21e61f074467db6cef2ab853eb76a2da7bde4671b0561cebf98770b28e2d8065",
+      "source_id": 3045
+    },
+    {
+      "count": 2,
+      "identity_key": "f38b527b2ce6bda8083030df9cda09df153f824a6c384df50e2f6f50143a16d2",
+      "source_id": 2626
+    },
+    {
+      "count": 2,
+      "identity_key": "3aba8ed83a3015de185a1c44f22794c11a597e65d99d9a76a22a193f666c205b",
+      "source_id": 2802
+    },
+    {
+      "count": 2,
+      "identity_key": "f5688bab7a82f9eafbabf0fd4f58ab0bd9c243c432ef8ee21579be3365d2e4b5",
+      "source_id": 3629
+    },
+    {
+      "count": 2,
+      "identity_key": "6a708381c382bf7ebf77b64431d364cdf3e5399fa9a05c60f544c38d5853895b",
+      "source_id": 521
+    },
+    {
+      "count": 1,
+      "identity_key": "64b5039a32f6e686df9f4007c6f4722bbe501a7d62849c8938af6f635830f6cb",
+      "source_id": 101
+    },
+    {
+      "count": 1,
+      "identity_key": "a51a2555b7faf4bf0d0452d5e7d98befcbcaf7149145ebdd773f7a1142ebe37f",
+      "source_id": 1160
+    },
+    {
+      "count": 2,
+      "identity_key": "291cb15f1a220b24b87dc0a2f521483b7c22f48e819ab15f2dd4811dab1e5763",
+      "source_id": 2757
+    }
+  ],
+  "name": "명왕룡 반달기온",
+  "version": 1234
+}
