@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "platform": "Android",
   "packageName": "com.ownervista.ygoclassic.expedition.prototype",
-  "versionName": "0.18.192",
-  "versionCode": 211,
-  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.192/YGOClassicExpedition-0.18.192-arm64.apk",
-  "sizeBytes": 1395682384,
-  "sha256": "27ec515dba77d480bab31cb0a1c9c2309f457ea209c4b86e9ab1a501fcdc0ca5",
-  "releaseNotes": "다크 암드 드래곤, 라이트펄서 드래곤, F·G·D, 이차원 에스퍼 스타 로빈 등 새 카드 34장을 추가했습니다. 새 카드를 쓰는 상대의 판단도 함께 넣었습니다."
+  "versionName": "0.18.193",
+  "versionCode": 212,
+  "apkUrl": "https://github.com/djmonnar/yugioh-poc-card-catalog/releases/download/android-v0.18.193/YGOClassicExpedition-0.18.193-arm64.apk",
+  "sizeBytes": 1395810380,
+  "sha256": "dd6b000af28153fde92b5b1e1fb6733b0dc05cdff4339bed1d3b4dbcd30df675",
+  "releaseNotes": "덱에 맞는 카드 목록을 볼 수 있습니다. 전투 보상과 상점, 이벤트에서 내 덱에 맞는 카드가 더 자주 나옵니다. 찾는 카드를 정하면 정해진 횟수 안에 반드시 나옵니다."
 }
